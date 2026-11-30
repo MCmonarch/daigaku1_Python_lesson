@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 期末简答题 · 逐题精讲</title>
+<style>
+:root{
+  --ink:#1f2937; --ink-2:#4b5563; --muted:#6b7280;
+  --line:#e5e7eb; --bg:#ffffff; --soft:#f8fafc;
+  --accent:#4f46e5; --accent-2:#eef2ff;
+  --ok:#047857; --ok-bg:#ecfdf5; --warn:#b45309; --warn-bg:#fffbeb;
+  --code-bg:#0f172a; --code-ink:#e2e8f0;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,sans-serif;
+  font-size:16px; line-height:1.78; -webkit-font-smoothing:antialiased;
+}
+.wrap{display:flex; gap:34px; max-width:1240px; margin:0 auto; padding:0 22px}
+
+/* ---------- 侧边目录 ---------- */
+.toc{
+  position:sticky; top:0; align-self:flex-start; width:250px; flex:0 0 250px;
+  height:100vh; overflow:auto; padding:30px 0 40px; font-size:14px;
+  border-right:1px solid var(--line);
+}
+.toc .t{font-weight:700; color:var(--muted); letter-spacing:.08em; font-size:12px; margin:0 0 10px}
+.toc a{display:block; color:var(--ink-2); text-decoration:none; padding:4px 10px; border-radius:7px; line-height:1.5}
+.toc a:hover{background:var(--soft); color:var(--accent)}
+.toc a.sub{padding-left:22px; font-size:13px; color:var(--muted)}
+.toc .prog{margin-top:18px; padding:10px; background:var(--soft); border-radius:10px; font-size:12px; color:var(--muted)}
+
+/* ---------- 正文 ---------- */
+main{flex:1 1 auto; min-width:0; padding:34px 0 90px}
+header.hero{padding:26px 0 22px; border-bottom:3px solid var(--ink); margin-bottom:26px}
+header.hero .kicker{color:var(--accent); font-weight:700; letter-spacing:.12em; font-size:12px; text-transform:uppercase}
+header.hero h1{font-size:34px; line-height:1.28; margin:8px 0 10px; letter-spacing:-.01em}
+header.hero .lead{color:var(--ink-2); margin:0; max-width:64ch}
+header.hero .meta{margin-top:14px; display:flex; gap:8px; flex-wrap:wrap}
+header.hero .meta span{font-size:12px; color:var(--muted); background:var(--soft); border:1px solid var(--line); padding:3px 9px; border-radius:999px}
+
+h2{
+  font-size:23px; margin:46px 0 6px; padding-top:14px; border-top:1px solid var(--line);
+  letter-spacing:-.01em;
+}
+h2 .cn{color:var(--muted); font-weight:600; font-size:14px; margin-left:8px}
+h3{font-size:17px; margin:30px 0 8px}
+p{margin:.55em 0}
+a{color:var(--accent)}
+small{color:var(--muted)}
+
+/* 导语卡片 */
+.note{
+  background:var(--accent-2); border:1px solid #dfe3ff; border-radius:var(--radius);
+  padding:16px 18px; margin:16px 0 8px; font-size:15px;
+}
+.note b{color:var(--accent)}
+.note ol,.note ul{margin:.4em 0 .2em; padding-left:1.25em}
+
+/* 题目卡片 */
+.q{
+  border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px 14px;
+  margin:16px 0; background:#fff; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  scroll-margin-top:16px;
+}
+.qh{display:flex; align-items:center; gap:9px; margin-bottom:8px; flex-wrap:wrap}
+.num{
+  display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px;
+  padding:0 8px; border-radius:8px; background:var(--ink); color:#fff; font-weight:700; font-size:13px;
+}
+.tag{font-size:12px; color:var(--muted); border:1px solid var(--line); padding:1px 8px; border-radius:999px}
+.lv{font-size:11px; font-weight:700; padding:1px 7px; border-radius:5px; letter-spacing:.05em}
+.lv-e{color:#0369a1; background:#e0f2fe}
+.lv-m{color:#92400e; background:#fef3c7}
+.lv-h{color:#9f1239; background:#ffe4e6}
+.stem{font-size:16px; font-weight:600; margin:2px 0 10px}
+.stem code{font-size:.95em}
+.opts{display:grid; gap:4px; margin:8px 0 12px; font-size:15px; color:var(--ink-2)}
+.opts div{padding:2px 0}
+.opts code{color:var(--ink)}
+
+/* 代码 */
+.code{margin:10px 0 12px; border-radius:10px; overflow:hidden; background:var(--code-bg)}
+.code .bar{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:7px 12px; font-size:12px; color:#94a3b8; background:#111c33; letter-spacing:.06em;
+}
+.code pre{margin:0; padding:13px 15px; overflow:auto; font-size:13.5px; line-height:1.7}
+.code code{font-family:"Cascadia Code",Consolas,"Courier New",monospace; color:var(--code-ink); white-space:pre}
+.c-k{color:#c792ea} .c-s{color:#a5d6a7} .c-n{color:#f4a261} .c-b{color:#82aaff} .c-c{color:#7c8aa5; font-style:italic}
+
+/* 逐行表格 */
+table{width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:14px}
+th,td{border-bottom:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top}
+th{background:var(--soft); font-weight:700; color:var(--ink-2); font-size:13px; white-space:nowrap}
+td.ln{width:44px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.code-cell{font-family:"Cascadia Code",Consolas,monospace; font-size:13px; color:#0f172a; white-space:pre-wrap}
+tbody tr:hover{background:#fcfdff}
+
+/* 答案与分析 */
+.ans{
+  background:var(--ok-bg); border-left:4px solid var(--ok); border-radius:8px;
+  padding:9px 14px; margin:6px 0 12px; font-size:15px;
+}
+.ans b{color:var(--ok)}
+.sec{margin:14px 0}
+.sec h4{
+  margin:0 0 4px; font-size:13px; letter-spacing:.08em; color:var(--accent);
+  text-transform:uppercase; font-weight:700;
+}
+.sec p, .sec li{font-size:15px; color:var(--ink-2)}
+.sec ul,.sec ol{margin:.3em 0 .3em; padding-left:1.35em}
+.sec li{margin:.2em 0}
+.sec b{color:var(--ink)}
+.warn{
+  background:var(--warn-bg); border-left:4px solid var(--warn); border-radius:8px;
+  padding:8px 13px; margin:12px 0 4px; font-size:14.5px; color:#78350f;
+}
+.warn b{color:#92400e}
+.tip{
+  background:var(--soft); border:1px dashed var(--line); border-radius:10px;
+  padding:10px 14px; margin:12px 0; font-size:14.5px; color:var(--ink-2);
+}
+
+/* 速查表 */
+.cheat td:first-child{white-space:nowrap; font-weight:600; color:var(--ink)}
+.cheat td{font-size:14px}
+
+kbd{font-family:Consolas,monospace; background:#f1f5f9; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; padding:0 5px; font-size:.9em}
+hr{border:none; border-top:1px solid var(--line); margin:34px 0}
+footer{margin-top:60px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:13px}
+
+@media (max-width:980px){
+  .wrap{display:block; padding:0 16px}
+  .toc{position:static; width:auto; height:auto; border-right:none; border-bottom:1px solid var(--line); padding-bottom:16px; margin-bottom:8px}
+  header.hero h1{font-size:27px}
+}
+@media print{
+  .toc{display:none}
+  .wrap{display:block; max-width:none}
+  .q{break-inside:avoid; box-shadow:none}
+  .code{background:#f8fafc}
+  .code code{color:#0f172a}
+  .code .bar{display:none}
+  body{font-size:11pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc">
+  <p class="t">题目目录</p>
+  <a href="#s-basic">基础语法浮点 · 切片 · 分支 · 列表 · 循环 · 字典</a>
+  <a href="#s-func">函数作用域 · 参数 · 递归 · 设计</a>
+  <a href="#s-oop">面向对象类与实例 · self · 继承 · 异常</a>
+  <a href="#s-adv">高级特性闭包 · 生成器 · 装饰器</a>
+  <a href="#s-cheat">附录：简答题一页速查</a>
+  <div class="prog">共 24 题<br>建议用时：3 天<br>每题先自己写，再看解析</div>
+</nav>
+<main>
+<header class="hero">
+  <div class="kicker">期末复习讲义 03 / 简答题</div>
+  <h1>Python 期末简答题 · 逐题精讲</h1>
+  <p class="lead">24 道简答题，全部按“结论 → 逐行拆解 → 执行顺序 → 底层机制 → 易错点”五层讲解。目标是让你不只会写答案，还能把“为什么”讲清楚。</p>
+  <div class="meta"><span>基础语法 10 题</span><span>函数 6 题</span><span>面向对象 4 题</span><span>高级特性 4 题</span><span>零基础适用</span></div>
+</header>
+<h2 id="s-basic">基础语法<span class="cn">浮点 · 切片 · 分支 · 列表 · 循环 · 字典</span></h2>
+
+<div class="note">
+<b>这一板块在考什么：</b>不是考你能不能背出结论，而是考你能否<strong>把“代码怎么一步步执行”讲清楚</strong>。
+简答题的评分点是“过程 + 结论 + 原因”，只写结果通常只能拿一半分。下面每题都按
+<strong>结论 → 逐行拆解 → 执行顺序 → 底层机制 → 易错点</strong>五层展开。
+</div>
+
+<div class="q" id="b1">
+  <div class="qh"><span class="num">1</span><span class="tag">浮点数精度</span><span class="lv lv-h">高频</span></div>
+  <div class="stem">运行下列代码，分析三行输出为什么是这个结果，说明浮点数精度问题的产生原因，并给出两种判断浮点数相等时更可靠的做法。</div>
+  <div class="code"><div class="bar"><span>float_demo.py</span><span>Python 3</span></div><pre><code class="py">print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+total = 0
+for i in range(10):
+    total += 0.1
+print(total == 1.0)</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  ① <code>0.30000000000000004</code>　② <code>False</code>　③ <code>False</code></div>
+
+  <div class="sec"><h4>逐行拆解</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>这一行到底做了什么</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1</td><td class="code-cell">print(0.1 + 0.2)</td><td>算出两个浮点数相加，把结果“转成人类可读的最短表示”打印。真实机器值并不是 0.3，而是 0.30000000000000004。</td></tr>
+      <tr><td class="ln">2</td><td class="code-cell">print(0.1 + 0.2 == 0.3)</td><td>先算左边的和，再把两个 float 做<strong>逐位精确比较</strong>（都是 53 位二进制尾数），因为不相等，返回 False。</td></tr>
+      <tr><td class="ln">3</td><td class="code-cell">total = 0</td><td>创建一个整数 0 并绑定到名字 total；第一次加法后它会变成 float。</td></tr>
+      <tr><td class="ln">4</td><td class="code-cell">for i in range(10):</td><td>range(10) 产生 0~9 共 10 个数；i 依次取每个值，循环体执行 10 次。</td></tr>
+      <tr><td class="ln">5</td><td class="code-cell">    total += 0.1</td><td>等价于 total = total + 0.1。每次都在“上一次的误差值”上再加一个近似值，误差<strong>累加</strong>。</td></tr>
+      <tr><td class="ln">6</td><td class="code-cell">print(total == 1.0)</td><td>累加 10 次后 total 实际约为 0.9999999999999999，与 1.0 不等，输出 False。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>运行逻辑与顺序</h4>
+  <ol>
+    <li>第 1、2 行是最直接的一对实验：<b>“打印出来的样子”</b>和<b>“内存里真实的位模式”</b>是两件事。</li>
+    <li>第 3~5 行把误差从“单次”变成“累积”：每循环一次就多一次舍入，10 次之后误差已经足够让等号判断失败。</li>
+    <li>第 6 行同时提醒你：<code>==</code> 比较的是<strong>数值的精确相等</strong>，不是“看起来差不多”。</li>
+  </ol>
+  </div>
+
+  <div class="sec"><h4>底层机制与设计逻辑</h4>
+  <p>计算机用 <b>IEEE-754 双精度（64 位）</b>存浮点数：1 位符号 + 11 位指数 + 52 位尾数，数值被表示成 <code>±1.xxx × 2ⁿ</code>。而 0.1 的二进制是 <code>0.0001100110011…</code> 无限循环，<strong>二进制根本存不下</strong>，只能在第 53 位截断/舍入。所以内存里的“0.1”其实是一个比 0.1 略大（或略小）的近似值。<br>
+  相加时两个近似值再舍入一次，结果自然不是精确的 0.3。Python 的 <code>print</code> 会用最短且能唯一还原该浮点数的十进制串来显示，所以你在第 1 行看到的是那串“尾巴”。<br>
+  <b>设计逻辑：</b>浮点是为“科学计算的大范围 + 相对精度”设计的，不是为“十进制精确记账”设计的；要精确十进制，应该用 <code>decimal.Decimal</code> 或整数分（把元换成角分）表达金额。</p>
+  </div>
+
+  <div class="sec"><h4>两种更可靠的做法</h4>
+  <ol>
+    <li><b>容差比较</b>：<code>abs(a - b) &lt; 1e-9</code>，或标准库 <code>math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)</code>——考场上写 <code>math.isclose</code> 最标准。</li>
+    <li><b>先四舍五入再比</b>：<code>round(a, 10) == round(b, 10)</code>；或把十进制量转成 <code>Decimal('0.1')</code> 做精确运算。</li>
+  </ol>
+  <p>顺带一句能加分的表述：<strong>“不要用 == 比较浮点数”是工程约定，不是语言缺陷</strong>——任何采用二进制浮点的语言（C/Java/JS）都有同样现象。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>把第 1 行答成“0.3”直接扣分；第 3 行答成 True 是把“我算出来应该是 1.0”当成了机器结果。答题时务必区分<strong>数学期望</strong>与<strong>机器实际</strong>。</div>
+</div>
+
+<div class="q" id="b2">
+  <div class="qh"><span class="num">2</span><span class="tag">字符串切片</span><span class="lv lv-m">基础</span></div>
+  <div class="stem">逐一说明三行输出的结果，并解释字符串切片「含头不含尾」的规则在这段代码中是如何体现的。</div>
+  <div class="code"><div class="bar"><span>slice_demo.py</span><span>Python 3</span></div><pre><code class="py">s = 'python2000'
+print(s[2:8])
+print(s[:4] + '-' + s[-4:])
+print(f'语言：{s[0:6]}，年份：{s[6:]}')</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  ① <code>thon20</code>　② <code>pyth-2000</code>　③ <code>语言：python，年份：2000</code></div>
+
+  <div class="sec"><h4>先把下标标出来（一切切片的起点）</h4>
+  <table>
+    <thead><tr><th>字符</th><th>p</th><th>y</th><th>t</th><th>h</th><th>o</th><th>n</th><th>2</th><th>0</th><th>0</th><th>0</th></tr></thead>
+    <tbody>
+      <tr><td>正下标</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+      <tr><td>负下标</td><td>-10</td><td>-9</td><td>-8</td><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>逐行拆解</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1</td><td class="code-cell">s = 'python2000'</td><td>创建长度 10 的字符串（str 不可变）。</td></tr>
+      <tr><td class="ln">2</td><td class="code-cell">print(s[2:8])</td><td>从下标 2 取到下标 8 <b>之前</b>，即 2,3,4,5,6,7 → t h o n 2 0。</td></tr>
+      <tr><td class="ln">3</td><td class="code-cell">print(s[:4] + '-' + s[-4:])</td><td><code>[:4]</code> 省略起点=从头开始 → pyth；<code>[-4:]</code> 省略终点=到末尾 → 2000；中间用 '-' 拼接。</td></tr>
+      <tr><td class="ln">4</td><td class="code-cell">print(f'语言：{s[0:6]}，年份：{s[6:]}')</td><td>f-string 里花括号可放任意表达式，先求值，再转成字符串填进去。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>「含头不含尾」在这段代码中的三处体现</h4>
+  <ul>
+    <li><code>s[2:8]</code>：<b>起点 2 被包含</b>（取到 t），<b>终点 8 不被包含</b>（下标 8 的 0 没进来），长度 = 8 − 2 = <b>6</b>。这是最直接的证据。</li>
+    <li><code>s[:4]</code>：等价于 <code>s[0:4]</code>，取 0~3 → 4 个字符。</li>
+    <li><code>s[6:]</code>：从 6 取到结尾，结束位置默认是 <code>len(s)=10</code>，同样“头含尾不含”地取到最后一个字符。</li>
+  </ul>
+  <p>一句话记法：<strong>切片长度 = 尾 − 头</strong>，所以相邻切片 <code>s[0:6]</code> 与 <code>s[6:]</code> 刚好首尾相接、不重不漏——这也正是第 4 行能把“python”和“2000”干净分开的原因。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制</h4>
+  <p>切片是 <code>str.__getitem__</code> 收到 <code>slice(start, stop, step)</code> 对象后的专门分支：它把负下标统一换算成 <code>len + i</code>，把越界值夹紧到 <code>[0, len]</code>，然后按步长生成子串。<b>因为字符串不可变，切片一定产生新对象</b>，原串不受影响。默认步长为 1，所以 <code>s[::-1]</code> 能一步反转——这是另一个常考点。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 把 <code>s[2:8]</code> 数成 7 个字符（多算了尾巴）；② 忘了 <code>s[-4:]</code> 的 -4 是“倒数第 4 个=下标 6”，误以为是 7；③ 切片越界不报错（<code>s[2:100]</code> 合法），而索引越界会抛 <code>IndexError</code>——这个区别常被追问。</div>
+</div>
+
+<div class="q" id="b3">
+  <div class="qh"><span class="num">3</span><span class="tag">分支结构</span><span class="lv lv-m">基础</span></div>
+  <div class="stem">下面的流程图描述了成绩判定逻辑（score ≥ 90 优秀；score ≥ 60 及格；否则不及格）。请说明输入 95、75、50 时各走哪条路径、输出什么；并分析为什么判断条件必须从高到低排列，若先判断 <code>score &gt;= 60</code> 会出现什么问题。</div>
+  <div class="code"><div class="bar"><span>grade.py</span><span>与流程图等价的代码</span></div><pre><code class="py">score = 95
+if score &gt;= 90:
+    print('优秀')
+elif score &gt;= 60:
+    print('及格')
+else:
+    print('不及格')</code></pre></div>
+
+  <div class="ans"><b>结论</b><br>
+  95 → 第 1 个判断为真 → 输出「优秀」；<br>
+  75 → 第 1 个为假、第 2 个为真 → 输出「及格」；<br>
+  50 → 两个都为假 → 走 else → 输出「不及格」。</div>
+
+  <div class="sec"><h4>三条路径的执行顺序</h4>
+  <ol>
+    <li><b>95：</b><code>95 &gt;= 90</code> → True，立刻执行 print('优秀')，<strong>后面的 elif/else 整体被跳过</strong>（不再计算）。</li>
+    <li><b>75：</b><code>75 &gt;= 90</code> → False，继续往下；<code>75 &gt;= 60</code> → True，输出「及格」，跳过 else。</li>
+    <li><b>50：</b>两个条件都 False，落到 else 兜底分支，输出「不及格」。</li>
+  </ol>
+  <p>流程图里的菱形是“判断”，矩形是“处理”，箭头是“控制流”；<b>代码的缩进就是流程图的分支连线</b>，<code>elif</code> 与 <code>if</code> 左对齐表示“同一层的备选”。</p>
+  </div>
+
+  <div class="sec"><h4>为什么必须从高到低</h4>
+  <p><code>if / elif / else</code> 是一条<b>互斥的阶梯</b>：程序自上而下找到第一个为真的条件就“进门”，门后不再回头看。若把 <code>score &gt;= 60</code> 放前面：</p>
+  <div class="code"><div class="bar"><span>错误写法</span><span>会误判</span></div><pre><code class="py">if score &gt;= 60:
+    print('及格')      # 95 也满足！
+elif score &gt;= 90:
+    print('优秀')      # 永远轮不到</code></pre></div>
+  <p>95 先命中 60 这一档，直接输出「及格」，<strong>“优秀”分支变成死代码</strong>。所以区间判定的黄金规则是：<b>先写最严格/最窄的条件，再逐级放宽，最后用 else 兜底</b>。这条规则对“年龄段、价格区间、等级划分”全部适用。</p>
+  </div>
+
+  <div class="sec"><h4>设计逻辑（为什么用 elif 而不是三个独立 if）</h4>
+  <p>若写成三个并列的 <code>if</code>，每个条件都会被独立计算，95 会同时命中 <code>&gt;=90</code> 与 <code>&gt;=60</code>，输出两行——语义就错了。而且并列 if 让“互斥”这件事靠程序员脑补，<code>elif</code> 则把“命中即止”写进了语法结构里，更安全也更省计算。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 把 75 判成「优秀」（漏看 90 这一档）；② 答“必须先判断大的数”但不解释“命中即止”，拿不到原理分；③ 忘记 else 兜底，输入负数或 0 时什么都不输出。规范写法可加校验：<code>if not 0 &lt;= score &lt;= 100: print('成绩非法')</code>。</div>
+</div>
+
+<div class="q" id="b4">
+  <div class="qh"><span class="num">4</span><span class="tag">嵌套分支</span><span class="lv lv-m">必考</span></div>
+  <div class="stem">说明该代码的输出结果及判断过程；再将两层嵌套改写为嵌套层数更少的等价写法，说明改写思路与改写时必须注意什么。</div>
+  <div class="code"><div class="bar"><span>nested_if.py</span><span>Python 3</span></div><pre><code class="py">age = 20
+score = 55
+if age &gt;= 18:
+    if score &gt;= 60:
+        print('通过')
+    else:
+        print('成绩不合格')
+else:
+    print('年龄不合格')</code></pre></div>
+
+  <div class="ans"><b>输出</b>　<code>成绩不合格</code></div>
+
+  <div class="sec"><h4>逐行拆解与判断过程</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>发生了什么</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1-2</td><td class="code-cell">age = 20
+score = 55</td><td>两个变量绑定到 int 对象。</td></tr>
+      <tr><td class="ln">3</td><td class="code-cell">if age &gt;= 18:</td><td>20 &gt;= 18 → True，<b>进入外层分支</b>，跳过外层 else。</td></tr>
+      <tr><td class="ln">4</td><td class="code-cell">    if score &gt;= 60:</td><td>内层判断：55 &gt;= 60 → False。</td></tr>
+      <tr><td class="ln">5-6</td><td class="code-cell">        print('通过')</td><td>被跳过。</td></tr>
+      <tr><td class="ln">7-8</td><td class="code-cell">    else:
+        print('成绩不合格')</td><td>走内层 else → 输出「成绩不合格」。</td></tr>
+      <tr><td class="ln">9-10</td><td class="code-cell">else:
+    print('年龄不合格')</td><td>外层 else 属于 age 判断，本次不执行。</td></tr>
+    </tbody>
+  </table>
+  <p>记忆锚点：<b>缩进决定归属</b>。第 9 行的 <code>else</code> 与第 3 行 <code>if</code> 左对齐 → 属于 age；第 7 行 <code>else</code> 与第 4 行 <code>if</code> 左对齐 → 属于 score。</p>
+  </div>
+
+  <div class="sec"><h4>等价改写（两种）</h4>
+  <p><b>写法一：用 elif 把两层压成一层</b>（推荐，最直观）</p>
+  <div class="code"><div class="bar"><span>flat_if.py</span><span>推荐写法</span></div><pre><code class="py">if age &lt; 18:
+    print('年龄不合格')
+elif score &gt;= 60:
+    print('通过')
+else:
+    print('成绩不合格')</code></pre></div>
+  <p><b>写法二：用 and 合并条件</b></p>
+  <div class="code"><div class="bar"><span>and_if.py</span><span>另一种等价写法</span></div><pre><code class="py">if age &gt;= 18 and score &gt;= 60:
+    print('通过')
+elif age &lt; 18:
+    print('年龄不合格')
+else:
+    print('成绩不合格')</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>改写思路与三个必须注意的点</h4>
+  <ol>
+    <li><b>思路：</b>嵌套的本质是“先做一个判断，再在其中一个分支里做第二个判断”。如果第一个判断只用于“分流”，就可以把各分支的结果<strong>提前表态</strong>，用 <code>elif</code> 串联——每条路径都只判断一次。</li>
+    <li><b>顺序不能乱：</b>必须先处理 <code>age &lt; 18</code> 这个“一票否决”条件，否则 17 岁且 59 分的人会被判成「成绩不合格」，而正确答案是「年龄不合格」。语义优先级必须在代码顺序里体现。</li>
+    <li><b>分支要全覆盖：</b>原写法 2×2 共 4 种组合，改写后必须仍然覆盖 4 种。用 <code>and</code> 合并时容易漏掉“age 合格但 score 不合格”之外的组合，所以最后一定要有 else 兜底。</li>
+  </ol>
+  </div>
+
+  <div class="sec"><h4>底层机制：嵌套是“语法嵌套”，不是“作用域嵌套”</h4>
+  <p>Python 用<b>缩进</b>（INDENT/DEDENT 记号）表达代码块，而不是花括号。<code>if</code> 嵌套只改变控制流，不产生新的变量作用域——所以内层 print 与外层 print 共享同一份局部变量。这一点在函数里才不同（函数才有局部作用域）。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 答成「通过」（把 age 合格当成整体通过）；② 改写时把 <code>age &lt; 18</code> 放到 elif 后面，导致部分输入无输出；③ 用 <code>elif score &gt;= 60</code> 时忘了它已经隐含 age 合格，误以为还要再判一次 age。</div>
+</div>
+
+<div class="q" id="b5">
+  <div class="qh"><span class="num">5</span><span class="tag">列表方法</span><span class="lv lv-h">高频</span></div>
+  <div class="stem">逐步分析每一步操作后列表内容的变化，并结合代码说明 <code>append</code> 与 <code>extend</code>、<code>remove</code> 与 <code>pop</code> 两组方法的区别。</div>
+  <div class="code"><div class="bar"><span>list_ops.py</span><span>Python 3</span></div><pre><code class="py">nums = [1, 2]
+nums.append([3, 4])
+nums.extend([5, 6])
+nums.remove(1)
+top = nums.pop()
+print(nums, top, len(nums))</code></pre></div>
+
+  <div class="ans"><b>输出</b>　<code>[2, [3, 4], 5] 6 3</code></div>
+
+  <div class="sec"><h4>逐步跟踪表（考试就按这张表写）</h4>
+  <table>
+    <thead><tr><th>步骤</th><th>操作</th><th>nums 的内容</th><th>长度</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>0</td><td class="code-cell">nums = [1, 2]</td><td class="code-cell">[1, 2]</td><td>2</td><td>创建列表</td></tr>
+      <tr><td>1</td><td class="code-cell">nums.append([3, 4])</td><td class="code-cell">[1, 2, [3, 4]]</td><td>3</td><td>把整个列表当作<b>一个元素</b>追加</td></tr>
+      <tr><td>2</td><td class="code-cell">nums.extend([5, 6])</td><td class="code-cell">[1, 2, [3, 4], 5, 6]</td><td>5</td><td>把元素<b>逐个摊开</b>追加</td></tr>
+      <tr><td>3</td><td class="code-cell">nums.remove(1)</td><td class="code-cell">[2, [3, 4], 5, 6]</td><td>4</td><td>按<b>值</b>删第一个 1</td></tr>
+      <tr><td>4</td><td class="code-cell">top = nums.pop()</td><td class="code-cell">[2, [3, 4], 5]</td><td>3</td><td>按<b>位置</b>弹最后一个，返回 6</td></tr>
+      <tr><td>5</td><td class="code-cell">print(nums, top, len(nums))</td><td colspan="3">输出 <code>[2, [3, 4], 5] 6 3</code></td></tr>
+    </tbody>
+  </table>
+  <p>注意第 1、2 步的“嵌套列表”：<code>nums[1]</code> 是一个列表 <code>[3, 4]</code>，它占 1 个位置，所以第 2 步后长度是 5 而不是 6。</p>
+  </div>
+
+  <div class="sec"><h4>append vs extend</h4>
+  <table>
+    <thead><tr><th>对比项</th><th><code>append(x)</code></th><th><code>extend(iterable)</code></th></tr></thead>
+    <tbody>
+      <tr><td>追加粒度</td><td>把 x 当作<b>一个整体</b>加到末尾</td><td>把可迭代对象<b>逐个元素</b>加到末尾</td></tr>
+      <tr><td><code>[1,2]</code> 上执行后</td><td><code>[1, 2, [3, 4]]</code></td><td><code>[1, 2, 3, 4]</code></td></tr>
+      <tr><td>长度变化</td><td>+1</td><td>+len(参数)</td></tr>
+      <tr><td>典型陷阱</td><td>想合并却造出嵌套列表</td><td>参数是字符串时会被拆成单个字符</td></tr>
+    </tbody>
+  </table>
+  <p>类比：<b>append 是把一个箱子放进仓库，extend 是把箱子里的东西一件件摆上货架。</b>另外 <code>append/extend</code> 都是<b>原地修改</b>，返回 <code>None</code>——写成 <code>nums = nums.append(...)</code> 会让 nums 变成 None，这是超高频错误。</p>
+  </div>
+
+  <div class="sec"><h4>remove vs pop</h4>
+  <table>
+    <thead><tr><th>对比项</th><th><code>remove(value)</code></th><th><code>pop(index=-1)</code></th></tr></thead>
+    <tbody>
+      <tr><td>依据</td><td>按<b>值</b>查找（从左到右第一个匹配）</td><td>按<b>下标</b>定位（默认最后一个）</td></tr>
+      <tr><td>返回值</td><td><code>None</code></td><td>被删除的那个元素</td></tr>
+      <tr><td>找不到时</td><td>抛 <code>ValueError</code></td><td>抛 <code>IndexError</code></td></tr>
+      <tr><td>适用</td><td>“删掉这个值”，不关心位置</td><td>“拿掉这个位置的东西”，通常还要用它的值</td></tr>
+    </tbody>
+  </table>
+  <p>本题第 4 步 <code>top = nums.pop()</code> 把返回值 6 接住，所以后续还能 print 出 6——这是 pop 与 remove 最实用的差别。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制</h4>
+  <p>Python 的 list 是<b>动态数组</b>：内部维护一块连续内存 + 已用长度 + 容量。<code>append</code> 在尾部写入，容量不足时按约 1.125 倍策略扩容（均摊 O(1)）；<code>extend</code> 先按参数长度一次性扩容，再批量拷贝，比循环 append 更快；<code>remove</code> 要线性扫描找值 → O(n)；<code>pop()</code> 弹尾部 → O(1)，而 <code>pop(0)</code> 需要整体左移 → O(n)。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 第 3 步后把长度写成 4（忘了嵌套列表只占一个位）；② 认为 <code>remove</code> 返回被删的值；③ 以为 <code>nums.extend('ab')</code> 会加一个 'ab'，实际会拆成 'a'、'b'。</div>
+</div>
+
+<div class="q" id="b6">
+  <div class="qh"><span class="num">6</span><span class="tag">continue / break</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析循环的执行过程与最终输出，说明 <code>continue</code> 与 <code>break</code> 对循环流程的不同影响，以及为什么 7 没有被处理。</div>
+  <div class="code"><div class="bar"><span>loop_ctl.py</span><span>Python 3</span></div><pre><code class="py">result = []
+for i in range(1, 8):
+    if i == 3:
+        continue
+    if i == 6:
+        break
+    result.append(i)
+print(result)</code></pre></div>
+
+  <div class="ans"><b>输出</b>　<code>[1, 2, 4, 5]</code></div>
+
+  <div class="sec"><h4>逐轮跟踪（本题的核心答题素材）</h4>
+  <table>
+    <thead><tr><th>i</th><th>i == 3 ?</th><th>i == 6 ?</th><th>动作</th><th>result</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>否</td><td>否</td><td>append(1)</td><td class="code-cell">[1]</td></tr>
+      <tr><td>2</td><td>否</td><td>否</td><td>append(2)</td><td class="code-cell">[1, 2]</td></tr>
+      <tr><td>3</td><td><b>是</b></td><td>—</td><td>continue：直接结束本轮，<b>跳过 append</b></td><td class="code-cell">[1, 2]</td></tr>
+      <tr><td>4</td><td>否</td><td>否</td><td>append(4)</td><td class="code-cell">[1, 2, 4]</td></tr>
+      <tr><td>5</td><td>否</td><td>否</td><td>append(5)</td><td class="code-cell">[1, 2, 4, 5]</td></tr>
+      <tr><td>6</td><td>否</td><td><b>是</b></td><td>break：<b>整个循环立刻终止</b></td><td class="code-cell">[1, 2, 4, 5]</td></tr>
+      <tr><td>7</td><td colspan="4"><b>根本没有进入循环体</b>——循环已在 i=6 时被 break 结束</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>continue 与 break 的本质区别</h4>
+  <table>
+    <thead><tr><th>关键字</th><th>作用范围</th><th>之后的代码</th><th>循环本身</th></tr></thead>
+    <tbody>
+      <tr><td><code>continue</code></td><td>只影响<b>本轮</b></td><td>本轮剩余语句全部跳过</td><td>继续下一轮（for 会自动取下一个 i）</td></tr>
+      <tr><td><code>break</code></td><td>影响<b>整个循环</b></td><td>循环体剩余语句跳过</td><td>立即退出，<code>else</code> 子句也不会执行</td></tr>
+    </tbody>
+  </table>
+  <p>一句话：<b>continue 是“这轮不算，下一轮”，break 是“到此为止，不干了”。</b></p>
+  </div>
+
+  <div class="sec"><h4>为什么 7 没被处理</h4>
+  <p><code>range(1, 8)</code> 会依次产生 1~7，本来 7 是最后一轮。但 <code>break</code> 的作用是<b>终止整个 for 语句</b>，迭代器被丢弃，剩余元素不再取。所以 7 不是“被跳过”，而是<b>压根没被取出来</b>——这两者在答题时要分清：<code>continue</code> 造成“跳过”，<code>break</code> 造成“提前结束”。</p>
+  <p>如果想验证，可以在循环后加 <code>print('循环结束，最后的 i =', i)</code>，会看到 <code>i = 6</code>。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制</h4>
+  <p>for 循环的字节码是“取下一个元素 → 执行循环体 → 跳回取元素”。<code>continue</code> 编译成跳回“取下一个元素”的那条指令（JUMP_ABSOLUTE），<code>break</code> 编译成跳到循环之后的指令（并弹出迭代器）。所以 continue 仍有“推进迭代器”的副作用，break 没有——这解释了为什么 continue 之后 4 还能正常进入，而 break 之后 7 消失了。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 把结果写成 <code>[1,2,4,5,6]</code>（忘了 break 先执行）；② 认为 7 被 continue 跳过；③ 在 while 里写 continue 却忘了更新条件变量 → 死循环（这是简答题常见的追问）。</div>
+</div>
+
+<div class="q" id="b7">
+  <div class="qh"><span class="num">7</span><span class="tag">while 循环 + 流程图</span><span class="lv lv-m">基础</span></div>
+  <div class="stem">下面的流程图描述了「1~5 中奇数求和」的循环过程：初始化 <code>i=1, total=0</code> → 判断 <code>i&lt;=5</code> → 若 i 是奇数则 <code>total=total+i</code> → <code>i=i+1</code> → 回到判断 → 结束后输出 total。请按图说明循环的初始化、条件判断、更新、结束四个阶段各做什么，并说明奇偶分支的作用与循环结束的条件；若漏掉 <code>i</code> 的自增会发生什么。</div>
+  <div class="code"><div class="bar"><span>odd_sum.py</span><span>与流程图等价</span></div><pre><code class="py">i = 1
+total = 0
+while i &lt;= 5:
+    if i % 2 == 1:
+        total = total + i
+    i = i + 1
+print(total)</code></pre></div>
+
+  <div class="ans"><b>输出</b>　<code>9</code>（1 + 3 + 5）</div>
+
+  <div class="sec"><h4>四个阶段逐一说清</h4>
+  <ol>
+    <li><b>初始化（循环前）：</b><code>i = 1</code> 是“计数器”，<code>total = 0</code> 是“累加器”。二者必须在循环外赋值，否则每轮都会被重置，结果永远是 0。</li>
+    <li><b>条件判断（每轮开头）：</b><code>i &lt;= 5</code> 为 True 才进入循环体。这里用的是 <code>&lt;=</code>，所以 5 会被处理；写成 <code>&lt; 5</code> 就会漏掉 5，结果变成 4。</li>
+    <li><b>循环体（奇数判断 + 更新）：</b><code>i % 2 == 1</code> 判断奇偶，奇数才累加；<code>i = i + 1</code> 是<b>更新</b>，把 i 推向终值。注意更新语句<strong>在 if 外面、缩进比 if 少一层</strong>，所以每一轮都一定执行。</li>
+    <li><b>结束：</b>当 i 变成 6 时，<code>6 &lt;= 5</code> 为 False，退出循环，执行循环之后的 <code>print(total)</code>。</li>
+  </ol>
+  <p>逐轮数值：i=1 累加 → total=1；i=2 偶数不累加；i=3 → total=4；i=4 不累加；i=5 → total=9；i=6 退出。</p>
+  </div>
+
+  <div class="sec"><h4>奇偶分支的作用</h4>
+  <p>它把“求和”从“全部相加”收窄为“只加奇数”。如果没有这个 if，total 会变成 1+2+3+4+5=15。这个分支是流程图中唯一的“旁路”：条件不满足时，跳过累加框，直接走向更新框——<b>跳过的是累加，不是更新</b>，这一点是理解流程图的关键。</p>
+  </div>
+
+  <div class="sec"><h4>漏掉 i = i + 1 会发生什么</h4>
+  <p>i 永远是 1，<code>1 &lt;= 5</code> 永远为 True，循环体无限执行 → <b>死循环</b>，程序不会自己停下，只能 Ctrl+C 或强制结束。这就是“循环三要素”（初值、条件、更新）必须同时具备的原因：<b>条件负责“什么时候停”，更新负责“让条件最终变假”。</b></p>
+  <p>工程上更稳的写法是 <code>for i in range(1, 6):</code>——range 帮你做了初始化和更新，天然不会漏。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制</h4>
+  <p>while 是“先判断后执行”的循环（可能一次都不执行）。它的字节码结构是：判断 → 条件为假则跳出 → 执行体 → 无条件跳回判断。因为跳回是无条件的，所以<b>唯一能终止它的就是条件变假或 break</b>，程序不会自动“检测”死循环。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 把更新语句缩进到 if 里面，导致 i=2 时死循环；② 把 <code>&lt;=</code> 写成 <code>&lt;</code>，答案变 4；③ 求成 15（忘记奇偶分支）。</div>
+</div>
+
+<div class="q" id="b8">
+  <div class="qh"><span class="num">8</span><span class="tag">字典操作</span><span class="lv lv-m">基础</span></div>
+  <div class="stem">分析两行输出的结果，并结合代码说明字典「新增与覆盖同键赋值」的行为、键的唯一性以及按键删除的操作。</div>
+  <div class="code"><div class="bar"><span>dict_ops.py</span><span>Python 3</span></div><pre><code class="py">user = {'name': '李四', 'age': 20}
+user['city'] = '北京'
+user['age'] = 21
+del user['name']
+print(user)
+print('city' in user, len(user))</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  ① <code>{'age': 21, 'city': '北京'}</code>　② <code>True 2</code></div>
+
+  <div class="sec"><h4>逐步跟踪</h4>
+  <table>
+    <thead><tr><th>步骤</th><th>操作</th><th>字典内容</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="code-cell">user = {'name': '李四', 'age': 20}</td><td class="code-cell">{'name': '李四', 'age': 20}</td><td>创建 2 个键值对</td></tr>
+      <tr><td>2</td><td class="code-cell">user['city'] = '北京'</td><td class="code-cell">{'name': '李四', 'age': 20, 'city': '北京'}</td><td>键不存在 → <b>新增</b></td></tr>
+      <tr><td>3</td><td class="code-cell">user['age'] = 21</td><td class="code-cell">{'name': '李四', 'age': 21, 'city': '北京'}</td><td>键已存在 → <b>覆盖值</b>，位置不变</td></tr>
+      <tr><td>4</td><td class="code-cell">del user['name']</td><td class="code-cell">{'age': 21, 'city': '北京'}</td><td>按键删除整个键值对</td></tr>
+      <tr><td>5</td><td class="code-cell">print(user)</td><td colspan="2">输出 <code>{'age': 21, 'city': '北京'}</code></td></tr>
+      <tr><td>6</td><td class="code-cell">print('city' in user, len(user))</td><td colspan="2">成员判断和长度都只看<b>键</b> → <code>True 2</code></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>三个知识点讲透</h4>
+  <ol>
+    <li><b>新增与覆盖同一条语法：</b><code>d[key] = value</code> 是“有则改，无则加”。Python 不会因为你“以为这是新增”而报错，也不会创建重复键。</li>
+    <li><b>键的唯一性：</b>字典本质是哈希表，同一个键只能对应一个值。重复赋值是<b>替换</b>，不是追加。字面量里写两个相同键，后面的生效：<code>{'a': 1, 'a': 2}</code> 结果是 <code>{'a': 2}</code>。</li>
+    <li><b>按键删除：</b><code>del d[key]</code> 删除键值对；键不存在会抛 <code>KeyError</code>。更安全的写法是 <code>d.pop(key, 默认值)</code> 或 <code>d.pop(key, None)</code>。</li>
+  </ol>
+  <p>顺带补一句可加分的：<code>in</code> 对字典<b>只查键</b>，不查值；要查值用 <code>value in d.values()</code>。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制：为什么键必须可哈希</h4>
+  <p>字典用 <code>hash(key)</code> 算出桶位置，再用 <code>==</code> 处理哈希冲突。因此键必须是<b>可哈希（不可变）</b>类型：int、str、tuple 可以；list、dict、set 不行，会抛 <code>TypeError: unhashable type</code>。这也解释了为什么第 3 步“覆盖”能极快完成——直接按哈希定位，平均 O(1)，不需要扫描整个字典。</p>
+  <p>另外，Python 3.7+ 的 dict <b>保留插入顺序</b>，所以输出里 age 在 city 前面（name 删掉后 age 仍是第一个插入的）。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 第二个输出写成 <code>True 3</code>（忘了 name 被删）；② 认为 <code>user['age']=21</code> 会新增一个 age；③ 用 <code>del user['job']</code> 时没意识到会 KeyError。</div>
+</div>
+
+<div class="q" id="b9">
+  <div class="qh"><span class="num">9</span><span class="tag">程序设计题</span><span class="lv lv-h">综合</span></div>
+  <div class="stem">设计一个「简易待办管理」程序：用列表存储待办事项，实现添加、完成、查看三个功能。请描述数据结构的选取、每个功能的操作流程与命令交互的组织方式，并说明查看空列表、完成不存在的待办等边界情况应如何处理。</div>
+
+  <div class="ans"><b>答题骨架</b>　数据结构 → 三个功能的流程 → 命令解析 → 边界处理，四段式作答最稳。</div>
+
+  <div class="sec"><h4>一、数据结构为什么选「列表 + 字典」</h4>
+  <p>待办事项有三个信息：内容、是否完成、编号。用 <code>list</code> 保存整体顺序，每个元素用 <code>dict</code> 保存字段：</p>
+  <div class="code"><div class="bar"><span>数据结构</span><span>list[dict]</span></div><pre><code class="py">todos = [
+    {'text': '写作业', 'done': False},
+    {'text': '背单词', 'done': True},
+]</code></pre></div>
+  <p>选它的理由：① 列表天然有序，编号就是下标，<code>todos[0]</code> 可直接定位；② 字典让“内容/状态”语义清晰，后期加字段（截止时间）不必改结构；③ 数据量小，O(n) 遍历完全够用——<b>不为几万条数据提前上数据库是过度设计</b>。</p>
+  </div>
+
+  <div class="sec"><h4>二、三个功能的操作流程</h4>
+  <ol>
+    <li><b>添加 add 内容：</b>去掉首尾空格 → 若为空串则提示“内容不能为空” → <code>todos.append({'text': 内容, 'done': False})</code> → 回显编号。</li>
+    <li><b>完成 ok 编号：</b>把用户输入转成整数 → 校验范围 <code>1 &lt;= n &lt;= len(todos)</code> → <code>todos[n-1]['done'] = True</code> → 若本来就已完成，提示“无需重复完成”。</li>
+    <li><b>查看 list：</b>若 <code>not todos</code> 提示“暂无待办” → 否则 <code>enumerate(todos, 1)</code> 逐行打印 <code>[✓]/[ ] 编号 内容</code>。</li>
+  </ol>
+  <div class="code"><div class="bar"><span>todo.py</span><span>可运行版本</span></div><pre><code class="py">todos = []
+
+def add(text):
+    text = text.strip()
+    if not text:
+        print('内容不能为空')
+        return
+    todos.append({'text': text, 'done': False})
+    print(f'已添加：{len(todos)}. {text}')
+
+def ok(num):
+    try:
+        n = int(num)
+    except ValueError:
+        print('编号必须是数字')
+        return
+    if not 1 &lt;= n &lt;= len(todos):
+        print('编号不存在')
+        return
+    if todos[n - 1]['done']:
+        print('该事项已完成')
+        return
+    todos[n - 1]['done'] = True
+    print(f'已完成：{todos[n - 1]["text"]}')
+
+def show():
+    if not todos:
+        print('暂无待办事项')
+        return
+    for i, t in enumerate(todos, 1):
+        mark = '✓' if t['done'] else ' '
+        print(f'[{mark}] {i}. {t["text"]}')
+
+while True:
+    cmd = input('命令(add/ok/list/quit)：').strip().split(maxsplit=1)
+    if not cmd:
+        continue
+    action = cmd[0].lower()
+    arg = cmd[1] if len(cmd) &gt; 1 else ''
+    if action == 'add':
+        add(arg)
+    elif action == 'ok':
+        ok(arg)
+    elif action == 'list':
+        show()
+    elif action == 'quit':
+        break
+    else:
+        print('未知命令，可用：add / ok / list / quit')</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>三、命令交互怎么组织</h4>
+  <p>主循环做三件事：<b>读一行 → 切出“命令 + 参数” → 分派</b>。用 <code>split(maxsplit=1)</code> 而不是 <code>split()</code>，是为了让 <code>add 买 牛奶</code> 这种带空格的参数保持完整。命令用一个 if/elif 链或字典分派表都可以，关键是<strong>未知命令要有兜底提示</strong>，而不是静默退出。</p>
+  </div>
+
+  <div class="sec"><h4>四、边界情况（评分重点）</h4>
+  <table>
+    <thead><tr><th>边界</th><th>会出现什么</th><th>处理方式</th></tr></thead>
+    <tbody>
+      <tr><td>查看空列表</td><td>直接遍历什么都不打印，用户以为卡住</td><td><code>if not todos: print('暂无待办')</code></td></tr>
+      <tr><td>完成不存在的编号</td><td><code>IndexError</code> 或负数下标“从后往前”误删</td><td>先判 <code>1 &lt;= n &lt;= len(todos)</code>，注意 0 和负数也要拦</td></tr>
+      <tr><td>输入非数字编号</td><td><code>int()</code> 抛 <code>ValueError</code></td><td>try/except 捕获并提示</td></tr>
+      <tr><td>添加空内容</td><td>列表里出现无意义项</td><td><code>strip()</code> 后判空</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="warn"><b>答题失分点：</b>只写代码不描述“为什么这样选结构”；把边界处理写成“不会发生”；编号用 0 开始却按 1 开始提示，造成错位。</div>
+</div>
+
+<div class="q" id="b10">
+  <div class="qh"><span class="num">10</span><span class="tag">需求描述题（面向 AI）</span><span class="lv lv-m">综合</span></div>
+  <div class="stem">需求描述题：猜数字游戏。程序随机生成目标数字，玩家在有限次数内猜出。请写一段向 AI 描述该任务的需求说明，涵盖随机数范围、次数限制、每次猜测的提示方式、胜利与失败的结束条件，以及玩家输入非数字时的处理要求。</div>
+
+  <div class="ans"><b>答题思路</b>　需求说明不是“写代码”，而是把 <b>输入 / 处理 / 输出 / 异常</b> 四件事讲清楚，让 AI 不需要猜。</div>
+
+  <div class="sec"><h4>一、可直接使用的需求说明范文</h4>
+  <div class="tip">
+  <p><b>目标：</b>用 Python 写一个命令行猜数字游戏。</p>
+  <p><b>随机数范围：</b>目标数字由 <code>random.randint(1, 100)</code> 生成，包含 1 和 100。</p>
+  <p><b>次数限制：</b>最多 7 次；每次输入后显示剩余次数。</p>
+  <p><b>提示方式：</b>猜大了提示“大了”，猜小了提示“小了”，猜中提示“恭喜，你用了 n 次猜中”。</p>
+  <p><b>结束条件：</b>猜中立即结束；7 次仍未猜中则输出“游戏结束，答案是 X”并结束。</p>
+  <p><b>异常处理：</b>输入不是整数时提示“请输入 1~100 的整数”，<b>不消耗次数</b>，并且不中断游戏。</p>
+  <p><b>约束：</b>只用标准库；代码带中文注释；主逻辑放在函数里，便于测试。</p>
+  </div>
+  </div>
+
+  <div class="sec"><h4>二、为什么这五要素缺一不可</h4>
+  <ul>
+    <li><b>范围</b>决定 randint 的两个参数，也决定输入校验的边界（0 和 101 要拦）。</li>
+    <li><b>次数</b>决定循环是 <code>for</code> 还是 <code>while</code>，以及“剩余次数”从哪来。</li>
+    <li><b>提示</b>决定分支结构（三路 if/elif/else）。</li>
+    <li><b>结束条件</b>决定 break 与“失败分支”的位置，避免猜中后还继续问。</li>
+    <li><b>异常</b>最容易漏：<code>input()</code> 返回的一定是 str，<code>int('abc')</code> 会抛 ValueError；而且“输错不扣次数”是常见产品要求。</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h4>三、参考实现（对照检查）</h4>
+  <div class="code"><div class="bar"><span>guess.py</span><span>Python 3</span></div><pre><code class="py">import random
+
+def guess_number():
+    answer = random.randint(1, 100)
+    max_tries = 7
+    for used in range(1, max_tries + 1):
+        raw = input(f'第 {used}/{max_tries} 次，请输入 1~100：')
+        try:
+            guess = int(raw)
+        except ValueError:
+            print('请输入 1~100 的整数（本次不计数）')
+            continue
+        if not 1 &lt;= guess &lt;= 100:
+            print('超出范围，本次不计数')
+            continue
+        if guess &gt; answer:
+            print('大了')
+        elif guess &lt; answer:
+            print('小了')
+        else:
+            print(f'恭喜，你用了 {used} 次猜中')
+            return
+    print(f'游戏结束，答案是 {answer}')
+
+guess_number()</code></pre></div>
+  <p><b>注意：</b>上面用 <code>for used in range(1, 8)</code> 计数，<code>continue</code> 会消耗一次循环——这与“输错不扣次数”的要求冲突。更严谨的写法是用 <code>while used &lt;= max_tries</code>，只在成功解析为整数后才 <code>used += 1</code>。答简答题时把这个细节说出来，是明显的加分点。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>需求里只写“随机生成一个数”而不给范围；忘记“非数字输入”这一条（题目明确要求）；把“猜中后退出”写成“继续循环”，导致多问一次。</div>
+</div>
+
+<h2 id="s-func">函数<span class="cn">作用域 · 参数 · 递归 · 设计</span></h2>
+
+<div class="note">
+<b>函数题的通用答题套路：</b>先答“输出/结果”，再答“为什么”，最后补一句“怎么写得更好”。
+考函数，本质考三件事：<b>名字查找（作用域）</b>、<b>参数怎么传</b>、<b>调用栈怎么进出</b>。
+</div>
+
+<div class="q" id="f1">
+  <div class="qh"><span class="num">1</span><span class="tag">global / 局部变量</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析两次「函数外」的输出为什么不同，说明函数内赋值创建局部变量的机制与 <code>global</code> 声明的作用范围。</div>
+  <div class="code"><div class="bar"><span>scope_demo.py</span><span>Python 3</span></div><pre><code class="py">count = 0
+
+def show_local():
+    count = 10
+    print('函数内:', count)
+
+def set_global():
+    global count
+    count = 10
+
+show_local()
+print('函数外:', count)
+set_global()
+print('再次输出:', count)</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  <code>函数内: 10</code><br>
+  <code>函数外: 0</code><br>
+  <code>再次输出: 10</code></div>
+
+  <div class="sec"><h4>逐行拆解</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>发生了什么</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1</td><td class="code-cell">count = 0</td><td>在<b>模块（全局）命名空间</b>里创建一个名字 count，值为 0。</td></tr>
+      <tr><td class="ln">3-5</td><td class="code-cell">def show_local():
+    count = 10
+    print('函数内:', count)</td><td>定义函数只是“把函数对象绑定到名字”，<b>函数体此时一行都没执行</b>。</td></tr>
+      <tr><td class="ln">7-9</td><td class="code-cell">def set_global():
+    global count
+    count = 10</td><td><code>global count</code> 是一条<b>声明</b>（不是赋值）：告诉编译器“本函数里的 count 指向全局那个”。</td></tr>
+      <tr><td class="ln">11</td><td class="code-cell">show_local()</td><td>进入函数，创建新的<b>局部命名空间</b>；<code>count = 10</code> 在局部空间新建一个 count，与全局无关。</td></tr>
+      <tr><td class="ln">12</td><td class="code-cell">print('函数外:', count)</td><td>函数返回后局部空间销毁；这里读的是全局 count，仍是 0。</td></tr>
+      <tr><td class="ln">13</td><td class="code-cell">set_global()</td><td>因为声明了 global，函数内的赋值直接落到全局空间。</td></tr>
+      <tr><td class="ln">14</td><td class="code-cell">print('再次输出:', count)</td><td>全局 count 已被改成 10。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>为什么两次「函数外」不同</h4>
+  <p>第一次输出 0，是因为 <code>show_local</code> 里的 <code>count = 10</code> 是<b>局部赋值</b>：Python 在编译期就扫描函数体，发现函数内有对 count 的赋值，于是把 count 判定为<b>局部变量</b>，整个函数体内都用局部版本。函数一返回，局部变量就随命名空间销毁，全局 count 毫发无损。<br>
+  第二次输出 10，是因为 <code>set_global</code> 用 <code>global</code> 把这个名字“提升”为全局名字，赋值直接写回全局空间。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制：LEGB 规则</h4>
+  <p>读取一个名字时，Python 按 <b>L</b>ocal（当前函数）→ <b>E</b>nclosing（外层函数，闭包）→ <b>G</b>lobal（模块）→ <b>B</b>uiltin（内置）的顺序查找，找到就停。<br>
+  但<b>赋值</b>默认总是发生在“当前作用域”：只要函数体内出现 <code>count = ...</code>，编译器就把 count 登记为局部变量（编译期决定，与执行路径无关）。这就导致一个经典陷阱：</p>
+  <div class="code"><div class="bar"><span>陷阱</span><span>UnboundLocalError</span></div><pre><code class="py">count = 0
+def f():
+    print(count)      # 这里会报错！
+    count = 10        # 因为有这一行，count 被判定为局部变量
+
+f()</code></pre></div>
+  <p>报错信息是 <code>UnboundLocalError: cannot access local variable 'count' where it is not associated with a value</code>——原因是 print 执行时局部 count 还没被赋值。这段代码能很好地解释“局部变量判定发生在编译期”。</p>
+  </div>
+
+  <div class="sec"><h4>global 的作用范围</h4>
+  <ul>
+    <li>只对<b>当前函数</b>生效，不影响其它函数；写完 <code>global count</code> 后，本函数内对 count 的<b>读和写</b>都作用于全局。</li>
+    <li>它不能“创建”全局变量——全局那个名字必须已经存在（否则虽然会新建，但属于不良实践）。</li>
+    <li>不能先使用后声明：<code>global</code> 必须写在函数体开头使用该名字之前，否则 <code>SyntaxError</code>。</li>
+    <li>外层函数（闭包）里要改外层变量，用 <code>nonlocal</code>，不是 <code>global</code>。</li>
+  </ul>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 答“函数内改了全局变量”（其实没有）；② 认为 <code>global</code> 会让函数“返回”这个值（它不返回任何东西，只是声明）；③ 把 <code>nonlocal</code> 和 <code>global</code> 混用。</div>
+</div>
+
+<div class="q" id="f2">
+  <div class="qh"><span class="num">2</span><span class="tag">*args / **kwargs</span><span class="lv lv-h">高频</span></div>
+  <div class="stem">分析两行输出的结果，说明 <code>title</code>、<code>args</code>、<code>kwargs</code> 各自接收什么内容、三类参数的定义顺序要求，以及顺序写错时会发生什么。</div>
+  <div class="code"><div class="bar"><span>kwargs_demo.py</span><span>Python 3</span></div><pre><code class="py">def report(title, *args, **kwargs):
+    print(title, args, kwargs)
+
+report('周报', 1, 2, name='张三', week=5)
+report('月报', 30, month=3)</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  <code>周报 (1, 2) {'name': '张三', 'week': 5}</code><br>
+  <code>月报 (30,) {'month': 3}</code></div>
+
+  <div class="sec"><h4>逐个参数说清楚</h4>
+  <table>
+    <thead><tr><th>参数</th><th>类型</th><th>接收什么</th><th>本题中的值</th></tr></thead>
+    <tbody>
+      <tr><td><code>title</code></td><td>位置参数</td><td>第 1 个位置实参，一对一接收</td><td><code>'周报'</code> / <code>'月报'</code></td></tr>
+      <tr><td><code>*args</code></td><td>可变位置参数</td><td>剩下所有<b>位置</b>实参，打包成<b>元组</b></td><td><code>(1, 2)</code> / <code>(30,)</code></td></tr>
+      <tr><td><code>**kwargs</code></td><td>可变关键字参数</td><td>剩下所有<b>关键字</b>实参，打包成<b>字典</b></td><td><code>{'name': '张三', 'week': 5}</code> / <code>{'month': 3}</code></td></tr>
+    </tbody>
+  </table>
+  <p>注意 <code>(30,)</code> 的单元素元组形式，打印出来带一个逗号——这是简答题常见的细节分。</p>
+  </div>
+
+  <div class="sec"><h4>为什么是元组和字典（底层机制）</h4>
+  <p>调用时，解释器把多出来的位置实参按顺序收集进一个 <b>tuple</b>，把多出来的 <code>key=value</code> 收集进一个 <b>dict</b>，再分别绑定到 <code>args</code>、<code>kwargs</code> 两个名字上。<br>
+  为什么位置参数用元组？因为元组<b>不可变、有序</b>，符合“按位置排列的一串值”的语义；关键字参数用字典，因为“名字 → 值”本身就是映射，且需要按名字查找。<br>
+  另外，<code>args</code>、<code>kwargs</code> 只是<b>约定俗成</b>的名字，叫 <code>*nums</code>、<code>**opts</code> 也完全可以；但星号的数量是语法，不能省。</p>
+  </div>
+
+  <div class="sec"><h4>定义顺序：必须是这个次序</h4>
+  <p>完整的参数定义顺序（从左到右）：</p>
+  <p style="text-align:center"><b>位置参数 → 默认参数 → *args → 仅关键字参数 → **kwargs</b></p>
+  <div class="code"><div class="bar"><span>完整签名</span><span>顺序不能变</span></div><pre><code class="py">def f(a, b=2, *args, c=3, **kwargs):
+    pass</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>顺序写错会发生什么</h4>
+  <ul>
+    <li><code>def f(**kwargs, *args)</code> → <b>SyntaxError</b>：<code>**kwargs</code> 必须是最后一个。</li>
+    <li><code>def f(*args, a)</code> 之后又写 <code>def f(a=1, b)</code> → <b>SyntaxError</b>：没有默认值的参数不能跟在有默认值的参数后面（<code>non-default argument follows default argument</code>）。</li>
+    <li><code>def f(a, a)</code> → <b>SyntaxError</b>：参数名重复。</li>
+    <li>调用时 <code>report(title='周报', 'x')</code> → <b>SyntaxError</b>：位置实参不能跟在关键字实参后面。</li>
+  </ul>
+  <p>这些错误都发生在<b>编译（语法分析）阶段</b>，函数根本不会被创建，更不会运行到。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 把 <code>args</code> 说成列表（它是元组）；② 输出格式写错，例如漏掉元组括号或字典引号；③ 认为 <code>*args</code> 能接收关键字实参（不能，它只收位置实参）。</div>
+</div>
+
+<div class="q" id="f3">
+  <div class="qh"><span class="num">3</span><span class="tag">递归</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析该递归函数的调用深入与返回回退全过程，说明出口条件在其中起的作用；若删掉 <code>if</code> 判断，程序会出现什么后果、为什么？</div>
+  <div class="code"><div class="bar"><span>factorial.py</span><span>Python 3</span></div><pre><code class="py">def factorial(n):
+    if n &lt;= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(4))</code></pre></div>
+
+  <div class="ans"><b>输出</b>　<code>24</code></div>
+
+  <div class="sec"><h4>调用深入（递推）过程</h4>
+  <table>
+    <thead><tr><th>层</th><th>调用</th><th>n &lt;= 1 ?</th><th>要算出返回，先要等</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>factorial(4)</code></td><td>否</td><td><code>factorial(3)</code></td></tr>
+      <tr><td>2</td><td><code>factorial(3)</code></td><td>否</td><td><code>factorial(2)</code></td></tr>
+      <tr><td>3</td><td><code>factorial(2)</code></td><td>否</td><td><code>factorial(1)</code></td></tr>
+      <tr><td>4</td><td><code>factorial(1)</code></td><td><b>是</b></td><td>直接 return 1（<b>触底</b>）</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>返回回退（回归）过程</h4>
+  <table>
+    <thead><tr><th>层</th><th>表达式</th><th>计算</th><th>返回</th></tr></thead>
+    <tbody>
+      <tr><td>4</td><td><code>factorial(1)</code></td><td>命中出口</td><td><b>1</b></td></tr>
+      <tr><td>3</td><td><code>2 * factorial(1)</code></td><td>2 × 1</td><td><b>2</b></td></tr>
+      <tr><td>2</td><td><code>3 * factorial(2)</code></td><td>3 × 2</td><td><b>6</b></td></tr>
+      <tr><td>1</td><td><code>4 * factorial(3)</code></td><td>4 × 6</td><td><b>24</b></td></tr>
+    </tbody>
+  </table>
+  <p>所以输出 24。注意<b>“先深入到底，再一层层退回”</b>：深入阶段没有任何值被算出来，所有乘法都在回退阶段完成。这是递归题必须讲清的顺序。</p>
+  </div>
+
+  <div class="sec"><h4>出口条件的作用</h4>
+  <p><code>if n &lt;= 1: return 1</code> 是递归的<b>基例（base case）</b>，它做了两件事：① 给出最小规模问题的直接答案，让“回退”有起点；② <b>终止深入</b>，防止无限调用。数学上它对应 0! = 1、1! = 1。</p>
+  <p>递归成立需要三个条件（选择题第 14 题也考了）：<b>子问题规模变小</b>、<b>存在终止条件</b>、<b>能从子问题解出原问题</b>。</p>
+  </div>
+
+  <div class="sec"><h4>删掉 if 会怎样</h4>
+  <p><code>factorial(n)</code> 会一直调用 <code>factorial(n-1)</code>、<code>factorial(n-2)</code>…直到 n 变成负数，永远碰不到出口。每层调用都会在<b>调用栈</b>上压入一个栈帧（保存 n、返回地址等），栈空间是有限的，最终 Python 抛出：</p>
+  <div class="code"><div class="bar"><span>报错</span><span>典型信息</span></div><pre><code class="py">RecursionError: maximum recursion depth exceeded</code></pre></div>
+  <p>默认递归深度上限约 1000 层（<code>sys.getrecursionlimit()</code>）。注意它<b>不是栈溢出崩溃</b>，而是解释器主动设的“安全阀”，防止 C 栈被真的撑爆。即使把上限调大，也只是把崩溃点推后。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制：调用栈</h4>
+  <p>每次函数调用都会创建一个<b>栈帧（frame）</b>，里面存局部变量、参数、返回地址。递归就是“同一个函数有多个栈帧同时存活”。回退时按<b>后进先出</b>顺序销毁栈帧——这也解释了为什么输出顺序是 1→2→6→24（先触底，再逐层返回）。<br>
+  工程上，阶乘更推荐写成循环（<code>for</code> 累乘），因为递归有栈开销；但斐波那契、树的遍历、汉诺塔这类“天然分治”的问题，递归表达力更强。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 把过程写成“4×3×2×1 一路乘下去”（其实是先到底再乘回来）；② 说删掉 if 会“输出 0”或“死循环”（实际是 RecursionError）；③ 忘记 <code>return</code>，只写 <code>factorial(n-1)</code>，导致返回 None。</div>
+</div>
+
+<div class="q" id="f4">
+  <div class="qh"><span class="num">4</span><span class="tag">函数设计</span><span class="lv lv-m">综合</span></div>
+  <div class="stem">程序设计题：设计一个「计算多名学生平均分」的函数。请描述参数如何选择（接收一个成绩列表还是用可变参数逐个接收）、空列表时应如何处理（直接计算会出现什么问题）、返回值如何设计，以及上述选择各自的理由。</div>
+
+  <div class="ans"><b>答题骨架</b>　参数设计 → 空列表问题 → 返回值设计 → 完整代码，四段展开。</div>
+
+  <div class="sec"><h4>一、参数：列表还是 *args</h4>
+  <table>
+    <thead><tr><th>方案</th><th>写法</th><th>优点</th><th>缺点</th></tr></thead>
+    <tbody>
+      <tr><td>接收列表</td><td><code>average(scores)</code></td><td>数据已经在列表里时直接传，不必拆包；可复用同一列表做其它统计</td><td>调用时要先准备好列表</td></tr>
+      <tr><td>可变参数</td><td><code>average(*scores)</code> / <code>average(*args)</code></td><td>调用自然：<code>average(90, 85, 78)</code></td><td>已有列表时要写 <code>*lst</code> 解包；空调用时不可读</td></tr>
+    </tbody>
+  </table>
+  <p><b>本题推荐：</b>主函数接收列表，因为成绩通常来自读文件/录入后的集合，列表是自然载体；如果想让调用更顺手，可以再包一层可变参数版本转发过去：</p>
+  <div class="code"><div class="bar"><span>两种入口，一个核心</span><span>推荐结构</span></div><pre><code class="py">def average(scores):
+    ...            # 核心逻辑只写一次
+
+def average_of(*scores):
+    return average(list(scores))   # 可变参数入口，转成列表再调用</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>二、空列表会发生什么</h4>
+  <div class="code"><div class="bar"><span>出错演示</span><span>ZeroDivisionError</span></div><pre><code class="py">def average(scores):
+    return sum(scores) / len(scores)
+
+print(average([]))      # ZeroDivisionError: division by zero</code></pre></div>
+  <p><code>sum([])</code> 是 0，<code>len([])</code> 是 0，0/0 触发 <b>ZeroDivisionError</b>。处理方式有两种，各有语义：</p>
+  <ul>
+    <li><b>返回 None</b>：表示“无法计算”，调用方用 <code>if avg is None</code> 判断。缺点是容易忘记判 None。</li>
+    <li><b>抛 ValueError</b>：明确告诉调用方“你传了非法数据”。更严谨，适合课程作业/工程代码。</li>
+  </ul>
+  <div class="code"><div class="bar"><span>average.py</span><span>完整推荐版本</span></div><pre><code class="py">def average(scores):
+    """返回平均分；空列表抛 ValueError。"""
+    if not scores:
+        raise ValueError('成绩列表不能为空')
+    return sum(scores) / len(scores)
+
+def average_safe(scores, default=0.0):
+    """不抛异常的版本：空列表返回默认值。"""
+    if not scores:
+        return default
+    return sum(scores) / len(scores)
+
+if __name__ == '__main__':
+    print(average([90, 85, 78]))        # 84.33333333333333
+    print(round(average([90, 85, 78]), 2))  # 84.33
+    print(average_safe([]))             # 0.0</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>三、返回值设计</h4>
+  <ul>
+    <li><b>返回 float</b>，不要 print 完就结束——函数负责算，调用方负责显示，这样函数才能被复用。</li>
+    <li><b>精度</b>：除法结果是 float，需要两位小数时用 <code>round(x, 2)</code>（返回 float）或 <code>f'{x:.2f}'</code>（返回字符串，仅用于显示）。<b>不要在函数内部 print</b>。</li>
+    <li>若还要“最高分/最低分”，可以返回元组 <code>(avg, max, min)</code>，调用方解包——但注意别让一个函数承担太多职责。</li>
+  </ul>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 不判空，直接除；② 用 <code>if scores == []</code> 判空（能跑但不如 <code>if not scores</code> 地道，且不能处理 None）；③ 函数里 print 而不 return，导致无法参与后续计算；④ 把 <code>round</code> 的结果当字符串用。</div>
+</div>
+
+<div class="q" id="f5">
+  <div class="qh"><span class="num">5</span><span class="tag">函数设计</span><span class="lv lv-m">综合</span></div>
+  <div class="stem">程序设计题：设计一个「温度单位转换」函数，实现华氏度与摄氏度的互相转换。请描述参数如何设计（一个函数覆盖双向还是拆成两个函数）、转换公式、返回值的精度处理，以及输入低于绝对零度等物理上非法的值时的处理思路。</div>
+
+  <div class="ans"><b>答题骨架</b>　函数拆分 → 公式 → 精度 → 非法值，四段展开。</div>
+
+  <div class="sec"><h4>一、一个函数还是两个</h4>
+  <p><b>推荐拆成两个</b>：<code>c_to_f(c)</code> 与 <code>f_to_c(f)</code>。理由：</p>
+  <ul>
+    <li>语义明确，调用处一眼看懂方向，不会传错方向参数；</li>
+    <li>各自只需要一个参数，签名简单；</li>
+    <li>如果确实需要一个入口，再用一个带 <code>unit</code> 参数的包装函数分派，而不是让核心函数靠布尔开关决定方向。</li>
+  </ul>
+  <div class="code"><div class="bar"><span>一个函数双向的写法</span><span>不推荐</span></div><pre><code class="py">def convert(value, to_celsius=True):   # 布尔开关，调用处难读
+    ...</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>二、公式</h4>
+  <p style="text-align:center"><b>F = C × 9/5 + 32</b>　　<b>C = (F − 32) × 5/9</b></p>
+  <p>必须写成 <code>c * 9 / 5 + 32</code>（不是 <code>c * 9 // 5</code>，整除会丢小数）。绝对零度 = −273.15 ℃ = −459.67 ℉。</p>
+  </div>
+
+  <div class="sec"><h4>三、精度处理</h4>
+  <ul>
+    <li>转换结果保留 1 位或 2 位小数：<code>round(x, 1)</code>；</li>
+    <li>只用于显示时用格式化：<code>f'{x:.1f}℃'</code>；</li>
+    <li><b>不要</b>在函数里做 round 后继续参与多次换算，误差会累积——函数应返回“尽量精确”的值，格式化交给调用方。</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h4>四、非法值处理 + 完整代码</h4>
+  <div class="code"><div class="bar"><span>temperature.py</span><span>完整可运行</span></div><pre><code class="py">ABSOLUTE_ZERO_C = -273.15
+ABSOLUTE_ZERO_F = -459.67
+
+def c_to_f(celsius):
+    """摄氏度 → 华氏度。"""
+    if celsius &lt; ABSOLUTE_ZERO_C:
+        raise ValueError(f'温度不能低于绝对零度 {ABSOLUTE_ZERO_C}℃')
+    return celsius * 9 / 5 + 32
+
+def f_to_c(fahrenheit):
+    """华氏度 → 摄氏度。"""
+    if fahrenheit &lt; ABSOLUTE_ZERO_F:
+        raise ValueError(f'温度不能低于绝对零度 {ABSOLUTE_ZERO_F}℉')
+    return (fahrenheit - 32) * 5 / 9
+
+if __name__ == '__main__':
+    print(round(c_to_f(100), 1))    # 212.0
+    print(round(f_to_c(32), 1))     # 0.0
+    print(round(c_to_f(0), 1))      # 32.0
+    try:
+        c_to_f(-300)
+    except ValueError as e:
+        print('非法输入：', e)</code></pre></div>
+  <p><b>为什么用 raise 而不是 print 后返回 None：</b>非法输入是“调用方的问题”，应该让调用方知道并决定怎么处理（提示、重输、记录日志）。函数只负责“发现并报告”，不替调用方做 UI 决策。也可以再提供 <code>is_valid(t, unit)</code> 之类的校验函数，让调用方提前判断。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 公式写反（C = F×9/5+32）；② 用 <code>//</code> 整除；③ 只判摄氏度不判华氏度的绝对零度；④ 用 <code>-273</code> 当绝对零度（少 0.15，100℃ 换算会差）。</div>
+</div>
+
+<div class="q" id="f6">
+  <div class="qh"><span class="num">6</span><span class="tag">需求描述题（面向 AI）</span><span class="lv lv-m">综合</span></div>
+  <div class="stem">需求描述题：写一个「密码强度检查」函数。请写一段向 AI 描述该任务的需求说明，涵盖输入是什么、强度规则（长度、字符组成）如何分级定义、返回结果采用什么形式，并说明空密码、非字符串输入等异常输入的处理要求。</div>
+
+  <div class="ans"><b>答题思路</b>　把“规则”写成可判定的条件表，把“返回”写成明确类型，把“异常”写成处理方式。</div>
+
+  <div class="sec"><h4>一、需求说明范文</h4>
+  <div class="tip">
+  <p><b>目标：</b>用 Python 实现一个 <code>check_strength(password)</code> 函数，评估密码强度。</p>
+  <p><b>输入：</b>一个字符串 password。</p>
+  <p><b>分级规则（满足最高档即返回该档）：</b></p>
+  <ul>
+    <li><b>强：</b>长度 ≥ 12，且同时包含大写字母、小写字母、数字、特殊字符（如 <code>!@#$%^&amp;*</code>）四类中的至少三类；</li>
+    <li><b>中：</b>长度 ≥ 8，且至少包含两类字符；</li>
+    <li><b>弱：</b>其余长度 ≥ 1 的情况。</li>
+  </ul>
+  <p><b>返回：</b>返回三元组 <code>(等级, 分数, 提示列表)</code>，等级取 <code>'弱'/'中'/'强'</code>，分数 0~100 的整数，提示列表说明缺什么。</p>
+  <p><b>异常输入：</b>空字符串或全空白 → 返回 <code>('弱', 0, ['密码不能为空'])</code>；传入非字符串（None、int、list）→ 抛 <code>TypeError</code>，由调用方捕获。</p>
+  <p><b>约束：</b>只用标准库；不打印，只返回；附 3 组测试用例。</p>
+  </div>
+  </div>
+
+  <div class="sec"><h4>二、为什么这样描述（评分点）</h4>
+  <ul>
+    <li><b>输入类型明确</b>，AI 才知道要不要做类型检查；</li>
+    <li><b>分级用“满足即最高档”</b>，避免规则重叠时结果不确定（这是需求歧义最常见的来源）；</li>
+    <li><b>返回结构明确</b>，比“返回强度”这种模糊说法可测试得多；</li>
+    <li><b>异常处理分成“返回提示”和“抛异常”两类</b>：可预期的业务问题（空密码）用返回值，程序性错误（类型不对）用异常。</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h4>三、参考实现（对照检查）</h4>
+  <div class="code"><div class="bar"><span>password.py</span><span>Python 3</span></div><pre><code class="py">import string
+
+def check_strength(password):
+    if not isinstance(password, str):
+        raise TypeError('password 必须是字符串')
+    if not password.strip():
+        return ('弱', 0, ['密码不能为空'])
+
+    has_upper = any(c.isupper() for c in password)
+    has_lower = any(c.islower() for c in password)
+    has_digit = any(c.isdigit() for c in password)
+    has_special = any(c in string.punctuation for c in password)
+    kinds = sum([has_upper, has_lower, has_digit, has_special])
+    n = len(password)
+
+    tips = []
+    if n &lt; 8:
+        tips.append('长度至少 8 位')
+    if not has_upper:
+        tips.append('加入大写字母')
+    if not has_digit:
+        tips.append('加入数字')
+    if not has_special:
+        tips.append('加入特殊字符')
+
+    if n &gt;= 12 and kinds &gt;= 3:
+        return ('强', 90, tips)
+    if n &gt;= 8 and kinds &gt;= 2:
+        return ('中', 60, tips)
+    return ('弱', 30, tips)
+
+print(check_strength('abc'))            # ('弱', 30, [...])
+print(check_strength('Abcdef12!xyz'))   # ('强', 90, [...])</code></pre></div>
+  </div>
+
+  <div class="warn"><b>易错点：</b>需求里不写“长度阈值”和“字符类别数”，AI 只能自己编；忘记说明空密码；把“返回字符串”和“打印”混为一谈；不说明非字符串输入，导致 AI 直接 <code>len(None)</code> 崩掉。</div>
+</div>
+
+<h2 id="s-oop">面向对象<span class="cn">类与实例 · self · 继承 · 异常</span></h2>
+
+<div class="note">
+<b>OOP 简答题的三个必答角度：</b>① <b>归属</b>——属性属于类还是实例；② <b>时机</b>——代码在什么时候执行（定义时？实例化时？调用时？）；③ <b>绑定</b>——self 到底指向谁。
+</div>
+
+<div class="q" id="o1">
+  <div class="qh"><span class="num">1</span><span class="tag">类属性 / 实例属性</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析该代码的输出，说明 <code>__init__</code> 的执行时机、<code>self</code> 在两个实例上的绑定关系、两个实例的 <code>value</code> 互不影响的原因，以及 <code>kind</code> 属性的归属。</div>
+  <div class="code"><div class="bar"><span>counter.py</span><span>Python 3</span></div><pre><code class="py">class Counter:
+    kind = '统计器'
+
+    def __init__(self, start):
+        self.value = start
+
+    def add(self, step):
+        self.value += step
+
+a = Counter(0)
+b = Counter(10)
+a.add(3)
+b.add(5)
+print(a.value, b.value, Counter.kind)</code></pre></div>
+
+  <div class="ans"><b>输出</b>　<code>3 15 统计器</code></div>
+
+  <div class="sec"><h4>逐行拆解</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>发生了什么</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1-2</td><td class="code-cell">class Counter:
+    kind = '统计器'</td><td>执行 class 语句：创建一个<b>类对象</b>，并执行类体。kind 写进类的命名空间 → <b>类属性</b>，所有实例共享。</td></tr>
+      <tr><td class="ln">4-5</td><td class="code-cell">def __init__(self, start):
+    self.value = start</td><td>定义方法。此时不执行函数体，只是把函数对象挂到类上。</td></tr>
+      <tr><td class="ln">7-8</td><td class="code-cell">def add(self, step):
+    self.value += step</td><td>同上；<code>self.value += step</code> 等价于读 value、加、再写回<b>该实例</b>。</td></tr>
+      <tr><td class="ln">10</td><td class="code-cell">a = Counter(0)</td><td>① 创建实例 a；② <b>自动</b>调用 <code>__init__(a, 0)</code>；③ self 绑定到 a；④ a 的命名空间里写入 value=0。</td></tr>
+      <tr><td class="ln">11</td><td class="code-cell">b = Counter(10)</td><td>同样流程，但 self 绑定到 b，b.value=10，与 a 完全独立。</td></tr>
+      <tr><td class="ln">12</td><td class="code-cell">a.add(3)</td><td>等价于 <code>Counter.add(a, 3)</code>：self 是 a → a.value 变成 0+3=3。</td></tr>
+      <tr><td class="ln">13</td><td class="code-cell">b.add(5)</td><td>self 是 b → b.value 变成 10+5=15。</td></tr>
+      <tr><td class="ln">14</td><td class="code-cell">print(a.value, b.value, Counter.kind)</td><td>实例属性各取各的；类属性通过类名访问 → 3 15 统计器。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>__init__ 的执行时机</h4>
+  <p><code>__init__</code> <b>不是构造函数</b>，而是“初始化方法”。真正创建对象的是 <code>__new__</code>（由 type 调用，分配内存），随后 Python 自动调用 <code>__init__</code> 完成“给实例挂属性”。所以：<b>每次写 <code>类名(...)</code> 就自动执行一次 <code>__init__</code>；手动调用 <code>a.__init__(5)</code> 会再执行一次（不推荐，会把已有状态覆盖）。</b></p>
+  </div>
+
+  <div class="sec"><h4>self 的绑定关系与实例独立</h4>
+  <p><code>self</code> 不是关键字，只是<b>约定俗成的第一个参数名</b>，调用 <code>a.add(3)</code> 时解释器自动把 a 作为第一个实参传入（等价于 <code>Counter.add(a, 3)</code>）。所以 <code>a</code> 和 <code>b</code> 调用同一个方法，但 self 分别指向两个不同对象 → 修改的是各自的实例属性，互不影响。</p>
+  <p><b>底层：</b>每个实例都有自己的 <code>__dict__</code>（属性字典）。<code>a.__dict__</code> 是 <code>{'value': 3}</code>，<code>b.__dict__</code> 是 <code>{'value': 15}</code>。赋值 <code>self.value = ...</code> 只写自己那份字典。</p>
+  </div>
+
+  <div class="sec"><h4>kind 的归属</h4>
+  <p><code>kind</code> 定义在类体内、不在任何方法里 → 属于<b>类属性</b>，存在 <code>Counter.__dict__</code> 中。它不属于任何一个实例，但可以通过实例访问（<code>a.kind</code>），查找顺序是“先找实例字典，找不到再找类字典”。<br>
+  这也带来一个经典陷阱：<code>a.kind = 'x'</code> <b>不会</b>改变类属性，而是给 a 新建一个同名的实例属性，把类属性“遮住”；要改类属性必须写 <code>Counter.kind = 'x'</code>。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 说“a 和 b 共享 value”（其实共享的是 kind，value 各自独立）；② 认为 <code>__init__</code> 是创建对象的函数；③ 忘记 <code>self</code> 在调用时是自动传的，手写 <code>a.add(a, 3)</code> 会参数过多。</div>
+</div>
+
+<div class="q" id="o2">
+  <div class="qh"><span class="num">2</span><span class="tag">try/except/else/finally</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析两次调用各自的输出，说明 <code>try</code>、<code>except</code>、<code>else</code>、<code>finally</code> 四个代码块各自的执行时机，以及异常按类型匹配捕获的规则。</div>
+  <div class="code"><div class="bar"><span>divide.py</span><span>Python 3</span></div><pre><code class="py">def divide(x, y):
+    try:
+        result = x / y
+    except ZeroDivisionError:
+        print('除数不能为 0')
+    else:
+        print('结果为', result)
+    finally:
+        print('计算结束')
+
+divide(10, 2)
+divide(10, 0)</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  第一次：<code>结果为 5.0</code> → <code>计算结束</code><br>
+  第二次：<code>除数不能为 0</code> → <code>计算结束</code></div>
+
+  <div class="sec"><h4>执行流程对照</h4>
+  <table>
+    <thead><tr><th>代码块</th><th>执行时机</th><th>divide(10, 2)</th><th>divide(10, 0)</th></tr></thead>
+    <tbody>
+      <tr><td><code>try</code></td><td>总是先执行</td><td>10/2=5.0，无异常</td><td>10/0 抛 ZeroDivisionError</td></tr>
+      <tr><td><code>except</code></td><td>只有 try 里抛出<b>匹配类型</b>的异常时</td><td><b>不执行</b></td><td>捕获，输出「除数不能为 0」</td></tr>
+      <tr><td><code>else</code></td><td>只有 try <b>没有</b>异常时</td><td>执行，输出「结果为 5.0」</td><td><b>不执行</b></td></tr>
+      <tr><td><code>finally</code></td><td><b>无论是否异常都执行</b></td><td>执行</td><td>执行</td></tr>
+    </tbody>
+  </table>
+  <p>为什么第一次是 <code>5.0</code> 而不是 <code>5</code>：Python 3 的 <code>/</code> 是<b>真除法</b>，结果一定是 float。</p>
+  </div>
+
+  <div class="sec"><h4>异常按类型匹配的规则</h4>
+  <ol>
+    <li>异常抛出后，解释器按 <code>except</code> 的书写顺序逐个比较：<b>异常的类</b>是不是 <code>except</code> 指定的类（或是它的子类）。</li>
+    <li>命中第一个匹配就执行该块，<b>后面的 except 不再检查</b>。</li>
+    <li>子类异常能被父类捕获：<code>except Exception</code> 能捕获 ZeroDivisionError（它是 ArithmeticError → Exception 的子类）；反过来 <code>except ZeroDivisionError</code> 抓不到 ValueError。</li>
+    <li>一个 except 可以写元组捕获多类：<code>except (ValueError, ZeroDivisionError) as e:</code>。</li>
+    <li>没有 except 命中 → 异常继续向上层传播；到顶层还没人接，程序打印 traceback 后终止，但 <code>finally</code> 一定先执行。</li>
+  </ol>
+  </div>
+
+  <div class="sec"><h4>底层机制与设计逻辑</h4>
+  <p>Python 用“异常表 + 栈展开”实现：抛异常时，解释器沿调用栈向上找能处理该类型的帧，边找边执行经过的 <code>finally</code>。这保证了 <b>资源清理一定发生</b>——所以文件、数据库连接、锁都应该放在 finally 里，或直接用 <code>with</code>。</p>
+  <p><b>为什么要有 else：</b>把“可能出错的代码”放进 try，把“只有在成功后才该做的事”放进 else，能让 try 块尽量短，避免把无关异常也一起捕获。这是比“全部塞进 try”更专业的写法。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 认为 except 和 else 都会执行（互斥）；② 以为 finally 只在出错时执行；③ 把输出写成两行「除数不能为 0 / 计算结束」放到第一次调用上；④ 忽略 5.0 与 5 的区别。</div>
+</div>
+
+<div class="q" id="o3">
+  <div class="qh"><span class="num">3</span><span class="tag">自定义异常设计</span><span class="lv lv-m">综合</span></div>
+  <div class="stem">程序设计题：设计「自定义异常」的使用方案——以「学生分数必须在 0~100 之间」为例。请描述什么情况下值得自定义异常、如何继承 <code>Exception</code> 定义、在什么位置用 <code>raise</code> 抛出、在什么层级捕获处理，以及捕获后程序应表现出的行为。</div>
+
+  <div class="ans"><b>答题骨架</b>　何时自定义 → 怎么定义 → 哪里抛 → 哪里捕 → 捕获后做什么。</div>
+
+  <div class="sec"><h4>一、什么情况值得自定义异常</h4>
+  <ul>
+    <li>业务规则有明确语义，且调用方需要<b>分开处理</b>（分数非法 ≠ 文件不存在 ≠ 网络超时）；</li>
+    <li>内置异常无法表达（用 <code>ValueError</code> 也能跑，但捕获方无法区分“哪个字段非法”）；</li>
+    <li>需要在异常里<b>携带上下文</b>（非法的分数值、学号、字段名）。</li>
+  </ul>
+  <p>反之，类型错误（传了 int 当字符串）直接用内置 <code>TypeError</code> 就好，不必造轮子。</p>
+  </div>
+
+  <div class="sec"><h4>二、定义（继承 Exception）</h4>
+  <div class="code"><div class="bar"><span>score_error.py</span><span>定义</span></div><pre><code class="py">class ScoreError(Exception):
+    """分数非法：不在 0~100 之间。"""
+    def __init__(self, score, message='分数必须在 0~100 之间'):
+        self.score = score
+        super().__init__(f'{message}，当前值：{score}')</code></pre></div>
+  <p>三个细节：① 必须继承 <code>Exception</code>（不要继承 <code>BaseException</code>，那是给 SystemExit/KeyboardInterrupt 留的）；② 用 <code>super().__init__(...)</code> 把消息交给父类，这样 <code>str(e)</code> 与 traceback 都能显示；③ 可以额外保存属性（self.score），便于上层判断。</p>
+  </div>
+
+  <div class="sec"><h4>三、在什么位置 raise</h4>
+  <p>在<b>数据进入系统的第一道关卡</b>抛出，通常是一个校验函数或属性的 setter。越早抛，问题定位越准。</p>
+  <div class="code"><div class="bar"><span>校验与使用</span><span>抛出点</span></div><pre><code class="py">def check_score(score):
+    if not isinstance(score, (int, float)):
+        raise TypeError('分数必须是数字')
+    if not 0 &lt;= score &lt;= 100:
+        raise ScoreError(score)
+    return score
+
+class Student:
+    def __init__(self, name, score):
+        self.name = name
+        self.score = check_score(score)
+
+    @property
+    def score(self):
+        return self._score
+
+    @score.setter
+    def score(self, value):
+        self._score = check_score(value)</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>四、在什么层级捕获</h4>
+  <p><b>底层（模型/校验）只抛不捕</b>，让异常向上冒泡；<b>上层（命令行界面、Web 接口、批量导入循环）统一捕获</b>，因为只有那一层才知道“该怎么告诉用户”。这条“谁有上下文谁处理”的原则是本题的核心得分点。</p>
+  <div class="code"><div class="bar"><span>main.py</span><span>捕获层</span></div><pre><code class="py">def input_score():
+    while True:
+        raw = input('请输入分数：')
+        try:
+            s = float(raw)
+            Student('张三', s)
+        except ScoreError as e:
+            print('录入失败：', e, '，请重新输入')
+        except ValueError:
+            print('请输入数字')
+        else:
+            print('录入成功：', s)
+            return s</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>五、捕获后程序应有的行为</h4>
+  <ol>
+    <li><b>不崩溃</b>：可恢复的业务错误应被捕获，程序继续运行（如上例重新输入）。</li>
+    <li><b>给可操作的提示</b>：说明“哪个值、违反了什么规则、该怎么改”，而不是只打印 “error”。</li>
+    <li><b>保留证据</b>：日志里记录原始值，便于事后排查。</li>
+    <li><b>不可恢复时明确失败</b>：例如批量导入中若要求“全对才入库”，就应在捕获后回滚并退出，而不是静默跳过。</li>
+  </ol>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 定义异常类时忘了 <code>pass</code> 或 <code>super().__init__</code>，导致消息为空；② 在校验函数里 print 后返回 None（吞掉错误）；③ 捕获 <code>Exception</code> 一把抓，把真正的 bug 也藏起来；④ 只写 <code>raise ScoreError</code>（抛类不抛实例），消息丢失且不规范。</div>
+</div>
+
+<div class="q" id="o4">
+  <div class="qh"><span class="num">4</span><span class="tag">类设计（任务清单）</span><span class="lv lv-h">综合</span></div>
+  <div class="stem">程序设计题：结合讲义「命令行任务清单」案例，设计一个「任务清单」类。请规划属性、方法与命令交互流程，并说明用户输入不存在的命令、完成的任务编号越界、清单为空时查看三种边界情况的处理思路。</div>
+
+  <div class="ans"><b>答题骨架</b>　属性 → 方法 → 命令流 → 三种边界。</div>
+
+  <div class="sec"><h4>一、属性规划</h4>
+  <table>
+    <thead><tr><th>属性</th><th>类型</th><th>作用</th></tr></thead>
+    <tbody>
+      <tr><td><code>self.tasks</code></td><td>list[dict]</td><td>任务集合，元素含 <code>text</code>、<code>done</code>；列表顺序即编号顺序</td></tr>
+      <tr><td><code>self.next_id</code></td><td>int</td><td>（可选）自增编号，若用“编号=下标+1”则不需要</td></tr>
+    </tbody>
+  </table>
+  <p>为什么用类而不是一堆函数：<b>状态（tasks）需要被多个操作共享</b>，用 <code>self</code> 把状态和行为绑在一起，避免全局变量；将来要多份清单，直接 <code>TaskList()</code> 两份即可。</p>
+  </div>
+
+  <div class="sec"><h4>二、方法规划</h4>
+  <table>
+    <thead><tr><th>方法</th><th>职责</th><th>返回</th></tr></thead>
+    <tbody>
+      <tr><td><code>add(text)</code></td><td>校验非空 → 追加</td><td>新任务编号或 None</td></tr>
+      <tr><td><code>complete(index)</code></td><td>校验范围 → 置 done=True</td><td>True/False</td></tr>
+      <tr><td><code>show()</code></td><td>空则提示，否则逐行打印</td><td>None</td></tr>
+      <tr><td><code>run()</code></td><td>主循环：读命令 → 分派</td><td>None</td></tr>
+    </tbody>
+  </table>
+  <div class="code"><div class="bar"><span>task_list.py</span><span>完整实现</span></div><pre><code class="py">class TaskList:
+    def __init__(self):
+        self.tasks = []
+
+    def add(self, text):
+        text = text.strip()
+        if not text:
+            print('任务内容不能为空')
+            return None
+        self.tasks.append({'text': text, 'done': False})
+        print(f'已添加 [{len(self.tasks)}] {text}')
+        return len(self.tasks)
+
+    def complete(self, index):
+        try:
+            i = int(index)
+        except (TypeError, ValueError):
+            print('编号必须是整数')
+            return False
+        if not 1 &lt;= i &lt;= len(self.tasks):
+            print('编号不存在')
+            return False
+        if self.tasks[i - 1]['done']:
+            print('该任务已完成')
+            return False
+        self.tasks[i - 1]['done'] = True
+        print(f'已完成 [{i}] {self.tasks[i - 1]["text"]}')
+        return True
+
+    def show(self):
+        if not self.tasks:
+            print('清单为空，先用 add 添加任务')
+            return
+        for i, t in enumerate(self.tasks, 1):
+            print(f'[{"x" if t["done"] else " "}] {i}. {t["text"]}')
+
+    def run(self):
+        while True:
+            line = input('&gt; ').strip()
+            if not line:
+                continue
+            parts = line.split(maxsplit=1)
+            cmd = parts[0].lower()
+            arg = parts[1] if len(parts) &gt; 1 else ''
+            if cmd == 'add':
+                self.add(arg)
+            elif cmd == 'ok':
+                self.complete(arg)
+            elif cmd == 'list':
+                self.show()
+            elif cmd == 'quit':
+                break
+            else:
+                print(f'未知命令：{cmd}，可用 add / ok / list / quit')
+
+if __name__ == '__main__':
+    TaskList().run()</code></pre></div>
+  </div>
+
+  <div class="sec"><h4>三、三种边界情况怎么处理</h4>
+  <ol>
+    <li><b>输入不存在的命令：</b>不要静默忽略，也不要崩溃。给出“未知命令 + 可用命令列表”，并<b>不改变</b>任何状态，让用户重试。</li>
+    <li><b>完成的任务编号越界：</b>先 <code>int()</code> 转换（防非数字），再判 <code>1 &lt;= i &lt;= len(tasks)</code>。特别注意 <b>0 与负数</b>：Python 允许负数下标（<code>tasks[-1]</code> 是最后一条），若不校验，用户输入 -1 会“完成最后一条”，这是隐蔽 bug。</li>
+    <li><b>清单为空时查看：</b>直接遍历会“什么都不打印”，用户以为程序无响应。应输出明确提示「清单为空」。</li>
+  </ol>
+  </div>
+
+  <div class="sec"><h4>四、设计逻辑小结</h4>
+  <p>好的类设计是“<b>状态私有、行为公开、边界在方法内闭合</b>”：调用方只需要知道 <code>add/complete/show</code> 做什么，不需要知道 tasks 长什么样；所有非法输入都在方法入口被拦住，主循环只管分派。这样加一个新命令（<code>del</code>）只需加一个方法 + 一个 elif 分支。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 编号从 0 开始却按 1 提示；② 越界只判上界不判 0/负数；③ 未知命令直接 pass；④ 把所有逻辑堆在 <code>run</code> 里，没有方法拆分，答题时无法体现“类设计”。</div>
+</div>
+
+<h2 id="s-adv">高级特性<span class="cn">闭包 · 生成器 · 装饰器</span></h2>
+
+<div class="note">
+<b>这三个概念的共同本质：</b>函数是<b>对象</b>，可以被返回、被传递、被包装；而函数在“定义的地方”记住了当时的<b>环境</b>。抓住这一句，闭包、生成器、装饰器就串成了一条线。
+</div>
+
+<div class="q" id="a1">
+  <div class="qh"><span class="num">1</span><span class="tag">闭包</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析两行输出的结果，说明闭包的三个构成要素在这段代码中分别对应什么，以及 <code>double</code> 与 <code>triple</code> 为什么会记住不同的 <code>n</code>。</div>
+  <div class="code"><div class="bar"><span>closure.py</span><span>Python 3</span></div><pre><code class="py">def multiplier_factory(n):
+    def multiplier(x):
+        return x * n
+    return multiplier
+
+double = multiplier_factory(2)
+triple = multiplier_factory(3)
+print(double(5), triple(5))
+print(double(triple(2)))</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  <code>10 15</code><br>
+  <code>12</code></div>
+
+  <div class="sec"><h4>逐行拆解</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>发生了什么</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1</td><td class="code-cell">def multiplier_factory(n):</td><td>定义外层函数；调用它时会创建<b>一个新的局部作用域</b>，n 存在里面。</td></tr>
+      <tr><td class="ln">2-3</td><td class="code-cell">def multiplier(x):
+    return x * n</td><td>定义内层函数。注意：<code>n</code> 不在这里定义，它来自外层 → 这叫<b>自由变量</b>。</td></tr>
+      <tr><td class="ln">4</td><td class="code-cell">return multiplier</td><td>返回的是<b>函数对象本身</b>（不是调用结果），并且这个函数对象带着对 n 的引用一起被返回。</td></tr>
+      <tr><td class="ln">6</td><td class="code-cell">double = multiplier_factory(2)</td><td>创建外层作用域 #1（n=2），生成 multiplier 对象，其闭包保存 n=2；外层函数返回后，作用域 #1 并没有被销毁。</td></tr>
+      <tr><td class="ln">7</td><td class="code-cell">triple = multiplier_factory(3)</td><td>创建外层作用域 #2（n=3），生成<b>另一个</b> multiplier 对象，闭包保存 n=3。</td></tr>
+      <tr><td class="ln">8</td><td class="code-cell">print(double(5), triple(5))</td><td>double(5) = 5×2 = 10；triple(5) = 5×3 = 15。</td></tr>
+      <tr><td class="ln">9</td><td class="code-cell">print(double(triple(2)))</td><td>先算 triple(2)=6，再算 double(6)=12。</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="sec"><h4>闭包的三个构成要素（对照本题）</h4>
+  <table>
+    <thead><tr><th>要素</th><th>本题对应</th></tr></thead>
+    <tbody>
+      <tr><td>① 外层函数，内部定义了内层函数</td><td><code>multiplier_factory</code> 里定义了 <code>multiplier</code></td></tr>
+      <tr><td>② 内层函数引用了外层的变量</td><td><code>multiplier</code> 用了外层的 <code>n</code></td></tr>
+      <tr><td>③ 外层函数把内层函数<b>返回</b>出去</td><td><code>return multiplier</code></td></tr>
+    </tbody>
+  </table>
+  <p>缺一不可：只定义不返回，内层函数随外层结束而消失；不引用外层变量，就只是普通嵌套函数，没有“需要被保存的环境”。</p>
+  </div>
+
+  <div class="sec"><h4>为什么 double 与 triple 记住的 n 不同（底层）</h4>
+  <p>每次调用 <code>multiplier_factory</code> 都会新建一个<b>栈帧/作用域</b>。内层函数对象有一个 <code>__closure__</code> 属性，里面是若干 <b>cell（单元）</b>，每个 cell 指向外层变量。因为调用了两次，就产生了两个独立的作用域和两组 cell：</p>
+  <div class="code"><div class="bar"><span>验证</span><span>在解释器里试试</span></div><pre><code class="py">print(double.__closure__[0].cell_contents)   # 2
+print(triple.__closure__[0].cell_contents)   # 3</code></pre></div>
+  <p>正常函数返回后局部变量会销毁，但闭包让内层函数<b>持有</b>对这些变量的引用，引用计数不为 0，所以作用域被“延长寿命”。这就是“闭包 = 函数 + 它记住的环境”。</p>
+  <p><b>设计意义：</b>闭包可以“把配置固化成函数”——<code>double</code> 就是“乘 2 的函数”，不必每次都传 n。这也是装饰器、回调、工厂函数的基础。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 说“double 和 triple 共享 n”（它们是两个独立作用域）；② 把 <code>return multiplier</code> 写成 <code>return multiplier()</code>（会因缺 x 报错）；③ 算错第二行：先乘再乘，12 而不是 30。</div>
+</div>
+
+<div class="q" id="a2">
+  <div class="qh"><span class="num">2</span><span class="tag">生成器 / yield</span><span class="lv lv-h">必考</span></div>
+  <div class="stem">分析三次取值各自的输出，说明 <code>yield</code> 暂停与恢复执行的流程、<code>for</code> 遍历从何处继续、以及生成器惰性求值的特点。</div>
+  <div class="code"><div class="bar"><span>generator.py</span><span>Python 3</span></div><pre><code class="py">def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+gen = countdown(3)
+print(next(gen))
+print(next(gen))
+for num in gen:
+    print('剩余', num)</code></pre></div>
+
+  <div class="ans"><b>输出</b><br>
+  <code>3</code>　<code>2</code>　<code>剩余 1</code></div>
+
+  <div class="sec"><h4>逐行拆解与暂停/恢复</h4>
+  <table>
+    <thead><tr><th>行</th><th>代码</th><th>发生了什么</th></tr></thead>
+    <tbody>
+      <tr><td class="ln">1-4</td><td class="code-cell">def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1</td><td>函数体里有 <code>yield</code> → 这是<b>生成器函数</b>。调用它<b>不会执行函数体</b>，只返回一个生成器对象。</td></tr>
+      <tr><td class="ln">6</td><td class="code-cell">gen = countdown(3)</td><td>创建生成器，n=3 被保存在生成器的帧里，此时<b>一行代码都没跑</b>。</td></tr>
+      <tr><td class="ln">7</td><td class="code-cell">print(next(gen))</td><td>第一次 next：开始执行 → 判断 3&gt;0 → <b>yield 3</b>，函数在此<b>暂停</b>并把 3 交给调用方，print 输出 3。</td></tr>
+      <tr><td class="ln">8</td><td class="code-cell">print(next(gen))</td><td>第二次 next：从<b>暂停处</b>继续 → 执行 <code>n -= 1</code>（n=2）→ 循环判断 → yield 2 → 再次暂停，输出 2。</td></tr>
+      <tr><td class="ln">9-10</td><td class="code-cell">for num in gen:
+    print('剩余', num)</td><td>for 会不断调用 next(gen)：先恢复执行 n-=1（n=1）→ yield 1 → 输出「剩余 1」；再 next 时 n=0，while 结束，函数正常返回 → 生成器抛 <b>StopIteration</b>，for 安静地结束。</td></tr>
+    </tbody>
+  </table>
+  <p>关键细节：<b>yield 之后的 <code>n -= 1</code> 是在“下一次 next 时”才执行的</b>。所以第 7 行只拿到 3，n 还没减。</p>
+  </div>
+
+  <div class="sec"><h4>for 从何处继续</h4>
+  <p>从<b>上一次 yield 的下一行</b>继续，而不是从头开始。生成器的执行状态（当前行、局部变量、循环进度）都保存在它自己的帧里，next 只是“唤醒并跑到下一个 yield”。</p>
+  </div>
+
+  <div class="sec"><h4>惰性求值（lazy evaluation）</h4>
+  <p>生成器不会一次性算出所有值，而是<b>要一个算一个</b>。好处：</p>
+  <ul>
+    <li>内存友好：处理 1 亿行日志时，不会把 1 亿行都放进列表；</li>
+    <li>可表示无限序列（<code>while True: yield ...</code>），列表做不到；</li>
+    <li>可提前终止：for 里 break 后，剩下的值根本不会被计算。</li>
+  </ul>
+  <p>代价：<b>只能遍历一次</b>，遍历完就空了，想再用必须重建；也不能用下标 <code>gen[0]</code> 访问。</p>
+  </div>
+
+  <div class="sec"><h4>底层机制</h4>
+  <p>生成器对象实现了迭代器协议（<code>__iter__</code> / <code>__next__</code>）。遇到 <code>yield</code> 时，帧被<b>挂起</b>而非销毁，指令指针停在 yield 处；下一次 next 恢复该帧继续执行。函数正常结束或 return 时抛 StopIteration，这也是 for 循环知道“没数据了”的信号。<br>
+  <code>yield from</code>、生成器表达式 <code>(x for x in ...)</code>、<code>send()</code> 都是同一机制的延伸。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 输出写成 3 2 1（忘了 for 也会消耗生成器，且 n 在 yield 之后才减）；② 认为 <code>countdown(3)</code> 会立即执行函数体；③ 生成器遍历完后再 next，答“返回 None”（实际抛 StopIteration）。</div>
+</div>
+
+<div class="q" id="a3">
+  <div class="qh"><span class="num">3</span><span class="tag">装饰器设计</span><span class="lv lv-h">综合</span></div>
+  <div class="stem">程序设计题：设计一个「统计函数调用次数的日志装饰器」——每次调用被装饰的函数时自动计数并输出当前次数。请描述装饰器的内嵌函数结构如何组织、调用次数保存在什么位置、为什么这样能做到不修改原函数的任何代码与调用方式。</div>
+
+  <div class="ans"><b>答题骨架</b>　结构（三层）→ 计数存在哪 → 为什么零侵入 → 完整代码。</div>
+
+  <div class="sec"><h4>一、内嵌函数结构：三层各司其职</h4>
+  <table>
+    <thead><tr><th>层</th><th>代码</th><th>职责</th><th>执行次数</th></tr></thead>
+    <tbody>
+      <tr><td>第 1 层</td><td><code>def log_calls(func):</code></td><td>接收被装饰的函数，返回包装函数</td><td>装饰时 1 次</td></tr>
+      <tr><td>第 2 层</td><td><code>def wrapper(*args, **kwargs):</code></td><td>真正的“增强逻辑”，每次调用都跑</td><td>每次调用 1 次</td></tr>
+      <tr><td>第 3 层</td><td><code>return func(*args, **kwargs)</code></td><td>调用原函数并原样返回结果</td><td>每次调用 1 次</td></tr>
+    </tbody>
+  </table>
+  <p>再加一个 <code>functools.wraps(func)</code>，把原函数的 <code>__name__</code>、<code>__doc__</code> 复制给 wrapper，避免调试时看到一堆 “wrapper”。</p>
+  </div>
+
+  <div class="sec"><h4>二、调用次数保存在哪里</h4>
+  <p>保存为<b>闭包变量</b>（外层函数的局部变量）或 <b>wrapper 的函数属性</b>。两种写法都对，闭包更“纯”，属性更方便外部读取：</p>
+  <div class="code"><div class="bar"><span>count_decorator.py</span><span>推荐写法</span></div><pre><code class="py">import functools
+
+def log_calls(func):
+    count = 0                       # 闭包变量：每次装饰独立一份
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        nonlocal count              # 声明要修改外层变量
+        count += 1
+        print(f'[日志] 第 {count} 次调用 {func.__name__}')
+        return func(*args, **kwargs)
+
+    wrapper.call_count = lambda: count   # 可选：给外部一个读取入口
+    return wrapper
+
+@log_calls
+def add(a, b):
+    return a + b
+
+@log_calls
+def greet(name):
+    return f'你好，{name}'
+
+print(add(1, 2))      # 第 1 次调用 add → 3
+print(add(3, 4))      # 第 2 次调用 add → 7
+print(greet('小明'))   # 第 1 次调用 greet → 你好，小明
+print(add(5, 6))      # 第 3 次调用 add → 11</code></pre></div>
+  <p><b>为什么不能把 count 写成模块级全局变量：</b>那样多个被装饰函数会共用一个计数器，add 和 greet 的调用次数会混在一起。把 count 放在 <code>log_calls</code> 内部，每个函数被装饰时就产生一份独立的闭包，计数互不干扰——这与简答题高阶第 1 题“double/triple 记住不同 n”是同一个机制。</p>
+  </div>
+
+  <div class="sec"><h4>三、为什么能做到“不改原函数、不改调用方式”</h4>
+  <ol>
+    <li><b>语法糖的本质：</b><code>@log_calls</code> 写在 <code>def add</code> 上方，等价于 <code>add = log_calls(add)</code>。也就是说，装饰发生在<b>函数定义之后、调用之前</b>，只是把名字 add 重新绑定到 wrapper 上。</li>
+    <li><b>名字被替换，调用方无感：</b>之后所有 <code>add(1, 2)</code> 实际调用的是 wrapper；wrapper 内部再调用原函数。调用方看到的仍是“一个叫 add 的可调用对象”。</li>
+    <li><b>参数透明：</b>wrapper 用 <code>*args, **kwargs</code> 接收任意参数并原样转发，所以被装饰函数无论签名如何都不用改。</li>
+    <li><b>返回值透明：</b><code>return func(...)</code> 把原返回值原样传出，调用方拿到的结果不变。</li>
+  </ol>
+  <p>这三条“透明”（名字、参数、返回值）就是“零侵入”的完整解释，答题时逐条写出来最得分。</p>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 忘记 <code>nonlocal count</code>，导致 <code>UnboundLocalError</code>；② 在 wrapper 里忘了 return，被装饰函数全部返回 None；③ 把 count 放全局，多个函数共享计数；④ 不加 <code>functools.wraps</code>，函数名变成 wrapper（考试若问“装饰器的副作用”，这就是答案）。</div>
+</div>
+
+<div class="q" id="a4">
+  <div class="qh"><span class="num">4</span><span class="tag">需求描述题（面向 AI）</span><span class="lv lv-m">综合</span></div>
+  <div class="stem">需求描述题：为多个数据处理函数统一添加「执行计时」功能——每次调用自动输出函数名与耗时，且不能改动这些函数的内部代码和调用方式。请写一段向 AI 描述该需求的需求说明，涵盖预期行为、计时输出的内容与格式、适用范围与约束。</div>
+
+  <div class="ans"><b>答题思路</b>　把“不能改代码/不能改调用”翻译成技术要求：<b>必须用装饰器</b>，并且要说明输出格式、异常处理、精度。</div>
+
+  <div class="sec"><h4>一、需求说明范文</h4>
+  <div class="tip">
+  <p><b>目标：</b>实现一个通用装饰器 <code>timer</code>，为任意函数添加执行计时，<b>不修改被装饰函数的内部代码，也不改变其调用方式</b>。</p>
+  <p><b>预期行为：</b>每次调用被装饰函数时，先记录开始时间，执行原函数，结束后计算耗时并打印一行日志，然后<b>原样返回</b>函数的返回值。</p>
+  <p><b>输出格式：</b><code>[计时] 函数名=process_data 耗时=0.0123s</code>；函数名取 <code>func.__name__</code>；耗时保留 4 位小数，单位秒。</p>
+  <p><b>约束：</b>① 用 <code>time.perf_counter()</code> 计时（比 time.time() 精度高、不受系统时钟调整影响）；② 必须用 <code>functools.wraps</code> 保留原函数元信息；③ 支持任意参数（<code>*args, **kwargs</code>）与任意返回值；④ 原函数抛异常时，仍要输出耗时并把异常继续抛出（不能吞掉）；⑤ 只依赖标准库；⑥ 给出 2 个使用示例。</p>
+  </div>
+  </div>
+
+  <div class="sec"><h4>二、为什么这几条约束必须写</h4>
+  <ul>
+    <li><b>“不改调用方式”</b>直接排除了“在每个调用处前后加计时代码”的方案，只剩装饰器；</li>
+    <li><b>perf_counter</b> 是计时场景的正确选择，写 <code>time.time()</code> 会在系统时间被校准/夏令时切换时出现负耗时；</li>
+    <li><b>异常仍要抛出</b>：如果 wrapper 里用 try/finally 计时而忘了 raise，上层会以为函数“成功返回 None”，这是很危险的静默错误；</li>
+    <li><b>输出格式固定</b>，才能被日志系统解析、被测试断言。</li>
+  </ul>
+  </div>
+
+  <div class="sec"><h4>三、参考实现（对照检查）</h4>
+  <div class="code"><div class="bar"><span>timer.py</span><span>Python 3</span></div><pre><code class="py">import functools
+import time
+
+def timer(func):
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.perf_counter()
+        try:
+            return func(*args, **kwargs)
+        finally:
+            cost = time.perf_counter() - start
+            print(f'[计时] 函数名={func.__name__} 耗时={cost:.4f}s')
+    return wrapper
+
+@timer
+def process_data(n):
+    total = 0
+    for i in range(n):
+        total += i * i
+    return total
+
+@timer
+def slow_task():
+    time.sleep(0.2)
+
+print(process_data(100000))
+slow_task()</code></pre></div>
+  <p><b>try/finally 的作用：</b>无论函数正常返回还是抛异常，耗时都会被打印；而 <code>return func(...)</code> 写在 try 里，返回值不受影响。异常会继续向上传播——这正好满足“输出耗时 + 不吞异常”两条约束。</p>
+  </div>
+
+  <div class="sec"><h4>四、可扩展点（答简答题时的加分项）</h4>
+  <ul>
+    <li><b>带参数的装饰器</b>：<code>@timer(unit='ms')</code>，需要再包一层 → 三层变四层；</li>
+    <li><b>统计多次调用</b>：把每次耗时存进列表，提供 <code>avg/max</code>；</li>
+    <li><b>用 <code>timeit</code> 或 <code>cProfile</code></b> 做更专业的性能分析。</li>
+  </ul>
+  </div>
+
+  <div class="warn"><b>易错点：</b>① 只写“加个计时”却不说输出格式；② 用 <code>time.time()</code>；③ 忘了 wraps，导致日志里函数名全是 wrapper；④ 计时后忘记 return，函数结果丢失。</div>
+</div>
+
+<hr>
+
+<h2 id="s-cheat">附录：简答题一页速查</h2>
+
+<div class="sec">
+<table class="cheat">
+  <thead><tr><th>考点</th><th>必须能脱口而出的结论</th></tr></thead>
+  <tbody>
+    <tr><td>浮点数</td><td>0.1+0.2 ≠ 0.3；IEEE-754 二进制无法精确表示十进制小数；比较用 <code>math.isclose</code> 或 <code>abs(a-b)&lt;1e-9</code></td></tr>
+    <tr><td>切片</td><td>含头不含尾，长度 = 尾 − 头；负下标 = len + i；越界切片不报错，索引越界报 IndexError</td></tr>
+    <tr><td>if/elif/else</td><td>自上而下命中即止；区间判断从窄到宽；else 兜底</td></tr>
+    <tr><td>嵌套 → 扁平</td><td>用 elif 提前表态，或 and 合并条件；注意语义优先级与全覆盖</td></tr>
+    <tr><td>append/extend</td><td>append 加一个整体；extend 摊开逐个加；二者原地修改、返回 None</td></tr>
+    <tr><td>remove/pop</td><td>remove 按值、无返回；pop 按位置、返回被删元素；分别抛 ValueError / IndexError</td></tr>
+    <tr><td>continue/break</td><td>continue 结束本轮；break 结束整个循环（含 for-else 的 else 也不执行）</td></tr>
+    <tr><td>while 三要素</td><td>初值、条件、更新；漏更新 = 死循环</td></tr>
+    <tr><td>字典</td><td>d[k]=v 有则改无则加；键唯一且必须可哈希；del 会 KeyError</td></tr>
+    <tr><td>作用域</td><td>LEGB；函数内赋值默认创建局部变量；改全局用 global，改外层用 nonlocal</td></tr>
+    <tr><td>*args/**kwargs</td><td>元组 / 字典；顺序：位置 → 默认 → *args → 仅关键字 → **kwargs</td></tr>
+    <tr><td>递归</td><td>先深入到基例，再逐层回退；缺基例 = RecursionError（约 1000 层）</td></tr>
+    <tr><td>类/实例属性</td><td>类体里的变量属于类；self.x 属于实例；实例字典优先于类字典</td></tr>
+    <tr><td>__init__</td><td>实例化时自动调用；创建对象的是 __new__</td></tr>
+    <tr><td>异常四块</td><td>except 与 else 互斥；finally 一定执行；按类型（含子类）匹配第一个</td></tr>
+    <tr><td>自定义异常</td><td>继承 Exception、super().__init__ 传消息、底层抛上层捕</td></tr>
+    <tr><td>闭包</td><td>嵌套定义 + 引用外层变量 + 返回内层函数；每次调用产生独立作用域</td></tr>
+    <tr><td>生成器</td><td>yield 挂起帧；next 从 yield 下一行继续；惰性、一次性、StopIteration 结束</td></tr>
+    <tr><td>装饰器</td><td>@dec ≡ f = dec(f)；wrapper 转发 *args/**kwargs 并 return；计数用闭包变量</td></tr>
+  </tbody>
+</table>
+</div>
+
+<div class="note">
+<b>简答题通用答题模板（背下来）：</b><br>
+① <b>结论先行</b>：答案/输出是什么；<br>
+② <b>过程</b>：按行/按轮次说明发生了什么；<br>
+③ <b>原因</b>：底层机制（内存、类型、作用域、调用栈、异常传播）；<br>
+④ <b>改进</b>：更可靠的写法或设计理由。<br>
+四段齐全，通常就能拿到 90% 以上的分。
+</div>
+
+<footer>
+  <p>本讲义依据原始 PDF 题库（python-简答题.pdf）逐题编写，共 24 题。示例代码均可在 Python 3.10+ 下直接运行验证。</p>
+  <p>建议配合解释器边读边敲：看懂 ≠ 会写，能默写出结果才算掌握。</p>
+</footer>
+</main>
+</div>
+<script>
+(function(){
+  var KW = new Set(('False None True and as assert async await break class continue def del elif else except ' +
+    'finally for from global if import in is lambda nonlocal not or pass raise return try while with yield').split(/\s+/));
+  var BI = new Set(('print len range int float str bool list dict set tuple sorted sum min max abs round ' +
+    'input type isinstance enumerate zip open super property staticmethod classmethod next iter ' +
+    'id hash repr format map filter any all vars dir getattr setattr hasattr divmod pow').split(/\s+/));
+  var RE = /(#[^\n]*)|([frbFRB]?'(?:\\.|[^'\\\n])*')|([frbFRB]?"(?:\\.|[^"\\\n])*")|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b/g;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function hl(text){
+    return esc(text).replace(RE, function(m,c1,s1,s2,num,id){
+      if(c1) return '<span class="c-c">'+c1+'</span>';
+      if(s1) return '<span class="c-s">'+s1+'</span>';
+      if(s2) return '<span class="c-s">'+s2+'</span>';
+      if(num) return '<span class="c-n">'+num+'</span>';
+      if(KW.has(id)) return '<span class="c-k">'+id+'</span>';
+      if(BI.has(id)) return '<span class="c-b">'+id+'</span>';
+      return id;
+    });
+  }
+  document.querySelectorAll('pre code.py').forEach(function(el){
+    el.innerHTML = hl(el.textContent);
+  });
+})();
+</script>
+</body>
+</html>
