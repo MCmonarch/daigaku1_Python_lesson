@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二十章　曲线积分 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1　第一型曲线积分</a><a class="sub" href="#s1-i1">定义 1</a><a class="sub" href="#s1-i2">定理 20.1</a><a class="sub" href="#s1-i3">性质</a><a href="#s2">§2　第二型曲线积分</a><a class="sub" href="#s2-i1">定义 2</a><a class="sub" href="#s2-i2">性质</a><a class="sub" href="#s2-i3">公式 20.2</a><a class="sub" href="#s2-i4">公式 20.3</a><a class="sub" href="#s2-i5">公式 20.4</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第二十章　曲线积分</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第二十章 · 下册</div><h1>曲线积分</h1><p>§1 第一型曲线积分 — §2 第二型曲线积分（印刷页 195–208）</p></header>
+  <section id="s1"><h2>§1　第一型曲线积分</h2><div class="item definition" id="s1-i1"><h3><span class="src">p.195</span><span class="tag">定义</span><span class="t">定义 1</span><span>第一型曲线积分</span></h3><div class="statement math">设 <i>L</i> 为分段光滑曲线，<i>f</i>(<i>P</i>) 在 <i>L</i> 上有定义。把 <i>L</i> 分成小弧段 &Delta;<i>s</i><sub><i>i</i></sub>，在各段取点 <i>P</i><sub><i>i</i></sub>。若当分割最细段长趋于零时和式 &sum;<i>f</i>(<i>P</i><sub><i>i</i></sub>)&Delta;<i>s</i><sub><i>i</i></sub> 的极限存在且与分割、取点无关，则称 <i>f</i> 在 <i>L</i> 上可积，该极限记作 &int;<sub><i>L</i></sub><i>f</i>(<i>P</i>)d<i>s</i>，称为第一型曲线积分（对弧长的曲线积分）。</div><div class="note">若 <i>f</i>&ge;0，几何上表示以 <i>L</i> 为准线、母线平行于 <i>z</i> 轴、高为 <i>f</i> 的柱面面积；与曲线方向无关。</div></div><div class="item theorem" id="s1-i2"><h3><span class="src">p.196</span><span class="tag">定理</span><span class="t">定理 20.1</span><span>第一型曲线积分的计算</span></h3><div class="statement math">设平面光滑曲线 <i>L</i> 的参数方程为 <i>x</i>=<i>&phi;</i>(<i>t</i>), <i>y</i>=<i>&psi;</i>(<i>t</i>), <i>t</i>&isin;[&alpha;,&beta;]，<i>f</i>(<i>x</i>,<i>y</i>) 在 <i>L</i> 上连续，则 &int;<sub><i>L</i></sub><i>f</i>(<i>x</i>,<i>y</i>)d<i>s</i>=&int;<sub><i>&alpha;</i></sub><sup><i>&beta;</i></sup><i>f</i>(<i>&phi;</i>(<i>t</i>),<i>&psi;</i>(<i>t</i>))&radic;(<i>&phi;</i>'(<i>t</i>)<sup>2</sup>+<i>&psi;</i>'(<i>t</i>)<sup>2</sup>)d<i>t</i>。若 <i>L</i>:<i>y</i>=<i>y</i>(<i>x</i>), <i>x</i>&isin;[<i>a</i>,<i>b</i>]，则 &int;<sub><i>L</i></sub><i>f</i>d<i>s</i>=&int;<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>,<i>y</i>(<i>x</i>))&radic;(1+<i>y</i>'(<i>x</i>)<sup>2</sup>)d<i>x</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>由弧长公式 &Delta;<i>s</i><sub><i>i</i></sub>=&int;<sub><i>t</i><sub><i>i</i>&minus;1</sub></sub><sup><i>t</i><sub><i>i</i></sub></sup>&radic;(<i>&phi;</i>'<sup>2</sup>+<i>&psi;</i>'<sup>2</sup>)d<i>t</i>，积分中值定理把它写成 &radic;(<i>&phi;</i>'(<i>&tau;</i><sub><i>i</i></sub>)<sup>2</sup>+<i>&psi;</i>'(<i>&tau;</i><i>i</i>)<sup>2</sup>)&Delta;<i>t</i><sub><i>i</i></sub>。由 <i>f</i>∘(<i>&phi;</i>,<i>&psi;</i>) 有界与速度函数一致连续，替换取点产生的误差趋于零，和式极限化为定积分。</p></div><div class="note">空间曲线 <i>x</i>=<i>&phi;</i>(<i>t</i>), <i>y</i>=<i>&psi;</i>(<i>t</i>), <i>z</i>=<i>&chi;</i>(<i>t</i>) 时只需把根号改为 &radic;(<i>&phi;</i>'<sup>2</sup>+<i>&psi;</i>'<sup>2</sup>+<i>&chi;</i>'<sup>2</sup>)。</div></div><div class="item proposition" id="s1-i3"><h3><span class="src">p.195</span><span class="tag">命题</span><span class="t">性质</span><span>第一型曲线积分的基本性质</span></h3><div class="statement math">若 <i>f</i>, <i>g</i> 在 <i>L</i> 上可积，则 <i>kf</i>, <i>f</i>&plusmn;<i>g</i> 可积且积分按线性组合；若 <i>L</i>=<i>L</i><sub>1</sub>+<i>L</i><sub>2</sub> 为分段拼接，则 &int;<sub><i>L</i></sub><i>f</i>d<i>s</i>=&int;<sub><i>L</i><sub>1</sub></sub><i>f</i>d<i>s</i>+&int;<sub><i>L</i><sub>2</sub></sub><i>f</i>d<i>s</i>；若在 <i>L</i> 上 <i>f</i>&le;<i>g</i>，则 &int;<sub><i>L</i></sub><i>f</i>d<i>s</i>&le;&int;<sub><i>L</i></sub><i>g</i>d<i>s</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>直接从积分和式的极限定义与弧长的可加性得到。</p></div></div></section><section id="s2"><h2>§2　第二型曲线积分</h2><div class="item definition" id="s2-i1"><h3><span class="src">pp.199–200</span><span class="tag">定义</span><span class="t">定义 2</span><span>第二型曲线积分</span></h3><div class="statement math">设有向光滑曲线 <i>L</i> 从 <i>A</i> 到 <i>B</i>，向量函数 <i>F</i>=(<i>P</i>,<i>Q</i>,<i>R</i>) 在 <i>L</i> 上定义。把 <i>L</i> 按方向分成小段，取点作和 &sum;<i>F</i>(<i>P</i><sub><i>i</i></sub>)&middot;&Delta;<i>r</i><sub><i>i</i></sub>；若极限存在，则称为第二型曲线积分（对坐标的曲线积分），记作 &int;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>=&int;<sub><i>L</i></sub><i>F</i>&middot;d<i>r</i>。</div><div class="note">物理上表示力场 <i>F</i> 沿曲线从 <i>A</i> 到 <i>B</i> 所做的功；改变曲线方向则积分变号。</div></div><div class="item proposition" id="s2-i2"><h3><span class="src">p.201</span><span class="tag">命题</span><span class="t">性质</span><span>第二型曲线积分的方向性与可加性</span></h3><div class="statement math">&int;<sub>&minus;<i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>=&minus;&int;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>；若 <i>L</i>=<i>L</i><sub>1</sub>+<i>L</i><sub>2</sub>（按方向连接），则沿 <i>L</i> 的积分等于分别沿 <i>L</i><sub>1</sub>、<i>L</i><sub>2</sub> 的积分之和。</div><div class="proof"><span class="lbl">证明思路</span><p>改变方向时每个有向位移 &Delta;<i>r</i><sub><i>i</i></sub> 变为相反向量；可加性来自积分和式沿分段重新组合。</p></div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.202</span><span class="tag">定理</span><span class="t">公式 20.2</span><span>第二型曲线积分化为定积分（平面）</span></h3><div class="statement math">设有向光滑曲线 <i>L</i>: <i>x</i>=<i>&phi;</i>(<i>t</i>), <i>y</i>=<i>&psi;</i>(<i>t</i>), <i>t</i>&isin;[&alpha;,&beta;]，起点对应 <i>t</i>=<i>&alpha;</i>、终点对应 <i>t</i>=<i>&beta;</i>，<i>P</i>,<i>Q</i> 在 <i>L</i> 上连续，则 &int;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>=&int;<sub><i>&alpha;</i></sub><sup><i>&beta;</i></sup>[<i>P</i>(<i>&phi;</i>(<i>t</i>),<i>&psi;</i>(<i>t</i>))<i>&phi;</i>'(<i>t</i>)+<i>Q</i>(<i>&phi;</i>(<i>t</i>),<i>&psi;</i>(<i>t</i>))<i>&psi;</i>'(<i>t</i>)]d<i>t</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>由定义及 d<i>x</i>=<i>&phi;</i>'(<i>t</i>)d<i>t</i>, d<i>y</i>=<i>&psi;</i>'(<i>t</i>)d<i>t</i>，把积分和写成黎曼和取极限；参数范围方向与曲线方向必须一致。</p></div></div><div class="item theorem" id="s2-i4"><h3><span class="src">p.204</span><span class="tag">定理</span><span class="t">公式 20.3</span><span>第二型曲线积分化为定积分（空间）</span></h3><div class="statement math">设有向空间光滑曲线 <i>L</i>: <i>x</i>=<i>x</i>(<i>t</i>), <i>y</i>=<i>y</i>(<i>t</i>), <i>z</i>=<i>z</i>(<i>t</i>), <i>t</i>&isin;[&alpha;,&beta;]，起点对应 <i>&alpha;</i>、终点对应 <i>&beta;</i>，则 &int;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>=&int;<sub><i>&alpha;</i></sub><sup><i>&beta;</i></sup>[<i>P</i>(<i>x</i>(<i>t</i>),<i>y</i>(<i>t</i>),<i>z</i>(<i>t</i>))<i>x</i>'(<i>t</i>)+<i>Q</i>(&hellip;)<i>y</i>'(<i>t</i>)+<i>R</i>(&hellip;)<i>z</i>'(<i>t</i>)]d<i>t</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>与平面情形相同；注意起点、终点与积分上下限的对应，反向时上下限互换。</p></div></div><div class="item theorem" id="s2-i5"><h3><span class="src">p.205</span><span class="tag">定理</span><span class="t">公式 20.4</span><span>两类曲线积分的联系</span></h3><div class="statement math">设 <i>L</i> 为从 <i>A</i> 到 <i>B</i> 的有向光滑曲线，切向量方向余弦为 (cos(<i>t</i>,<i>x</i>), cos(<i>t</i>,<i>y</i>))，则 &int;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>=&int;<sub><i>L</i></sub>[<i>P</i>cos(<i>t</i>,<i>x</i>)+<i>Q</i>cos(<i>t</i>,<i>y</i>)]d<i>s</i>。空间情形为 &int;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>=&int;<sub><i>L</i></sub>[<i>P</i>cos(<i>t</i>,<i>x</i>)+<i>Q</i>cos(<i>t</i>,<i>y</i>)+<i>R</i>cos(<i>t</i>,<i>z</i>)]d<i>s</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>以弧长 <i>s</i> 作参数，d<i>x</i>=cos(<i>t</i>,<i>x</i>)d<i>s</i>, d<i>y</i>=cos(<i>t</i>,<i>y</i>)d<i>s</i>；代入第二型曲线积分的参数公式即得。改变方向时切向量反向，两侧同时变号。</p></div><div class="note">该公式把对坐标的积分化为对弧长的积分，常用于利用对称性简化计算。</div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 当前章节</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>

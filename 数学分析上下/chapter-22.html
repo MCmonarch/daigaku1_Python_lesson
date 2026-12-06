@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二十二章　曲面积分 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1　第一型曲面积分</a><a class="sub" href="#s1-i1">定义 1</a><a class="sub" href="#s1-i2">定理 22.1</a><a href="#s2">§2　第二型曲面积分</a><a class="sub" href="#s2-i1">定义 2</a><a class="sub" href="#s2-i2">定理 22.2</a><a class="sub" href="#s2-i3">定理 22.3</a><a class="sub" href="#s2-i4">定理 22.4</a><a href="#s3">§3　高斯公式与斯托克斯公式</a><a class="sub" href="#s3-i1">定理 22.5</a><a class="sub" href="#s3-i2">定理 22.6</a><a class="sub" href="#s3-i3">定理 22.7</a><a href="#s4">§4　场论初步</a><a class="sub" href="#s4-i1">梯度、散度与旋度</a><a class="sub" href="#s4-i2">向量恒等式</a><a class="sub" href="#s4-i3">定义</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第二十二章　曲面积分</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第二十二章 · 下册</div><h1>曲面积分</h1><p>§1 第一型曲面积分 — §4 场论初步（印刷页 272–297）</p></header>
+  <section id="s1"><h2>§1　第一型曲面积分</h2><div class="item definition" id="s1-i1"><h3><span class="src">p.272</span><span class="tag">定义</span><span class="t">定义 1</span><span>第一型曲面积分</span></h3><div class="statement math">设 <i>S</i> 为分片光滑曲面，<i>f</i>(<i>P</i>) 在 <i>S</i> 上有定义。把 <i>S</i> 分成小曲面片 &Delta;<i>S</i><sub><i>i</i></sub>，取点 <i>P</i><sub><i>i</i></sub>。若当分割最细直径趋于零时 &sum;<i>f</i>(<i>P</i><sub><i>i</i></sub>)&Delta;<i>S</i><sub><i>i</i></sub> 的极限存在且与分割、取点无关，则称为第一型曲面积分 &int;&int;<sub><i>S</i></sub><i>f</i>d<i>S</i>。</div><div class="note">取 <i>f</i>&equiv;1 时得到曲面面积；与曲面的侧无关。</div></div><div class="item theorem" id="s1-i2"><h3><span class="src">p.272</span><span class="tag">定理</span><span class="t">定理 22.1</span><span>第一型曲面积分的计算</span></h3><div class="statement math">设光滑曲面 <i>S</i>: <i>z</i>=<i>z</i>(<i>x</i>,<i>y</i>), (<i>x</i>,<i>y</i>)&isin;<i>D</i>，<i>f</i> 在 <i>S</i> 上连续，则 &int;&int;<sub><i>S</i></sub><i>f</i>(<i>x</i>,<i>y</i>,<i>z</i>)d<i>S</i>=&int;&int;<sub><i>D</i></sub><i>f</i>(<i>x</i>,<i>y</i>,<i>z</i>(<i>x</i>,<i>y</i>))&radic;(1+<i>z</i><sub><i>x</i></sub><sup>2</sup>+<i>z</i><sub><i>y</i></sub><sup>2</sup>)d<i>x</i>d<i>y</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>与定理 20.1 类似：小曲面片面积可用其在 <i>xOy</i> 平面投影面积乘以面积放大因子 &radic;(1+<i>z</i><sub><i>x</i></sub><sup>2</sup>+<i>z</i><sub><i>y</i></sub><sup>2</sup>) 近似。由光滑性与 <i>f</i> 的连续性，取点差异造成的误差在分割加细时趋于零，和式极限化为二重积分。</p></div></div></section><section id="s2"><h2>§2　第二型曲面积分</h2><div class="item definition" id="s2-i1"><h3><span class="src">pp.274–276</span><span class="tag">定义</span><span class="t">定义 2</span><span>第二型曲面积分</span></h3><div class="statement math">设 <i>S</i> 为有向光滑曲面，<i>n</i>=(cos<i>&alpha;</i>,cos<i>&beta;</i>,cos<i>&gamma;</i>) 为其单位法向，向量函数 <i>A</i>=(<i>P</i>,<i>Q</i>,<i>R</i>) 在 <i>S</i> 上定义。若和式 &sum;<i>A</i>(<i>P</i><sub><i>i</i></sub>)&middot;<i>n</i>(<i>P</i><sub><i>i</i></sub>)&Delta;<i>S</i><sub><i>i</i></sub> 的极限存在，则称为第二型曲面积分（对坐标的曲面积分），记作 &int;&int;<sub><i>S</i></sub><i>P</i>d<i>y</i>d<i>z</i>+<i>Q</i>d<i>z</i>d<i>x</i>+<i>R</i>d<i>x</i>d<i>y</i>=&int;&int;<sub><i>S</i></sub><i>A</i>&middot;d<i>S</i>。</div><div class="note">物理上表示流体以速度场 <i>A</i> 穿过有向曲面 <i>S</i> 的通量；改变曲面的侧则积分变号。</div></div><div class="item theorem" id="s2-i2"><h3><span class="src">p.278</span><span class="tag">定理</span><span class="t">定理 22.2</span><span>单项第二型曲面积分的计算</span></h3><div class="statement math">若 <i>R</i> 在光滑曲面 <i>S</i>: <i>z</i>=<i>z</i>(<i>x</i>,<i>y</i>), (<i>x</i>,<i>y</i>)&isin;<i>D</i><sub><i>xy</i></sub> 上连续，且取上侧为正侧，则 &int;&int;<sub><i>S</i></sub><i>R</i>(<i>x</i>,<i>y</i>,<i>z</i>)d<i>x</i>d<i>y</i>=&int;&int;<sub><i>D</i><sub><i>xy</i></sub></sub><i>R</i>(<i>x</i>,<i>y</i>,<i>z</i>(<i>x</i>,<i>y</i>))d<i>x</i>d<i>y</i>。对 <i>x</i>=<i>x</i>(<i>y</i>,<i>z</i>) 与 <i>y</i>=<i>y</i>(<i>z</i>,<i>x</i>) 有类似公式，正侧分别取法线与相应坐标轴成锐角的一侧。</div><div class="proof"><span class="lbl">证明思路</span><p>由定义，d<i>x</i>d<i>y</i> 的有向投影就是曲面片在 <i>xOy</i> 平面上的有向投影面积；取上侧时投影为正，极限化为二重积分。</p></div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.281</span><span class="tag">定理</span><span class="t">定理 22.3</span><span>两类曲面积分的联系</span></h3><div class="statement math">设 <i>S</i> 为光滑曲面，正侧单位法向为 (cos<i>&alpha;</i>,cos<i>&beta;</i>,cos<i>&gamma;</i>)，<i>P</i>,<i>Q</i>,<i>R</i> 在 <i>S</i> 上连续，则 &int;&int;<sub><i>S</i></sub><i>P</i>d<i>y</i>d<i>z</i>+<i>Q</i>d<i>z</i>d<i>x</i>+<i>R</i>d<i>x</i>d<i>y</i>=&int;&int;<sub><i>S</i></sub>(<i>P</i>cos<i>&alpha;</i>+<i>Q</i>cos<i>&beta;</i>+<i>R</i>cos<i>&gamma;</i>)d<i>S</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>由定义 d<i>y</i>d<i>z</i>=cos<i>&alpha;</i>d<i>S</i>, d<i>z</i>d<i>x</i>=cos<i>&beta;</i>d<i>S</i>, d<i>x</i>d<i>y</i>=cos<i>&gamma;</i>d<i>S</i>，代入即得。</p></div></div><div class="item theorem" id="s2-i4"><h3><span class="src">p.281</span><span class="tag">定理</span><span class="t">定理 22.4</span><span>曲面为显式时的通量公式</span></h3><div class="statement math">设 <i>P</i>,<i>Q</i>,<i>R</i> 在光滑曲面 <i>S</i>: <i>z</i>=<i>z</i>(<i>x</i>,<i>y</i>), (<i>x</i>,<i>y</i>)&isin;<i>D</i> 上连续，取上侧为正侧，则 &int;&int;<sub><i>S</i></sub><i>P</i>d<i>y</i>d<i>z</i>+<i>Q</i>d<i>z</i>d<i>x</i>+<i>R</i>d<i>x</i>d<i>y</i>=&int;&int;<sub><i>D</i></sub>[&minus;<i>P</i>(<i>x</i>,<i>y</i>,<i>z</i>)<i>z</i><sub><i>x</i></sub>&minus;<i>Q</i>(<i>x</i>,<i>y</i>,<i>z</i>)<i>z</i><sub><i>y</i></sub>+<i>R</i>(<i>x</i>,<i>y</i>,<i>z</i>)]d<i>x</i>d<i>y</i>，其中 <i>z</i>=<i>z</i>(<i>x</i>,<i>y</i>)。</div><div class="proof"><span class="lbl">证明思路</span><p>上侧单位法向与 (&minus;<i>z</i><sub><i>x</i></sub>, &minus;<i>z</i><sub><i>y</i></sub>, 1) 同向，且 d<i>S</i>=&radic;(1+<i>z</i><sub><i>x</i></sub><sup>2</sup>+<i>z</i><sub><i>y</i></sub><sup>2</sup>)d<i>x</i>d<i>y</i>；代入定理 22.3 后根号约去。</p></div></div></section><section id="s3"><h2>§3　高斯公式与斯托克斯公式</h2><div class="item theorem" id="s3-i1"><h3><span class="src">p.283</span><span class="tag">定理</span><span class="t">定理 22.5</span><span>高斯公式（散度定理）</span></h3><div class="statement math">设空间区域 <i>V</i> 由分片光滑的双侧封闭曲面 <i>S</i> 围成，<i>P</i>,<i>Q</i>,<i>R</i> 在 <i>V</i> 上有一阶连续偏导数，则 &int;&int;&int;<sub><i>V</i></sub>(&part;<i>P</i>/&part;<i>x</i>+&part;<i>Q</i>/&part;<i>y</i>+&part;<i>R</i>/&part;<i>z</i>)d<i>V</i>=&oint;&oint;<sub><i>S</i></sub><i>P</i>d<i>y</i>d<i>z</i>+<i>Q</i>d<i>z</i>d<i>x</i>+<i>R</i>d<i>x</i>d<i>y</i>，其中 <i>S</i> 取外侧。</div><div class="proof"><span class="lbl">证明思路</span><p>先证 <i>R</i> 项：把 <i>V</i> 视为 <i>xy</i> 型区域，&part;<i>R</i>/&part;<i>z</i> 对 <i>z</i> 积分后化为上下曲面上 <i>R</i> 的二重积分之差，侧面投影面积为零故无贡献；这正是 <i>R</i>d<i>x</i>d<i>y</i> 的外向曲面积分。对 <i>P</i>、<i>Q</i> 同理。一般区域用辅助面分解后相加，内部面贡献抵消。</p></div><div class="note">取 <i>P</i>=<i>x</i>, <i>Q</i>=<i>y</i>, <i>R</i>=<i>z</i> 得体积公式 <i>V</i>=&frac13;&oint;&oint;<sub><i>S</i></sub><i>x</i>d<i>y</i>d<i>z</i>+<i>y</i>d<i>z</i>d<i>x</i>+<i>z</i>d<i>x</i>d<i>y</i>。</div></div><div class="item theorem" id="s3-i2"><h3><span class="src">p.285</span><span class="tag">定理</span><span class="t">定理 22.6</span><span>斯托克斯公式</span></h3><div class="statement math">设光滑曲面 <i>S</i> 的边界 <i>L</i> 是分段光滑闭曲线，<i>P</i>,<i>Q</i>,<i>R</i> 在 <i>S</i>（连同 <i>L</i>）上有一阶连续偏导数，<i>S</i> 的侧与 <i>L</i> 的方向按右手法则确定，则 &oint;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>=&int;&int;<sub><i>S</i></sub>[(&part;<i>R</i>/&part;<i>y</i>&minus;&part;<i>Q</i>/&part;<i>z</i>)d<i>y</i>d<i>z</i>+(&part;<i>P</i>/&part;<i>z</i>&minus;&part;<i>R</i>/&part;<i>x</i>)d<i>z</i>d<i>x</i>+(&part;<i>Q</i>/&part;<i>x</i>&minus;&part;<i>P</i>/&part;<i>y</i>)d<i>x</i>d<i>y</i>]。</div><div class="proof"><span class="lbl">证明思路</span><p>先把 <i>S</i> 写为 <i>z</i>=<i>z</i>(<i>x</i>,<i>y</i>)，将 <i>P</i>d<i>x</i> 化为投影曲线上的第二型曲线积分，再用格林公式化为二重积分，并由定理 22.4 化回曲面积分；其余两项同理，相加即得。</p></div></div><div class="item theorem" id="s3-i3"><h3><span class="src">p.287</span><span class="tag">定理</span><span class="t">定理 22.7</span><span>空间曲线积分与路线无关的等价条件</span></h3><div class="statement math">设 <i>&Omega;</i>&sub;<b>R</b><sup>3</sup> 为空间单连通区域，<i>P</i>,<i>Q</i>,<i>R</i> 在 <i>&Omega;</i> 内有一阶连续偏导数，则以下四条件等价：(i) 对 <i>&Omega;</i> 内任一分段光滑闭曲线 <i>L</i>，&oint;<sub><i>L</i></sub><i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i>=0；(ii) 曲线积分与路线无关；(iii) <i>P</i>d<i>x</i>+<i>Q</i>d<i>y</i>+<i>R</i>d<i>z</i> 是某函数 <i>u</i> 的全微分；(iv) 在 <i>&Omega;</i> 内处处有 &part;<i>R</i>/&part;<i>y</i>=&part;<i>Q</i>/&part;<i>z</i>, &part;<i>P</i>/&part;<i>z</i>=&part;<i>R</i>/&part;<i>x</i>, &part;<i>Q</i>/&part;<i>x</i>=&part;<i>P</i>/&part;<i>y</i>，即 rot <i>A</i>=<b>0</b>。</div><div class="proof"><span class="lbl">证明思路</span><p>与定理 21.12 相仿。由 (i) 得路线无关并定义势函数 <i>u</i>；由全微分得旋度为零；反向用斯托克斯公式把闭曲线积分化为以该曲线为边界的曲面积分，因旋度为零故得零。单连通保证闭曲线可张成完全位于区域内部的曲面。</p></div></div></section><section id="s4"><h2>§4　场论初步</h2><div class="item definition" id="s4-i1"><h3><span class="src">pp.289–295</span><span class="tag">定义</span><span>梯度、散度与旋度</span></h3><div class="statement math">对数量场 <i>u</i>(<i>x</i>,<i>y</i>,<i>z</i>)，grad <i>u</i>=&nabla;<i>u</i>=(&part;<i>u</i>/&part;<i>x</i>,&part;<i>u</i>/&part;<i>y</i>,&part;<i>u</i>/&part;<i>z</i>)。对向量场 <i>A</i>=(<i>P</i>,<i>Q</i>,<i>R</i>)，div <i>A</i>=&nabla;&middot;<i>A</i>=&part;<i>P</i>/&part;<i>x</i>+&part;<i>Q</i>/&part;<i>y</i>+&part;<i>R</i>/&part;<i>z</i>；rot <i>A</i>=&nabla;&times;<i>A</i>=(&part;<i>R</i>/&part;<i>y</i>&minus;&part;<i>Q</i>/&part;<i>z</i>, &part;<i>P</i>/&part;<i>z</i>&minus;&part;<i>R</i>/&part;<i>x</i>, &part;<i>Q</i>/&part;<i>x</i>&minus;&part;<i>P</i>/&part;<i>y</i>)。</div><div class="note">梯度方向是等值面的法向且为方向导数最大方向；散度是单位体积的通量（流量密度）；旋度在法向上的投影等于单位面积的环流量。</div></div><div class="item proposition" id="s4-i2"><h3><span class="src">pp.293–295</span><span class="tag">命题</span><span class="t">向量恒等式</span><span>场论基本恒等式</span></h3><div class="statement math">&nabla;&times;(&nabla;<i>&phi;</i>)=<b>0</b>；&nabla;&middot;(&nabla;&times;<i>A</i>)=0；&nabla;&middot;(&phi;<i>A</i>)=<i>&phi;</i>&nabla;&middot;<i>A</i>+<i>A</i>&middot;&nabla;<i>&phi;</i>；&nabla;&times;(&phi;<i>A</i>)=<i>&phi;</i>&nabla;&times;<i>A</i>+&nabla;<i>&phi;</i>&times;<i>A</i>；&nabla;&middot;<i>A</i>=lim<sub><i>V</i>&rarr;<i>M</i><sub>0</sub></sub>(1/<i>V</i>)&oint;&oint;<sub><i>S</i></sub><i>A</i>&middot;d<i>S</i>；(rot <i>A</i>&middot;<i>n</i>)|<sub><i>M</i><sub>0</sub></sub>=lim<sub><i>D</i>&rarr;<i>M</i><sub>0</sub></sub>(1/<i>&mu;</i>(<i>D</i>))&oint;<sub><i>L</i></sub><i>A</i>&middot;d<i>l</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>前几个恒等式由偏导数定义与混合偏导可交换直接验证；两个极限表达式由高斯公式、斯托克斯公式配合积分中值定理得到，并说明散度、旋度与坐标系选取无关。</p></div></div><div class="item proposition" id="s4-i3"><h3><span class="src">pp.295–296</span><span class="tag">命题</span><span class="t">定义</span><span>管量场与有势场</span></h3><div class="statement math">若 div <i>A</i>&equiv;0，则称 <i>A</i> 为无源场或管量场，此时沿任一封闭曲面的通量为零，且同一向量管任意两个横截面的通量相等。若 rot <i>A</i>&equiv;0 于空间单连通区域，则称 <i>A</i> 为无旋场或有势场，此时存在势函数 <i>u</i> 使 <i>A</i>=&nabla;<i>u</i>，沿闭曲线的环流量为零。</div><div class="proof"><span class="lbl">证明思路</span><p>前者由高斯公式：通量等于 div <i>A</i> 的体积分；对向量管取封闭曲面，侧面法向与 <i>A</i> 正交故通量为零，得两截面通量相等。后者由定理 22.7 得势函数存在，再由斯托克斯公式得环流量为零。</p></div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 当前章节</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>

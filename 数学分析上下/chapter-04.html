@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四章　函数的连续性 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1　连续性概念</a><a class="sub" href="#s1-i1">定义 1 / 2</a><a class="sub" href="#s1-i2">定理 4.1</a><a class="sub" href="#s1-i3">定义 3</a><a class="sub" href="#s1-i4">例 1</a><a href="#s2">§2　连续函数的性质</a><a class="sub" href="#s2-i1">定理 4.2</a><a class="sub" href="#s2-i2">定理 4.3</a><a class="sub" href="#s2-i3">定理 4.4</a><a class="sub" href="#s2-i4">定理 4.5</a><a class="sub" href="#s2-i5">引理</a><a class="sub" href="#s2-i6">定理 4.6</a><a class="sub" href="#s2-i7">定理 4.7</a><a class="sub" href="#s2-i8">推论</a><a class="sub" href="#s2-i9">定理 4.8</a><a class="sub" href="#s2-i10">定义 2</a><a class="sub" href="#s2-i11">定理 4.9</a><a href="#s3">§3　初等函数的连续性</a><a class="sub" href="#s3-i1">定理 4.10</a><a class="sub" href="#s3-i2">定理 4.11</a><a class="sub" href="#s3-i3">定理 4.12 / 4.13</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第四章　函数的连续性</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第四章 · 上册</div><h1>函数的连续性</h1><p>§1 连续性概念 — §3 初等函数的连续性（印刷页 68–86）</p></header>
+  <section id="s1"><h2>§1　连续性概念</h2><div class="item definition" id="s1-i1"><h3><span class="src">pp.68–69</span><span class="tag">定义</span><span class="t">定义 1 / 2</span><span>一点连续与左、右连续</span></h3><div class="statement math">设 <i>f</i> 在 <i>U</i>(<i>x</i><sub>0</sub>) 上有定义。若 lim<sub><i>x</i>→<i>x</i><sub>0</sub></sub><i>f</i>(<i>x</i>)=<i>f</i>(<i>x</i><sub>0</sub>)，称 <i>f</i> 在 <i>x</i><sub>0</sub> 连续；等价地：任给 <i>ε</i>&gt;0，存在 <i>δ</i>&gt;0，当 |<i>x</i>−<i>x</i><sub>0</sub>|&lt;<i>δ</i> 时 |<i>f</i>(<i>x</i>)−<i>f</i>(<i>x</i><sub>0</sub>)|&lt;<i>ε</i>。把 <i>x</i> 限制在 <i>x</i><sub>0</sub> 左（右）侧得左（右）连续：<i>f</i>(<i>x</i><sub>0</sub>−0)=<i>f</i>(<i>x</i><sub>0</sub>) 或 <i>f</i>(<i>x</i><sub>0</sub>+0)=<i>f</i>(<i>x</i><sub>0</sub>)。</div><div class="note">若 <i>f</i> 在区间 <i>I</i> 上每点连续，称 <i>f</i> 在 <i>I</i> 上连续。</div></div><div class="item theorem" id="s1-i2"><h3><span class="src">p.69</span><span class="tag">定理</span><span class="t">定理 4.1</span><span>连续 ⟺ 左右皆连续</span></h3><div class="statement math"><i>f</i> 在 <i>x</i><sub>0</sub> 连续的充要条件是 <i>f</i> 在 <i>x</i><sub>0</sub> 既右连续又左连续。</div><div class="proof"><span class="lbl">证明思路</span><p>由定理 3.1（函数极限与单侧极限的关系）并结合 <i>f</i>(<i>x</i><sub>0</sub>) 有定义即得。</p></div></div><div class="item definition" id="s1-i3"><h3><span class="src">p.69</span><span class="tag">定义</span><span class="t">定义 3</span><span>间断点及其分类</span></h3><div class="statement math">若 <i>f</i> 在 <i>x</i><sub>0</sub> 无定义，或有定义但不连续，称 <i>x</i><sub>0</sub> 为间断点。若 lim<sub><i>x</i>→<i>x</i><sub>0</sub></sub><i>f</i>(<i>x</i>) 存在而不等于 <i>f</i>(<i>x</i><sub>0</sub>)（或无定义），称<b>第一类间断点</b>：其中左、右极限都存在的称跳跃间断点，左、右极限相等的称<b>可去间断点</b>；否则称第二类间断点（如 sin(1/<i>x</i>) 在 0 处）。</div><div class="note">若 <i>x</i><sub>0</sub> 是可去间断点且 lim <i>f</i>=<i>A</i>，补充定义 <i>f</i>(<i>x</i><sub>0</sub>)=<i>A</i> 后 <i>f</i> 在 <i>x</i><sub>0</sub> 连续。</div></div><div class="item theorem" id="s1-i4"><h3><span class="src">p.68</span><span class="tag">定理</span><span class="t">例 1</span><span>狄利克雷函数的变形在 0 处连续</span></h3><div class="statement math">设 <i>D</i>(<i>x</i>) 为狄利克雷函数，则 <i>f</i>(<i>x</i>)=<i>x D</i>(<i>x</i>) 在 <i>x</i>=0 连续。</div><div class="proof"><span class="lbl">证明思路</span><p>|<i>f</i>(<i>x</i>)−<i>f</i>(0)|=|<i>x</i>|·|<i>D</i>(<i>x</i>)|≤|<i>x</i>|；给定 <i>ε</i>&gt;0 取 <i>δ</i>=<i>ε</i> 即可。</p></div></div></section><section id="s2"><h2>§2　连续函数的性质</h2><div class="item theorem" id="s2-i1"><h3><span class="src">p.73</span><span class="tag">定理</span><span class="t">定理 4.2</span><span>局部有界性</span></h3><div class="statement math">若 <i>f</i> 在 <i>x</i><sub>0</sub> 连续，则存在邻域 <i>U</i>(<i>x</i><sub>0</sub>) 使 <i>f</i> 在 <i>U</i>(<i>x</i><sub>0</sub>) 上有界。</div><div class="proof"><span class="lbl">证明思路</span><p>取 <i>ε</i>=1，由连续性存在 <i>δ</i>&gt;0 使 |<i>x</i>−<i>x</i><sub>0</sub>|&lt;<i>δ</i> 时 |<i>f</i>(<i>x</i>)−<i>f</i>(<i>x</i><sub>0</sub>)|&lt;1，故 |<i>f</i>(<i>x</i>)|≤|<i>f</i>(<i>x</i><sub>0</sub>)|+1。</p></div></div><div class="item theorem" id="s2-i2"><h3><span class="src">p.73</span><span class="tag">定理</span><span class="t">定理 4.3</span><span>局部保号性</span></h3><div class="statement math">若 <i>f</i> 在 <i>x</i><sub>0</sub> 连续且 <i>f</i>(<i>x</i><sub>0</sub>)&gt;0（&lt;0），则对任何 <i>r</i>∈(0,<i>f</i>(<i>x</i><sub>0</sub>))，存在 <i>U</i>(<i>x</i><sub>0</sub>) 使其中 <i>f</i>(<i>x</i>)&gt;<i>r</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>由极限的局部保号性（定理 3.4）直接得到。</p></div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.73</span><span class="tag">定理</span><span class="t">定理 4.4</span><span>连续函数的四则运算</span></h3><div class="statement math">若 <i>f</i>, <i>g</i> 在 <i>x</i><sub>0</sub> 连续，则 <i>f</i>±<i>g</i>, <i>fg</i> 在 <i>x</i><sub>0</sub> 连续；若 <i>g</i>(<i>x</i><sub>0</sub>)≠0，则 <i>f</i>/<i>g</i> 也在 <i>x</i><sub>0</sub> 连续。</div><div class="proof"><span class="lbl">证明思路</span><p>由函数极限的四则运算法则（定理 3.7）以及 lim <i>f</i>(<i>x</i>)=<i>f</i>(<i>x</i><sub>0</sub>) 即得。</p></div></div><div class="item theorem" id="s2-i4"><h3><span class="src">p.74</span><span class="tag">定理</span><span class="t">定理 4.5</span><span>复合函数的连续性</span></h3><div class="statement math">若 <i>f</i> 在 <i>x</i><sub>0</sub> 连续，<i>u</i><sub>0</sub>=<i>f</i>(<i>x</i><sub>0</sub>)，<i>g</i> 在 <i>u</i><sub>0</sub> 连续，则复合函数 <i>g</i>∘<i>f</i> 在 <i>x</i><sub>0</sub> 连续，即 lim<sub><i>x</i>→<i>x</i><sub>0</sub></sub><i>g</i>(<i>f</i>(<i>x</i>))=<i>g</i>(<i>f</i>(<i>x</i><sub>0</sub>))。</div><div class="proof"><span class="lbl">证明思路</span><p>由复合函数极限定理 3.8，因 <i>f</i> 在 <i>x</i><sub>0</sub> 连续且 <i>g</i> 在 <i>u</i><sub>0</sub> 连续，得 <i>g</i>(<i>f</i>(<i>x</i>))→<i>g</i>(<i>u</i><sub>0</sub>)=<i>g</i>(<i>f</i>(<i>x</i><sub>0</sub>))。</p></div><div class="note">若 <i>f</i> 在 <i>x</i><sub>0</sub> 仅以 <i>u</i><sub>0</sub> 为极限（<i>x</i><sub>0</sub> 为可去间断点），而 <i>g</i> 在 <i>u</i><sub>0</sub> 连续，则仍有 lim <i>g</i>(<i>f</i>(<i>x</i>))=<i>g</i>(<i>u</i><sub>0</sub>)。</div></div><div class="item theorem" id="s2-i5"><h3><span class="src">p.77</span><span class="tag">定理</span><span class="t">引理</span><span>闭区间上连续函数有界</span></h3><div class="statement math">若 <i>f</i> 在 [a, <i>b</i>] 上连续，则 <i>f</i> 在 [a, <i>b</i>] 上有界。</div><div class="proof"><span class="lbl">证明思路</span><p>对每个 <i>x</i>∈[a,<i>b</i>]，由连续性存在 <i>δ</i><sub><i>x</i></sub>&gt;0 使 <i>f</i> 在 <i>U</i>(<i>x</i>;<i>δ</i><sub><i>x</i></sub>) 上有界；这些邻域覆盖紧区间 [a,<i>b</i>]，由有限覆盖定理取有限子覆盖，<i>f</i> 在每个邻域有界，故整体有界（也可用致密性定理反证：若无界则取 <i>x</i><sub><i>n</i></sub> 使 |<i>f</i>(<i>x</i><sub><i>n</i></sub>)|&gt;<i>n</i>，有界子列收敛于 <i>x</i><sub>0</sub>∈[a,<i>b</i>]，与连续性矛盾）。</p></div></div><div class="item theorem" id="s2-i6"><h3><span class="src">p.77</span><span class="tag">定理</span><span class="t">定理 4.6</span><span>最大值与最小值定理</span></h3><div class="statement math">若 <i>f</i> 在闭区间 [a, <i>b</i>] 上连续，则 <i>f</i> 在 [a, <i>b</i>] 上能取得最大值和最小值，即存在 <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub>∈[a,<i>b</i>] 使 <i>f</i>(<i>x</i><sub>1</sub>)=max, <i>f</i>(<i>x</i><sub>2</sub>)=min。</div><div class="proof"><span class="lbl">证明思路</span><p>由引理 <i>f</i>([a,<i>b</i>]) 有界，由确界原理令 <i>M</i>=sup <i>f</i>([a,<i>b</i>])。若 <i>M</i> 取不到，则 <i>g</i>(<i>x</i>)=1/(<i>M</i>−<i>f</i>(<i>x</i>)) 在 [a,<i>b</i>] 连续因而有界，但由上确界定义可取值使 <i>M</i>−<i>f</i>(<i>x</i>) 任意小，<i>g</i> 无界，矛盾。故存在 <i>x</i><sub>1</sub> 使 <i>f</i>(<i>x</i><sub>1</sub>)=<i>M</i>；最小值同理。</p></div></div><div class="item theorem" id="s2-i7"><h3><span class="src">p.78</span><span class="tag">定理</span><span class="t">定理 4.7</span><span>介值性定理</span></h3><div class="statement math">设 <i>f</i> 在 [a, <i>b</i>] 连续且 <i>f</i>(a)≠<i>f</i>(<i>b</i>)。若 <i>μ</i> 介于 <i>f</i>(a) 与 <i>f</i>(<i>b</i>) 之间，则存在 <i>c</i>∈(a,<i>b</i>) 使 <i>f</i>(<i>c</i>)=<i>μ</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>不妨设 <i>f</i>(a)&lt;<i>μ</i>&lt;<i>f</i>(<i>b</i>)。令 <i>g</i>(<i>x</i>)=<i>f</i>(<i>x</i>)−<i>μ</i>，则 <i>g</i>(a)&lt;0, <i>g</i>(<i>b</i>)&gt;0。设 <i>E</i>={<i>x</i>∈[a,<i>b</i>] | <i>g</i>(<i>x</i>)&lt;0}，令 <i>c</i>=sup <i>E</i>。由连续性与确界定义（分别排除 <i>g</i>(<i>c</i>)&lt;0 与 <i>g</i>(<i>c</i>)&gt;0 的可能）得 <i>g</i>(<i>c</i>)=0。</p></div></div><div class="item corollary" id="s2-i8"><h3><span class="src">p.79</span><span class="tag">推论</span><span class="t">推论</span><span>根的存在性定理（零点定理）</span></h3><div class="statement math">若 <i>f</i> 在 [a, <i>b</i>] 连续且 <i>f</i>(a)<i>f</i>(<i>b</i>)&lt;0，则存在 <i>c</i>∈(a,<i>b</i>) 使 <i>f</i>(<i>c</i>)=0。</div><div class="proof"><span class="lbl">证明思路</span><p>取 <i>μ</i>=0 直接用介值性定理。</p></div></div><div class="item theorem" id="s2-i9"><h3><span class="src">p.80</span><span class="tag">定理</span><span class="t">定理 4.8</span><span>严格单调连续函数的反函数连续</span></h3><div class="statement math">若 <i>f</i> 在 [a, <i>b</i>] 上严格单调且连续，则其反函数 <i>f</i><sup>−1</sup> 在 [min(<i>f</i>(a),<i>f</i>(<i>b</i>)), max(<i>f</i>(a),<i>f</i>(<i>b</i>))] 上连续。</div><div class="proof"><span class="lbl">证明思路</span><p>以 <i>f</i> 递增为例。任取 <i>y</i><sub>0</sub>∈(<i>f</i>(a),<i>f</i>(<i>b</i>))，记 <i>x</i><sub>0</sub>=<i>f</i><sup>−1</sup>(<i>y</i><sub>0</sub>)。给定 <i>ε</i>&gt;0，不妨 <i>x</i><sub>0</sub>−<i>ε</i>&gt;a、<i>x</i><sub>0</sub>+<i>ε</i>&lt;<i>b</i>，由严格递增得 <i>f</i>(<i>x</i><sub>0</sub>−<i>ε</i>)&lt;<i>y</i><sub>0</sub>&lt;<i>f</i>(<i>x</i><sub>0</sub>+<i>ε</i>)。取 <i>δ</i>=min{<i>y</i><sub>0</sub>−<i>f</i>(<i>x</i><sub>0</sub>−<i>ε</i>), <i>f</i>(<i>x</i><sub>0</sub>+<i>ε</i>)−<i>y</i><sub>0</sub>}，则 |<i>y</i>−<i>y</i><sub>0</sub>|&lt;<i>δ</i> 时 <i>f</i><sup>−1</sup>(<i>y</i>)∈(<i>x</i><sub>0</sub>−<i>ε</i>,<i>x</i><sub>0</sub>+<i>ε</i>)。端点处用单侧连续性。</p></div></div><div class="item definition" id="s2-i10"><h3><span class="src">p.81</span><span class="tag">定义</span><span class="t">定义 2</span><span>一致连续</span></h3><div class="statement math">设 <i>f</i> 定义在区间 <i>I</i> 上。若任给 <i>ε</i>&gt;0，存在只依赖于 <i>ε</i> 的 <i>δ</i>&gt;0，使对任意 <i>x</i>′, <i>x</i>″∈<i>I</i>，只要 |<i>x</i>′−<i>x</i>″|&lt;<i>δ</i> 就有 |<i>f</i>(<i>x</i>′)−<i>f</i>(<i>x</i>″)|&lt;<i>ε</i>，称 <i>f</i> 在 <i>I</i> 上一致连续。</div><div class="note">例：<i>ax</i>+<i>b</i> 在 <b>R</b> 上一致连续；sin(1/<i>x</i>) 在 (0,1) 上不一致连续（取 <i>x</i><sub><i>n</i></sub>=1/(2<i>n</i>π), <i>x</i>′<sub><i>n</i></sub>=1/(2<i>n</i>π+π/2)，距离趋于 0 而函数值之差恒为 1）。</div></div><div class="item theorem" id="s2-i11"><h3><span class="src">p.82</span><span class="tag">定理</span><span class="t">定理 4.9</span><span>一致连续性定理（Cantor 定理）</span></h3><div class="statement math">若 <i>f</i> 在闭区间 [a, <i>b</i>] 上连续，则 <i>f</i> 在 [a, <i>b</i>] 上一致连续。</div><div class="proof"><span class="lbl">证明思路</span><p>反证：若不一致连续，则存在 <i>ε</i><sub>0</sub>&gt;0 及两列 <i>x</i><sub><i>n</i></sub>, <i>y</i><sub><i>n</i></sub>∈[a,<i>b</i>] 使 |<i>x</i><sub><i>n</i></sub>−<i>y</i><sub><i>n</i></sub>|&lt;1/<i>n</i> 而 |<i>f</i>(<i>x</i><sub><i>n</i></sub>)−<i>f</i>(<i>y</i><sub><i>n</i></sub>)|≥<i>ε</i><sub>0</sub>。由致密性定理，{<i>x</i><sub><i>n</i></sub>} 有收敛子列 <i>x</i><sub><i>n</i><sub><i>k</i></sub></sub>→<i>x</i><sub>0</sub>∈[a,<i>b</i>]；由 |<i>x</i><sub><i>n</i></sub>−<i>y</i><sub><i>n</i></sub>|→0 得 <i>y</i><sub><i>n</i><sub><i>k</i></sub></sub>→<i>x</i><sub>0</sub>。由 <i>f</i> 在 <i>x</i><sub>0</sub> 连续，|<i>f</i>(<i>x</i><sub><i>n</i><sub><i>k</i></sub></sub>)−<i>f</i>(<i>y</i><sub><i>n</i><sub><i>k</i></sub></sub>)|→0，与 ≥<i>ε</i><sub>0</sub> 矛盾。</p></div></div></section><section id="s3"><h2>§3　初等函数的连续性</h2><div class="item theorem" id="s3-i1"><h3><span class="src">p.83</span><span class="tag">定理</span><span class="t">定理 4.10</span><span>实数指数幂的乘法法则</span></h3><div class="statement math">设 <i>a</i>&gt;0，<i>α</i>, <i>β</i>∈<b>R</b>，则 <i>a</i><sup><i>α</i></sup><i>a</i><sup><i>β</i></sup>=<i>a</i><sup><i>α</i>+<i>β</i></sup>。</div><div class="proof"><span class="lbl">证明思路</span><p>以 <i>a</i>&gt;1 为例。由定义 <i>a</i><sup><i>α</i></sup>=sup{<i>a</i><sup><i>r</i></sup> | <i>r</i>&lt;<i>α</i>, <i>r</i>∈<b>Q</b>}，任给 <i>ε</i>&gt;0 取有理数 <i>r</i>&lt;<i>α</i>, <i>s</i>&lt;<i>β</i> 使 <i>a</i><sup><i>r</i></sup>&gt;<i>a</i><sup><i>α</i></sup>−<i>ε</i>、<i>a</i><sup><i>s</i></sup>&gt;<i>a</i><sup><i>β</i></sup>−<i>ε</i>，由有理指数幂性质得 <i>a</i><sup><i>α</i>+<i>β</i></sup>≥<i>a</i><sup><i>r</i>+<i>s</i></sup>，再反向估计即证等式。</p></div></div><div class="item theorem" id="s3-i2"><h3><span class="src">p.84</span><span class="tag">定理</span><span class="t">定理 4.11</span><span>指数函数与对数函数连续</span></h3><div class="statement math">指数函数 <i>a</i><sup><i>x</i></sup> (<i>a</i>&gt;0, <i>a</i>≠1) 在 <b>R</b> 上连续；对数函数 log<sub><i>a</i></sub><i>x</i> 在 (0,+∞) 上连续。</div><div class="proof"><span class="lbl">证明思路</span><p>设 <i>a</i>&gt;1。由 lim<sub><i>x</i>→0</sub><i>a</i><sup><i>x</i></sup>=1（第三章 §2 例 4）知在 0 连续；对任意 <i>x</i><sub>0</sub>，由定理 4.10 有 <i>a</i><sup><i>x</i></sup>=<i>a</i><sup><i>x</i><sub>0</sub></sup><i>a</i><sup><i>x</i>−<i>x</i><sub>0</sub></sup>→<i>a</i><sup><i>x</i><sub>0</sub></sup>。对数函数是指数函数的反函数，由定理 4.8 得连续。</p></div></div><div class="item theorem" id="s3-i3"><h3><span class="src">p.85</span><span class="tag">定理</span><span class="t">定理 4.12 / 4.13</span><span>初等函数的连续性</span></h3><div class="statement math">一切基本初等函数都是其定义域上的连续函数；任何初等函数都是在其定义区间上的连续函数。</div><div class="proof"><span class="lbl">证明思路</span><p>常量、幂、三角、反三角函数已在前面证明连续；指数、对数函数由定理 4.11 连续。初等函数由基本初等函数经有限次四则运算与复合而成，由定理 4.4、4.5 即得连续。</p></div><div class="note">求初等函数极限时，若 <i>x</i><sub>0</sub> 属于定义区间，可直接代入：<i>f</i>(<i>x</i>)→<i>f</i>(<i>x</i><sub>0</sub>)。</div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 当前章节</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>

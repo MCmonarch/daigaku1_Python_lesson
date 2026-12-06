@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十八章　隐函数定理及其应用 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1　隐函数</a><a class="sub" href="#s1-i1">隐函数</a><a class="sub" href="#s1-i2">定理 18.1</a><a class="sub" href="#s1-i3">定理 18.2</a><a class="sub" href="#s1-i4">定理 18.3</a><a href="#s2">§2　隐函数组与反函数组</a><a class="sub" href="#s2-i1">雅可比行列式</a><a class="sub" href="#s2-i2">定理 18.4</a><a class="sub" href="#s2-i3">定理 18.5</a><a href="#s3">§3　几何应用</a><a class="sub" href="#s3-i1">公式</a><a class="sub" href="#s3-i2">公式</a><a href="#s4">§4　条件极值</a><a class="sub" href="#s4-i1">拉格朗日函数</a><a class="sub" href="#s4-i2">定理 18.6</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第十八章　隐函数定理及其应用</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第十八章 · 下册</div><h1>隐函数定理及其应用</h1><p>§1 隐函数 — §4 条件极值（印刷页 143–171）</p></header>
+  <section id="s1"><h2>§1　隐函数</h2><div class="item definition" id="s1-i1"><h3><span class="src">p.143</span><span class="tag">定义</span><span>隐函数</span></h3><div class="statement math">若方程 <i>F</i>(<i>x</i>,<i>y</i>)=0 对每个 <i>x</i>&isin;<i>X</i> 在区间 <i>Y</i> 中唯一确定一个 <i>y</i>=<i>f</i>(<i>x</i>)，使 <i>F</i>(<i>x</i>,<i>f</i>(<i>x</i>))&equiv;0，则称 <i>y</i>=<i>f</i>(<i>x</i>) 是由方程确定的隐函数。</div><div class="note">与显函数 <i>y</i>=<i>&phi;</i>(<i>x</i>) 不同，隐函数由方程间接给出。</div></div><div class="item theorem" id="s1-i2"><h3><span class="src">p.145</span><span class="tag">定理</span><span class="t">定理 18.1</span><span>隐函数存在唯一性定理</span></h3><div class="statement math">设 <i>F</i>(<i>x</i>,<i>y</i>) 满足：(i) 在以 <i>P</i><sub>0</sub>(<i>x</i><sub>0</sub>,<i>y</i><sub>0</sub>) 为内点的区域 <i>D</i>&sub;<b>R</b><sup>2</sup> 上连续；(ii) <i>F</i>(<i>x</i><sub>0</sub>,<i>y</i><sub>0</sub>)=0；(iii) <i>F</i><sub><i>y</i></sub> 在 <i>D</i> 内存在且连续；(iv) <i>F</i><sub><i>y</i></sub>(<i>P</i><sub>0</sub>)&ne;0。则存在 <i>P</i><sub>0</sub> 的邻域 <i>U</i>(<i>P</i><sub>0</sub>)&sub;<i>D</i> 与区间 (<i>x</i><sub>0</sub>−<i>&alpha;</i>,<i>x</i><sub>0</sub>+<i>&alpha;</i>)，方程 <i>F</i>(<i>x</i>,<i>y</i>)=0 在 <i>U</i> 内唯一确定连续函数 <i>y</i>=<i>f</i>(<i>x</i>)，满足 <i>f</i>(<i>x</i><sub>0</sub>)=<i>y</i><sub>0</sub> 且 <i>F</i>(<i>x</i>,<i>f</i>(<i>x</i>))&equiv;0。</div><div class="proof"><span class="lbl">证明思路</span><p>不妨设 <i>F</i><sub><i>y</i></sub>(<i>P</i><sub>0</sub>)&gt;0。由连续性与保号性，存在矩形邻域使 <i>F</i><sub><i>y</i></sub>&gt;0，故对每个固定 <i>x</i>，<i>F</i>(<i>x</i>,<i>y</i>) 关于 <i>y</i> 严格递增。再由 <i>F</i>(<i>x</i><sub>0</sub>,<i>y</i><sub>0</sub>&plusmn;<i>&beta;</i>) 异号及连续性，收缩 <i>x</i> 的邻域使 <i>F</i>(<i>x</i>,<i>y</i><sub>0</sub>−<i>&beta;</i>)&lt;0, <i>F</i>(<i>x</i>,<i>y</i><sub>0</sub>+<i>&beta;</i>)&gt;0。介值定理给出唯一零点 <i>f</i>(<i>x</i>)，即得存在唯一性。连续性再由同样的保号性与唯一性证明：给定 <i>&epsilon;</i>，在 <i>y</i><sub>0</sub>&plusmn;<i>&epsilon;</i> 处异号在 <i>x</i> 附近保持，故 <i>f</i>(<i>x</i>) 落在 (<i>y</i><sub>0</sub>−<i>&epsilon;</i>,<i>y</i><sub>0</sub>+<i>&epsilon;</i>)。</p></div><div class="note">条件是充分而非必要的；若 <i>F</i><sub><i>x</i></sub>(<i>P</i><sub>0</sub>)&ne;0 则可类似确定隐函数 <i>x</i>=<i>g</i>(<i>y</i>)。</div></div><div class="item theorem" id="s1-i3"><h3><span class="src">p.146</span><span class="tag">定理</span><span class="t">定理 18.2</span><span>隐函数可微性定理</span></h3><div class="statement math">在定理 18.1 条件下，若进一步 <i>F</i><sub><i>x</i></sub> 在 <i>D</i> 上存在且连续，则隐函数 <i>y</i>=<i>f</i>(<i>x</i>) 有连续导数，且 <i>f</i>'(<i>x</i>)=&minus;<i>F</i><sub><i>x</i></sub>(<i>x</i>,<i>y</i>)/<i>F</i><sub><i>y</i></sub>(<i>x</i>,<i>y</i>)。</div><div class="proof"><span class="lbl">证明思路</span><p>由 <i>F</i>(<i>x</i>,<i>y</i>)=0 与 <i>F</i>(<i>x</i>+&Delta;<i>x</i>,<i>y</i>+&Delta;<i>y</i>)=0，应用二元中值公式得 0=<i>F</i><sub><i>x</i></sub>(<i>x</i>+&theta;&Delta;<i>x</i>,<i>y</i>+&Delta;<i>y</i>)&Delta;<i>x</i>+<i>F</i><sub><i>y</i></sub>(<i>x</i>+&Delta;<i>x</i>,<i>y</i>+&theta;&Delta;<i>y</i>)&Delta;<i>y</i>，除以 &Delta;<i>x</i> 后令 &Delta;<i>x</i>&rarr;0，利用偏导数连续与 <i>F</i><sub><i>y</i></sub>&ne;0 得公式。也可直接对恒等式 <i>F</i>(<i>x</i>,<i>f</i>(<i>x</i>))&equiv;0 求导。</p></div><div class="note">高阶导数可在相应光滑性假设下继续对恒等式求导得到，例如 <i>y</i>''=&minus;(<i>F</i><sub><i>xx</i></sub>+2<i>F</i><sub><i>xy</i></sub><i>y</i>'+<i>F</i><sub><i>yy</i></sub><i>y</i>'<sup>2</sup>)/<i>F</i><sub><i>y</i></sub>。</div></div><div class="item theorem" id="s1-i4"><h3><span class="src">p.147</span><span class="tag">定理</span><span class="t">定理 18.3</span><span>多元隐函数定理</span></h3><div class="statement math">设 <i>F</i>(<i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub>,<i>y</i>) 在以 <i>P</i><sub>0</sub>(<i>x</i><sub>1</sub><sup>0</sup>,&hellip;,<i>x</i><sub><i>n</i></sub><sup>0</sup>,<i>y</i><sup>0</sup>) 为内点的区域 <i>D</i>&sub;<b>R</b><sup><i>n</i>+1</sup> 上连续，满足 <i>F</i>(<i>P</i><sub>0</sub>)=0，所有一阶偏导数存在且连续，且 <i>F</i><sub><i>y</i></sub>(<i>P</i><sub>0</sub>)&ne;0。则在 <i>P</i><sub>0</sub> 附近方程唯一确定连续函数 <i>y</i>=<i>f</i>(<i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub>)，且 <i>f</i> 有连续偏导数 &part;<i>f</i>/&part;<i>x</i><sub><i>i</i></sub>=&minus;<i>F</i><sub><i>x</i><sub><i>i</i></sub></sub>/<i>F</i><sub><i>y</i></sub>。</div><div class="proof"><span class="lbl">证明思路</span><p>把 <i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub> 固定为参数，按定理 18.1 的单调性论证得隐函数存在唯一且连续；再按定理 18.2 逐变量求偏导得公式。</p></div></div></section><section id="s2"><h2>§2　隐函数组与反函数组</h2><div class="item definition" id="s2-i1"><h3><span class="src">p.151</span><span class="tag">定义</span><span>雅可比行列式</span></h3><div class="statement math">对函数组 <i>F</i>(<i>x</i>,<i>y</i>,<i>u</i>,<i>v</i>), <i>G</i>(<i>x</i>,<i>y</i>,<i>u</i>,<i>v</i>)，行列式 &part;(<i>F</i>,<i>G</i>)/&part;(<i>u</i>,<i>v</i>)=det[<i>F</i><sub><i>u</i></sub> <i>F</i><sub><i>v</i></sub>; <i>G</i><sub><i>u</i></sub> <i>G</i><sub><i>v</i></sub>] 称为关于因变量 (<i>u</i>,<i>v</i>) 的雅可比行列式。</div><div class="note">它在隐函数组定理中的作用相当于 <i>F</i><sub><i>y</i></sub> 在单方程隐函数定理中的作用。</div></div><div class="item theorem" id="s2-i2"><h3><span class="src">p.152</span><span class="tag">定理</span><span class="t">定理 18.4</span><span>隐函数组定理</span></h3><div class="statement math">设 <i>F</i>, <i>G</i> 在以 <i>P</i><sub>0</sub>(<i>x</i><sub>0</sub>,<i>y</i><sub>0</sub>,<i>u</i><sub>0</sub>,<i>v</i><sub>0</sub>) 为内点的区域 <i>V</i>&sub;<b>R</b><sup>4</sup> 上连续且有连续一阶偏导数，<i>F</i>(<i>P</i><sub>0</sub>)=<i>G</i>(<i>P</i><sub>0</sub>)=0，且 &part;(<i>F</i>,<i>G</i>)/&part;(<i>u</i>,<i>v</i>)|<sub><i>P</i><sub>0</sub></sub>&ne;0。则在 <i>P</i><sub>0</sub> 附近方程组唯一确定连续可微隐函数组 <i>u</i>=<i>f</i>(<i>x</i>,<i>y</i>), <i>v</i>=<i>g</i>(<i>x</i>,<i>y</i>)，且 &part;<i>u</i>/&part;<i>x</i>=&minus;(1/<i>J</i>)&part;(<i>F</i>,<i>G</i>)/&part;(<i>x</i>,<i>v</i>)，&part;<i>v</i>/&part;<i>x</i>=&minus;(1/<i>J</i>)&part;(<i>F</i>,<i>G</i>)/&part;(<i>u</i>,<i>x</i>)，其中 <i>J</i>=&part;(<i>F</i>,<i>G</i>)/&part;(<i>u</i>,<i>v</i>)，关于 <i>y</i> 的公式类似。</div><div class="proof"><span class="lbl">证明思路</span><p>这是一般隐函数定理（定理 23.18）在 <i>n</i>=<i>m</i>=2 的情形；把 (<i>x</i>,<i>y</i>,<i>u</i>,<i>v</i>)&rarr;(<i>x</i>,<i>y</i>,<i>F</i>,<i>G</i>) 视为变换，由雅可比行列式非零应用反函数定理，再投影得到隐函数组；求导公式由对恒等式求偏导并克拉默法则解得。</p></div><div class="note">若改用其他变量作因变量，需相应改变雅可比行列式。</div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.154</span><span class="tag">定理</span><span class="t">定理 18.5</span><span>反函数组定理</span></h3><div class="statement math">设 <i>u</i>=<i>u</i>(<i>x</i>,<i>y</i>), <i>v</i>=<i>v</i>(<i>x</i>,<i>y</i>) 及其一阶偏导数在区域 <i>D</i>&sub;<b>R</b><sup>2</sup> 上连续，<i>P</i><sub>0</sub> 为 <i>D</i> 内点，且 &part;(<i>u</i>,<i>v</i>)/&part;(<i>x</i>,<i>y</i>)|<sub><i>P</i><sub>0</sub></sub>&ne;0。记 <i>u</i><sub>0</sub>=<i>u</i>(<i>P</i><sub>0</sub>), <i>v</i><sub>0</sub>=<i>v</i>(<i>P</i><sub>0</sub>)，则在 (<i>u</i><sub>0</sub>,<i>v</i><sub>0</sub>) 邻域存在唯一连续可微反函数组 <i>x</i>=<i>x</i>(<i>u</i>,<i>v</i>), <i>y</i>=<i>y</i>(<i>u</i>,<i>v</i>)，且 &part;(<i>x</i>,<i>y</i>)/&part;(<i>u</i>,<i>v</i>)=1/[&part;(<i>u</i>,<i>v</i>)/&part;(<i>x</i>,<i>y</i>)]，并有相应的偏导数互反公式。</div><div class="proof"><span class="lbl">证明思路</span><p>令 <i>F</i>(<i>x</i>,<i>y</i>,<i>u</i>,<i>v</i>)=<i>u</i>&minus;<i>u</i>(<i>x</i>,<i>y</i>), <i>G</i>=<i>v</i>&minus;<i>v</i>(<i>x</i>,<i>y</i>)，应用定理 18.4 于 (<i>x</i>,<i>y</i>) 作为隐函数组。雅可比行列式互为倒数由复合函数求导的行列式乘法性质得到。</p></div><div class="note">直角坐标与极坐标、球面坐标等坐标变换的反变换都以此定理为依据。</div></div></section><section id="s3"><h2>§3　几何应用</h2><div class="item proposition" id="s3-i1"><h3><span class="src">pp.159–162</span><span class="tag">命题</span><span class="t">公式</span><span>由隐函数给出的平面曲线切线与法线</span></h3><div class="statement math">若曲线由 <i>F</i>(<i>x</i>,<i>y</i>)=0 给出且 <i>F</i><sub><i>y</i></sub>&ne;0，则 <i>y</i>'=&minus;<i>F</i><sub><i>x</i></sub>/<i>F</i><sub><i>y</i></sub>；在点 (<i>x</i><sub>0</sub>,<i>y</i><sub>0</sub>) 的切线为 <i>F</i><sub><i>x</i></sub>(<i>P</i><sub>0</sub>)(<i>x</i>&minus;<i>x</i><sub>0</sub>)+<i>F</i><sub><i>y</i></sub>(<i>P</i><sub>0</sub>)(<i>y</i>&minus;<i>y</i><sub>0</sub>)=0，法线方向为 (<i>F</i><sub><i>x</i></sub>(<i>P</i><sub>0</sub>), <i>F</i><sub><i>y</i></sub>(<i>P</i><sub>0</sub>))。</div><div class="proof"><span class="lbl">证明思路</span><p>由隐函数求导公式得斜率，代入点斜式即得切线；法线与切线垂直，故方向向量为梯度方向。</p></div></div><div class="item proposition" id="s3-i2"><h3><span class="src">pp.162–164</span><span class="tag">命题</span><span class="t">公式</span><span>空间曲线与曲面的切对象</span></h3><div class="statement math">空间曲线由 <i>F</i>(<i>x</i>,<i>y</i>,<i>z</i>)=0, <i>G</i>(<i>x</i>,<i>y</i>,<i>z</i>)=0 给出时，其切向量可取 &nabla;<i>F</i>&times;&nabla;<i>G</i>；曲面 <i>F</i>(<i>x</i>,<i>y</i>,<i>z</i>)=0 在正则点的法向量可取 &nabla;<i>F</i>=(<i>F</i><sub><i>x</i></sub>,<i>F</i><sub><i>y</i></sub>,<i>F</i><sub><i>z</i></sub>)，切平面为 <i>F</i><sub><i>x</i></sub>(<i>P</i><sub>0</sub>)(<i>x</i>&minus;<i>x</i><sub>0</sub>)+<i>F</i><sub><i>y</i></sub>(<i>P</i><sub>0</sub>)(<i>y</i>&minus;<i>y</i><sub>0</sub>)+<i>F</i><sub><i>z</i></sub>(<i>P</i><sub>0</sub>)(<i>z</i>&minus;<i>z</i><sub>0</sub>)=0。</div><div class="proof"><span class="lbl">证明思路</span><p>曲面上的任一可微曲线 <i>r</i>(<i>t</i>) 满足 <i>F</i>(<i>r</i>(<i>t</i>))=0，求导得 &nabla;<i>F</i>&middot;<i>r</i>'(<i>t</i>)=0，故 &nabla;<i>F</i> 正交于所有切向量；空间曲线为两曲面交线，切向量同时正交于两个梯度，故取叉积。</p></div></div></section><section id="s4"><h2>§4　条件极值</h2><div class="item definition" id="s4-i1"><h3><span class="src">p.164</span><span class="tag">定义</span><span>拉格朗日函数</span></h3><div class="statement math">在约束 <i>&phi;</i><sub><i>k</i></sub>(<i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub>)=0 (<i>k</i>=1,&hellip;,<i>m</i>) 下求 <i>f</i>(<i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub>) 的极值时，作 <i>L</i>(<i>x</i><sub>1</sub>,&hellip;,<i>x</i><sub><i>n</i></sub>,<i>&lambda;</i><sub>1</sub>,&hellip;,<i>&lambda;</i><sub><i>m</i></sub>)=<i>f</i>+&sum;<sub><i>k</i>=1</sub><sup><i>m</i></sup><i>&lambda;</i><sub><i>k</i></sub><i>&phi;</i><sub><i>k</i></sub>，其中 <i>&lambda;</i><sub><i>k</i></sub> 为拉格朗日乘数。</div><div class="note">把带约束的 <i>n</i> 元极值转化为无约束的 <i>n</i>+<i>m</i> 元稳定点问题。</div></div><div class="item theorem" id="s4-i2"><h3><span class="src">p.165</span><span class="tag">定理</span><span class="t">定理 18.6</span><span>拉格朗日乘数法必要条件</span></h3><div class="statement math">设 <i>f</i>, <i>&phi;</i><sub>1</sub>,&hellip;,<i>&phi;</i><sub><i>m</i></sub> 有连续一阶偏导数，且约束的雅可比矩阵 (&part;<i>&phi;</i><sub><i>k</i></sub>/&part;<i>x</i><sub><i>i</i></sub>) 在极值点 <i>X</i><sub>0</sub> 的秩为 <i>m</i>。若 <i>X</i><sub>0</sub> 是条件极值点，则存在常数 <i>&lambda;</i><sub>1</sub><sup>0</sup>,&hellip;,<i>&lambda;</i><sub><i>m</i></sub><sup>0</sup>，使 (<i>X</i><sub>0</sub>,<i>&lambda;</i><sup>0</sup>) 是 <i>L</i> 的稳定点，即 &part;<i>L</i>/&part;<i>x</i><sub><i>i</i></sub>=0 (<i>i</i>=1,&hellip;,<i>n</i>)，&part;<i>L</i>/&part;<i>&lambda;</i><sub><i>k</i></sub>=<i>&phi;</i><sub><i>k</i></sub>=0 (<i>k</i>=1,&hellip;,<i>m</i>)。</div><div class="proof"><span class="lbl">证明思路</span><p>由约束雅可比矩阵满秩应用隐函数组定理，在 <i>X</i><sub>0</sub> 附近可将 <i>m</i> 个变量表示为其余 <i>n</i>&minus;<i>m</i> 个变量的函数，把条件极值化为无条件极值；对复合函数求偏导并建立线性方程组，其系数矩阵转置正是约束雅可比矩阵，由满秩解出乘数 <i>&lambda;</i><sub><i>k</i></sub>，即得稳定点条件。一般情形见定理 23.19。</p></div><div class="note">定理只给出必要条件；求得稳定点后还需结合实际或充分条件判断是否为极值。</div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 当前章节</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>

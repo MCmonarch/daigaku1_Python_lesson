@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十二章　数项级数 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1　级数的敛散性</a><a class="sub" href="#s1-i1">定义 1 / 2</a><a class="sub" href="#s1-i2">定理 12.1</a><a class="sub" href="#s1-i3">定理 12.2</a><a class="sub" href="#s1-i4">定理 12.3 / 12.4</a><a href="#s2">§2　正项级数</a><a class="sub" href="#s2-i1">定理 12.5</a><a class="sub" href="#s2-i2">定理 12.6</a><a class="sub" href="#s2-i3">定理 12.7</a><a class="sub" href="#s2-i4">定理 12.8</a><a class="sub" href="#s2-i5">定理 12.9</a><a class="sub" href="#s2-i6">定理 12.10</a><a href="#s3">§3　一般项级数</a><a class="sub" href="#s3-i1">定理 12.11</a><a class="sub" href="#s3-i2">定理 12.12 / 12.13</a><a class="sub" href="#s3-i3">定理 12.14</a><a class="sub" href="#s3-i4">引理</a><a class="sub" href="#s3-i5">定理 12.15</a><a class="sub" href="#s3-i6">定理 12.16</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第十二章　数项级数</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第十二章 · 下册</div><h1>数项级数</h1><p>§1 级数的敛散性 — §3 一般项级数（印刷页 1–26）</p></header>
+  <section id="s1"><h2>§1　级数的敛散性</h2><div class="item definition" id="s1-i1"><h3><span class="src">p.1</span><span class="tag">定义</span><span class="t">定义 1 / 2</span><span>数项级数与其敛散性</span></h3><div class="statement math">给定数列 {<i>u</i><sub><i>n</i></sub>}，表达式 ∑<i>u</i><sub><i>n</i></sub>=<i>u</i><sub>1</sub>+<i>u</i><sub>2</sub>+… 称为数项级数，其部分和 <i>S</i><sub><i>n</i></sub>=∑<sub><i>k</i>=1</sub><sup><i>n</i></sup><i>u</i><sub><i>k</i></sub>。若 {<i>S</i><sub><i>n</i></sub>} 收敛于 <i>S</i>，称级数收敛、<i>S</i> 为其和；否则发散。</div><div class="note">等比级数 ∑<i>q</i><sup><i>n</i></sup> 当 |<i>q</i>|&lt;1 时收敛于 <i>q</i>/(1−<i>q</i>)，|<i>q</i>|≥1 时发散；调和级数 ∑1/<i>n</i> 发散。</div></div><div class="item theorem" id="s1-i2"><h3><span class="src">p.6</span><span class="tag">定理</span><span class="t">定理 12.1</span><span>级数收敛的柯西准则</span></h3><div class="statement math">级数 ∑<i>u</i><sub><i>n</i></sub> 收敛的充要条件是：任给 <i>ε</i>&gt;0，存在 <i>N</i>，使当 <i>n</i>&gt;<i>N</i> 与任意正整数 <i>p</i> 时 |<i>u</i><sub><i>n</i>+1</sub>+…+<i>u</i><sub><i>n</i>+<i>p</i></sub>|&lt;<i>ε</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>对部分和数列 {<i>S</i><sub><i>n</i></sub>} 用数列的柯西收敛准则（定理 2.11）：<i>S</i><sub><i>n</i>+<i>p</i></sub>−<i>S</i><sub><i>n</i></sub>=<i>u</i><sub><i>n</i>+1</sub>+…+<i>u</i><sub><i>n</i>+<i>p</i></sub>。</p></div><div class="note">推论（必要条件）：若级数收敛则 <i>u</i><sub><i>n</i></sub>→0；一般项不趋于零时级数必发散（反之不然：调和级数）。</div></div><div class="item theorem" id="s1-i3"><h3><span class="src">p.8</span><span class="tag">定理</span><span class="t">定理 12.2</span><span>级数的线性性质</span></h3><div class="statement math">若 ∑<i>u</i><sub><i>n</i></sub> 与 ∑<i>v</i><sub><i>n</i></sub> 都收敛，则对任意常数 <i>c</i>, <i>d</i>，∑(<i>c u</i><sub><i>n</i></sub>+<i>d v</i><sub><i>n</i></sub>) 收敛，且 ∑(<i>c u</i><sub><i>n</i></sub>+<i>d v</i><sub><i>n</i></sub>)=<i>c</i>∑<i>u</i><sub><i>n</i></sub>+<i>d</i>∑<i>v</i><sub><i>n</i></sub>。</div><div class="proof"><span class="lbl">证明思路</span><p>部分和 <i>T</i><sub><i>n</i></sub>=<i>c</i><i>S</i><sub><i>n</i></sub>(<i>u</i>)+<i>d</i><i>S</i><sub><i>n</i></sub>(<i>v</i>)，由数列极限的线性性取极限。</p></div></div><div class="item theorem" id="s1-i4"><h3><span class="src">p.8</span><span class="tag">定理</span><span class="t">定理 12.3 / 12.4</span><span>有限项改动与加括号</span></h3><div class="statement math">① 去掉、增加或改变级数的有限个项不改变敛散性（收敛时和会相应改变）；② 在收敛级数中任意加括号所得新级数仍收敛且和不变。</div><div class="proof"><span class="lbl">证明思路</span><p>① 部分和只差一个有限项的和，由定理 12.1 即得。② 加括号后新级数的部分和是原级数部分和数列的子列，故收敛于同一极限。</p></div><div class="note">逆命题不真：加括号后收敛不能推出原级数收敛（如 ∑(−1)<sup><i>n</i></sup> 加括号后每项为 0）。</div></div></section><section id="s2"><h2>§2　正项级数</h2><div class="item theorem" id="s2-i1"><h3><span class="src">p.14</span><span class="tag">定理</span><span class="t">定理 12.5</span><span>正项级数收敛的基本判别</span></h3><div class="statement math">正项级数 ∑<i>u</i><sub><i>n</i></sub>（<i>u</i><sub><i>n</i></sub>≥0）收敛的充要条件是：部分和数列 {<i>S</i><sub><i>n</i></sub>} 有上界。</div><div class="proof"><span class="lbl">证明思路</span><p><i>S</i><sub><i>n</i></sub> 单调递增；由单调有界定理（定理 2.9），它有极限 ⟺ 有上界。</p></div></div><div class="item theorem" id="s2-i2"><h3><span class="src">p.14</span><span class="tag">定理</span><span class="t">定理 12.6</span><span>比较原则</span></h3><div class="statement math">设 ∑<i>u</i><sub><i>n</i></sub>, ∑<i>v</i><sub><i>n</i></sub> 为正项级数，且存在 <i>N</i> 使 <i>n</i>&gt;<i>N</i> 时 <i>u</i><sub><i>n</i></sub>≤<i>v</i><sub><i>n</i></sub>。若 ∑<i>v</i><sub><i>n</i></sub> 收敛则 ∑<i>u</i><sub><i>n</i></sub> 收敛；若 ∑<i>u</i><sub><i>n</i></sub> 发散则 ∑<i>v</i><sub><i>n</i></sub> 发散。</div><div class="proof"><span class="lbl">证明思路</span><p>可用部分和的有界性（定理 12.5）或柯西准则直接比较。</p></div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.15</span><span class="tag">定理</span><span class="t">定理 12.7</span><span>比式判别法（达朗贝尔判别法）</span></h3><div class="statement math">设 ∑<i>u</i><sub><i>n</i></sub> 为正项级数，且存在 <i>N</i> 与 <i>q</i>&lt;1 使 <i>n</i>&gt;<i>N</i> 时 <i>u</i><sub><i>n</i>+1</sub>/<i>u</i><sub><i>n</i></sub>≤<i>q</i>，则级数收敛；若 <i>n</i>&gt;<i>N</i> 时 <i>u</i><sub><i>n</i>+1</sub>/<i>u</i><sub><i>n</i></sub>≥1，则级数发散。</div><div class="proof"><span class="lbl">证明思路</span><p>收敛情形：<i>u</i><sub><i>N</i>+<i>k</i></sub>≤<i>u</i><sub><i>N</i></sub><i>q</i><sup><i>k</i></sup>，由收敛的等比级数比较（定理 12.6）得证；发散情形：<i>u</i><sub><i>n</i></sub> 不趋于 0，由定理 12.1 推论得证。</p></div><div class="note">极限形式：若 lim <i>u</i><sub><i>n</i>+1</sub>/<i>u</i><sub><i>n</i></sub>=<i>ρ</i>，则 <i>ρ</i>&lt;1 收敛、<i>ρ</i>&gt;1 发散、<i>ρ</i>=1 失效。</div></div><div class="item theorem" id="s2-i4"><h3><span class="src">p.17</span><span class="tag">定理</span><span class="t">定理 12.8</span><span>根式判别法（柯西判别法）</span></h3><div class="statement math">设 ∑<i>u</i><sub><i>n</i></sub> 为正项级数，且存在 <i>N</i> 与 <i>q</i>&lt;1 使 <i>n</i>&gt;<i>N</i> 时 <sup><i>n</i></sup>√<i>u</i><sub><i>n</i></sub>≤<i>q</i>，则级数收敛；若无穷多个 <i>n</i> 满足 <sup><i>n</i></sup>√<i>u</i><sub><i>n</i></sub>≥1，则级数发散。</div><div class="proof"><span class="lbl">证明思路</span><p>收敛情形 <i>u</i><sub><i>n</i></sub>≤<i>q</i><sup><i>n</i></sup>，与等比级数比较；发散情形有无穷多个 <i>u</i><sub><i>n</i></sub>≥1，一般项不趋于零。</p></div><div class="note">极限形式：lim <sup><i>n</i></sup>√<i>u</i><sub><i>n</i></sub>=<i>l</i>，<i>l</i>&lt;1 收敛、<i>l</i>&gt;1 发散、<i>l</i>=1 失效。</div></div><div class="item theorem" id="s2-i5"><h3><span class="src">p.19</span><span class="tag">定理</span><span class="t">定理 12.9</span><span>积分判别法</span></h3><div class="statement math">设 <i>f</i> 是 [1,+∞) 上的非负递减函数，则级数 ∑<i>f</i>(<i>n</i>) 与反常积分 ∫<sub>1</sub><sup>+∞</sup><i>f</i>(<i>x</i>)d<i>x</i> 同敛散。</div><div class="proof"><span class="lbl">证明思路</span><p>由递减性得 <i>f</i>(<i>n</i>)≤∫<sub><i>n</i>−1</sub><sup><i>n</i></sup><i>f</i>(<i>x</i>)d<i>x</i>≤<i>f</i>(<i>n</i>−1)（<i>n</i>≥2），求和得 <i>S</i><sub><i>n</i></sub>−<i>f</i>(1)≤∫<sub>1</sub><sup><i>n</i></sup><i>f</i>≤<i>S</i><sub><i>n</i>−1</sub>；由部分和序列与积分上限函数同时有界或无界得证。</p></div><div class="note">应用：<i>p</i> 级数 ∑1/<i>n</i><sup><i>p</i></sup> 当 <i>p</i>&gt;1 收敛、<i>p</i>≤1 发散。</div></div><div class="item theorem" id="s2-i6"><h3><span class="src">p.21</span><span class="tag">定理</span><span class="t">定理 12.10</span><span>拉贝（Raabe）判别法</span></h3><div class="statement math">设 ∑<i>u</i><sub><i>n</i></sub> 为正项级数，存在 <i>N</i> 与 <i>r</i> 使 <i>n</i>&gt;<i>N</i> 时 <i>r</i><sub><i>n</i></sub>=<i>n</i>(<i>u</i><sub><i>n</i></sub>/<i>u</i><sub><i>n</i>+1</sub>−1)≥<i>r</i>。若 <i>r</i>&gt;1 则收敛，若 <i>r</i>≤1 则发散。</div><div class="proof"><span class="lbl">证明思路</span><p>以 <i>p</i> 级数为比较对象：由 <i>r</i><sub><i>n</i></sub>≥<i>r</i>&gt;1 可推出 <i>u</i><sub><i>n</i></sub>≤<i>C</i>/<i>n</i><sup><i>p</i></sup>（取 1&lt;<i>p</i>&lt;<i>r</i>），比较得收敛；<i>r</i>≤1 时反向比较 <i>p</i> 级数得发散。可用不等式 (1+1/<i>n</i>)<sup><i>p</i></sup> 的展开严格化。</p></div><div class="note">极限形式：lim <i>n</i>(<i>u</i><sub><i>n</i></sub>/<i>u</i><sub><i>n</i>+1</sub>−1)=<i>r</i>，<i>r</i>&gt;1 收敛、<i>r</i>&lt;1 发散。比式与根式判别法失效时（比值→1）常用此法。</div></div></section><section id="s3"><h2>§3　一般项级数</h2><div class="item theorem" id="s3-i1"><h3><span class="src">p.22</span><span class="tag">定理</span><span class="t">定理 12.11</span><span>莱布尼茨（Leibniz）判别法</span></h3><div class="statement math">交错级数 ∑(−1)<sup><i>n</i>−1</sup><i>u</i><sub><i>n</i></sub>（<i>u</i><sub><i>n</i></sub>&gt;0）若满足 ① {<i>u</i><sub><i>n</i></sub>} 单调递减；② <i>u</i><sub><i>n</i></sub>→0，则级数收敛，且和 <i>S</i> 满足 0&lt;<i>S</i>&lt;<i>u</i><sub>1</sub>。</div><div class="proof"><span class="lbl">证明思路</span><p>偶数部分和 {<i>S</i><sub>2<i>m</i></sub>} 递增、奇数部分和 {<i>S</i><sub>2<i>m</i>−1</sub>} 递减，且 <i>S</i><sub>2<i>m</i></sub>≤<i>S</i><sub>2<i>m</i>−1</sub>，差 <i>S</i><sub>2<i>m</i>−1</sub>−<i>S</i><sub>2<i>m</i></sub>=<i>u</i><sub>2<i>m</i></sub>→0，构成区间套；由区间套定理存在唯一 <i>S</i> 为两级限的公共值。</p></div><div class="note">余项估计：|<i>R</i><sub><i>n</i></sub>|≤<i>u</i><sub><i>n</i>+1</sub>，且余项符号与第一个被舍弃项相同。</div></div><div class="item theorem" id="s3-i2"><h3><span class="src">p.23</span><span class="tag">定理</span><span class="t">定理 12.12 / 12.13</span><span>绝对收敛的性质与重排</span></h3><div class="statement math">① 绝对收敛的级数必收敛；② 若 ∑<i>u</i><sub><i>n</i></sub> 绝对收敛且和为 <i>S</i>，则任意重排后级数仍绝对收敛且和仍为 <i>S</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>① 由柯西准则与 |∑<i>u</i><sub><i>k</i></sub>|≤∑|<i>u</i><sub><i>k</i></sub>|。② 记 <i>p</i><sub><i>n</i></sub>=(|<i>u</i><sub><i>n</i></sub>|+<i>u</i><sub><i>n</i></sub>)/2、<i>q</i><sub><i>n</i></sub>=(|<i>u</i><sub><i>n</i></sub>|−<i>u</i><sub><i>n</i></sub>)/2，则 ∑<i>p</i><sub><i>n</i></sub>, ∑<i>q</i><sub><i>n</i></sub> 为正项收敛级数；重排后部分和与 <i>S</i> 的差可由有限项控制，令 <i>n</i>→∞ 得证。</p></div><div class="note">条件收敛级数重排后可改变和甚至发散（Riemann 重排定理）。</div></div><div class="item theorem" id="s3-i3"><h3><span class="src">p.24</span><span class="tag">定理</span><span class="t">定理 12.14</span><span>柯西乘积定理</span></h3><div class="statement math">若 ∑<i>u</i><sub><i>n</i></sub>, ∑<i>v</i><sub><i>n</i></sub> 都绝对收敛，和分别为 <i>U</i>, <i>V</i>，则其柯西乘积 ∑<i>w</i><sub><i>n</i></sub>（<i>w</i><sub><i>n</i></sub>=∑<sub><i>k</i>=0</sub><sup><i>n</i></sup><i>u</i><sub><i>k</i></sub><i>v</i><sub><i>n</i>−<i>k</i></sub>）绝对收敛且和为 <i>UV</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>设 <i>A</i><sub><i>n</i></sub>, <i>B</i><sub><i>n</i></sub> 为 |<i>u</i><sub><i>n</i></sub>|, |<i>v</i><sub><i>n</i></sub>| 的部分和，则 ∑<sub><i>n</i>=0</sub><sup><i>N</i></sup>|<i>w</i><sub><i>n</i></sub>|≤<i>A</i><sub><i>N</i></sub><i>B</i><sub><i>N</i></sub>≤<i>AB</i>，由有界性得绝对收敛；把两个绝对收敛级数的所有乘积项按正方形与三角形两种顺序重排（绝对收敛重排不改变和），即得乘积的和为 <i>UV</i>。</p></div></div><div class="item lemma" id="s3-i4"><h3><span class="src">p.25</span><span class="tag">引理</span><span class="t">引理</span><span>阿贝尔变换（分部求和公式）</span></h3><div class="statement math">设 <i>ε</i><sub><i>i</i></sub>, <i>δ</i><sub><i>i</i></sub> 为两组实数，<i>S</i><sub><i>i</i></sub>=∑<sub><i>k</i>=1</sub><sup><i>i</i></sup><i>δ</i><sub><i>k</i></sub>，则 ∑<sub><i>i</i>=1</sub><sup><i>n</i></sup><i>ε</i><sub><i>i</i></sub><i>δ</i><sub><i>i</i></sub>=<i>ε</i><sub><i>n</i></sub><i>S</i><sub><i>n</i></sub>+∑<sub><i>i</i>=1</sub><sup><i>n</i>−1</sup>(<i>ε</i><sub><i>i</i></sub>−<i>ε</i><sub><i>i</i>+1</sub>)<i>S</i><sub><i>i</i></sub>。</div><div class="proof"><span class="lbl">证明思路</span><p>把 <i>δ</i><sub><i>i</i></sub>=<i>S</i><sub><i>i</i></sub>−<i>S</i><sub><i>i</i>−1</sub> 代入并交换求和次序（Abel 变换），逐项合并即得。</p></div><div class="note">推论（阿贝尔引理）：若 <i>ε</i><sub><i>i</i></sub> 单调且 |<i>S</i><sub><i>i</i></sub>|≤<i>M</i>，则 |∑<i>ε</i><sub><i>i</i></sub><i>δ</i><sub><i>i</i></sub>|≤<i>M</i>(|<i>ε</i><sub>1</sub>|+2|<i>ε</i><sub><i>n</i></sub>|)。</div></div><div class="item theorem" id="s3-i5"><h3><span class="src">p.25</span><span class="tag">定理</span><span class="t">定理 12.15</span><span>阿贝尔（Abel）判别法</span></h3><div class="statement math">若 {<i>a</i><sub><i>n</i></sub>} 单调有界，级数 ∑<i>b</i><sub><i>n</i></sub> 收敛，则 ∑<i>a</i><sub><i>n</i></sub><i>b</i><sub><i>n</i></sub> 收敛。</div><div class="proof"><span class="lbl">证明思路</span><p>由 ∑<i>b</i><sub><i>n</i></sub> 收敛知部分和 <i>B</i><sub><i>k</i></sub> 有界；由阿贝尔引理，对 ∑<sub><i>i</i>=<i>n</i>+1</sub><sup><i>n</i>+<i>p</i></sup><i>a</i><sub><i>i</i></sub><i>b</i><sub><i>i</i></sub> 的绝对值可估为 <i>M</i>(|<i>a</i><sub><i>n</i>+1</sub>|+2|<i>a</i><sub><i>n</i>+<i>p</i></sub>|)→0（因 <i>a</i><sub><i>n</i></sub> 收敛），由柯西准则得证。</p></div></div><div class="item theorem" id="s3-i6"><h3><span class="src">p.26</span><span class="tag">定理</span><span class="t">定理 12.16</span><span>狄利克雷（Dirichlet）判别法</span></h3><div class="statement math">若 {<i>a</i><sub><i>n</i></sub>} 单调递减且 <i>a</i><sub><i>n</i></sub>→0，级数 ∑<i>b</i><sub><i>n</i></sub> 的部分和数列有界，则 ∑<i>a</i><sub><i>n</i></sub><i>b</i><sub><i>n</i></sub> 收敛。</div><div class="proof"><span class="lbl">证明思路</span><p>与定理 12.15 同样用阿贝尔引理，此时 |<i>a</i><sub><i>n</i>+1</sub>|→0 而部分和 <i>B</i><sub><i>i</i></sub> 一致有界，故尾和任意小。</p></div><div class="note">应用：∑sin(<i>n x</i>)/<i>n</i> 在 ∑sin(<i>n x</i>) 部分和有界时收敛（<i>x</i> 非 2π 整数倍）。</div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 当前章节</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>

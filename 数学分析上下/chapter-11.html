@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第十一章　反常积分 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1　反常积分概念</a><a class="sub" href="#s1-i1">定义 1</a><a class="sub" href="#s1-i2">定义 2</a><a class="sub" href="#s1-i3">绝对收敛与条件收敛</a><a href="#s2">§2　无穷积分的性质与敛散判别</a><a class="sub" href="#s2-i1">定理 11.1</a><a class="sub" href="#s2-i2">定理 11.2</a><a class="sub" href="#s2-i3">推论 2 / 3</a><a class="sub" href="#s2-i4">定理 11.3</a><a class="sub" href="#s2-i5">定理 11.4</a><a href="#s3">§3　瑕积分的性质与敛散判别</a><a class="sub" href="#s3-i1">定理 11.5</a><a class="sub" href="#s3-i2">定理 11.6</a><a class="sub" href="#s3-i3">定理 11.7 / 11.8</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第十一章　反常积分</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第十一章 · 上册</div><h1>反常积分</h1><p>§1 反常积分概念 — §3 瑕积分的性质与敛散判别（印刷页 254–270）</p></header>
+  <section id="s1"><h2>§1　反常积分概念</h2><div class="item definition" id="s1-i1"><h3><span class="src">p.255</span><span class="tag">定义</span><span class="t">定义 1</span><span>无穷积分</span></h3><div class="statement math">设 <i>f</i> 在 [<i>a</i>,+∞) 上有定义且在任何有限区间 [<i>a</i>,<i>u</i>] 上可积。若极限 lim<sub><i>u</i>→+∞</sub>∫<sub><i>a</i></sub><sup><i>u</i></sup><i>f</i>(<i>x</i>)d<i>x</i>=<i>J</i> 存在（有限），称无穷积分 ∫<sub><i>a</i></sub><sup>+∞</sup><i>f</i>(<i>x</i>)d<i>x</i> 收敛于 <i>J</i>；否则发散。类似定义 (-∞,<i>b</i>] 上的积分；∫<sub>−∞</sub><sup>+∞</sup><i>f</i>=∫<sub>−∞</sub><sup><i>c</i></sup><i>f</i>+∫<sub><i>c</i></sub><sup>+∞</sup><i>f</i>，两部分都收敛才收敛。</div><div class="note">基本例：∫<sub>1</sub><sup>+∞</sup>d<i>x</i>/<i>x</i><sup><i>p</i></sup> 当 <i>p</i>&gt;1 时收敛于 1/(<i>p</i>−1)，当 <i>p</i>≤1 时发散。</div></div><div class="item definition" id="s1-i2"><h3><span class="src">p.257</span><span class="tag">定义</span><span class="t">定义 2</span><span>瑕积分</span></h3><div class="statement math">设 <i>f</i> 在 (<i>a</i>,<i>b</i>] 上有定义，在点 <i>a</i> 的任一右邻域无界（<i>a</i> 为瑕点），但在任何 [<i>u</i>,<i>b</i>]⊂(<i>a</i>,<i>b</i>] 上可积。若 lim<sub><i>u</i>→<i>a</i><sup>+</sup></sub>∫<sub><i>u</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)d<i>x</i> 存在，称瑕积分 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i> 收敛。类似定义右端点或内部点为瑕点的情形；多个瑕点时分段积分都收敛才收敛。</div><div class="note">基本例：∫<sub>0</sub><sup>1</sup>d<i>x</i>/<i>x</i><sup><i>p</i></sup> 当 0&lt;<i>p</i>&lt;1 时收敛于 1/(1−<i>p</i>)，当 <i>p</i>≥1 时发散。</div></div><div class="item definition" id="s1-i3"><h3><span class="src">p.259</span><span class="tag">定义</span><span>绝对收敛与条件收敛</span></h3><div class="statement math">若反常积分 ∫|<i>f</i>| 收敛，称 ∫<i>f</i> 绝对收敛；若 ∫<i>f</i> 收敛而 ∫|<i>f</i>| 发散，称条件收敛。</div><div class="note">绝对收敛必收敛（由柯西准则）；反之不然，如 ∫<sub>1</sub><sup>+∞</sup>sin <i>x</i>/<i>x</i><sup><i>p</i></sup>d<i>x</i> 当 0&lt;<i>p</i>≤1 时条件收敛。</div></div></section><section id="s2"><h2>§2　无穷积分的性质与敛散判别</h2><div class="item theorem" id="s2-i1"><h3><span class="src">p.259</span><span class="tag">定理</span><span class="t">定理 11.1</span><span>无穷积分的柯西收敛准则</span></h3><div class="statement math">∫<sub><i>a</i></sub><sup>+∞</sup><i>f</i> 收敛的充要条件是：任给 <i>ε</i>&gt;0，存在 <i>G</i>≥<i>a</i>，使对任意 <i>u</i>′, <i>u</i>″&gt;<i>G</i> 有 |∫<sub><i>u</i>′</sub><sup><i>u</i>″</sup><i>f</i>(<i>x</i>)d<i>x</i>|&lt;<i>ε</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>令 <i>F</i>(<i>u</i>)=∫<sub><i>a</i></sub><sup><i>u</i></sup><i>f</i>，则 ∫<sub><i>u</i>′</sub><sup><i>u</i>″</sup><i>f</i>=<i>F</i>(<i>u</i>″)−<i>F</i>(<i>u</i>′)；由函数极限的柯西准则（定理 3.12）即得。</p></div></div><div class="item theorem" id="s2-i2"><h3><span class="src">p.260</span><span class="tag">定理</span><span class="t">定理 11.2</span><span>非负函数无穷积分的比较原则</span></h3><div class="statement math">设非负函数 <i>f</i>, <i>g</i> 在任何有限区间上可积且 0≤<i>f</i>(<i>x</i>)≤<i>g</i>(<i>x</i>)。若 ∫<i>g</i> 收敛则 ∫<i>f</i> 收敛；若 ∫<i>f</i> 发散则 ∫<i>g</i> 发散。</div><div class="proof"><span class="lbl">证明思路</span><p>由非负性，<i>F</i>(<i>u</i>)=∫<sub><i>a</i></sub><sup><i>u</i></sup><i>f</i> 单调递增且 ≤∫<i>g</i>&lt;∞，故极限存在；发散情形是同一命题的逆否形式。</p></div><div class="note">极限形式（推论 1）：若 lim <i>f</i>/<i>g</i>=<i>c</i>∈(0,+∞) 则同敛散；<i>c</i>=0 时由 ∫<i>g</i> 收敛推 ∫<i>f</i> 收敛；<i>c</i>=+∞ 时由 ∫<i>g</i> 发散推 ∫<i>f</i> 发散。</div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.261</span><span class="tag">定理</span><span class="t">推论 2 / 3</span><span>柯西判别法（无穷积分）</span></h3><div class="statement math">设 <i>f</i> 在 [<i>a</i>,+∞)（<i>a</i>&gt;0）上非负、任何有限区间上可积。① 若 <i>f</i>(<i>x</i>)≤1/<i>x</i><sup><i>p</i></sup> 且 <i>p</i>&gt;1，则 ∫<i>f</i> 收敛；若 <i>f</i>(<i>x</i>)≥1/<i>x</i><sup><i>p</i></sup> 且 <i>p</i>≤1，则发散。② 若 lim <i>x</i><sup><i>p</i></sup><i>f</i>(<i>x</i>)=<i>λ</i>，则 <i>p</i>&gt;1 且 0≤<i>λ</i>&lt;+∞ 时收敛；<i>p</i>≤1 且 0&lt;<i>λ</i>≤+∞ 时发散。</div><div class="proof"><span class="lbl">证明思路</span><p>以 1/<i>x</i><sup><i>p</i></sup> 为比较函数直接用定理 11.2；极限形式由极限的保号性估计 <i>f</i> 与 1/<i>x</i><sup><i>p</i></sup> 的大小关系。</p></div></div><div class="item theorem" id="s2-i4"><h3><span class="src">p.262</span><span class="tag">定理</span><span class="t">定理 11.3</span><span>狄利克雷（Dirichlet）判别法</span></h3><div class="statement math">若 <i>F</i>(<i>u</i>)=∫<sub><i>a</i></sub><sup><i>u</i></sup><i>f</i>(<i>x</i>)d<i>x</i> 在 [<i>a</i>,+∞) 上有界，<i>g</i>(<i>x</i>) 单调且 <i>g</i>(<i>x</i>)→0 (<i>x</i>→+∞)，则 ∫<sub><i>a</i></sub><sup>+∞</sup><i>f</i>(<i>x</i>)<i>g</i>(<i>x</i>)d<i>x</i> 收敛。</div><div class="proof"><span class="lbl">证明思路</span><p>设 |<i>F</i>|≤<i>M</i>。给定 <i>ε</i>&gt;0，取 <i>G</i> 使 <i>x</i>&gt;<i>G</i> 时 |<i>g</i>(<i>x</i>)|&lt;<i>ε</i>/(4<i>M</i>)。由积分第二中值定理的推论，对 <i>u</i><sub>2</sub>&gt;<i>u</i><sub>1</sub>&gt;<i>G</i>，∫<sub><i>u</i><sub>1</sub></sub><sup><i>u</i><sub>2</sub></sup><i>fg</i>=<i>g</i>(<i>u</i><sub>1</sub>)∫<sub><i>u</i><sub>1</sub></sub><sup><i>ξ</i></sup><i>f</i>+<i>g</i>(<i>u</i><sub>2</sub>)∫<sub><i>ξ</i></sub><sup><i>u</i><sub>2</sub></sup><i>f</i>，绝对值 ≤<i>ε</i>/2+<i>ε</i>/2=<i>ε</i>；由柯西准则得证。</p></div></div><div class="item theorem" id="s2-i5"><h3><span class="src">p.263</span><span class="tag">定理</span><span class="t">定理 11.4</span><span>阿贝尔（Abel）判别法</span></h3><div class="statement math">若 ∫<sub><i>a</i></sub><sup>+∞</sup><i>f</i>(<i>x</i>)d<i>x</i> 收敛，<i>g</i>(<i>x</i>) 在 [<i>a</i>,+∞) 上单调有界，则 ∫<sub><i>a</i></sub><sup>+∞</sup><i>f</i>(<i>x</i>)<i>g</i>(<i>x</i>)d<i>x</i> 收敛。</div><div class="proof"><span class="lbl">证明思路</span><p>记 <i>g</i>(+∞)=<i>L</i>，令 <i>h</i>(<i>x</i>)=<i>g</i>(<i>x</i>)−<i>L</i>，则 <i>h</i> 单调趋于 0；而 ∫<i>f</i> 收敛 ⇒ <i>F</i>(<i>u</i>)=∫<sub><i>a</i></sub><sup><i>u</i></sup><i>f</i> 有界。由狄利克雷判别法 ∫<i>f h</i> 收敛，再加收敛积分 <i>L</i>∫<i>f</i> 即得。</p></div><div class="note">应用：∫sin <i>x</i>/<i>x</i><sup><i>p</i></sup> 当 <i>p</i>&gt;1 绝对收敛，0&lt;<i>p</i>≤1 条件收敛；∫sin(<i>x</i><sup>2</sup>)d<i>x</i> 经换元后条件收敛。</div></div></section><section id="s3"><h2>§3　瑕积分的性质与敛散判别</h2><div class="item theorem" id="s3-i1"><h3><span class="src">p.265</span><span class="tag">定理</span><span class="t">定理 11.5</span><span>瑕积分的柯西收敛准则</span></h3><div class="statement math">以 <i>a</i> 为瑕点的 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i> 收敛的充要条件是：任给 <i>ε</i>&gt;0，存在 <i>δ</i>&gt;0，使对任意 <i>u</i>′, <i>u</i>″∈(<i>a</i>,<i>a</i>+<i>δ</i>) 有 |∫<sub><i>u</i>′</sub><sup><i>u</i>″</sup><i>f</i>(<i>x</i>)d<i>x</i>|&lt;<i>ε</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>令 <i>F</i>(<i>u</i>)=∫<sub><i>u</i></sub><sup><i>b</i></sup><i>f</i>，则 ∫<sub><i>u</i>′</sub><sup><i>u</i>″</sup><i>f</i>=<i>F</i>(<i>u</i>′)−<i>F</i>(<i>u</i>″)；由 <i>u</i>→<i>a</i><sup>+</sup> 时 <i>F</i>(<i>u</i>) 极限存在的柯西准则即得。</p></div></div><div class="item theorem" id="s3-i2"><h3><span class="src">p.266</span><span class="tag">定理</span><span class="t">定理 11.6</span><span>瑕积分的比较原则与柯西判别</span></h3><div class="statement math">设 <i>f</i>, <i>g</i> 以同一点 <i>a</i> 为瑕点，0≤<i>f</i>(<i>x</i>)≤<i>g</i>(<i>x</i>)。若 ∫<i>g</i> 收敛则 ∫<i>f</i> 收敛；若 ∫<i>f</i> 发散则 ∫<i>g</i> 发散。以 1/(<i>x</i>−<i>a</i>)<sup><i>p</i></sup> 为比较函数得：若 <i>f</i>(<i>x</i>)≤1/(<i>x</i>−<i>a</i>)<sup><i>p</i></sup> 且 0&lt;<i>p</i>&lt;1 则收敛；若 <i>f</i>(<i>x</i>)≥1/(<i>x</i>−<i>a</i>)<sup><i>p</i></sup> 且 <i>p</i>≥1 则发散。极限形式：若 lim<sub><i>x</i>→<i>a</i><sup>+</sup></sub>(<i>x</i>−<i>a</i>)<sup><i>p</i></sup><i>f</i>(<i>x</i>)=<i>λ</i>，则 0&lt;<i>p</i>&lt;1, 0≤<i>λ</i>&lt;∞ 时收敛；<i>p</i>≥1, 0&lt;<i>λ</i>≤∞ 时发散。</div><div class="proof"><span class="lbl">证明思路</span><p>与定理 11.2 同理：非负函数的变下限积分关于下限单调，比较函数 1/(<i>x</i>−<i>a</i>)<sup><i>p</i></sup> 的瑕积分敛散性已知。</p></div></div><div class="item theorem" id="s3-i3"><h3><span class="src">p.267</span><span class="tag">定理</span><span class="t">定理 11.7 / 11.8</span><span>瑕积分的狄利克雷与阿贝尔判别法</span></h3><div class="statement math">设 <i>a</i> 为 <i>f</i> 的瑕点。① 若 <i>F</i>(<i>u</i>)=∫<sub><i>u</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)d<i>x</i> 在 (<i>a</i>,<i>b</i>] 上有界，<i>g</i> 单调且 lim<sub><i>x</i>→<i>a</i><sup>+</sup></sub><i>g</i>(<i>x</i>)=0，则 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>fg</i> 收敛；② 若 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i> 收敛，<i>g</i> 单调有界，则 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>fg</i> 收敛。</div><div class="proof"><span class="lbl">证明思路</span><p>与定理 11.3、11.4 完全类似：用积分第二中值定理估计 (<i>a</i>, <i>a</i>+<i>δ</i>) 上的积分并用柯西准则；阿贝尔判别法由狄利克雷判别法加分解 <i>g</i>=[<i>g</i>−<i>g</i>(<i>a</i>+)]+<i>g</i>(<i>a</i>+) 得到。</p></div><div class="note">应用：∫<sub>0</sub><sup>1</sup>ln <i>x</i> d<i>x</i> 收敛于 −1；∫<sub>0</sub><sup>1</sup>(ln <i>x</i>)/(1+<i>x</i>)d<i>x</i> 收敛。混合型反常积分需同时检查瑕点与无穷远处的敛散性。</div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 当前章节</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>

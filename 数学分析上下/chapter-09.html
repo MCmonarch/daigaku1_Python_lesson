@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第九章　定积分 · 数学分析定理总结</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#f6f7f9; --panel2:#eef1f5; --fg:#1f2328; --muted:#5b6472;
+  --line:#d8dee6; --accent:#2563eb; --accent-soft:#e8f0fe; --thm:#0f766e; --thm-soft:#e6f5f3;
+  --proof:#7c3aed; --proof-soft:#f2ecfd; --def:#b45309; --def-soft:#fdf3e4; --shadow:0 1px 3px rgba(0,0,0,.08);
+  --font:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;
+  --serif:'Cambria Math','Times New Roman','Songti SC',serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+  --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+  --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+}
+@media (prefers-color-scheme: dark){
+  :root[data-theme="system"]{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --fg:#e6e9ef; --muted:#9aa4b2;
+    --line:#2b313c; --accent:#6ea8fe; --accent-soft:#14243d; --thm:#4fd1c5; --thm-soft:#12302f;
+    --proof:#c4b5fd; --proof-soft:#251c3d; --def:#f6c177; --def-soft:#332612; --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:16px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:320px;flex:0 0 320px;background:var(--panel);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:22px 18px 40px}
+.sidebar h2{font-size:13px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 14px}
+.sidebar .toc a{display:block;padding:6px 10px;border-radius:7px;color:var(--fg);font-size:14px}
+.sidebar .toc a:hover{background:var(--panel2);text-decoration:none}
+.sidebar .toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.sidebar .toc a.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.back{display:inline-block;margin-bottom:18px;font-size:13px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:0 6vw 100px;max-width:1040px;margin:0 auto}
+.topbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;margin-bottom:30px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:15px}
+.brand small{color:var(--muted);font-weight:400;margin-left:8px}
+.theme{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.theme button{border:0;background:transparent;color:var(--muted);padding:6px 13px;cursor:pointer;font-size:13px;font-family:inherit}
+.theme button+button{border-left:1px solid var(--line)}
+.theme button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+header.chapter{padding:26px 0 10px;border-bottom:3px solid var(--accent);margin-bottom:26px}
+header.chapter .kicker{color:var(--accent);font-weight:700;letter-spacing:.1em;font-size:13px}
+header.chapter h1{font-size:32px;margin:6px 0 8px}
+header.chapter p{color:var(--muted);margin:0;font-size:14px}
+section{margin:38px 0}
+section>h2{font-size:21px;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.item{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--line);
+  border-radius:10px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow);scroll-margin-top:80px}
+.item.theorem{border-left-color:var(--thm)}
+.item.definition{border-left-color:var(--def)}
+.item.lemma,.item.corollary,.item.proposition{border-left-color:var(--accent)}
+.item h3{margin:0 0 10px;font-size:17px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 9px;border-radius:20px}
+.theorem .tag{background:var(--thm-soft);color:var(--thm)}
+.definition .tag{background:var(--def-soft);color:var(--def)}
+.lemma .tag,.corollary .tag,.proposition .tag{background:var(--accent-soft);color:var(--accent)}
+.item h3 .t{font-weight:600}
+.statement{font-family:var(--serif);font-size:16px}
+.proof{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.proof .lbl{font-weight:700;color:var(--proof);font-size:14px}
+.proof p{margin:8px 0}
+.note{margin-top:10px;color:var(--muted);font-size:13.5px;background:var(--panel2);padding:8px 12px;border-radius:7px}
+.src{float:right;font-size:11px;color:var(--muted);font-weight:400}
+.math{font-family:var(--serif)}
+sub,sup{font-size:.72em;line-height:0}
+.idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}
+.idx-card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:18px 20px;
+  color:var(--fg);box-shadow:var(--shadow)}
+.idx-card:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+.idx-card b{font-size:17px;display:block;margin-bottom:4px}
+.idx-card span{color:var(--muted);font-size:13px}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+@media(max-width:820px){.sidebar{display:none}.main{padding:0 20px 60px}.theme button{padding:6px 9px}}
+</style></head><body>
+<div class="layout">
+<aside class="sidebar">
+  <a class="back" href="index.html">← 返回总目录</a>
+  <h2>本章目录</h2><nav class="toc"><a href="#s1">§1–§2　定积分概念与可积条件</a><a class="sub" href="#s1-i1">定义 1–3</a><a class="sub" href="#s1-i2">定理 9.1</a><a class="sub" href="#s1-i3">定理 9.2</a><a class="sub" href="#s1-i4">定理 9.3 / 9.3′</a><a class="sub" href="#s1-i5">定理 9.4</a><a class="sub" href="#s1-i6">定理 9.5</a><a class="sub" href="#s1-i7">定理 9.6</a><a href="#s2">§4　定积分的性质与积分中值定理</a><a class="sub" href="#s2-i1">性质</a><a class="sub" href="#s2-i2">定理 9.7</a><a class="sub" href="#s2-i3">定理 9.8</a><a href="#s3">§5–§6　微积分学基本定理与可积性理论</a><a class="sub" href="#s3-i1">定理 9.9</a><a class="sub" href="#s3-i2">定理 9.10</a><a class="sub" href="#s3-i3">定理 9.11</a><a class="sub" href="#s3-i4">定理 9.12</a><a class="sub" href="#s3-i5">定理 9.13</a><a class="sub" href="#s3-i6">定理 9.14</a><a class="sub" href="#s3-i7">定理 9.15</a><a class="sub" href="#s3-i8">定理 9.16</a></nav>
+</aside>
+<main class="main">
+  <div class="topbar">
+    <div class="brand">数学分析 · 定理与证明总结<small>第九章　定积分</small></div>
+    <div class="theme" role="group" aria-label="主题切换">
+      <button data-t="light">☀ 日间</button><button data-t="dark">☾ 黑暗</button><button data-t="system">◐ 跟随系统</button>
+    </div>
+  </div>
+  <header class="chapter"><div class="kicker">第九章 · 上册</div><h1>定积分</h1><p>§1 定积分概念 — §6 可积性理论补述（印刷页 192–228）</p></header>
+  <section id="s1"><h2>§1–§2　定积分概念与可积条件</h2><div class="item definition" id="s1-i1"><h3><span class="src">pp.192–193</span><span class="tag">定义</span><span class="t">定义 1–3</span><span>分割、积分和与定积分</span></h3><div class="statement math">对 [a,<i>b</i>] 作分割 <i>T</i>: <i>a</i>=<i>x</i><sub>0</sub>&lt;…&lt;<i>x</i><sub><i>n</i></sub>=<i>b</i>，在每个小区间取 <i>ξ</i><sub><i>i</i></sub>∈[<i>x</i><sub><i>i</i>−1</sub>,<i>x</i><sub><i>i</i></sub>]，作积分和 <i>Σ</i><i>f</i>(<i>ξ</i><sub><i>i</i></sub>)Δ<i>x</i><sub><i>i</i></sub>。记 ‖<i>T</i>‖=max Δ<i>x</i><sub><i>i</i></sub>。若存在常数 <i>J</i>，使任给 <i>ε</i>&gt;0 存在 <i>δ</i>&gt;0，当 ‖<i>T</i>‖&lt;<i>δ</i> 时任何积分和都满足 |<i>Σ</i><i>f</i>(<i>ξ</i><sub><i>i</i></sub>)Δ<i>x</i><sub><i>i</i></sub>−<i>J</i>|&lt;<i>ε</i>，则称 <i>f</i> 在 [a,<i>b</i>] 上可积，<i>J</i>=∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)d<i>x</i>。</div><div class="note">可积要求积分和极限与分割及 ξ<sub>i</sub> 的取法无关。</div></div><div class="item theorem" id="s1-i2"><h3><span class="src">p.193</span><span class="tag">定理</span><span class="t">定理 9.1</span><span>牛顿–莱布尼茨公式</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上连续且存在原函数 <i>F</i>（<i>F</i>′=<i>f</i>），则 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)d<i>x</i>=<i>F</i>(<i>b</i>)−<i>F</i>(a)。</div><div class="proof"><span class="lbl">证明思路</span><p>任给分割，在每个小区间上由拉格朗日中值定理 <i>F</i>(<i>x</i><sub><i>i</i></sub>)−<i>F</i>(<i>x</i><sub><i>i</i>−1</sub>)=<i>F</i>′(<i>η</i><sub><i>i</i></sub>)Δ<i>x</i><sub><i>i</i></sub>=<i>f</i>(<i>η</i><sub><i>i</i></sub>)Δ<i>x</i><sub><i>i</i></sub>。求和得 <i>F</i>(<i>b</i>)−<i>F</i>(a)=∑<i>f</i>(<i>η</i><sub><i>i</i></sub>)Δ<i>x</i><sub><i>i</i></sub>；由可积定义令 ‖<i>T</i>‖→0 即得。</p></div><div class="note">由 §5 的定理 9.10，连续函数必有原函数，故该条件可减弱为仅要求 <i>f</i> 连续。</div></div><div class="item theorem" id="s1-i3"><h3><span class="src">p.199</span><span class="tag">定理</span><span class="t">定理 9.2</span><span>可积必且有界</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上可积，则 <i>f</i> 在 [a,<i>b</i>] 上有界。</div><div class="proof"><span class="lbl">证明思路</span><p>反证：若 <i>f</i> 无界，则存在点列 <i>ξ</i><sub><i>n</i></sub> 使 |<i>f</i>(<i>ξ</i><sub><i>n</i></sub>)|&gt;<i>n</i>。由致密性定理取收敛子列趋于 <i>ξ</i>∈[a,<i>b</i>]；在细分中含 <i>ξ</i><sub><i>n</i></sub> 的小区间上适当选取介点，可使积分和任意大，与积分和收敛矛盾。</p></div><div class="note">有界只是可积的必要而非充分条件：狄利克雷函数在任意区间上不可积。</div></div><div class="item theorem" id="s1-i4"><h3><span class="src">p.199</span><span class="tag">定理</span><span class="t">定理 9.3 / 9.3′</span><span>可积准则（上和与下和）</span></h3><div class="statement math">设 <i>M</i><sub><i>i</i></sub>=sup<sub>[<i>x</i><sub><i>i</i>−1</sub>,<i>x</i><sub><i>i</i></sub>]</sub><i>f</i>、<i>m</i><sub><i>i</i></sub>=inf<sub>[<i>x</i><sub><i>i</i>−1</sub>,<i>x</i><sub><i>i</i></sub>]</sub><i>f</i>，<i>S</i>(<i>T</i>)=∑<i>M</i><sub><i>i</i></sub>Δ<i>x</i><sub><i>i</i></sub>，<i>s</i>(<i>T</i>)=∑<i>m</i><sub><i>i</i></sub>Δ<i>x</i><sub><i>i</i></sub>。<i>f</i> 可积 ⟺ 上积分 <i>S</i>=inf<sub><i>T</i></sub><i>S</i>(<i>T</i>) 与下积分 <i>s</i>=sup<sub><i>T</i></sub><i>s</i>(<i>T</i>) 相等；⟺ 任给 <i>ε</i>&gt;0 存在分割 <i>T</i> 使 <i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>)&lt;<i>ε</i>。</div><div class="note">达布（Darboux）定理：上、下积分也是上和、下和当 ‖<i>T</i>‖→0 时的极限。</div></div><div class="item theorem" id="s1-i5"><h3><span class="src">p.200</span><span class="tag">定理</span><span class="t">定理 9.4</span><span>连续函数可积</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上连续，则 <i>f</i> 在 [a,<i>b</i>] 上可积。</div><div class="proof"><span class="lbl">证明思路</span><p><i>f</i> 在闭区间上一致连续（定理 4.9）。任给 <i>ε</i>&gt;0 取 <i>δ</i>&gt;0 使 |<i>x</i>−<i>x</i>′|&lt;<i>δ</i> 时 |<i>f</i>(<i>x</i>)−<i>f</i>(<i>x</i>′)|&lt;<i>ε</i>/(<i>b</i>−<i>a</i>)。当 ‖<i>T</i>‖&lt;<i>δ</i> 时每个小区间上 <i>M</i><sub><i>i</i></sub>−<i>m</i><sub><i>i</i></sub>&lt;<i>ε</i>/(<i>b</i>−<i>a</i>)，故 <i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>)&lt;<i>ε</i>，由可积准则得证。</p></div></div><div class="item theorem" id="s1-i6"><h3><span class="src">p.200</span><span class="tag">定理</span><span class="t">定理 9.5</span><span>有限个间断点的有界函数可积</span></h3><div class="statement math">若 <i>f</i> 是 [a,<i>b</i>] 上只有有限个间断点的有界函数，则 <i>f</i> 在 [a,<i>b</i>] 上可积。</div><div class="proof"><span class="lbl">证明思路</span><p>设 |<i>f</i>|≤<i>M</i>。围绕每个间断点作总长小于 <i>ε</i>/(4<i>M</i>) 的小区间，剩余部分上 <i>f</i> 连续从而可积（定理 9.4），取适当分割使 <i>S</i>−<i>s</i>&lt;<i>ε</i> 即可。</p></div></div><div class="item theorem" id="s1-i7"><h3><span class="src">p.201</span><span class="tag">定理</span><span class="t">定理 9.6</span><span>单调函数可积</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上单调（递增或递减），则 <i>f</i> 在 [a,<i>b</i>] 上可积。</div><div class="proof"><span class="lbl">证明思路</span><p>以递增为例。取等距分割，<i>M</i><sub><i>i</i></sub>=<i>f</i>(<i>x</i><sub><i>i</i></sub>)，<i>m</i><sub><i>i</i></sub>=<i>f</i>(<i>x</i><sub><i>i</i>−1</sub>)，则 <i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>)=([<i>f</i>(<i>b</i>)−<i>f</i>(a)])(<i>b</i>−<i>a</i>)/<i>n</i>→0，由可积准则得证。</p></div><div class="note">例：黎曼函数在各点连续性的判别结合本定理或定理 9.5 均可证其可积。</div></div></section><section id="s2"><h2>§4　定积分的性质与积分中值定理</h2><div class="item theorem" id="s2-i1"><h3><span class="src">pp.204–207</span><span class="tag">定理</span><span class="t">性质</span><span>定积分的基本性质</span></h3><div class="statement math">① 线性：∫(<i>αf</i>+<i>βg</i>)=<i>α</i>∫<i>f</i>+<i>β</i>∫<i>g</i>；② 对区间可加：∫<sub><i>a</i></sub><sup><i>c</i></sup>=∫<sub><i>a</i></sub><sup><i>b</i></sup>+∫<sub><i>b</i></sub><sup><i>c</i></sup>；③ ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>=−∫<sub><i>b</i></sub><sup><i>a</i></sup><i>f</i>，∫<sub><i>a</i></sub><sup><i>a</i></sup><i>f</i>=0；④ 若 <i>f</i>≤<i>g</i> 则 ∫<i>f</i>≤∫<i>g</i>；⑤ |∫<i>f</i>|≤∫|<i>f</i>|≤<i>M</i>(<i>b</i>−<i>a</i>)（|<i>f</i>|≤<i>M</i>）。</div><div class="proof"><span class="lbl">证明思路</span><p>均由积分和取极限得到；例如 ④ 由每个积分和的不等式及极限保不等式性（定理 2.5）得出。</p></div></div><div class="item theorem" id="s2-i2"><h3><span class="src">p.208</span><span class="tag">定理</span><span class="t">定理 9.7</span><span>积分第一中值定理</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上连续，则存在 <i>ξ</i>∈[a,<i>b</i>] 使 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)d<i>x</i>=<i>f</i>(<i>ξ</i>)(<i>b</i>−<i>a</i>)。</div><div class="proof"><span class="lbl">证明思路</span><p>由最值定理 <i>m</i>≤<i>f</i>(<i>x</i>)≤<i>M</i>，得 <i>m</i>(<i>b</i>−<i>a</i>)≤∫<i>f</i>≤<i>M</i>(<i>b</i>−<i>a</i>)，即 <i>f</i> 的平均值 (<i>b</i>−<i>a</i>)<sup>−1</sup>∫<i>f</i>∈[<i>m</i>,<i>M</i>]；由介值性定理存在 <i>ξ</i> 使 <i>f</i>(<i>ξ</i>) 等于该平均值。</p></div></div><div class="item theorem" id="s2-i3"><h3><span class="src">p.209</span><span class="tag">定理</span><span class="t">定理 9.8</span><span>推广的积分第一中值定理</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上连续，<i>g</i> 在 [a,<i>b</i>] 上可积且不变号，则存在 <i>ξ</i>∈[a,<i>b</i>] 使 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)<i>g</i>(<i>x</i>)d<i>x</i>=<i>f</i>(<i>ξ</i>)∫<sub><i>a</i></sub><sup><i>b</i></sup><i>g</i>(<i>x</i>)d<i>x</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>设 <i>g</i>≥0。由 <i>m</i>≤<i>f</i>≤<i>M</i> 得 <i>m</i>∫<i>g</i>≤∫<i>fg</i>≤<i>M</i>∫<i>g</i>；若 ∫<i>g</i>=0 则等式显然，否则 <i>f</i> 的加权平均值落在 [<i>m</i>,<i>M</i>] 内，由介值性定理取到。</p></div><div class="note">两定理中的中值点实际上可取在开区间 (a,<i>b</i>) 内。</div></div></section><section id="s3"><h2>§5–§6　微积分学基本定理与可积性理论</h2><div class="item theorem" id="s3-i1"><h3><span class="src">p.211</span><span class="tag">定理</span><span class="t">定理 9.9</span><span>变上限积分的连续性</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上可积，则 Φ(<i>x</i>)=∫<sub><i>a</i></sub><sup><i>x</i></sup><i>f</i>(<i>t</i>)d<i>t</i> 在 [a,<i>b</i>] 上连续。</div><div class="proof"><span class="lbl">证明思路</span><p>设 |<i>f</i>|≤<i>M</i>。则 |Φ(<i>x</i>+Δ<i>x</i>)−Φ(<i>x</i>)|=|∫<sub><i>x</i></sub><sup><i>x</i>+Δ<i>x</i></sup><i>f</i>|≤<i>M</i>|Δ<i>x</i>|→0。</p></div></div><div class="item theorem" id="s3-i2"><h3><span class="src">p.211</span><span class="tag">定理</span><span class="t">定理 9.10</span><span>原函数存在定理（微积分学基本定理）</span></h3><div class="statement math">若 <i>f</i> 在 [a,<i>b</i>] 上连续，则 Φ(<i>x</i>)=∫<sub><i>a</i></sub><sup><i>x</i></sup><i>f</i>(<i>t</i>)d<i>t</i> 在 [a,<i>b</i>] 上可导，且 Φ′(<i>x</i>)=<i>f</i>(<i>x</i>)，即 Φ 是 <i>f</i> 的一个原函数。</div><div class="proof"><span class="lbl">证明思路</span><p>ΔΦ=[∫<sub><i>x</i></sub><sup><i>x</i>+Δ<i>x</i></sup><i>f</i>(<i>t</i>)d<i>t</i>]=<i>f</i>(<i>ξ</i>)Δ<i>x</i>（积分第一中值定理），<i>ξ</i> 介于 <i>x</i> 与 <i>x</i>+Δ<i>x</i> 之间；由 <i>f</i> 连续，Δ<i>x</i>→0 时 <i>ξ</i>→<i>x</i>，故 ΔΦ/Δ<i>x</i>=<i>f</i>(<i>ξ</i>)→<i>f</i>(<i>x</i>)。</p></div><div class="note">由此连续函数必有原函数（补全了定理 8.1 的证明），且 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>=<i>F</i>(<i>b</i>)−<i>F</i>(a) 只需假设 <i>f</i> 连续。</div></div><div class="item theorem" id="s3-i3"><h3><span class="src">p.215</span><span class="tag">定理</span><span class="t">定理 9.11</span><span>积分第二中值定理</span></h3><div class="statement math">设 <i>f</i> 在 [a,<i>b</i>] 上可积，<i>g</i> 在 [a,<i>b</i>] 上单调。① 若 <i>g</i> 单调递减且 <i>g</i>(<i>x</i>)≥0，则存在 <i>ξ</i>∈[a,<i>b</i>] 使 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>fg</i>=<i>g</i>(a)∫<sub><i>a</i></sub><sup><i>ξ</i></sup><i>f</i>；② 若 <i>g</i> 单调递增且非负，则 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>fg</i>=<i>g</i>(<i>b</i>)∫<sub><i>ξ</i></sub><sup><i>b</i></sup><i>f</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>以①为例，令 <i>F</i>(<i>x</i>)=∫<sub><i>a</i></sub><sup><i>x</i></sup><i>f</i>，<i>m</i>=min <i>F</i>, <i>M</i>=max <i>F</i>。用积分第二中值公式的分部求和形式证明 <i>m g</i>(a)≤∫<i>fg</i>≤<i>M g</i>(a)，再由介值性取 <i>F</i>(<i>ξ</i>)=∫<i>fg</i>/<i>g</i>(a)（<i>g</i>(a)=0 时平凡）。</p></div><div class="note">推论：若 <i>g</i> 单调（不必保号），则存在 <i>ξ</i> 使 ∫<i>fg</i>=<i>g</i>(a)∫<sub><i>a</i></sub><sup><i>ξ</i></sup><i>f</i>+<i>g</i>(<i>b</i>)∫<sub><i>ξ</i></sub><sup><i>b</i></sup><i>f</i>。这是反常积分敛散判别的重要工具。</div></div><div class="item theorem" id="s3-i4"><h3><span class="src">p.215</span><span class="tag">定理</span><span class="t">定理 9.12</span><span>定积分换元公式</span></h3><div class="statement math">设 <i>f</i> 在 [a,<i>b</i>] 上连续，<i>φ</i>′ 在 [<i>α</i>,<i>β</i>] 上可积，且 <i>φ</i>([<i>α</i>,<i>β</i>])⊂[a,<i>b</i>]，<i>φ</i>(<i>α</i>)=<i>a</i>, <i>φ</i>(<i>β</i>)=<i>b</i>，则 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>(<i>x</i>)d<i>x</i>=∫<sub><i>α</i></sub><sup><i>β</i></sup><i>f</i>(<i>φ</i>(<i>t</i>))<i>φ</i>′(<i>t</i>)d<i>t</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>设 <i>F</i>′=<i>f</i>，则 [(<i>F</i>∘<i>φ</i>)(<i>t</i>)]′=<i>f</i>(<i>φ</i>(<i>t</i>))<i>φ</i>′(<i>t</i>)；对两边用牛顿–莱布尼茨公式：<i>F</i>(<i>φ</i>(<i>β</i>))−<i>F</i>(<i>φ</i>(<i>α</i>))=<i>F</i>(<i>b</i>)−<i>F</i>(a)=∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>。</p></div></div><div class="item theorem" id="s3-i5"><h3><span class="src">p.218</span><span class="tag">定理</span><span class="t">定理 9.13</span><span>定积分分部积分公式</span></h3><div class="statement math">若 <i>u</i>, <i>v</i> 在 [a,<i>b</i>] 上可微且 <i>u</i>′, <i>v</i>′ 可积，则 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>u</i>(<i>x</i>)<i>v</i>′(<i>x</i>)d<i>x</i>=[<i>u</i>(<i>x</i>)<i>v</i>(<i>x</i>)]<sub><i>a</i></sub><sup><i>b</i></sup>−∫<sub><i>a</i></sub><sup><i>b</i></sup><i>u</i>′(<i>x</i>)<i>v</i>(<i>x</i>)d<i>x</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>由 (<i>uv</i>)′=<i>u</i>′<i>v</i>+<i>uv</i>′ 两边在 [a,<i>b</i>] 积分并用牛顿–莱布尼茨公式。</p></div></div><div class="item theorem" id="s3-i6"><h3><span class="src">p.221</span><span class="tag">定理</span><span class="t">定理 9.14</span><span>可积的第一充要条件</span></h3><div class="statement math"><i>f</i> 在 [a,<i>b</i>] 上可积 ⟺ 上积分 <i>S</i> 与下积分 <i>s</i> 相等，且都等于 ∫<sub><i>a</i></sub><sup><i>b</i></sup><i>f</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>必要性：由可积定义，积分和趋于 <i>J</i>，而 <i>s</i>(<i>T</i>)≤Σ<i>f</i>(<i>ξ</i><sub><i>i</i></sub>)Δ<i>x</i><sub><i>i</i></sub>≤<i>S</i>(<i>T</i>)，令 ‖<i>T</i>‖→0 并用达布定理得 <i>s</i>≤<i>J</i>≤<i>S</i>，又 <i>S</i>−<i>s</i> 可任意小，故 <i>S</i>=<i>s</i>=<i>J</i>。充分性：由达布定理，<i>s</i>(<i>T</i>)→<i>s</i>=<i>J</i>、<i>S</i>(<i>T</i>)→<i>S</i>=<i>J</i>，夹逼得积分和→<i>J</i>。</p></div></div><div class="item theorem" id="s3-i7"><h3><span class="src">p.223</span><span class="tag">定理</span><span class="t">定理 9.15</span><span>可积的第二充要条件（可积准则）</span></h3><div class="statement math"><i>f</i> 在 [a,<i>b</i>] 上可积 ⟺ 任给 <i>ε</i>&gt;0，存在某分割 <i>T</i> 使 <i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>)&lt;<i>ε</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>若 <i>S</i>=<i>s</i>，由上下积分定义可取 <i>T</i> 使 <i>S</i>(<i>T</i>)<i>S</i>+<i>ε</i>/2、<i>s</i>(<i>T</i>)><i>s</i>−<i>ε</i>/2，故 <i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>)&lt;<i>ε</i>；反之若条件成立，则 0≤<i>S</i>−<i>s</i>≤<i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>)&lt;<i>ε</i>，由 <i>ε</i> 任意得 <i>S</i>=<i>s</i>。</p></div></div><div class="item theorem" id="s3-i8"><h3><span class="src">p.224</span><span class="tag">定理</span><span class="t">定理 9.16</span><span>可积的第三充要条件</span></h3><div class="statement math"><i>f</i> 在 [a,<i>b</i>] 上可积 ⟺ 任给 <i>ε</i>, <i>η</i>&gt;0，存在 <i>δ</i>&gt;0，使对任何 ‖<i>T</i>‖&lt;<i>δ</i> 的分割，振幅 ≥<i>ε</i> 的小区间长度之和小于 <i>η</i>。</div><div class="proof"><span class="lbl">证明思路</span><p>必要性：若 <i>f</i> 可积，由定理 9.15 可取分割 <i>T</i><sub>0</sub> 使 <i>S</i>−<i>s</i>&lt;<i>εη</i>/2；振幅 ≥<i>ε</i> 的区间若总长 ≥<i>η</i> 则 <i>S</i>(<i>T</i><sub>0</sub>)−<i>s</i>(<i>T</i><sub>0</sub>)≥<i>εη</i>，矛盾；加密分割保持该性质。充分性：对任意分割，把小区间分为振幅小与总长小两类，估计 <i>S</i>(<i>T</i>)−<i>s</i>(<i>T</i>) 并令 <i>η</i>→0，由定理 9.15 得可积。</p></div><div class="note">应用：证明黎曼函数在 [0,1] 上可积且积分为 0。</div></div></section>
+  <div class="foot">整理自《数学分析》第六版（华东师范大学数学科学学院 编，高等教育出版社 2025）。本页为学习用定理与证明思路摘要，页码为教材印刷页码，完整细节请对照原书。</div>
+  <h2 style="margin-top:40px;font-size:18px">其他章节</h2><div class="idx-grid"><a class="idx-card" href="chapter-01.html"><b>第一章 实数集与函数</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-02.html"><b>第二章 数列极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-03.html"><b>第三章 函数极限</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-04.html"><b>第四章 函数的连续性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-05.html"><b>第五章 导数和微分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-06.html"><b>第六章 微分中值定理及其应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-07.html"><b>第七章 实数的完备性</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-08.html"><b>第八章 不定积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-09.html"><b>第九章 定积分</b><span>上册 · 当前章节</span></a><a class="idx-card" href="chapter-10.html"><b>第十章 定积分的应用</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-11.html"><b>第十一章 反常积分</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-ap.html"><b>附录 I 实数理论</b><span>上册 · 跳转阅读</span></a><a class="idx-card" href="chapter-12.html"><b>第十二章 数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-13.html"><b>第十三章 函数列与函数项级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-14.html"><b>第十四章 幂级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-15.html"><b>第十五章 傅里叶级数</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-16.html"><b>第十六章 多元函数的极限与连续</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-17.html"><b>第十七章 多元函数微分学</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-18.html"><b>第十八章 隐函数定理及其应用</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-19.html"><b>第十九章 含参量积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-20.html"><b>第二十章 曲线积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-21.html"><b>第二十一章 重积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-22.html"><b>第二十二章 曲面积分</b><span>下册 · 跳转阅读</span></a><a class="idx-card" href="chapter-23.html"><b>第二十三章 向量函数微分学</b><span>下册 · 跳转阅读</span></a></div>
+</main></div>
+<script>
+(function(){
+  var root=document.documentElement;
+  var saved=localStorage.getItem('shuxue-theme')||'system';
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    document.querySelectorAll('.theme button').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  }
+  apply(saved);
+  document.querySelectorAll('.theme button').forEach(function(b){
+    b.addEventListener('click',function(){var t=b.dataset.t;localStorage.setItem('shuxue-theme',t);apply(t);});
+  });
+  var links=[].slice.call(document.querySelectorAll('.sidebar .toc a[href^="#"]'));
+  var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+  function onScroll(){
+    var y=window.scrollY+90,cur=-1;
+    ids.forEach(function(id,i){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=i;});
+    links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script></body></html>
