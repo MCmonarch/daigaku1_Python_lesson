@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 期末复习 · 简答题</title>
+<script>(function(){try{var m=localStorage.getItem('py-review-theme')||'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<style>
+:root{--bg:#f6f7f9;--bg2:#ffffff;--fg:#1f2328;--muted:#5b6573;--border:#dfe3e8;--accent:#2f6feb;--accent-fg:#fff;
+--code-bg:#f1f3f6;--code-fg:#24292f;--ans-bg:#f0f8f1;--ans-bd:#2f9e44;--ans-fg:#1f6b30;--key:#b7791f;--key-bg:#fff6d6;
+--easy:#2f9e44;--mid:#2f6feb;--hard:#e03131;--tagbg:rgba(0,0,0,.05);--mark:#fff1a8;--toc-active:#e8effd;--shadow:0 1px 2px rgba(0,0,0,.04)}
+html[data-theme="dark"]{--bg:#0e1116;--bg2:#161a21;--fg:#e4e7ec;--muted:#98a2b3;--border:#2a303a;--accent:#6ea8fe;--accent-fg:#0b1220;
+--code-bg:#0b0e13;--code-fg:#d6dbe3;--ans-bg:#122417;--ans-bd:#4dab6f;--ans-fg:#8ce99a;--key:#f2cc60;--key-bg:#3a2e0e;
+--easy:#69c17a;--mid:#6ea8fe;--hard:#ff8787;--tagbg:rgba(255,255,255,.08);--mark:#4a3d0a;--toc-active:#1d2534;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:Consolas,"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:.92em;background:var(--tagbg);padding:.08em .4em;border-radius:4px}
+pre code{background:none;padding:0;font-size:14px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.topbar-inner{max-width:1380px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:18px;color:var(--fg);white-space:nowrap}.brand:hover{text-decoration:none}
+.brand small{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.typenav{display:flex;gap:4px;margin-right:auto}.typenav a{padding:4px 12px;border-radius:999px;color:var(--muted);font-size:14px}.typenav a:hover{background:var(--tagbg);text-decoration:none}
+.typenav a.current{background:var(--accent);color:var(--accent-fg)}
+.seg{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button.active{background:var(--accent);color:var(--accent-fg)}
+.seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{border:1px solid var(--border);background:var(--bg2);color:var(--fg);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.layout{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding:24px 20px 80px}
+.sidebar{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 12px}
+.toc-title{font-weight:700;font-size:15px;padding:2px 8px 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.toc-part{margin-bottom:6px}.toc-part-title{display:block;font-weight:600;font-size:14px;color:var(--fg);padding:6px 8px;border-radius:6px}.toc-part-title:hover{background:var(--tagbg);text-decoration:none}
+.toc ul{list-style:none;margin:0;padding:0 0 0 8px}
+.toc li{display:flex;align-items:flex-start;gap:8px;padding:4px 6px 4px 10px;border-left:2px solid var(--border);font-size:13px}
+.toc li.active{border-left-color:var(--accent);background:var(--toc-active);border-radius:0 6px 6px 0}
+.toc .cat-link{color:var(--fg);white-space:nowrap;min-width:4.5em}
+.toc .nums{display:flex;flex-wrap:wrap;gap:2px 4px}
+.toc .nums a{padding:0 6px;border-radius:4px;background:var(--tagbg);color:var(--muted);font-size:12px;line-height:20px}
+.toc .nums a:hover{background:var(--accent);color:var(--accent-fg);text-decoration:none}
+.cnt{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.intro{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:14.5px}
+.intro h1{margin:0 0 6px;font-size:24px}.intro p{margin:6px 0;color:var(--muted)}
+.intro .keys{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.intro .keys span{background:var(--key-bg);color:var(--key);padding:2px 10px;border-radius:999px;font-size:13px}
+h2.part{font-size:22px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+h2.part .legend{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
+h3.cat{font-size:18px;margin:28px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+.q{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q.key{border-color:var(--key);border-width:1px 1px 1px 4px}
+.q-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.q-no{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{font-size:12px;padding:0 8px;border-radius:999px;line-height:20px}
+.tag.easy{color:var(--easy);background:color-mix(in srgb,var(--easy) 15%,transparent)}
+.tag.mid{color:var(--mid);background:color-mix(in srgb,var(--mid) 15%,transparent)}
+.tag.hard{color:var(--hard);background:color-mix(in srgb,var(--hard) 15%,transparent)}
+.badge{font-size:12px;padding:0 8px;border-radius:999px;line-height:20px;background:var(--key-bg);color:var(--key);font-weight:600}
+.stem{margin:2px 0 8px}.stem.post{margin-top:8px}.q-text{margin-top:10px}
+.blank{font-family:Consolas,Menlo,monospace;letter-spacing:1px;color:var(--accent);white-space:nowrap}
+.codewrap{position:relative;margin:10px 0}
+pre.code{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto;margin:0;line-height:1.6;font-family:Consolas,"JetBrains Mono",Menlo,monospace;font-size:14px;tab-size:4}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:12px;padding:2px 10px;border-radius:6px;cursor:pointer;opacity:.0;transition:opacity .15s;font-family:inherit}
+.codewrap:hover .copy{opacity:1}.copy:hover{color:var(--accent);border-color:var(--accent)}
+.opts{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.opts li{padding:4px 10px;border-radius:6px}.opts li b{color:var(--muted);margin-right:4px}
+.q:has(details.ans[open]) .opts li.opt-correct,.q.show-ans .opts li.opt-correct{background:var(--ans-bg);color:var(--ans-fg);font-weight:600}
+.q:has(details.ans[open]) .opts li.opt-correct b,.q.show-ans .opts li.opt-correct b{color:var(--ans-fg)}
+details.ans{margin-top:12px;border-left:4px solid var(--ans-bd);background:var(--ans-bg);border-radius:0 10px 10px 0;padding:0 14px}
+details.ans summary{cursor:pointer;font-weight:600;color:var(--ans-fg);padding:8px 0;user-select:none;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.ans[open] summary::before{transform:rotate(90deg)}
+details.ans[open] summary{border-bottom:1px dashed color-mix(in srgb,var(--ans-bd) 40%,transparent)}
+.ans-body{padding:10px 0 12px;color:var(--fg)}
+.ans-body p{margin:6px 0}.ans-body ul,.ans-body ol{margin:6px 0;padding-left:1.6em}.ans-body li{margin:3px 0}
+.ans-body blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 8px 8px 0;color:var(--fg)}
+.ans-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ans-key{font-weight:700;color:var(--ans-fg)}
+.ans-text{color:var(--fg)}
+.fillchip{display:inline-block;background:var(--mark);color:var(--fg);font-weight:700;padding:0 10px;border-radius:6px;font-family:Consolas,Menlo,monospace}
+.exp{margin:4px 0 0}
+.out-label,.ans-title{font-weight:700;color:var(--ans-fg);margin-top:8px}
+.ans-title{margin-top:12px;font-size:15px}
+pre.out{background:var(--code-bg);color:var(--code-fg);border:1px dashed var(--border);border-radius:8px;padding:8px 14px;margin:4px 0 8px;overflow:auto;line-height:1.6;font-family:Consolas,Menlo,monospace;font-size:14px}
+pre.ans-code{margin:8px 0}
+#totop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--fg);cursor:pointer;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+.toc-mobile{display:none}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr;padding:16px 12px 80px}.sidebar{display:none}
+ .toc-mobile{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:8px 14px;margin-bottom:20px}
+ .toc-mobile summary{cursor:pointer;font-weight:600}
+ .toc-mobile .toc li{font-size:13px}
+ .typenav{display:none}.brand small{display:none}.topbar-inner{gap:8px;padding:0 12px}.seg button{padding:6px 9px}
+}
+@media (max-width:560px){.seg button .lbl{display:none}.btn .lbl-long{display:none}.q{padding:12px 14px}}
+@media print{.topbar,.sidebar,#totop,.copy{display:none!important}.layout{display:block;padding:0}.q{break-inside:avoid;box-shadow:none}.toc-mobile{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="选择题.html">Python 期末复习<small>简答题</small></a>
+  <nav class="typenav"><a href="选择题.html">选择题</a><a href="填空题.html">填空题</a><a href="简答题.html" class="current">简答题</a></nav>
+  <div class="seg" role="group" aria-label="主题"><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">日间</span></button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">夜间</span></button><button type="button" data-mode="system" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">跟随系统</span></button></div>
+  <button class="btn" id="toggle-ans" type="button">隐藏全部答案</button>
+</div></header>
+<div class="layout">
+  <aside class="sidebar"><nav class="toc" aria-label="目录"><div class="toc-title">目录</div><div class="toc-part"><a class="toc-part-title" href="#part-key">重点题目 <span class="cnt">3 道</span></a><ul><li><a class="cat-link" href="#h-key-c0">基础语法</a><span class="nums"><a href="#c0-1">1</a><a href="#c0-2">2</a></span></li><li><a class="cat-link" href="#h-key-c1">函数</a><span class="nums"><a href="#c1-1">1</a></span></li></ul></div>
+<div class="toc-part"><a class="toc-part-title" href="#part-rest">其他题目 <span class="cnt">21 道</span></a><ul><li><a class="cat-link" href="#h-rest-c0">基础语法</a><span class="nums"><a href="#c0-3">3</a><a href="#c0-4">4</a><a href="#c0-5">5</a><a href="#c0-6">6</a><a href="#c0-7">7</a><a href="#c0-8">8</a><a href="#c0-9">9</a><a href="#c0-10">10</a></span></li><li><a class="cat-link" href="#h-rest-c1">函数</a><span class="nums"><a href="#c1-2">2</a><a href="#c1-3">3</a><a href="#c1-4">4</a><a href="#c1-5">5</a><a href="#c1-6">6</a></span></li><li><a class="cat-link" href="#h-rest-c2">面向对象</a><span class="nums"><a href="#c2-1">1</a><a href="#c2-2">2</a><a href="#c2-3">3</a><a href="#c2-4">4</a></span></li><li><a class="cat-link" href="#h-rest-c3">高级特性</a><span class="nums"><a href="#c3-1">1</a><a href="#c3-2">2</a><a href="#c3-3">3</a><a href="#c3-4">4</a></span></li></ul></div></nav></aside>
+  <main>
+  <details class="toc-mobile"><summary>目录</summary><nav class="toc"><div class="toc-part"><a class="toc-part-title" href="#part-key">重点题目 <span class="cnt">3 道</span></a><ul><li><a class="cat-link" href="#h-key-c0">基础语法</a><span class="nums"><a href="#c0-1">1</a><a href="#c0-2">2</a></span></li><li><a class="cat-link" href="#h-key-c1">函数</a><span class="nums"><a href="#c1-1">1</a></span></li></ul></div>
+<div class="toc-part"><a class="toc-part-title" href="#part-rest">其他题目 <span class="cnt">21 道</span></a><ul><li><a class="cat-link" href="#h-rest-c0">基础语法</a><span class="nums"><a href="#c0-3">3</a><a href="#c0-4">4</a><a href="#c0-5">5</a><a href="#c0-6">6</a><a href="#c0-7">7</a><a href="#c0-8">8</a><a href="#c0-9">9</a><a href="#c0-10">10</a></span></li><li><a class="cat-link" href="#h-rest-c1">函数</a><span class="nums"><a href="#c1-2">2</a><a href="#c1-3">3</a><a href="#c1-4">4</a><a href="#c1-5">5</a><a href="#c1-6">6</a></span></li><li><a class="cat-link" href="#h-rest-c2">面向对象</a><span class="nums"><a href="#c2-1">1</a><a href="#c2-2">2</a><a href="#c2-3">3</a><a href="#c2-4">4</a></span></li><li><a class="cat-link" href="#h-rest-c3">高级特性</a><span class="nums"><a href="#c3-1">1</a><a href="#c3-2">2</a><a href="#c3-3">3</a><a href="#c3-4">4</a></span></li></ul></div></nav></details>
+  <section class="intro"><h1>Python 期末复习 · 简答题</h1><p>共 24 道简答题（含程序设计题与需求描述题），按 基础语法 / 函数 / 面向对象 / 高级特性 分类，每题附运行结果与参考答案。</p><p>本页分为两部分：<b>一、重点题目</b>为《Python期末复习.pdf》中列出的题号，带 ★ 标记；<b>二、其他题目</b>为清单中没有提到的题目。右上角可切换日间 / 夜间 / 跟随系统主题，答案可以一键显示或隐藏。</p><div class="keys"><b style="color:var(--key)">复习清单题号</b><span>基础语法：1、2</span><span>函数：1</span></div></section>
+  <h2 class="part" id="part-key">一、重点题目 <span class="cnt">3 道</span><span class="legend">《Python期末复习》清单中列出的题号</span></h2>
+<h3 class="cat" id="h-key-c0">基础语法 <span class="cnt">2 道</span></h3>
+<article class="q short key" id="c0-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(0.1 + 0.2)
+print(0.1 + 0.2 == 0.3)
+
+total = 0
+for i in range(10):
+    total += 0.1
+print(total == 1.0)</code></pre></div><div class="stem q-text">分析三行输出为什么是这个结果，说明浮点数精度问题的产生原因，并给出两种判断浮点数相等时更可靠的做法。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>0.30000000000000004
+False
+False</code></pre><div class="ans-title">答案要点</div><p><b>三行输出的原因：</b></p><ul><li>第 1 行：0.1 和 0.2 在二进制中都不能精确表示，相加的结果是 0.30000000000000004，而不是 0.3。</li><li>第 2 行：0.1 + 0.2 的结果与 0.3 的存储值不相等，所以比较结果为 False。</li><li>第 3 行：每次加 0.1 都会引入一点误差，累加 10 次后 total 为 0.9999999999999999，不等于 1.0，结果为 False。</li></ul><p><b>精度问题的产生原因：</b>计算机用二进制浮点数（IEEE 754 双精度）保存小数。0.1 这类十进制小数在二进制下是无限循环小数，只能近似存储，运算时产生舍入误差，多次运算后误差还会累积。</p><p><b>两种更可靠的做法：</b></p><ol><li>比较差值是否足够小：<code>abs(a - b) &lt; 1e-9</code>，或者直接使用 <code>math.isclose(a, b)</code>。</li><li>先四舍五入再比较：<code>round(a, 10) == round(b, 10)</code>；对精度要求高的场合（如金额）可以用 <code>decimal.Decimal</code> 做精确的十进制运算。</li></ol></div></details></article>
+<article class="q short key" id="c0-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>s = &#x27;python2000&#x27;
+print(s[2:8])
+print(s[:4] + &#x27;-&#x27; + s[-4:])
+print(f&#x27;语言：{s[0:6]}，年份：{s[6:]}&#x27;)</code></pre></div><div class="stem q-text">逐一说明三行输出的结果，并解释字符串切片「含头不含尾」的规则在这段代码中是如何体现的。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>thon20
+pyth-2000
+语言：python，年份：2000</code></pre><div class="ans-title">答案要点</div><p><b>三行输出：</b></p><ul><li>第 1 行 <code>s[2:8]</code>：取索引 2 到 7 的字符（索引 8 不包含），得到 <code>thon20</code>。</li><li>第 2 行：<code>s[:4]</code> 取前 4 个字符 <code>pyth</code>，<code>s[-4:]</code> 取最后 4 个字符 <code>2000</code>，用 - 连接得到 <code>pyth-2000</code>。</li><li>第 3 行：<code>s[0:6]</code> 取 <code>python</code>，<code>s[6:]</code> 取 <code>2000</code>，代入 f 字符串得到 <code>语言：python，年份：2000</code>。</li></ul><p><b>「含头不含尾」的体现：</b>切片 <code>s[start:end]</code> 包含 start 位置的字符，但不包含 end 位置的字符。例如 <code>s[2:8]</code> 包含索引 2、3、4、5、6、7 共 6 个字符，正好是 8 − 2 = 6 个；索引 8 的字符不会被取到。省略 start 表示从头开始，省略 end 表示取到末尾。</p></div></details></article>
+<h3 class="cat" id="h-key-c1">函数 <span class="cnt">1 道</span></h3>
+<article class="q short key" id="c1-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>count = 0
+
+def show_local():
+    count = 10
+    print(&#x27;函数内:&#x27;, count)
+
+def set_global():
+    global count
+    count = 10
+
+show_local()
+print(&#x27;函数外:&#x27;, count)
+set_global()
+print(&#x27;再次输出:&#x27;, count)</code></pre></div><div class="stem q-text">分析两次「函数外」的输出为什么不同，说明函数内赋值创建局部变量的机制与 global 声明的作用范围。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>函数内: 10
+函数外: 0
+再次输出: 10</code></pre><div class="ans-title">答案要点</div><p><b>输出结果：</b></p><ul><li><code>函数内: 10</code></li><li><code>函数外: 0</code></li><li><code>再次输出: 10</code></li></ul><p><b>为什么两次「函数外」的输出不同：</b></p><ul><li>调用 <code>show_local()</code> 时，函数内的 <code>count = 10</code> 是在函数内部新定义的一个局部变量，它只在函数内有效，函数执行结束后就消失了，全局变量 count 仍然是 0，所以第一次输出「函数外: 0」。</li><li>调用 <code>set_global()</code> 时，函数内用 <code>global count</code> 声明 count 是全局变量，之后的 <code>count = 10</code> 修改的就是全局变量本身，所以第二次输出「再次输出: 10」。</li></ul><p><b>函数内赋值创建局部变量的机制：</b>在函数内部对某个名字进行赋值（=、+= 等）时，Python 会把这个名字当作局部变量，不会去找同名的全局变量。局部变量存储在函数自己的局部作用域中，与全局变量互不影响。</p><p><b>global 声明的作用范围：</b><code>global</code> 只在声明它的那个函数内部有效，告诉这个函数：这个名字指向的是全局变量，对它的赋值会修改全局变量。它不影响其他函数，使用前必须先声明再赋值。</p></div></details></article>
+  <h2 class="part" id="part-rest">二、其他题目 <span class="cnt">21 道</span><span class="legend">清单中未列出，单独放在这里</span></h2>
+<h3 class="cat" id="h-rest-c0">基础语法 <span class="cnt">8 道</span></h3>
+<article class="q short" id="c0-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">下面的流程图描述了成绩判定逻辑：</div><div class="codewrap"><pre class="code"><code>开始
+  │
+  ▼
+score &gt;= 90 ? ──是──▶ 输出：优秀 ──▶ 结束
+  │否
+  ▼
+score &gt;= 60 ? ──是──▶ 输出：及格 ──▶ 结束
+  │否
+  ▼
+输出：不及格 ──▶ 结束</code></pre></div><div class="stem q-text">请说明输入 95、75、50 时各走哪条路径、输出什么；并分析为什么判断条件必须从高到低排列，若先判断 score &gt;= 60 会出现什么问题。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>三种输入所走的路径：</b></p><ul><li>输入 95：95 >= 90 成立，走第一个「是」分支，输出「优秀」。</li><li>输入 75：75 >= 90 不成立，继续判断 75 >= 60，成立，输出「及格」。</li><li>输入 50：两个条件都不成立，输出「不及格」。</li></ul><p><b>为什么必须从高到低排列：</b>条件之间是包含关系，score >= 60 的范围覆盖了 score >= 90 的范围。只有先判断更严格（更高）的条件，才能保证每个分数只进入与自己对应的分支。</p><p><b>若先判断 score >= 60：</b>95 和 75 都满足该条件，会直接输出「及格」，永远不可能输出「优秀」，高档分支形同虚设。用 if-elif-else 写法时，elif 只在前面的条件都不成立时才会判断，因此要把最高档的条件写在最前面。</p><pre class="code ans-code"><code>score = int(input(&#x27;请输入成绩：&#x27;))
+if score &gt;= 90:
+    print(&#x27;优秀&#x27;)
+elif score &gt;= 60:
+    print(&#x27;及格&#x27;)
+else:
+    print(&#x27;不及格&#x27;)</code></pre></div></details></article>
+<article class="q short" id="c0-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>age = 20
+score = 55
+if age &gt;= 18:
+    if score &gt;= 60:
+        print(&#x27;通过&#x27;)
+    else:
+        print(&#x27;成绩不合格&#x27;)
+else:
+    print(&#x27;年龄不合格&#x27;)</code></pre></div><div class="stem q-text">说明该代码的输出结果及判断过程；再将两层嵌套改写为嵌套层数更少的等价写法，说明改写思路与改写时必须注意什么。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>成绩不合格</code></pre><div class="ans-title">答案要点</div><p><b>输出结果：</b>成绩不合格</p><p><b>判断过程：</b>先判断外层条件 age >= 18，20 >= 18 成立，进入外层 if 的代码块；再判断内层条件 score >= 60，55 >= 60 不成立，执行内层的 else，输出「成绩不合格」。</p><p><b>改写思路：</b>先把「年龄不合格」的情况单独判断出来，剩下的就是年龄合格的情况，再根据成绩判断即可，这样只需一层 if-elif-else：</p><pre class="code ans-code"><code>age = 20
+score = 55
+if age &lt; 18:
+    print(&#x27;年龄不合格&#x27;)
+elif score &gt;= 60:
+    print(&#x27;通过&#x27;)
+else:
+    print(&#x27;成绩不合格&#x27;)</code></pre><p><b>改写时必须注意：</b></p><ul><li>外层的 else（年龄不合格）变成了第一个 if 条件，条件要取反（age >= 18 的反面是 age < 18）。</li><li>if-elif-else 结构中各分支互斥，只会执行第一个成立的分支，因此条件的先后顺序决定结果，不能随意调换。</li><li>改写后要用几组不同的数据（如年龄不足、成绩合格、成绩不合格）验证输出与原代码一致。</li></ul></div></details></article>
+<article class="q short" id="c0-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>nums = [1, 2]
+nums.append([3, 4])
+nums.extend([5, 6])
+nums.remove(1)
+top = nums.pop()
+print(nums, top, len(nums))</code></pre></div><div class="stem q-text">逐步分析每一步操作后列表内容的变化，并结合代码说明 append 与 extend、remove 与 pop 两组方法的区别。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>[2, [3, 4], 5] 6 3</code></pre><div class="ans-title">答案要点</div><p><b>每一步操作后列表的变化：</b></p><ol><li>初始：<code>[1, 2]</code></li><li><code>append([3, 4])</code>：把整个列表作为一个元素加入 → <code>[1, 2, [3, 4]]</code></li><li><code>extend([5, 6])</code>：把 5 和 6 分别加入 → <code>[1, 2, [3, 4], 5, 6]</code></li><li><code>remove(1)</code>：删除第一个值为 1 的元素 → <code>[2, [3, 4], 5, 6]</code></li><li><code>pop()</code>：弹出并返回最后一个元素 6 → <code>[2, [3, 4], 5]</code>，top = 6</li><li>输出：<code>[2, [3, 4], 5] 6 3</code></li></ol><p><b>append 与 extend 的区别：</b></p><ul><li><code>append(x)</code> 把 x 整体作为一个元素添加到末尾，列表长度加 1。</li><li><code>extend(可迭代对象)</code> 把可迭代对象中的每个元素逐个添加到末尾，列表长度增加多个。</li></ul><p><b>remove 与 pop 的区别：</b></p><ul><li><code>remove(x)</code> 按值删除，删除第一个等于 x 的元素，没有返回值；元素不存在时抛出 <code>ValueError</code>。</li><li><code>pop([index])</code> 按索引删除并返回被删除的元素，不传索引时默认删除最后一个；索引越界时抛出 <code>IndexError</code>。</li></ul></div></details></article>
+<article class="q short" id="c0-6"><div class="q-head"><span class="q-no">第 6 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>result = []
+for i in range(1, 8):
+    if i == 3:
+        continue
+    if i == 6:
+        break
+    result.append(i)
+print(result)</code></pre></div><div class="stem q-text">分析循环的执行过程与最终输出，说明 continue 与 break 对循环流程的不同影响，以及为什么 7 没有被处理。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>[1, 2, 4, 5]</code></pre><div class="ans-title">答案要点</div><p><b>执行过程：</b></p><ul><li>i = 1、2：不满足任何条件，加入 result；</li><li>i = 3：执行 <code>continue</code>，跳过本次循环剩余的语句，直接进入下一次循环；</li><li>i = 4、5：加入 result；</li><li>i = 6：执行 <code>break</code>，立即结束整个循环。</li></ul><p><b>最终输出：</b><code>[1, 2, 4, 5]</code></p><p><b>continue 与 break 的不同影响：</b><code>continue</code> 只结束本次循环，循环还会继续进行下一次；<code>break</code> 直接结束整个循环，后面的所有轮次都不再执行。</p><p><b>为什么 7 没有被处理：</b>当 i = 6 时 <code>break</code> 已经使循环结束，i = 7 这一轮根本不会开始，所以 7 不会被加入 result。</p></div></details></article>
+<article class="q short" id="c0-7"><div class="q-head"><span class="q-no">第 7 题</span></div><div class="stem">下面的流程图描述了「1~5 中奇数求和」的循环过程：</div><div class="codewrap"><pre class="code"><code>开始：i = 1, total = 0
+    │
+    ▼
+┌─▶ i &lt;= 5 ? ──否──▶ 输出 total，结束
+│     │是
+│     ▼
+│   i 是奇数 ? ──是──▶ total = total + i
+│     │否                    │
+│     └──────────┬───────────┘
+│                ▼
+└─────────── i = i + 1</code></pre></div><div class="stem q-text">请按图说明循环的初始化、条件判断、更新、结束四个阶段各做什么，并说明奇偶分支的作用与循环结束的条件；若漏掉 i 的自增会发生什么。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>四个阶段：</b></p><ul><li>初始化：i = 1，total = 0，设置循环变量和累加和的初始值。</li><li>条件判断：每次循环前判断 i <= 5 是否成立，成立则继续循环。</li><li>循环体（奇偶分支）：判断 i 是否为奇数，是奇数才执行 total = total + i，偶数直接跳过不加。</li><li>更新：执行 i = i + 1，让循环变量向结束条件靠近。</li></ul><p><b>奇偶分支的作用：</b>只把奇数（1、3、5）加入 total，偶数（2、4）不加，保证求得的是奇数和。</p><p><b>循环结束的条件：</b>当 i 自增到 6 时，i <= 5 不成立，退出循环，输出 total = 1 + 3 + 5 = 9。</p><p><b>漏掉 i 的自增会怎样：</b>i 永远是 1，条件 i <= 5 永远成立，循环永远不会结束（死循环），total 会不断累加，程序无法输出结果。</p><pre class="code ans-code"><code>i, total = 1, 0
+while i &lt;= 5:
+    if i % 2 == 1:
+        total += i
+    i += 1
+print(total)   # 9</code></pre></div></details></article>
+<article class="q short" id="c0-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>user = {&#x27;name&#x27;: &#x27;李四&#x27;, &#x27;age&#x27;: 20}
+user[&#x27;city&#x27;] = &#x27;北京&#x27;
+user[&#x27;age&#x27;] = 21
+del user[&#x27;name&#x27;]
+print(user)
+print(&#x27;city&#x27; in user, len(user))</code></pre></div><div class="stem q-text">分析两行输出的结果，并结合代码说明字典「新增与覆盖同键赋值」的行为、键的唯一性以及按键删除的操作。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>{&#x27;age&#x27;: 21, &#x27;city&#x27;: &#x27;北京&#x27;}
+True 2</code></pre><div class="ans-title">答案要点</div><p><b>两行输出：</b></p><ul><li>第 1 行：<code>{'age': 21, 'city': '北京'}</code></li><li>第 2 行：<code>True 2</code></li></ul><p><b>逐句分析：</b></p><ul><li><code>user['city'] = '北京'</code>：键 city 不存在，这是新增键值对。</li><li><code>user['age'] = 21</code>：键 age 已存在，这是覆盖（修改）原来的值 20，而不是再添加一个 age。</li><li><code>del user['name']</code>：按键 name 删除整个键值对。</li><li>最后字典只剩 age 和 city 两个键，所以 <code>'city' in user</code> 为 True，<code>len(user)</code> 为 2。</li></ul><p><b>要点：</b></p><ul><li>新增与覆盖使用同一种赋值语法 <code>d[key] = value</code>：键不存在则新增，键已存在则覆盖。</li><li>键的唯一性：同一个字典中每个键只能出现一次，这正是「同键赋值会覆盖」的原因；键必须是不可变对象。</li><li>按键删除：<code>del d[key]</code> 删除指定键；键不存在时会抛出 <code>KeyError</code>，可先用 <code>in</code> 判断或使用 <code>pop(key, 默认值)</code>。</li></ul></div></details></article>
+<article class="q short" id="c0-9"><div class="q-head"><span class="q-no">第 9 题</span></div><div class="stem">程序设计题：设计一个「简易待办管理」程序——用列表存储待办事项，实现添加、完成、查看三个功能。</div><div class="stem q-text">请描述数据结构的选取、每个功能的操作流程与命令交互的组织方式，并说明查看空列表、完成不存在的待办等边界情况应如何处理。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>数据结构的选取：</b>用一个列表 <code>todos</code> 存储所有待办事项，每一项用字典 <code>{'content': 内容, 'done': False}</code> 表示（也可以用 <code>[内容, 是否完成]</code> 这样的列表）。列表的下标就是待办事项的编号，字典可以同时保存内容和状态。</p><p><b>三个功能的操作流程：</b></p><ul><li>添加：读取用户输入的事项内容，构造一个 done 为 False 的字典，用 <code>append</code> 加入列表。</li><li>完成：读取用户输入的编号 index，先检查编号是否合法，合法则把对应项的 done 改为 True。</li><li>查看：用 for 循环遍历列表，按「编号 + 状态 + 内容」逐条打印，已完成显示 [x]，未完成显示 [ ]。</li></ul><p><b>命令交互的组织方式：</b>在 <code>while True</code> 循环中用 <code>input()</code> 读取一行命令，用 <code>split()</code> 拆分出命令名和参数，再用 if-elif-else 分发给对应的函数；每个功能封装成一个函数，输入 exit 时用 break 退出。</p><p><b>边界情况的处理：</b></p><ul><li>查看空列表：输出「暂无待办事项」的提示，而不是什么都不显示。</li><li>完成不存在的待办：编号不是数字或超出范围（index &lt; 0 或 index &gt;= len(todos)）时，输出「待办不存在」并返回菜单，不能让程序崩溃。</li><li>添加空内容：提示用户重新输入。</li></ul><pre class="code ans-code"><code>todos = []
+
+def add_todo(content):
+    todos.append({&#x27;content&#x27;: content, &#x27;done&#x27;: False})
+
+def done_todo(index):
+    if 0 &lt;= index &lt; len(todos):
+        todos[index][&#x27;done&#x27;] = True
+    else:
+        print(&#x27;待办不存在&#x27;)
+
+def show_todos():
+    if not todos:
+        print(&#x27;暂无待办事项&#x27;)
+        return
+    for i, item in enumerate(todos):
+        mark = &#x27;x&#x27; if item[&#x27;done&#x27;] else &#x27; &#x27;
+        print(f&#x27;[{mark}] {i}. {item[&quot;content&quot;]}&#x27;)
+
+while True:
+    cmd = input(&#x27;请输入命令：&#x27;).split(&#x27; &#x27;, 1)
+    if cmd[0] == &#x27;exit&#x27;:
+        break
+    elif cmd[0] == &#x27;add&#x27;:
+        add_todo(cmd[1])
+    elif cmd[0] == &#x27;done&#x27;:
+        if cmd[1].isdigit():
+            done_todo(int(cmd[1]))
+        else:
+            print(&#x27;待办不存在&#x27;)
+    elif cmd[0] == &#x27;list&#x27;:
+        show_todos()
+    else:
+        print(&#x27;未知命令&#x27;)</code></pre></div></details></article>
+<article class="q short" id="c0-10"><div class="q-head"><span class="q-no">第 10 题</span></div><div class="stem">需求描述题：猜数字游戏——程序随机生成目标数字，玩家在有限次数内猜出。</div><div class="stem q-text">请写一段向 AI 描述该任务的需求说明，涵盖随机数范围、次数限制、每次猜测的提示方式、胜利与失败的结束条件，以及玩家输入非数字时的处理要求。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>参考需求说明：</b></p><blockquote>请用 Python 编写一个猜数字游戏。程序使用 random 模块在 1 到 100 之间（包含 1 和 100）随机生成一个目标数字，玩家最多有 7 次猜测机会。每次猜测后程序要给出提示：猜的数比目标大时输出「大了」，比目标小时输出「小了」。如果猜中，输出「恭喜你猜中了」并显示一共用了几次，游戏结束；如果 7 次机会用完仍未猜中，输出「游戏失败」并公布答案，游戏结束。玩家输入的不是整数时，程序不能崩溃，也不扣次数，输出「请输入有效的整数」后让玩家重新输入。请使用 while 循环和 if-elif-else 实现，并用 try/except 处理非数字输入。</blockquote><p><b>需求说明覆盖的要点：</b></p><ul><li>随机数范围：1~100，使用 <code>random.randint(1, 100)</code>。</li><li>次数限制：最多 7 次，用一个计数变量配合 while 循环控制。</li><li>提示方式：大了 / 小了 / 猜中。</li><li>结束条件：猜中为胜利，次数用完为失败，两种情况都要结束游戏。</li><li>异常输入：非数字输入不消耗次数，用 try/except ValueError 处理并提示重新输入。</li></ul></div></details></article>
+<h3 class="cat" id="h-rest-c1">函数 <span class="cnt">5 道</span></h3>
+<article class="q short" id="c1-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def report(title, *args, **kwargs):
+    print(title, args, kwargs)
+
+report(&#x27;周报&#x27;, 1, 2, name=&#x27;张三&#x27;, week=5)
+report(&#x27;月报&#x27;, 30, month=3)</code></pre></div><div class="stem q-text">分析两行输出的结果，说明 title、args、kwargs 各自接收什么内容、三类参数的定义顺序要求，以及顺序写错时会发生什么。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>周报 (1, 2) {&#x27;name&#x27;: &#x27;张三&#x27;, &#x27;week&#x27;: 5}
+月报 (30,) {&#x27;month&#x27;: 3}</code></pre><div class="ans-title">答案要点</div><p><b>两行输出：</b></p><ul><li><code>周报 (1, 2) {'name': '张三', 'week': 5}</code></li><li><code>月报 (30,) {'month': 3}</code></li></ul><p><b>各参数接收的内容：</b></p><ul><li><code>title</code>：普通的位置参数，接收第一个位置实参（'周报'、'月报'）。</li><li><code>*args</code>：接收多余的位置实参，打包成元组，如 (1, 2)、(30,)。只有一个元素时也要写成 (30,)。</li><li><code>**kwargs</code>：接收多余的关键字实参，打包成字典，如 {'name': '张三', 'week': 5}。</li></ul><p><b>三类参数的定义顺序：</b>位置参数（以及带默认值的参数）→ *args → 关键字参数（关键字-only 参数）→ **kwargs，即 *args 必须在 **kwargs 之前。</p><p><b>顺序写错的后果：</b></p><ul><li>把 <code>**kwargs</code> 写在 <code>*args</code> 前面，或在它们后面再写普通参数，都会导致 <code>SyntaxError</code>，程序无法运行。</li><li>调用时位置参数必须写在关键字参数前面，写成 <code>f(a=1, 2)</code> 也会报语法错误。</li></ul></div></details></article>
+<article class="q short" id="c1-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def factorial(n):
+    if n &lt;= 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(4))</code></pre></div><div class="stem q-text">分析该递归函数的调用深入与返回回退全过程，说明出口条件在其中起的作用；若删掉 if 判断，程序会出现什么后果、为什么？</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>24</code></pre><div class="ans-title">答案要点</div><p><b>输出结果：</b>24</p><p><b>调用深入的过程：</b>factorial(4) → 4 * factorial(3) → 3 * factorial(2) → 2 * factorial(1)。</p><p><b>返回回退的过程：</b>factorial(1) 满足出口条件返回 1 → factorial(2) 返回 2 * 1 = 2 → factorial(3) 返回 3 * 2 = 6 → factorial(4) 返回 4 * 6 = 24。</p><p><b>出口条件的作用：</b><code>if n &lt;= 1: return 1</code> 是递归的出口，它保证递归在某一层停下来并开始逐层返回。没有出口，递归就永远不会结束。</p><p><b>删掉 if 判断的后果：</b>函数会无限制地调用自己（factorial(4) → factorial(3) → … → factorial(0) → factorial(-1) → ……），每一次调用都要占用栈空间，最终抛出 <code>RecursionError: maximum recursion depth exceeded</code>（超过最大递归深度），程序崩溃。</p></div></details></article>
+<article class="q short" id="c1-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">程序设计题：设计一个「计算多名学生平均分」的函数。</div><div class="stem q-text">请描述参数如何选择（接收一个成绩列表还是用可变参数逐个接收）、空列表时应如何处理（直接计算会出现什么问题）、返回值如何设计，以及上述选择各自的理由。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>参数的选择：</b>推荐接收一个成绩列表 <code>scores</code>。理由：成绩通常本来就用列表存储，直接传入列表语义清晰、调用方便；如果希望既能传列表又能逐个传成绩，可以用 <code>*scores</code> 逐个接收，但调用时就要写成 <code>average(90, 80, 70)</code>，传列表时需要解包成 <code>average(*scores)</code>。</p><p><b>空列表的处理：</b>直接计算 <code>sum(scores) / len(scores)</code> 时，len(scores) 为 0，会出现 <code>ZeroDivisionError</code>（除数为零）。应先判断 <code>if not scores:</code>，然后返回 None（或抛出 <code>ValueError('成绩列表不能为空')</code>），由调用方决定如何提示。</p><p><b>返回值的设计：</b>返回一个数值（平均值），用 <code>sum(scores) / len(scores)</code> 计算，可用 <code>round(x, 2)</code> 保留两位小数。理由：返回数值而不是在函数内 print，调用方可以继续使用这个结果（打印、比较、排序），函数的职责更单一。</p><pre class="code ans-code"><code>def average(scores):
+    if not scores:
+        return None          # 或 raise ValueError(&#x27;成绩列表不能为空&#x27;)
+    return round(sum(scores) / len(scores), 2)
+
+print(average([90, 80, 70]))   # 80.0
+print(average([]))             # None</code></pre></div></details></article>
+<article class="q short" id="c1-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">程序设计题：设计一个「温度单位转换」函数，实现华氏度与摄氏度的互相转换。</div><div class="stem q-text">请描述参数如何设计（一个函数覆盖双向还是拆成两个函数）、转换公式、返回值的精度处理，以及输入低于绝对零度等物理上非法的值时的处理思路。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>参数设计：</b>推荐拆成两个函数 <code>celsius_to_fahrenheit(c)</code> 和 <code>fahrenheit_to_celsius(f)</code>，每个函数只做一件事，调用时不需要额外说明方向，不容易出错。如果只想用一个函数，可以增加一个 <code>unit</code> 参数表示输入的单位，但函数内部需要用 if 分支判断，可读性稍差。</p><p><b>转换公式：</b></p><ul><li>摄氏度 → 华氏度：F = C × 9 / 5 + 32</li><li>华氏度 → 摄氏度：C = (F − 32) × 5 / 9</li></ul><p><b>返回值的精度处理：</b>由于浮点数运算有误差，返回结果用 <code>round(结果, 2)</code> 保留两位小数，避免出现一长串小数。</p><p><b>非法值的处理思路：</b>温度不能低于绝对零度（−273.15 ℃ 或 −459.67 ℉），输入比它还小的值在物理上不可能。函数应在计算前检查，不合法时 <code>raise ValueError('温度不能低于绝对零度')</code>，而不是返回一个没有意义的结果。</p><pre class="code ans-code"><code>def celsius_to_fahrenheit(c):
+    if c &lt; -273.15:
+        raise ValueError(&#x27;温度不能低于绝对零度&#x27;)
+    return round(c * 9 / 5 + 32, 2)
+
+def fahrenheit_to_celsius(f):
+    if f &lt; -459.67:
+        raise ValueError(&#x27;温度不能低于绝对零度&#x27;)
+    return round((f - 32) * 5 / 9, 2)
+
+print(celsius_to_fahrenheit(100))   # 212.0
+print(fahrenheit_to_celsius(98.6))  # 37.0</code></pre></div></details></article>
+<article class="q short" id="c1-6"><div class="q-head"><span class="q-no">第 6 题</span></div><div class="stem">需求描述题：写一个「密码强度检查」函数。</div><div class="stem q-text">请写一段向 AI 描述该任务的需求说明，涵盖输入是什么、强度规则（长度、字符组成）如何分级定义、返回结果采用什么形式，并说明空密码、非字符串输入等异常输入的处理要求。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>参考需求说明：</b></p><blockquote>请用 Python 编写一个函数 check_password_strength(password)，用于检查密码强度。输入为一个字符串 password。强度规则：长度小于 8 位为「弱」；长度 8 位及以上，但只包含数字、小写字母中的一类字符，为「中」；长度 8 位及以上，且同时包含字母和数字，为「强」；在「强」的基础上还包含大写字母或特殊符号（如 !@#$%）的，为「很强」。函数返回一个元组 (强度等级, 得分)，强度等级是上述字符串之一，得分为整数，规则为：长度 ≥ 8 得 1 分，包含数字得 1 分，包含字母得 1 分，包含特殊符号得 1 分。异常输入的处理：password 为空字符串时，返回 ('无效', 0)；password 不是字符串类型（如 None、整数）时，抛出 TypeError 并附带提示信息「密码必须是字符串」。</blockquote><p><b>需求说明覆盖的要点：</b></p><ul><li>输入：一个字符串 password。</li><li>分级规则：按长度和字符组成分成弱 / 中 / 强 / 很强四级，每级条件明确。</li><li>返回形式：元组 (强度等级, 得分)，便于调用方分别使用。</li><li>异常输入：空密码返回 ('无效', 0)；非字符串输入抛出 TypeError。</li></ul></div></details></article>
+<h3 class="cat" id="h-rest-c2">面向对象 <span class="cnt">4 道</span></h3>
+<article class="q short" id="c2-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Counter:
+    kind = &#x27;统计器&#x27;
+
+    def __init__(self, start):
+        self.value = start
+
+    def add(self, step):
+        self.value += step
+
+a = Counter(0)
+b = Counter(10)
+
+a.add(3)
+b.add(5)
+
+print(a.value, b.value, Counter.kind)</code></pre></div><div class="stem q-text">分析该代码的输出，说明 __init__ 的执行时机、self 在两个实例上的绑定关系、两个实例的 value 互不影响的原因，以及 kind 属性的归属。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>3 15 统计器</code></pre><div class="ans-title">答案要点</div><p><b>输出结果：</b><code>3 15 统计器</code></p><p><b>__init__ 的执行时机：</b>每次用类创建实例时自动执行一次。<code>Counter(0)</code> 和 <code>Counter(10)</code> 各触发一次，分别把 start 的值保存到新实例的 value 属性中。</p><p><b>self 的绑定关系：</b>self 代表调用方法的当前实例对象。<code>Counter(0)</code> 时 self 绑定到 a，<code>Counter(10)</code> 时 self 绑定到 b；<code>a.add(3)</code> 时 self 是 a，<code>b.add(5)</code> 时 self 是 b，解释器会自动把实例传给 self。</p><p><b>value 互不影响的原因：</b>value 是实例属性，保存在各自实例的命名空间中：a.value 和 b.value 是两个不同的变量。a 的初始值是 0，加 3 后为 3；b 的初始值是 10，加 5 后为 15，彼此没有任何关联。</p><p><b>kind 属性的归属：</b>kind 定义在类体中、方法之外，是类属性，属于 Counter 类本身，所有实例共享同一份。它可以通过 <code>Counter.kind</code> 或 <code>a.kind</code> 访问，但修改时只有通过 <code>Counter.kind = ...</code> 修改才会影响所有实例。</p></div></details></article>
+<article class="q short" id="c2-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def divide(x, y):
+    try:
+        result = x / y
+    except ZeroDivisionError:
+        print(&#x27;除数不能为0&#x27;)
+    else:
+        print(&#x27;结果为&#x27;, result)
+    finally:
+        print(&#x27;计算结束&#x27;)
+
+divide(10, 2)
+divide(10, 0)</code></pre></div><div class="stem q-text">分析两次调用各自的输出，说明 try、except、else、finally 四个代码块各自的执行时机，以及异常按类型匹配捕获的规则。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>结果为 5.0
+计算结束
+除数不能为0
+计算结束</code></pre><div class="ans-title">答案要点</div><p><b>两次调用的输出：</b></p><ul><li><code>divide(10, 2)</code>：没有异常，输出 <code>结果为 5.0</code>，再输出 <code>计算结束</code>。</li><li><code>divide(10, 0)</code>：发生除零异常，输出 <code>除数不能为0</code>，再输出 <code>计算结束</code>。</li></ul><p><b>四个代码块的执行时机：</b></p><ul><li><code>try</code>：先执行其中的代码，并监视是否发生异常。</li><li><code>except</code>：只有 try 中发生了与之匹配的异常时才执行；try 中没有异常时跳过。</li><li><code>else</code>：只有 try 中没有发生任何异常时才执行；发生异常时跳过。</li><li><code>finally</code>：无论是否发生异常都一定会执行，通常用于释放资源（如关闭文件）等收尾工作。</li></ul><p><b>异常按类型匹配的规则：</b>异常发生后，Python 会从上到下逐个检查 except 子句，执行第一个与异常类型匹配（异常是该类或其子类的实例）的子句，其余 except 子句不再执行；如果所有 except 都不匹配，异常会继续向外抛出。可以把多个异常类型写在一个元组里，如 <code>except (ValueError, TypeError):</code>。</p></div></details></article>
+<article class="q short" id="c2-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">程序设计题：设计「自定义异常」的使用方案——以「学生分数必须在 0~100 之间」为例。</div><div class="stem q-text">请描述什么情况下值得自定义异常、如何继承 Exception 定义、在什么位置用 raise 抛出、在什么层级捕获处理，以及捕获后程序应表现出的行为。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>什么情况下值得自定义异常：</b>当内置异常（如 ValueError）不能准确表达业务含义，或者调用方需要把某种错误与其他错误区分开来单独处理时，就值得自定义异常。例如「分数越界」是一种明确的业务规则错误。</p><p><b>如何定义：</b>继承 Exception 类，例如 <code>class ScoreOutOfRangeError(Exception): pass</code>，也可以在 <code>__init__</code> 中接收分数并生成提示信息。</p><p><b>在哪里 raise：</b>在设置分数的地方进行校验，例如 <code>set_score</code> 方法中，分数不在 0~100 之间就用 <code>raise ScoreOutOfRangeError(f'分数必须在 0~100 之间：{score}')</code> 抛出。</p><p><b>在什么层级捕获：</b>在调用层（例如录入成绩的循环）用 <code>try/except ScoreOutOfRangeError</code> 捕获，而不是在抛出的地方自己捕获。</p><p><b>捕获后程序的行为：</b>打印友好的错误提示，让用户重新输入，程序继续运行；如果没有任何地方捕获，程序会终止并显示 traceback。</p><pre class="code ans-code"><code>class ScoreOutOfRangeError(Exception):
+    pass
+
+class Student:
+    def set_score(self, score):
+        if not 0 &lt;= score &lt;= 100:
+            raise ScoreOutOfRangeError(f&#x27;分数必须在 0~100 之间：{score}&#x27;)
+        self.score = score
+
+stu = Student()
+try:
+    stu.set_score(120)
+except ScoreOutOfRangeError as e:
+    print(&#x27;录入失败：&#x27;, e)      # 程序继续运行</code></pre></div></details></article>
+<article class="q short" id="c2-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">程序设计题：结合讲义「命令行任务清单」案例，设计一个「任务清单」类。</div><div class="stem q-text">请规划属性、方法与命令交互流程，并说明用户输入不存在的命令、完成的任务编号越界、清单为空时查看三种边界情况的处理思路。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>属性：</b><code>items</code>，一个列表，保存所有任务对象；每个任务可以用 <code>TodoItem</code> 对象表示，包含 desc（内容）和 is_completed（是否完成）两个属性。</p><p><b>方法：</b></p><ul><li><code>add(desc)</code>：新建任务并加入列表。</li><li><code>ok(index)</code>：把指定编号的任务标记为已完成。</li><li><code>undo(index)</code>：取消指定任务的完成状态。</li><li><code>edit(index, desc)</code>：修改任务内容。</li><li><code>list_all()</code>：按编号打印所有任务及状态。</li><li><code>run()</code>：负责命令行交互的主循环。</li></ul><p><b>命令交互流程：</b>在 <code>run()</code> 中使用 while 循环，用 <code>input()</code> 读取一行命令，用 <code>split()</code> 拆出命令名和参数，用 if-elif-else 分派给对应的方法；输入 exit 时退出循环。</p><p><b>边界情况的处理：</b></p><ul><li>输入不存在的命令：输出「未知命令」，并打印帮助信息列出可用命令，然后继续等待输入。</li><li>完成的任务编号越界（或不是数字）：输出「任务编号不存在」，不修改任何数据，程序不崩溃。</li><li>清单为空时查看：输出「暂无任务」，而不是什么都不显示。</li></ul><pre class="code ans-code"><code>class TodoItem:
+    def __init__(self, desc):
+        self.desc = desc
+        self.is_completed = False
+
+class TodoList:
+    def __init__(self):
+        self.items = []
+
+    def add(self, desc):
+        self.items.append(TodoItem(desc))
+
+    def ok(self, index):
+        if 0 &lt;= index &lt; len(self.items):
+            self.items[index].is_completed = True
+        else:
+            print(&#x27;任务编号不存在&#x27;)
+
+    def list_all(self):
+        if not self.items:
+            print(&#x27;暂无任务&#x27;)
+            return
+        for i, item in enumerate(self.items):
+            mark = &#x27;x&#x27; if item.is_completed else &#x27; &#x27;
+            print(f&#x27;[{mark}] {i}. {item.desc}&#x27;)
+
+    def run(self):
+        while True:
+            cmd = input(&#x27;请输入命令：&#x27;).split(&#x27; &#x27;, 1)
+            if cmd[0] == &#x27;exit&#x27;:
+                break
+            elif cmd[0] == &#x27;add&#x27;:
+                self.add(cmd[1])
+            elif cmd[0] == &#x27;ok&#x27;:
+                if cmd[1].isdigit():
+                    self.ok(int(cmd[1]))
+                else:
+                    print(&#x27;任务编号不存在&#x27;)
+            elif cmd[0] == &#x27;list&#x27;:
+                self.list_all()
+            else:
+                print(&#x27;未知命令&#x27;)</code></pre></div></details></article>
+<h3 class="cat" id="h-rest-c3">高级特性 <span class="cnt">4 道</span></h3>
+<article class="q short" id="c3-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def multiplier_factory(n):
+    def multiplier(x):
+        return x * n
+    return multiplier
+
+double = multiplier_factory(2)
+triple = multiplier_factory(3)
+print(double(5), triple(5))
+print(double(triple(2)))</code></pre></div><div class="stem q-text">分析两行输出的结果，说明闭包的三个构成要素在这段代码中分别对应什么，以及 double 与 triple 为什么会记住不同的 n。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>10 15
+12</code></pre><div class="ans-title">答案要点</div><p><b>两行输出：</b></p><ul><li>第 1 行：<code>10 15</code>（double(5) = 5 × 2 = 10，triple(5) = 5 × 3 = 15）。</li><li>第 2 行：先算 triple(2) = 6，再算 double(6) = 12，输出 <code>12</code>。</li></ul><p><b>闭包三个构成要素的对应：</b></p><ul><li>函数嵌套：外部函数 multiplier_factory 内部定义了内部函数 multiplier。</li><li>内部函数引用外部函数的变量：multiplier 中使用了外部函数的参数 n。</li><li>外部函数返回内部函数：multiplier_factory 把 multiplier 作为返回值返回。</li></ul><p><b>double 与 triple 为什么记住不同的 n：</b>每次调用 multiplier_factory 都会创建一个独立的作用域。调用 multiplier_factory(2) 时，n = 2 被内部函数捕获并一直保留；调用 multiplier_factory(3) 时又创建了一个新的作用域，n = 3。因此 double 和 triple 各自记住了自己那次调用时的 n，互不干扰。</p></div></details></article>
+<article class="q short" id="c3-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">运行下列代码：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+gen = countdown(3)
+print(next(gen))
+print(next(gen))
+for num in gen:
+    print(&#x27;剩余&#x27;, num)</code></pre></div><div class="stem q-text">分析三次取值各自的输出，说明 yield 暂停与恢复执行的流程、for 遍历从何处继续，以及生成器惰性求值的特点。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="out-label">运行结果</div><pre class="out"><code>3
+2
+剩余 1</code></pre><div class="ans-title">答案要点</div><p><b>三次取值的输出：</b>依次输出 <code>3</code>、<code>2</code>、<code>剩余 1</code>。</p><p><b>yield 暂停与恢复的流程：</b></p><ul><li><code>gen = countdown(3)</code> 只创建生成器对象，函数体并不执行。</li><li>第一次 <code>next(gen)</code>：从函数开头开始执行，n = 3 满足 n &gt; 0，执行到 <code>yield n</code> 时把 3 交出去并暂停，n 还没有减 1。</li><li>第二次 <code>next(gen)</code>：从暂停处（yield 之后）继续，先执行 n -= 1 得到 2，再回到循环判断，执行到 <code>yield n</code> 交出 2 并暂停。</li></ul><p><b>for 遍历从何处继续：</b>for 循环不会从头开始，而是接着上一次暂停的位置继续：n 减为 1，交出 1，输出「剩余 1」；再次循环时 n 减为 0，条件不成立，函数结束，for 循环也随之结束。</p><p><b>惰性求值的特点：</b>生成器只在被要求取值（next 或 for 迭代）时才执行到下一个 yield，每次只产生一个值，不会一次性计算和保存所有结果，因此节省内存，特别适合处理大量数据。</p></div></details></article>
+<article class="q short" id="c3-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">程序设计题：设计一个「统计函数调用次数的日志装饰器」——每次调用被装饰的函数时自动计数并输出当前次数。</div><div class="stem q-text">请描述装饰器的内嵌函数结构如何组织、调用次数保存在什么位置、为什么这样能做到不修改原函数的任何代码与调用方式。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>内嵌函数的结构：</b>装饰器是一个外层函数 <code>count_calls(func)</code>，它接收被装饰的函数；内部定义一个 <code>wrapper(*args, **kwargs)</code>，在其中先计数并输出次数，再调用 <code>func(*args, **kwargs)</code> 并返回其结果；外层函数最后返回 wrapper。使用 <code>@functools.wraps(func)</code> 保留原函数的名称和文档字符串。</p><p><b>调用次数的保存位置：</b>保存在外层函数的局部变量 <code>count</code> 中（内部函数用 <code>nonlocal count</code> 修改），也可以保存在 <code>wrapper.count</code> 属性中。每个被装饰的函数都有自己的一份计数，不会互相影响，也不占用全局命名空间。</p><p><b>为什么不需要修改原函数：</b>原函数作为对象原封不动地传给装饰器，新增的计数逻辑全部写在 wrapper 中；装饰后原函数名指向 wrapper，调用方仍然用原来的函数名和参数调用，原函数的代码和调用方式都没有改变。</p><pre class="code ans-code"><code>import functools
+
+def count_calls(func):
+    count = 0
+
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        nonlocal count
+        count += 1
+        print(f&#x27;{func.__name__} 第 {count} 次调用&#x27;)
+        return func(*args, **kwargs)
+
+    return wrapper
+
+@count_calls
+def greet(name):
+    return f&#x27;Hello, {name}&#x27;
+
+print(greet(&#x27;Bob&#x27;))   # greet 第 1 次调用 → Hello, Bob
+print(greet(&#x27;Amy&#x27;))   # greet 第 2 次调用 → Hello, Amy</code></pre></div></details></article>
+<article class="q short" id="c3-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">需求描述题：为多个数据处理函数统一添加「执行计时」功能——每次调用自动输出函数名与耗时，且不能改动这些函数的内部代码和调用方式。</div><div class="stem q-text">请写一段向 AI 描述该需求的需求说明，涵盖预期行为、计时输出的内容与格式、适用范围与约束。</div><details class="ans" open><summary>参考答案</summary><div class="ans-body"><div class="ans-title">答案要点</div><p><b>参考需求说明：</b></p><blockquote>请用 Python 编写一个名为 timer 的装饰器，为多个数据处理函数统一添加「执行计时」功能。预期行为：被 timer 装饰的函数每次被调用时，自动计算函数的执行时间，并在调用结束后输出一行日志，格式为「[计时] 函数名: 0.001234 秒」，耗时保留 6 位小数，然后照常返回原函数的返回值。计时使用 time.perf_counter()，通过调用前后取差值得到。适用范围与约束：装饰器要适用于任意参数签名的函数，参数用 *args、**kwargs 原样传递；不能修改这些函数的内部代码，也不能改变它们的调用方式；请使用 functools.wraps 保留原函数的名称和文档字符串；请在最后给出两个使用示例（例如对一个求和函数和一个排序函数进行装饰）。</blockquote><p><b>需求说明覆盖的要点：</b></p><ul><li>预期行为：每次调用自动计时并输出日志，不影响原函数的返回值。</li><li>计时输出：包含函数名和耗时，格式与精度有明确规定。</li><li>适用范围：任意参数签名的函数。</li><li>约束：不修改原函数代码、不改变调用方式、保留函数元信息。</li></ul></div></details></article>
+  </main>
+</div>
+<button id="totop" type="button" title="回到顶部">↑</button>
+<script>
+(function(){
+  var KEY='py-review-theme', AK='py-review-ans-open', root=document.documentElement;
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function mode(){try{return localStorage.getItem(KEY)||'system'}catch(e){return 'system'}}
+  function applyTheme(){var m=mode();var dark=m==='dark'||(m==='system'&&mq.matches);root.setAttribute('data-theme',dark?'dark':'light');
+    document.querySelectorAll('[data-mode]').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});}
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem(KEY,b.dataset.mode)}catch(e){}applyTheme();});});
+  if(mq.addEventListener)mq.addEventListener('change',function(){if(mode()==='system')applyTheme();});
+  applyTheme();
+
+  var all=document.querySelectorAll('details.ans'), btn=document.getElementById('toggle-ans'), saved='1';
+  try{saved=localStorage.getItem(AK)||'1'}catch(e){}
+  function syncShow(){all.forEach(function(d){d.closest('.q').classList.toggle('show-ans',d.open);});}
+  function setAll(open){all.forEach(function(d){d.open=open;});syncShow();
+    if(btn){btn.textContent=open?'隐藏全部答案':'显示全部答案';}try{localStorage.setItem(AK,open?'1':'0')}catch(e){}}
+  if(btn)btn.addEventListener('click',function(){var anyClosed=false;all.forEach(function(d){if(!d.open)anyClosed=true;});setAll(anyClosed);});
+  all.forEach(function(d){d.addEventListener('toggle',syncShow);});
+  setAll(saved!=='0');
+
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.parentElement.querySelector('code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已复制';},function(){b.textContent='复制失败';});
+    setTimeout(function(){b.textContent='复制';},1500);});});
+
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){if(totop)totop.classList.toggle('show',window.scrollY>400);},{passive:true});
+  if(totop)totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var links={}, heads=document.querySelectorAll('h3.cat');
+  heads.forEach(function(h){var a=document.querySelector('.toc a[href="#'+h.id+'"]');if(a)links[h.id]=a;});
+  if('IntersectionObserver' in window && heads.length){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      Object.keys(links).forEach(function(k){links[k].parentElement.classList.toggle('active',k===e.target.id);});}});},{rootMargin:'-80px 0px -70% 0px'});
+    heads.forEach(function(h){io.observe(h);});}
+})();
+</script>
+</body>
+</html>

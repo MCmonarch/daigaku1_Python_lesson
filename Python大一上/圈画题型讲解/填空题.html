@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 期末复习 · 填空题</title>
+<script>(function(){try{var m=localStorage.getItem('py-review-theme')||'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
+<style>
+:root{--bg:#f6f7f9;--bg2:#ffffff;--fg:#1f2328;--muted:#5b6573;--border:#dfe3e8;--accent:#2f6feb;--accent-fg:#fff;
+--code-bg:#f1f3f6;--code-fg:#24292f;--ans-bg:#f0f8f1;--ans-bd:#2f9e44;--ans-fg:#1f6b30;--key:#b7791f;--key-bg:#fff6d6;
+--easy:#2f9e44;--mid:#2f6feb;--hard:#e03131;--tagbg:rgba(0,0,0,.05);--mark:#fff1a8;--toc-active:#e8effd;--shadow:0 1px 2px rgba(0,0,0,.04)}
+html[data-theme="dark"]{--bg:#0e1116;--bg2:#161a21;--fg:#e4e7ec;--muted:#98a2b3;--border:#2a303a;--accent:#6ea8fe;--accent-fg:#0b1220;
+--code-bg:#0b0e13;--code-fg:#d6dbe3;--ans-bg:#122417;--ans-bd:#4dab6f;--ans-fg:#8ce99a;--key:#f2cc60;--key-bg:#3a2e0e;
+--easy:#69c17a;--mid:#6ea8fe;--hard:#ff8787;--tagbg:rgba(255,255,255,.08);--mark:#4a3d0a;--toc-active:#1d2534;--shadow:none}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:Consolas,"JetBrains Mono","SFMono-Regular",Menlo,monospace;font-size:.92em;background:var(--tagbg);padding:.08em .4em;border-radius:4px}
+pre code{background:none;padding:0;font-size:14px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--bg2);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.topbar-inner{max-width:1380px;margin:0 auto;padding:0 20px;height:60px;display:flex;align-items:center;gap:16px}
+.brand{font-weight:700;font-size:18px;color:var(--fg);white-space:nowrap}.brand:hover{text-decoration:none}
+.brand small{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.typenav{display:flex;gap:4px;margin-right:auto}.typenav a{padding:4px 12px;border-radius:999px;color:var(--muted);font-size:14px}.typenav a:hover{background:var(--tagbg);text-decoration:none}
+.typenav a.current{background:var(--accent);color:var(--accent-fg)}
+.seg{display:flex;border:1px solid var(--border);border-radius:999px;overflow:hidden;background:var(--bg2)}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 12px;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:inherit}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button.active{background:var(--accent);color:var(--accent-fg)}
+.seg button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{border:1px solid var(--border);background:var(--bg2);color:var(--fg);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.layout{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;padding:24px 20px 80px}
+.sidebar{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 104px);overflow:auto;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 12px}
+.toc-title{font-weight:700;font-size:15px;padding:2px 8px 10px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.toc-part{margin-bottom:6px}.toc-part-title{display:block;font-weight:600;font-size:14px;color:var(--fg);padding:6px 8px;border-radius:6px}.toc-part-title:hover{background:var(--tagbg);text-decoration:none}
+.toc ul{list-style:none;margin:0;padding:0 0 0 8px}
+.toc li{display:flex;align-items:flex-start;gap:8px;padding:4px 6px 4px 10px;border-left:2px solid var(--border);font-size:13px}
+.toc li.active{border-left-color:var(--accent);background:var(--toc-active);border-radius:0 6px 6px 0}
+.toc .cat-link{color:var(--fg);white-space:nowrap;min-width:4.5em}
+.toc .nums{display:flex;flex-wrap:wrap;gap:2px 4px}
+.toc .nums a{padding:0 6px;border-radius:4px;background:var(--tagbg);color:var(--muted);font-size:12px;line-height:20px}
+.toc .nums a:hover{background:var(--accent);color:var(--accent-fg);text-decoration:none}
+.cnt{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.intro{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:14.5px}
+.intro h1{margin:0 0 6px;font-size:24px}.intro p{margin:6px 0;color:var(--muted)}
+.intro .keys{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.intro .keys span{background:var(--key-bg);color:var(--key);padding:2px 10px;border-radius:999px;font-size:13px}
+h2.part{font-size:22px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--border)}
+h2.part .legend{font-size:13px;font-weight:400;color:var(--muted);margin-left:10px}
+h3.cat{font-size:18px;margin:28px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+.q{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.q.key{border-color:var(--key);border-width:1px 1px 1px 4px}
+.q-head{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.q-no{font-weight:700;color:var(--accent);margin-right:4px}
+.tag{font-size:12px;padding:0 8px;border-radius:999px;line-height:20px}
+.tag.easy{color:var(--easy);background:color-mix(in srgb,var(--easy) 15%,transparent)}
+.tag.mid{color:var(--mid);background:color-mix(in srgb,var(--mid) 15%,transparent)}
+.tag.hard{color:var(--hard);background:color-mix(in srgb,var(--hard) 15%,transparent)}
+.badge{font-size:12px;padding:0 8px;border-radius:999px;line-height:20px;background:var(--key-bg);color:var(--key);font-weight:600}
+.stem{margin:2px 0 8px}.stem.post{margin-top:8px}.q-text{margin-top:10px}
+.blank{font-family:Consolas,Menlo,monospace;letter-spacing:1px;color:var(--accent);white-space:nowrap}
+.codewrap{position:relative;margin:10px 0}
+pre.code{background:var(--code-bg);color:var(--code-fg);border:1px solid var(--border);border-radius:8px;padding:12px 14px;overflow:auto;margin:0;line-height:1.6;font-family:Consolas,"JetBrains Mono",Menlo,monospace;font-size:14px;tab-size:4}
+.copy{position:absolute;top:8px;right:8px;border:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:12px;padding:2px 10px;border-radius:6px;cursor:pointer;opacity:.0;transition:opacity .15s;font-family:inherit}
+.codewrap:hover .copy{opacity:1}.copy:hover{color:var(--accent);border-color:var(--accent)}
+.opts{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}
+.opts li{padding:4px 10px;border-radius:6px}.opts li b{color:var(--muted);margin-right:4px}
+.q:has(details.ans[open]) .opts li.opt-correct,.q.show-ans .opts li.opt-correct{background:var(--ans-bg);color:var(--ans-fg);font-weight:600}
+.q:has(details.ans[open]) .opts li.opt-correct b,.q.show-ans .opts li.opt-correct b{color:var(--ans-fg)}
+details.ans{margin-top:12px;border-left:4px solid var(--ans-bd);background:var(--ans-bg);border-radius:0 10px 10px 0;padding:0 14px}
+details.ans summary{cursor:pointer;font-weight:600;color:var(--ans-fg);padding:8px 0;user-select:none;list-style:none}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::before{content:"▸ ";display:inline-block;transition:transform .15s}
+details.ans[open] summary::before{transform:rotate(90deg)}
+details.ans[open] summary{border-bottom:1px dashed color-mix(in srgb,var(--ans-bd) 40%,transparent)}
+.ans-body{padding:10px 0 12px;color:var(--fg)}
+.ans-body p{margin:6px 0}.ans-body ul,.ans-body ol{margin:6px 0;padding-left:1.6em}.ans-body li{margin:3px 0}
+.ans-body blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 8px 8px 0;color:var(--fg)}
+.ans-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ans-key{font-weight:700;color:var(--ans-fg)}
+.ans-text{color:var(--fg)}
+.fillchip{display:inline-block;background:var(--mark);color:var(--fg);font-weight:700;padding:0 10px;border-radius:6px;font-family:Consolas,Menlo,monospace}
+.exp{margin:4px 0 0}
+.out-label,.ans-title{font-weight:700;color:var(--ans-fg);margin-top:8px}
+.ans-title{margin-top:12px;font-size:15px}
+pre.out{background:var(--code-bg);color:var(--code-fg);border:1px dashed var(--border);border-radius:8px;padding:8px 14px;margin:4px 0 8px;overflow:auto;line-height:1.6;font-family:Consolas,Menlo,monospace;font-size:14px}
+pre.ans-code{margin:8px 0}
+#totop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--fg);cursor:pointer;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .2s}
+#totop.show{opacity:1;pointer-events:auto}
+.toc-mobile{display:none}
+@media (max-width:1000px){
+ .layout{grid-template-columns:1fr;padding:16px 12px 80px}.sidebar{display:none}
+ .toc-mobile{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:8px 14px;margin-bottom:20px}
+ .toc-mobile summary{cursor:pointer;font-weight:600}
+ .toc-mobile .toc li{font-size:13px}
+ .typenav{display:none}.brand small{display:none}.topbar-inner{gap:8px;padding:0 12px}.seg button{padding:6px 9px}
+}
+@media (max-width:560px){.seg button .lbl{display:none}.btn .lbl-long{display:none}.q{padding:12px 14px}}
+@media print{.topbar,.sidebar,#totop,.copy{display:none!important}.layout{display:block;padding:0}.q{break-inside:avoid;box-shadow:none}.toc-mobile{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="选择题.html">Python 期末复习<small>填空题</small></a>
+  <nav class="typenav"><a href="选择题.html">选择题</a><a href="填空题.html" class="current">填空题</a><a href="简答题.html">简答题</a></nav>
+  <div class="seg" role="group" aria-label="主题"><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">日间</span></button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">夜间</span></button><button type="button" data-mode="system" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">跟随系统</span></button></div>
+  <button class="btn" id="toggle-ans" type="button">隐藏全部答案</button>
+</div></header>
+<div class="layout">
+  <aside class="sidebar"><nav class="toc" aria-label="目录"><div class="toc-title">目录</div><div class="toc-part"><a class="toc-part-title" href="#part-key">重点题目 <span class="cnt">16 道</span></a><ul><li><a class="cat-link" href="#h-key-c0">基础语法</a><span class="nums"><a href="#c0-1">1</a><a href="#c0-6">6</a><a href="#c0-9">9</a><a href="#c0-12">12</a><a href="#c0-13">13</a><a href="#c0-14">14</a><a href="#c0-16">16</a></span></li><li><a class="cat-link" href="#h-key-c1">函数</a><span class="nums"><a href="#c1-4">4</a><a href="#c1-6">6</a><a href="#c1-7">7</a></span></li><li><a class="cat-link" href="#h-key-c2">面向对象</a><span class="nums"><a href="#c2-4">4</a></span></li><li><a class="cat-link" href="#h-key-c3">高级特性</a><span class="nums"><a href="#c3-1">1</a><a href="#c3-2">2</a><a href="#c3-4">4</a></span></li><li><a class="cat-link" href="#h-key-c4">常用库</a><span class="nums"><a href="#c4-1">1</a><a href="#c4-2">2</a></span></li></ul></div>
+<div class="toc-part"><a class="toc-part-title" href="#part-rest">其他题目 <span class="cnt">24 道</span></a><ul><li><a class="cat-link" href="#h-rest-c0">基础语法</a><span class="nums"><a href="#c0-2">2</a><a href="#c0-3">3</a><a href="#c0-4">4</a><a href="#c0-5">5</a><a href="#c0-7">7</a><a href="#c0-8">8</a><a href="#c0-10">10</a><a href="#c0-11">11</a><a href="#c0-15">15</a></span></li><li><a class="cat-link" href="#h-rest-c1">函数</a><span class="nums"><a href="#c1-1">1</a><a href="#c1-2">2</a><a href="#c1-3">3</a><a href="#c1-5">5</a><a href="#c1-8">8</a></span></li><li><a class="cat-link" href="#h-rest-c2">面向对象</a><span class="nums"><a href="#c2-1">1</a><a href="#c2-2">2</a><a href="#c2-3">3</a><a href="#c2-5">5</a><a href="#c2-6">6</a><a href="#c2-7">7</a><a href="#c2-8">8</a></span></li><li><a class="cat-link" href="#h-rest-c3">高级特性</a><span class="nums"><a href="#c3-3">3</a><a href="#c3-5">5</a></span></li><li><a class="cat-link" href="#h-rest-c4">常用库</a><span class="nums"><a href="#c4-3">3</a></span></li></ul></div></nav></aside>
+  <main>
+  <details class="toc-mobile"><summary>目录</summary><nav class="toc"><div class="toc-part"><a class="toc-part-title" href="#part-key">重点题目 <span class="cnt">16 道</span></a><ul><li><a class="cat-link" href="#h-key-c0">基础语法</a><span class="nums"><a href="#c0-1">1</a><a href="#c0-6">6</a><a href="#c0-9">9</a><a href="#c0-12">12</a><a href="#c0-13">13</a><a href="#c0-14">14</a><a href="#c0-16">16</a></span></li><li><a class="cat-link" href="#h-key-c1">函数</a><span class="nums"><a href="#c1-4">4</a><a href="#c1-6">6</a><a href="#c1-7">7</a></span></li><li><a class="cat-link" href="#h-key-c2">面向对象</a><span class="nums"><a href="#c2-4">4</a></span></li><li><a class="cat-link" href="#h-key-c3">高级特性</a><span class="nums"><a href="#c3-1">1</a><a href="#c3-2">2</a><a href="#c3-4">4</a></span></li><li><a class="cat-link" href="#h-key-c4">常用库</a><span class="nums"><a href="#c4-1">1</a><a href="#c4-2">2</a></span></li></ul></div>
+<div class="toc-part"><a class="toc-part-title" href="#part-rest">其他题目 <span class="cnt">24 道</span></a><ul><li><a class="cat-link" href="#h-rest-c0">基础语法</a><span class="nums"><a href="#c0-2">2</a><a href="#c0-3">3</a><a href="#c0-4">4</a><a href="#c0-5">5</a><a href="#c0-7">7</a><a href="#c0-8">8</a><a href="#c0-10">10</a><a href="#c0-11">11</a><a href="#c0-15">15</a></span></li><li><a class="cat-link" href="#h-rest-c1">函数</a><span class="nums"><a href="#c1-1">1</a><a href="#c1-2">2</a><a href="#c1-3">3</a><a href="#c1-5">5</a><a href="#c1-8">8</a></span></li><li><a class="cat-link" href="#h-rest-c2">面向对象</a><span class="nums"><a href="#c2-1">1</a><a href="#c2-2">2</a><a href="#c2-3">3</a><a href="#c2-5">5</a><a href="#c2-6">6</a><a href="#c2-7">7</a><a href="#c2-8">8</a></span></li><li><a class="cat-link" href="#h-rest-c3">高级特性</a><span class="nums"><a href="#c3-3">3</a><a href="#c3-5">5</a></span></li><li><a class="cat-link" href="#h-rest-c4">常用库</a><span class="nums"><a href="#c4-3">3</a></span></li></ul></div></nav></details>
+  <section class="intro"><h1>Python 期末复习 · 填空题</h1><p>共 40 道填空题，按 基础语法 / 函数 / 面向对象 / 高级特性 / 常用库 分类，每题附答案与解析。</p><p>本页分为两部分：<b>一、重点题目</b>为《Python期末复习.pdf》中列出的题号，带 ★ 标记；<b>二、其他题目</b>为清单中没有提到的题目。右上角可切换日间 / 夜间 / 跟随系统主题，答案可以一键显示或隐藏。</p><div class="keys"><b style="color:var(--key)">复习清单题号</b><span>基础语法：1、6、9、12、13、14、16</span><span>函数：4、6、7</span><span>面向对象：4</span><span>高级特性：1、2、4</span><span>常用库：1、2</span></div></section>
+  <h2 class="part" id="part-key">一、重点题目 <span class="cnt">16 道</span><span class="legend">《Python期末复习》清单中列出的题号</span></h2>
+<h3 class="cat" id="h-key-c0">基础语法 <span class="cnt">7 道</span></h3>
+<article class="q fill key" id="c0-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Python 源程序文件使用的扩展名是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">.py</span></div><p class="exp">Python 源文件以 .py 为扩展名。</p></div></details></article>
+<article class="q fill key" id="c0-6"><div class="q-head"><span class="q-no">第 6 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Python 采用<span class="blank" title="填空">＿＿＿＿</span>来表示代码块的层次结构，而很多其他语言使用花括号。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">缩进</span></div><p class="exp">Python 用缩进（通常是 4 个空格）划分代码块。</p></div></details></article>
+<article class="q fill key" id="c0-9"><div class="q-head"><span class="q-no">第 9 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(2 ** 3, 10 / 4)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">8</span><span class="fillchip">2.5</span></div><p class="exp"><code>**</code> 是幂运算，2 ** 3 = 8；<code>/</code> 是普通除法，结果一定是浮点数，10 / 4 = 2.5。</p></div></details></article>
+<article class="q fill key" id="c0-12"><div class="q-head"><span class="q-no">第 12 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(len(&#x27;python&#x27;), &#x27;py&#x27; in &#x27;python&#x27;)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">6</span><span class="fillchip">True</span></div><p class="exp"><code>len</code> 统计字符串长度为 6；<code>in</code> 判断子串是否存在，结果为 True。</p></div></details></article>
+<article class="q fill key" id="c0-13"><div class="q-head"><span class="q-no">第 13 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(int(4.7), float(2))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">4</span><span class="fillchip">2.0</span></div><p class="exp"><code>int()</code> 会直接舍去小数部分（不是四舍五入）；<code>float(2)</code> 得到浮点数 2.0。</p></div></details></article>
+<article class="q fill key" id="c0-14"><div class="q-head"><span class="q-no">第 14 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>scores = {&#x27;语文&#x27;: 90, &#x27;数学&#x27;: 95, &#x27;英语&#x27;: 88}
+del scores[&#x27;数学&#x27;]
+print(len(scores))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">2</span></div><p class="exp"><code>del</code> 删除指定的键值对后，字典只剩 2 个键值对。</p></div></details></article>
+<article class="q fill key" id="c0-16"><div class="q-head"><span class="q-no">第 16 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(max([8, 3, 15, 6]), min([8, 3, 15, 6]))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">15</span><span class="fillchip">3</span></div><p class="exp"><code>max</code> 取最大值 15，<code>min</code> 取最小值 3。</p></div></details></article>
+<h3 class="cat" id="h-key-c1">函数 <span class="cnt">3 道</span></h3>
+<article class="q fill key" id="c1-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">在一个函数的内部调用它自身的编程方式称为<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">递归</span></div><p class="exp">递归必须有结束条件，否则会无限调用。</p></div></details></article>
+<article class="q fill key" id="c1-6"><div class="q-head"><span class="q-no">第 6 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>square = lambda x: x ** 2
+print(square(5))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">25</span></div><p class="exp">lambda 函数计算 x 的平方，5 ** 2 = 25。</p></div></details></article>
+<article class="q fill key" id="c1-7"><div class="q-head"><span class="q-no">第 7 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def greet(name=&#x27;访客&#x27;):
+    print(&#x27;欢迎你，&#x27; + name)
+
+greet()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">欢迎你，访客</span></div><p class="exp">调用时没有传参，使用默认值「访客」。</p></div></details></article>
+<h3 class="cat" id="h-key-c2">面向对象 <span class="cnt">1 道</span></h3>
+<article class="q fill key" id="c2-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">子类可以拥有父类的属性和方法，这种特性称为<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">继承</span></div><p class="exp">继承是面向对象的三大特性之一（封装、继承、多态）。</p></div></details></article>
+<h3 class="cat" id="h-key-c3">高级特性 <span class="cnt">3 道</span></h3>
+<article class="q fill key" id="c3-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">装饰器在给已有函数增加额外功能的同时，不修改已有函数的源代码和<span class="blank" title="填空">＿＿＿＿</span>方式。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">调用</span></div><p class="exp">装饰器不改变原函数的代码，也不改变调用原函数的写法。</p></div></details></article>
+<article class="q fill key" id="c3-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">生成器函数每次执行到<span class="blank" title="填空">＿＿＿＿</span>关键字时会暂停执行，并返回其后的值，下次调用时从暂停处继续。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">yield</span></div><p class="exp"><code>yield</code> 与 <code>return</code> 不同，它只是暂停而不是结束函数。</p></div></details></article>
+<article class="q fill key" id="c3-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Ratio:
+    def __init__(self):
+        self.__value = 0.25
+
+    @property
+    def percent(self):
+        return self.__value * 100
+
+r = Ratio()
+print(r.percent)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">25.0</span></div><p class="exp"><code>@property</code> 把方法变成属性，调用时不用加括号；0.25 * 100 = 25.0。</p></div></details></article>
+<h3 class="cat" id="h-key-c4">常用库 <span class="cnt">2 道</span></h3>
+<article class="q fill key" id="c4-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Pandas 中 DataFrame 的 <code>head()</code> 方法默认返回前<span class="blank" title="填空">＿＿＿＿</span>条数据。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">5</span></div><p class="exp"><code>head(n)</code> 返回前 n 行，n 默认为 5。</p></div></details></article>
+<article class="q fill key" id="c4-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Pandas 中用于处理二维表格数据的核心数据结构是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">DataFrame</span></div><p class="exp">Series 是一维结构，DataFrame 是二维表格结构。</p></div></details></article>
+  <h2 class="part" id="part-rest">二、其他题目 <span class="cnt">24 道</span><span class="legend">清单中未列出，单独放在这里</span></h2>
+<h3 class="cat" id="h-rest-c0">基础语法 <span class="cnt">9 道</span></h3>
+<article class="q fill" id="c0-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">Python 中编写单行注释使用的符号是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">#</span></div><p class="exp">单行注释以 # 开头。</p></div></details></article>
+<article class="q fill" id="c0-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">按照 PEP8 规范，常量通常使用全<span class="blank" title="填空">＿＿＿＿</span>字母组成的蛇形命名法，如 <code>PI = 3.1415926</code>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">大写</span></div><p class="exp">常量用全大写字母加下划线命名。</p></div></details></article>
+<article class="q fill" id="c0-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">想要查看一个变量或值的数据类型，可以使用内置函数<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">type()</span></div><p class="exp"><code>type(x)</code> 返回 x 的类型。</p></div></details></article>
+<article class="q fill" id="c0-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">使用 <code>input()</code> 函数接收的用户输入，无论输入什么内容，其数据类型都是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">字符串</span></div><p class="exp"><code>input()</code> 的返回值始终是字符串，需要数字时要先用 <code>int()</code> 或 <code>float()</code> 转换。</p></div></details></article>
+<article class="q fill" id="c0-7"><div class="q-head"><span class="q-no">第 7 题</span></div><div class="stem">字典的键具有唯一性，同一个键在同一个字典中只能出现<span class="blank" title="填空">＿＿＿＿</span>次。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">1</span></div><p class="exp">对同一个键再次赋值会覆盖原来的值，不会重复出现。</p></div></details></article>
+<article class="q fill" id="c0-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">在循环中，执行<span class="blank" title="填空">＿＿＿＿</span>语句可以跳过本次循环体中剩余的语句，直接进入下一次循环。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">continue</span></div><p class="exp"><code>continue</code> 跳过本次循环，<code>break</code> 则直接结束整个循环。</p></div></details></article>
+<article class="q fill" id="c0-10"><div class="q-head"><span class="q-no">第 10 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>s = &#x27;abcdefgh&#x27;
+print(s[-3:])</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">fgh</span></div><p class="exp">切片 <code>[-3:]</code> 表示从倒数第 3 个字符取到末尾。</p></div></details></article>
+<article class="q fill" id="c0-11"><div class="q-head"><span class="q-no">第 11 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>pi = 3.14159
+print(f&#x27;{pi:.2f}&#x27;)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">3.14</span></div><p class="exp">格式说明符 <code>.2f</code> 表示保留两位小数。</p></div></details></article>
+<article class="q fill" id="c0-15"><div class="q-head"><span class="q-no">第 15 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>total = 0
+i = 1
+while i &lt;= 4:
+    total += i
+    i += 1
+print(total)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">10</span></div><p class="exp">累加 1 + 2 + 3 + 4 = 10。</p></div></details></article>
+<h3 class="cat" id="h-rest-c1">函数 <span class="cnt">5 道</span></h3>
+<article class="q fill" id="c1-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">调用函数时必须按照定义时的顺序和个数传递的参数称为<span class="blank" title="填空">＿＿＿＿</span>参数。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">位置</span></div><p class="exp">位置参数按顺序一一对应。</p></div></details></article>
+<article class="q fill" id="c1-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">定义函数时给参数预先指定一个值，这样的参数称为<span class="blank" title="填空">＿＿＿＿</span>参数。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">默认</span></div><p class="exp">默认参数在调用时可以省略。</p></div></details></article>
+<article class="q fill" id="c1-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">使用 **kwargs 定义不定长参数，函数内部获取到的参数类型是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">字典</span></div><p class="exp"><code>**kwargs</code> 把关键字参数收集为字典，<code>*args</code> 则收集为元组。</p></div></details></article>
+<article class="q fill" id="c1-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def min_max(nums):
+    return min(nums), max(nums)
+
+low, high = min_max([3, 1, 4, 1, 5])
+print(high - low)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">4</span></div><p class="exp">函数返回元组 (1, 5)，解包后 low = 1、high = 5，相减为 4。</p></div></details></article>
+<article class="q fill" id="c1-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>count = 0
+
+def increase():
+    global count
+    count = 10
+
+increase()
+print(count)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">10</span></div><p class="exp"><code>global</code> 声明后，函数内对 count 的赋值修改的是全局变量。</p></div></details></article>
+<h3 class="cat" id="h-rest-c2">面向对象 <span class="cnt">7 道</span></h3>
+<article class="q fill" id="c2-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">构成类的两个重要概念是属性和方法：属性对应事物的特征，方法对应事物的<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">行为</span></div><p class="exp">属性是「是什么」，方法是「能做什么」。</p></div></details></article>
+<article class="q fill" id="c2-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">属性名前添加<span class="blank" title="填空">＿＿＿＿</span>个下划线，该属性即成为私有属性，只能在类的内部访问。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">2</span></div><p class="exp">双下划线开头的属性是私有属性，如 <code>__value</code>。</p></div></details></article>
+<article class="q fill" id="c2-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">定义类中的方法时，第一个参数通常是<span class="blank" title="填空">＿＿＿＿</span>，代表当前实例对象本身。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">self</span></div><p class="exp">调用时 self 由解释器自动传入，不需要手动传。</p></div></details></article>
+<article class="q fill" id="c2-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">想要主动抛出一个异常，可以使用<span class="blank" title="填空">＿＿＿＿</span>语句。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">raise</span></div><p class="exp"><code>raise 异常对象</code> 主动抛出异常。</p></div></details></article>
+<article class="q fill" id="c2-6"><div class="q-head"><span class="q-no">第 6 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Dog:
+    def bark(self):
+        print(&#x27;汪汪&#x27;)
+
+d = Dog()
+d.bark()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">汪汪</span></div><p class="exp">通过实例调用方法，执行方法体中的 <code>print</code>。</p></div></details></article>
+<article class="q fill" id="c2-7"><div class="q-head"><span class="q-no">第 7 题</span></div><div class="stem">运行下列代码，结果是<span class="blank" title="填空">＿＿＿＿</span>（填：正常输出 或 报错）：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Animal:
+    pass
+
+class Dog(Animal):
+    def bark(self):
+        print(&#x27;汪汪&#x27;)
+
+a = Animal()
+a.bark()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">报错</span></div><p class="exp"><code>bark</code> 是子类 Dog 新增的方法，父类 Animal 的实例没有这个方法，抛出 <code>AttributeError</code>。</p></div></details></article>
+<article class="q fill" id="c2-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">运行下列代码，先输出 new，再输出<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Demo:
+    def __new__(cls, *args, **kwargs):
+        print(&#x27;new&#x27;)
+        return super().__new__(cls)
+
+    def __init__(self):
+        print(&#x27;init&#x27;)
+
+d = Demo()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">init</span></div><p class="exp">创建实例时先执行 <code>__new__</code> 创建对象，再执行 <code>__init__</code> 初始化。</p></div></details></article>
+<h3 class="cat" id="h-rest-c3">高级特性 <span class="cnt">2 道</span></h3>
+<article class="q fill" id="c3-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">类型注解 <code>dict[str, int]</code> 中，str 表示<span class="blank" title="填空">＿＿＿＿</span>的类型，int 表示值的类型。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">键</span></div><p class="exp"><code>dict[键类型, 值类型]</code>。</p></div></details></article>
+<article class="q fill" id="c3-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def hi():
+    return &#x27;你好&#x27;
+
+f = hi
+print(f())</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">你好</span></div><p class="exp">函数名是对象的引用，<code>f = hi</code> 后调用 <code>f()</code> 与调用 <code>hi()</code> 等价。</p></div></details></article>
+<h3 class="cat" id="h-rest-c4">常用库 <span class="cnt">1 道</span></h3>
+<article class="q fill" id="c4-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>import pandas as pd
+
+s = pd.Series([10, 20, 30])
+print(s[1])</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">20</span></div><p class="exp">Series 默认使用 0、1、2 作为索引，<code>s[1]</code> 取第 2 个元素。</p></div></details></article>
+  </main>
+</div>
+<button id="totop" type="button" title="回到顶部">↑</button>
+<script>
+(function(){
+  var KEY='py-review-theme', AK='py-review-ans-open', root=document.documentElement;
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function mode(){try{return localStorage.getItem(KEY)||'system'}catch(e){return 'system'}}
+  function applyTheme(){var m=mode();var dark=m==='dark'||(m==='system'&&mq.matches);root.setAttribute('data-theme',dark?'dark':'light');
+    document.querySelectorAll('[data-mode]').forEach(function(b){var on=b.dataset.mode===m;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on?'true':'false')});}
+  document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){try{localStorage.setItem(KEY,b.dataset.mode)}catch(e){}applyTheme();});});
+  if(mq.addEventListener)mq.addEventListener('change',function(){if(mode()==='system')applyTheme();});
+  applyTheme();
+
+  var all=document.querySelectorAll('details.ans'), btn=document.getElementById('toggle-ans'), saved='1';
+  try{saved=localStorage.getItem(AK)||'1'}catch(e){}
+  function syncShow(){all.forEach(function(d){d.closest('.q').classList.toggle('show-ans',d.open);});}
+  function setAll(open){all.forEach(function(d){d.open=open;});syncShow();
+    if(btn){btn.textContent=open?'隐藏全部答案':'显示全部答案';}try{localStorage.setItem(AK,open?'1':'0')}catch(e){}}
+  if(btn)btn.addEventListener('click',function(){var anyClosed=false;all.forEach(function(d){if(!d.open)anyClosed=true;});setAll(anyClosed);});
+  all.forEach(function(d){d.addEventListener('toggle',syncShow);});
+  setAll(saved!=='0');
+
+  document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+    var t=b.parentElement.querySelector('code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='已复制';},function(){b.textContent='复制失败';});
+    setTimeout(function(){b.textContent='复制';},1500);});});
+
+  var totop=document.getElementById('totop');
+  window.addEventListener('scroll',function(){if(totop)totop.classList.toggle('show',window.scrollY>400);},{passive:true});
+  if(totop)totop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+  var links={}, heads=document.querySelectorAll('h3.cat');
+  heads.forEach(function(h){var a=document.querySelector('.toc a[href="#'+h.id+'"]');if(a)links[h.id]=a;});
+  if('IntersectionObserver' in window && heads.length){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      Object.keys(links).forEach(function(k){links[k].parentElement.classList.toggle('active',k===e.target.id);});}});},{rootMargin:'-80px 0px -70% 0px'});
+    heads.forEach(function(h){io.observe(h);});}
+})();
+</script>
+</body>
+</html>
