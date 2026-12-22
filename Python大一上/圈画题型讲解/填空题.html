@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Python 期末复习 · 填空题</title>
+<title>Python 期末复习（详解版） · 填空题</title>
 <script>(function(){try{var m=localStorage.getItem('py-review-theme')||'system';var d=m==='dark'||(m==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}})();</script>
 <style>
 :root{--bg:#f6f7f9;--bg2:#ffffff;--fg:#1f2328;--muted:#5b6573;--border:#dfe3e8;--accent:#2f6feb;--accent-fg:#fff;
@@ -90,6 +90,33 @@ pre.ans-code{margin:8px 0}
 #totop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--bg2);color:var(--fg);cursor:pointer;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,.15);opacity:0;pointer-events:none;transition:opacity .2s}
 #totop.show{opacity:1;pointer-events:auto}
 .toc-mobile{display:none}
+
+.detail{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.sec{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:12px 16px}
+.sec-title{font-weight:700;font-size:14px;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.sec-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sec p{margin:6px 0}.sec ol.steps{margin:6px 0;padding-left:1.5em}.sec ol.steps>li{margin:6px 0;padding-left:4px}
+.sec ol.steps>li::marker{color:var(--accent);font-weight:700}
+.sec ul{margin:6px 0;padding-left:1.5em}.sec li{margin:5px 0}
+.tblwrap{overflow:auto;margin:8px 0}
+table.tbl{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}
+.tbl th,.tbl td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top}
+.tbl th{background:var(--tagbg);font-weight:700;white-space:nowrap}
+.tbl.compact th,.tbl.compact td{text-align:center;padding:4px 8px}
+.tbl.why td:nth-child(1){white-space:nowrap;font-weight:700}
+.tbl.why td:nth-child(3){white-space:nowrap;font-weight:600}
+.tbl.why tr.ok td:nth-child(3){color:var(--easy)}
+.tbl.why tr.no td:nth-child(3){color:var(--hard)}
+.tip{background:var(--key-bg);border:1px solid var(--key);border-radius:10px;padding:10px 14px;color:var(--fg);line-height:1.7}
+.tip-tag{display:inline-block;font-weight:700;color:var(--key);margin-right:8px}
+.tip code{background:var(--bg2)}
+.quote{background:var(--bg);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 16px;margin:8px 0;line-height:1.9}
+.ans-body .codewrap{margin:8px 0}
+.ans-body .codewrap pre.code{background:var(--code-bg)}
+.ans-body .sec code,.tip code,.quote code{word-break:break-word}
+.ans-body .out{margin:0}
+.ans-body .out-label{margin-top:2px}
+.q-head .tag.mid{margin-left:2px}
 @media (max-width:1000px){
  .layout{grid-template-columns:1fr;padding:16px 12px 80px}.sidebar{display:none}
  .toc-mobile{display:block;background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:8px 14px;margin-bottom:20px}
@@ -103,7 +130,7 @@ pre.ans-code{margin:8px 0}
 </head>
 <body>
 <header class="topbar"><div class="topbar-inner">
-  <a class="brand" href="选择题.html">Python 期末复习<small>填空题</small></a>
+  <a class="brand" href="选择题.html">Python 期末复习 · 详解版<small>填空题</small></a>
   <nav class="typenav"><a href="选择题.html">选择题</a><a href="填空题.html" class="current">填空题</a><a href="简答题.html">简答题</a></nav>
   <div class="seg" role="group" aria-label="主题"><button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lbl">日间</span></button><button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="lbl">夜间</span></button><button type="button" data-mode="system" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">跟随系统</span></button></div>
   <button class="btn" id="toggle-ans" type="button">隐藏全部答案</button>
@@ -114,31 +141,86 @@ pre.ans-code{margin:8px 0}
   <main>
   <details class="toc-mobile"><summary>目录</summary><nav class="toc"><div class="toc-part"><a class="toc-part-title" href="#part-key">重点题目 <span class="cnt">16 道</span></a><ul><li><a class="cat-link" href="#h-key-c0">基础语法</a><span class="nums"><a href="#c0-1">1</a><a href="#c0-6">6</a><a href="#c0-9">9</a><a href="#c0-12">12</a><a href="#c0-13">13</a><a href="#c0-14">14</a><a href="#c0-16">16</a></span></li><li><a class="cat-link" href="#h-key-c1">函数</a><span class="nums"><a href="#c1-4">4</a><a href="#c1-6">6</a><a href="#c1-7">7</a></span></li><li><a class="cat-link" href="#h-key-c2">面向对象</a><span class="nums"><a href="#c2-4">4</a></span></li><li><a class="cat-link" href="#h-key-c3">高级特性</a><span class="nums"><a href="#c3-1">1</a><a href="#c3-2">2</a><a href="#c3-4">4</a></span></li><li><a class="cat-link" href="#h-key-c4">常用库</a><span class="nums"><a href="#c4-1">1</a><a href="#c4-2">2</a></span></li></ul></div>
 <div class="toc-part"><a class="toc-part-title" href="#part-rest">其他题目 <span class="cnt">24 道</span></a><ul><li><a class="cat-link" href="#h-rest-c0">基础语法</a><span class="nums"><a href="#c0-2">2</a><a href="#c0-3">3</a><a href="#c0-4">4</a><a href="#c0-5">5</a><a href="#c0-7">7</a><a href="#c0-8">8</a><a href="#c0-10">10</a><a href="#c0-11">11</a><a href="#c0-15">15</a></span></li><li><a class="cat-link" href="#h-rest-c1">函数</a><span class="nums"><a href="#c1-1">1</a><a href="#c1-2">2</a><a href="#c1-3">3</a><a href="#c1-5">5</a><a href="#c1-8">8</a></span></li><li><a class="cat-link" href="#h-rest-c2">面向对象</a><span class="nums"><a href="#c2-1">1</a><a href="#c2-2">2</a><a href="#c2-3">3</a><a href="#c2-5">5</a><a href="#c2-6">6</a><a href="#c2-7">7</a><a href="#c2-8">8</a></span></li><li><a class="cat-link" href="#h-rest-c3">高级特性</a><span class="nums"><a href="#c3-3">3</a><a href="#c3-5">5</a></span></li><li><a class="cat-link" href="#h-rest-c4">常用库</a><span class="nums"><a href="#c4-3">3</a></span></li></ul></div></nav></details>
-  <section class="intro"><h1>Python 期末复习 · 填空题</h1><p>共 40 道填空题，按 基础语法 / 函数 / 面向对象 / 高级特性 / 常用库 分类，每题附答案与解析。</p><p>本页分为两部分：<b>一、重点题目</b>为《Python期末复习.pdf》中列出的题号，带 ★ 标记；<b>二、其他题目</b>为清单中没有提到的题目。右上角可切换日间 / 夜间 / 跟随系统主题，答案可以一键显示或隐藏。</p><div class="keys"><b style="color:var(--key)">复习清单题号</b><span>基础语法：1、6、9、12、13、14、16</span><span>函数：4、6、7</span><span>面向对象：4</span><span>高级特性：1、2、4</span><span>常用库：1、2</span></div></section>
+  <section class="intro"><h1>Python 期末复习（详解版） · 填空题</h1><p>共 40 道填空题，按 基础语法 / 函数 / 面向对象 / 高级特性 / 常用库 分类，每题附答案与详细解析：说明知识点、逐步分析过程，并给出可以动手验证的示例代码。</p><p>本页分为两部分：<b>一、重点题目</b>为《Python期末复习.pdf》中列出的题号，带 ★ 标记；<b>二、其他题目</b>为清单中没有提到的题目。右上角可切换日间 / 夜间 / 跟随系统主题，答案可以一键显示或隐藏。</p><div class="keys"><b style="color:var(--key)">复习清单题号</b><span>基础语法：1、6、9、12、13、14、16</span><span>函数：4、6、7</span><span>面向对象：4</span><span>高级特性：1、2、4</span><span>常用库：1、2</span></div></section>
   <h2 class="part" id="part-key">一、重点题目 <span class="cnt">16 道</span><span class="legend">《Python期末复习》清单中列出的题号</span></h2>
 <h3 class="cat" id="h-key-c0">基础语法 <span class="cnt">7 道</span></h3>
-<article class="q fill key" id="c0-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Python 源程序文件使用的扩展名是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">.py</span></div><p class="exp">Python 源文件以 .py 为扩展名。</p></div></details></article>
-<article class="q fill key" id="c0-6"><div class="q-head"><span class="q-no">第 6 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Python 采用<span class="blank" title="填空">＿＿＿＿</span>来表示代码块的层次结构，而很多其他语言使用花括号。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">缩进</span></div><p class="exp">Python 用缩进（通常是 4 个空格）划分代码块。</p></div></details></article>
-<article class="q fill key" id="c0-9"><div class="q-head"><span class="q-no">第 9 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(2 ** 3, 10 / 4)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">8</span><span class="fillchip">2.5</span></div><p class="exp"><code>**</code> 是幂运算，2 ** 3 = 8；<code>/</code> 是普通除法，结果一定是浮点数，10 / 4 = 2.5。</p></div></details></article>
-<article class="q fill key" id="c0-12"><div class="q-head"><span class="q-no">第 12 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(len(&#x27;python&#x27;), &#x27;py&#x27; in &#x27;python&#x27;)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">6</span><span class="fillchip">True</span></div><p class="exp"><code>len</code> 统计字符串长度为 6；<code>in</code> 判断子串是否存在，结果为 True。</p></div></details></article>
-<article class="q fill key" id="c0-13"><div class="q-head"><span class="q-no">第 13 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(int(4.7), float(2))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">4</span><span class="fillchip">2.0</span></div><p class="exp"><code>int()</code> 会直接舍去小数部分（不是四舍五入）；<code>float(2)</code> 得到浮点数 2.0。</p></div></details></article>
+<article class="q fill key" id="c0-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Python 源程序文件使用的扩展名是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">.py</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>我们写的 Python 代码保存在一个文本文件里，这种文件叫<b>源程序文件</b>。文件名中最后一个点后面的部分叫<b>扩展名</b>，用来表示文件的类型。Python 源文件的扩展名是 <code>.py</code>。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>hello.py        ← 一个 Python 源文件，文件名是 hello，扩展名是 .py
+main.py         ← 另一个例子</code></pre></div><div class="tblwrap"><table class="tbl compact"><thead><tr><th>文件类型</th><th>扩展名</th></tr></thead><tbody><tr><td>Python 源程序</td><td><code>.py</code></td></tr><tr><td>Word 文档</td><td>.docx</td></tr><tr><td>图片</td><td>.png、.jpg</td></tr><tr><td>网页</td><td>.html</td></tr></tbody></table></div><div class="tip"><span class="tip-tag">易错提醒</span>在运行程序时，命令要写成 <code>python hello.py</code>，扩展名不能省略。</div></div></div></details></article>
+<article class="q fill key" id="c0-6"><div class="q-head"><span class="q-no">第 6 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Python 采用<span class="blank" title="填空">＿＿＿＿</span>来表示代码块的层次结构，而很多其他语言使用花括号。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">缩进</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><b>代码块</b>是指属于同一结构的一组代码，例如 if 下面的几行语句。在 C、Java 等语言中，用花括号 <code>{ }</code> 把代码块括起来；Python 没有花括号，而是靠每一行<b>开头的空白</b>来区分，这就叫<b>缩进</b>。同一代码块中的每一行，开头的空白必须一样多。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>score = 85
+if score &gt;= 60:
+    print('及格')        # 这两行开头缩进了 4 个空格，属于 if 的代码块
+    print('继续努力')
+print('程序结束')        # 这一行没有缩进，不属于 if 的代码块，一定会执行</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>及格
+继续努力
+程序结束</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>通常使用 4 个空格作为一个缩进。同一代码块中，有的行缩进 4 个空格、有的行缩进 2 个空格，程序就会报错。</div></div></div></details></article>
+<article class="q fill key" id="c0-9"><div class="q-head"><span class="q-no">第 9 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(2 ** 3, 10 / 4)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空的顺序）：</span><span class="fillchip">8</span><span class="fillchip">2.5</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>本题涉及两个运算符：<code>**</code> 是<b>乘方</b>，<code>a ** b</code> 表示 a 自乘 b 次；<code>/</code> 是<b>除法</b>，在 Python 中它的结果总是带小数点的浮点数。</p></div><div class="out-label">运行结果</div><pre class="out"><code>8 2.5</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>2 ** 3</code> 表示 3 个 2 相乘：2 × 2 × 2 = <b>8</b>。</li><li><code>10 / 4</code> 是 10 除以 4，结果为 <b>2.5</b>。注意即使能够整除，例如 <code>8 / 4</code>，结果也会写成 2.0。</li><li><code>print</code> 用逗号隔开两个值，输出时中间用一个空格分隔。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(2 ** 3)
+print(10 / 4)
+print(10 // 4)      # 对照：整除，只保留商的整数部分</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>8
+2.5
+2</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>容易混淆的是 <code>/</code> 和 <code>//</code>：<code>10 / 4</code> 得 2.5，<code>10 // 4</code> 得 2。</div></div></div></details></article>
+<article class="q fill key" id="c0-12"><div class="q-head"><span class="q-no">第 12 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(len(&#x27;python&#x27;), &#x27;py&#x27; in &#x27;python&#x27;)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空的顺序）：</span><span class="fillchip">6</span><span class="fillchip">True</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>本题涉及两个知识点：<code>len()</code> 用来求长度，对于字符串就是字符的个数；<code>in</code> 用来判断一个字符串是否出现在另一个字符串之中，结果为 True 或 False。</p></div><div class="out-label">运行结果</div><pre class="out"><code>6 True</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>len('python')</code>：p、y、t、h、o、n 共 6 个字符，结果是 <b>6</b>。</li><li><code>'py' in 'python'</code>：'python' 的开头正是 'py'，所以 'py' 包含在 'python' 中，结果是 <b>True</b>。</li></ol></div><div class="tip"><span class="tip-tag">易错提醒</span><code>in</code> 判断的是是否包含，不要求位置。例如 <code>'tho' in 'python'</code> 同样是 True。</div></div></div></details></article>
+<article class="q fill key" id="c0-13"><div class="q-head"><span class="q-no">第 13 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(int(4.7), float(2))</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空的顺序）：</span><span class="fillchip">4</span><span class="fillchip">2.0</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>int()</code> 把一个值转换成整数，<code>float()</code> 把一个值转换成浮点数。需要特别注意：把小数转换成整数时，<code>int()</code> 是<b>直接去掉小数部分</b>，而不是四舍五入。</p></div><div class="out-label">运行结果</div><pre class="out"><code>4 2.0</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>int(4.7)</code>：去掉小数部分 .7，得到 <b>4</b>（不是 5）。</li><li><code>float(2)</code>：把整数 2 转换成浮点数，得到 <b>2.0</b>，输出时带有小数点。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(int(4.7))       # 直接去掉小数部分，不是四舍五入
+print(round(4.7))     # round() 才是四舍五入
+print(float(2))</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>4
+5
+2.0</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果想要四舍五入，应该使用 <code>round()</code> 函数。</div></div></div></details></article>
 <article class="q fill key" id="c0-14"><div class="q-head"><span class="q-no">第 14 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>scores = {&#x27;语文&#x27;: 90, &#x27;数学&#x27;: 95, &#x27;英语&#x27;: 88}
 del scores[&#x27;数学&#x27;]
-print(len(scores))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">2</span></div><p class="exp"><code>del</code> 删除指定的键值对后，字典只剩 2 个键值对。</p></div></details></article>
-<article class="q fill key" id="c0-16"><div class="q-head"><span class="q-no">第 16 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(max([8, 3, 15, 6]), min([8, 3, 15, 6]))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空顺序）：</span><span class="fillchip">15</span><span class="fillchip">3</span></div><p class="exp"><code>max</code> 取最大值 15，<code>min</code> 取最小值 3。</p></div></details></article>
+print(len(scores))</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">2</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>del 字典[键]</code> 用来删除字典中指定的一个“键: 值”对。<code>len(字典)</code> 用来统计字典中有多少个“键: 值”对。</p></div><div class="out-label">运行结果</div><pre class="out"><code>2</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>开始时 scores 中有三个“键: 值”对：语文、数学、英语。</li><li><code>del scores['数学']</code>：删除键为 '数学' 的那一对。</li><li>删除后字典中只剩下语文和英语两对。</li><li><code>len(scores)</code> 输出 2。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>scores = {'语文': 90, '数学': 95, '英语': 88}
+del scores['数学']
+print(scores)</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>{'语文': 90, '英语': 88}</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果要删除的键不存在，<code>del</code> 会报 KeyError 错误。可以先使用 <code>in</code> 判断键是否存在。</div></div></div></details></article>
+<article class="q fill key" id="c0-16"><div class="q-head"><span class="q-no">第 16 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>和<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(max([8, 3, 15, 6]), min([8, 3, 15, 6]))</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案（按空的顺序）：</span><span class="fillchip">15</span><span class="fillchip">3</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>max()</code> 用来求出一组数据中最大的值，<code>min()</code> 用来求出最小的值。它们可以直接把列表作为参数。</p></div><div class="out-label">运行结果</div><pre class="out"><code>15 3</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>列表 [8, 3, 15, 6] 中最大的数是 15，所以 <code>max(...)</code> 的结果是 <b>15</b>。</li><li>这个列表中最小的数是 3，所以 <code>min(...)</code> 的结果是 <b>3</b>。</li></ol></div><div class="tip"><span class="tip-tag">易错提醒</span><code>max()</code> 和 <code>min()</code> 也可以用于字符串：<code>max('python')</code> 得到 'y'，因为 y 的编码值最大。</div></div></div></details></article>
 <h3 class="cat" id="h-key-c1">函数 <span class="cnt">3 道</span></h3>
-<article class="q fill key" id="c1-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">在一个函数的内部调用它自身的编程方式称为<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">递归</span></div><p class="exp">递归必须有结束条件，否则会无限调用。</p></div></details></article>
+<article class="q fill key" id="c1-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">在一个函数的内部调用它自身的编程方式称为<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">递归</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>函数在它的内部又调用它自己，这种编程方式叫<b>递归</b>。递归可以把一个大问题一步步变成同类型的小问题，直到小到可以直接得出答案为止。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def factorial(n):
+    if n &lt;= 1:                 # 出口：问题足够小的时候，直接给出答案
+        return 1
+    return n * factorial(n - 1)   # 调用自己，问题的规模缩小
+
+print(factorial(4))           # 4 × 3 × 2 × 1 = 24</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>24</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>递归必须有出口条件。如果没有出口，函数就会不停地调用自己，最后报 RecursionError 错误。</div></div></div></details></article>
 <article class="q fill key" id="c1-6"><div class="q-head"><span class="q-no">第 6 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>square = lambda x: x ** 2
-print(square(5))</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">25</span></div><p class="exp">lambda 函数计算 x 的平方，5 ** 2 = 25。</p></div></details></article>
+print(square(5))</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">25</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>lambda</code> 用来定义简单的匿名函数，写法是 <code>lambda 参数: 表达式</code>。<code>lambda x: x ** 2</code> 表示“接收一个 x，返回 x 的平方”。这个函数被赋给了变量 square，之后就可以像普通函数一样用 <code>square(值)</code> 来调用。</p></div><div class="out-label">运行结果</div><pre class="out"><code>25</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>square = lambda x: x ** 2</code>：定义一个求平方的函数，并把它存到 square 中。</li><li><code>square(5)</code>：把 5 交给这个函数，计算 5 ** 2 = 25。</li><li>输出 25。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>square = lambda x: x ** 2       # 用 lambda 定义的函数
+def square2(x):                 # 用 def 定义的函数，功能完全相同
+    return x ** 2
+
+print(square(5), square2(5))</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>25 25</code></pre></div></div></details></article>
 <article class="q fill key" id="c1-7"><div class="q-head"><span class="q-no">第 7 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def greet(name=&#x27;访客&#x27;):
     print(&#x27;欢迎你，&#x27; + name)
 
-greet()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">欢迎你，访客</span></div><p class="exp">调用时没有传参，使用默认值「访客」。</p></div></details></article>
+greet()</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">欢迎你，访客</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>name='访客'</code> 是<b>默认参数</b>，表示调用时如果没有给 name 传值，name 就等于 '访客'。</p></div><div class="out-label">运行结果</div><pre class="out"><code>欢迎你，访客</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>greet()</code> 的括号中是空的，没有传入任何值。</li><li>因此 name 使用默认值 '访客'。</li><li>执行 <code>print('欢迎你，' + name)</code>，两个字符串拼接后输出“欢迎你，访客”。</li></ol></div></div></div></details></article>
 <h3 class="cat" id="h-key-c2">面向对象 <span class="cnt">1 道</span></h3>
-<article class="q fill key" id="c2-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">子类可以拥有父类的属性和方法，这种特性称为<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">继承</span></div><p class="exp">继承是面向对象的三大特性之一（封装、继承、多态）。</p></div></details></article>
+<article class="q fill key" id="c2-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">子类可以拥有父类的属性和方法，这种特性称为<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">继承</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><b>继承</b>是指一个新的类（子类）沿用已有类（父类）的属性和方法。写法是 <code>class 子类(父类):</code>。继承的好处是不需要重复编写相同的代码。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Animal:
+    def eat(self):
+        print('在吃东西')
+
+class Dog(Animal):            # Dog 继承 Animal
+    pass
+
+d = Dog()
+d.eat()                       # Dog 中没有写 eat，但是可以使用从父类继承来的方法</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>在吃东西</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>面向对象的三大特性是封装、继承、多态，继承是其中之一。</div></div></div></details></article>
 <h3 class="cat" id="h-key-c3">高级特性 <span class="cnt">3 道</span></h3>
-<article class="q fill key" id="c3-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">装饰器在给已有函数增加额外功能的同时，不修改已有函数的源代码和<span class="blank" title="填空">＿＿＿＿</span>方式。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">调用</span></div><p class="exp">装饰器不改变原函数的代码，也不改变调用原函数的写法。</p></div></details></article>
-<article class="q fill key" id="c3-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">生成器函数每次执行到<span class="blank" title="填空">＿＿＿＿</span>关键字时会暂停执行，并返回其后的值，下次调用时从暂停处继续。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">yield</span></div><p class="exp"><code>yield</code> 与 <code>return</code> 不同，它只是暂停而不是结束函数。</p></div></details></article>
+<article class="q fill key" id="c3-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">装饰器在给已有函数增加额外功能的同时，不修改已有函数的源代码和<span class="blank" title="填空">＿＿＿＿</span>方式。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">调用</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><b>装饰器</b>的作用是给一个已经写好的函数增加新的功能。它的做法是：把原函数包装在一个新的函数里，新功能写在新函数中，然后再用新函数替换原来的函数名。</p></div><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>原函数里面的代码一个字都不需要修改，所以“不修改源代码”。</li><li>替换之后，调用的时候仍然使用原来的函数名和原来传入的参数，所以“不修改调用方式”。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def log_calls(func):
+    def wrapper(*args, **kwargs):
+        print('开始调用')              # 新增的功能
+        return func(*args, **kwargs)   # 原来的功能
+    return wrapper
+
+@log_calls
+def say(name):                         # 原函数的代码没有改变
+    print('你好，' + name)
+
+say('小明')                            # 调用方式也没有改变</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>开始调用
+你好，小明</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>“不修改源代码和调用方式”是装饰器的两个核心特点，也是判断是否应该使用装饰器的依据。</div></div></div></details></article>
+<article class="q fill key" id="c3-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">生成器函数每次执行到<span class="blank" title="填空">＿＿＿＿</span>关键字时会暂停执行，并返回其后的值，下次调用时从暂停处继续。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">yield</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>函数中如果含有 <code>yield</code>，它就是一个<b>生成器函数</b>。<code>yield</code> 与 return 有相似之处，都可以把一个值交出去，但两者的区别是：<code>return</code> 执行后函数就结束了；<code>yield</code> 执行后函数只是<b>暂停</b>，下次再要值的时候，会从暂停的位置<b>继续</b>执行。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def gen():
+    yield 1              # 第一次要值时，执行到这里暂停，交出 1
+    yield 2              # 第二次要值时，从这里继续，交出 2
+    yield 3
+
+g = gen()
+print(next(g))
+print(next(g))
+print(next(g))</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>1
+2
+3</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>判断一个函数是不是生成器函数，只要看函数体中有没有 <code>yield</code>。</div></div></div></details></article>
 <article class="q fill key" id="c3-4"><div class="q-head"><span class="q-no">第 4 题</span><span class="badge">★ 复习清单</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Ratio:
     def __init__(self):
         self.__value = 0.25
@@ -148,37 +230,104 @@ greet()</code></pre></div><details class="ans" open><summary>答案与解析</su
         return self.__value * 100
 
 r = Ratio()
-print(r.percent)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">25.0</span></div><p class="exp"><code>@property</code> 把方法变成属性，调用时不用加括号；0.25 * 100 = 25.0。</p></div></details></article>
+print(r.percent)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">25.0</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>@property</code> 是一个装饰器，写在方法的上面。加上它之后，调用这个方法时就<b>不需要加括号</b>，像访问属性一样使用。这样的方法叫 getter 方法，通常用来根据其他属性计算出一个结果。</p></div><div class="out-label">运行结果</div><pre class="out"><code>25.0</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>r = Ratio()</code> 创建对象，<code>__init__</code> 中的 <code>self.__value = 0.25</code> 把 0.25 保存到私有属性中。</li><li><code>r.percent</code>：因为 percent 方法上面有 <code>@property</code>，所以这里不加括号，它相当于一个属性。</li><li>Python 执行这个方法，计算 <code>self.__value * 100</code>，即 0.25 × 100 = 25.0。</li><li>输出 25.0。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Ratio:
+    def __init__(self):
+        self.__value = 0.25
+
+    def percent(self):              # 没有 @property
+        return self.__value * 100
+
+r = Ratio()
+print(r.percent())                  # 普通方法需要加括号调用</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>25.0</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>加上 <code>@property</code> 之后写 <code>r.percent</code>；不加则必须写 <code>r.percent()</code>。两者只是调用方式不同。</div></div></div></details></article>
 <h3 class="cat" id="h-key-c4">常用库 <span class="cnt">2 道</span></h3>
-<article class="q fill key" id="c4-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Pandas 中 DataFrame 的 <code>head()</code> 方法默认返回前<span class="blank" title="填空">＿＿＿＿</span>条数据。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">5</span></div><p class="exp"><code>head(n)</code> 返回前 n 行，n 默认为 5。</p></div></details></article>
-<article class="q fill key" id="c4-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Pandas 中用于处理二维表格数据的核心数据结构是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">DataFrame</span></div><p class="exp">Series 是一维结构，DataFrame 是二维表格结构。</p></div></details></article>
+<article class="q fill key" id="c4-1"><div class="q-head"><span class="q-no">第 1 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Pandas 中 DataFrame 的 <code>head()</code> 方法默认返回前<span class="blank" title="填空">＿＿＿＿</span>条数据。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">5</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>DataFrame 是 Pandas 中的二维表格数据。表格的数据可能非常多，如果全部打印出来会看不清楚，这时可以使用 <code>head()</code> 方法只查看<b>开头</b>的几行。<code>head()</code> 的括号中不写数字时，默认返回前 <b>5</b> 行。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>import pandas as pd
+
+df = pd.DataFrame({'编号': range(1, 21)})       # 20 行数据
+print(df.head())        # 不写参数：前 5 行
+print(df.head(3))       # 写 3：前 3 行
+print(df.tail(2))       # tail() 查看末尾的行</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>   编号
+0   1
+1   2
+2   3
+3   4
+4   5
+   编号
+0   1
+1   2
+2   3
+    编号
+18  19
+19  20</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>与 <code>head()</code> 相对应的是 <code>tail()</code>，它用来查看末尾的几行，默认同样是 5 行。</div></div></div></details></article>
+<article class="q fill key" id="c4-2"><div class="q-head"><span class="q-no">第 2 题</span><span class="badge">★ 复习清单</span></div><div class="stem">Pandas 中用于处理二维表格数据的核心数据结构是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">DataFrame</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>Pandas 有两种核心的数据结构：<b>Series</b> 是一维的，相当于表格中的一列；<b>DataFrame</b> 是二维的，相当于一张完整的表格，有行标签，也有列标签。</p></div><div class="tblwrap"><table class="tbl compact"><thead><tr><th>数据结构</th><th>维度</th><th>相当于</th></tr></thead><tbody><tr><td>Series</td><td>一维</td><td>带编号的一列数据</td></tr><tr><td>DataFrame</td><td>二维</td><td>一张有行有列的表格</td></tr></tbody></table></div><div class="tip"><span class="tip-tag">易错提醒</span>DataFrame 这个单词中，Frame 是“框架”的意思，可以把 DataFrame 理解成一个由行和列组成的框架。</div></div></div></details></article>
   <h2 class="part" id="part-rest">二、其他题目 <span class="cnt">24 道</span><span class="legend">清单中未列出，单独放在这里</span></h2>
 <h3 class="cat" id="h-rest-c0">基础语法 <span class="cnt">9 道</span></h3>
-<article class="q fill" id="c0-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">Python 中编写单行注释使用的符号是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">#</span></div><p class="exp">单行注释以 # 开头。</p></div></details></article>
-<article class="q fill" id="c0-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">按照 PEP8 规范，常量通常使用全<span class="blank" title="填空">＿＿＿＿</span>字母组成的蛇形命名法，如 <code>PI = 3.1415926</code>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">大写</span></div><p class="exp">常量用全大写字母加下划线命名。</p></div></details></article>
-<article class="q fill" id="c0-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">想要查看一个变量或值的数据类型，可以使用内置函数<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">type()</span></div><p class="exp"><code>type(x)</code> 返回 x 的类型。</p></div></details></article>
-<article class="q fill" id="c0-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">使用 <code>input()</code> 函数接收的用户输入，无论输入什么内容，其数据类型都是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">字符串</span></div><p class="exp"><code>input()</code> 的返回值始终是字符串，需要数字时要先用 <code>int()</code> 或 <code>float()</code> 转换。</p></div></details></article>
-<article class="q fill" id="c0-7"><div class="q-head"><span class="q-no">第 7 题</span></div><div class="stem">字典的键具有唯一性，同一个键在同一个字典中只能出现<span class="blank" title="填空">＿＿＿＿</span>次。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">1</span></div><p class="exp">对同一个键再次赋值会覆盖原来的值，不会重复出现。</p></div></details></article>
-<article class="q fill" id="c0-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">在循环中，执行<span class="blank" title="填空">＿＿＿＿</span>语句可以跳过本次循环体中剩余的语句，直接进入下一次循环。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">continue</span></div><p class="exp"><code>continue</code> 跳过本次循环，<code>break</code> 则直接结束整个循环。</p></div></details></article>
+<article class="q fill" id="c0-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">Python 中编写单行注释使用的符号是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">#</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><b>注释</b>是写给人看的说明文字，用来解释代码的作用。Python 在运行时会跳过注释，不会执行它。<b>单行注释</b>以 <code>#</code> 开头，<code>#</code> 后面的内容一直到这一行的结尾都是注释。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code># 这是单独一行的注释
+print('你好')      # 这是写在代码后面的注释</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>你好</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果注释有很多行，可以在每行开头都写 <code>#</code>，也可以用三个引号把一大段文字括起来。</div></div></div></details></article>
+<article class="q fill" id="c0-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">按照 PEP8 规范，常量通常使用全<span class="blank" title="填空">＿＿＿＿</span>字母组成的蛇形命名法，如 <code>PI = 3.1415926</code>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">大写</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><b>常量</b>是指在程序运行过程中不会被修改的量，例如圆周率。PEP8 是 Python 的代码书写规范，它规定：常量的名字要<b>全部大写</b>；如果名字由多个单词组成，单词之间用下划线连接。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>PI = 3.1415926          # 圆周率
+MAX_SIZE = 100         # 多个单词之间用下划线连接</code></pre></div><div class="tip"><span class="tip-tag">易错提醒</span>对照记忆：常量全大写（PI），普通变量全小写（pi_value）。</div></div></div></details></article>
+<article class="q fill" id="c0-4"><div class="q-head"><span class="q-no">第 4 题</span></div><div class="stem">想要查看一个变量或值的数据类型，可以使用内置函数<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">type()</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>数据有多种类型，例如整数 int、浮点数 float、字符串 str、列表 list 等。想知道某个值是哪种类型，可以使用内置函数 <code>type()</code>，把要检查的值放进括号里即可。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>print(type(3))           # 整数
+print(type(3.14))        # 浮点数
+print(type('abc'))       # 字符串
+print(type([1, 2]))      # 列表</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>&lt;class 'int'&gt;
+&lt;class 'float'&gt;
+&lt;class 'str'&gt;
+&lt;class 'list'&gt;</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>输出中的 <code>&lt;class 'int'&gt;</code> 表示“int 这个类型”，引号里的单词就是类型的名字。</div></div></div></details></article>
+<article class="q fill" id="c0-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">使用 <code>input()</code> 函数接收的用户输入，无论输入什么内容，其数据类型都是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">字符串</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>input()</code> 用来接收用户在键盘上输入的内容。需要特别注意：无论用户输入的是文字还是数字，<code>input()</code> 得到的都是<b>字符串</b>（用引号括起来的一串字符）。</p></div><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>例如用户输入 18，<code>input()</code> 得到的是字符串 '18'，而不是整数 18。</li><li>字符串 '18' 不能直接用来做加减乘除，必须先用 <code>int()</code> 转换成整数。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>age = input('请输入年龄：')      # 这里输入 18
+print(age, type(age))           # 看一看它的类型
+age = int(age)                  # 转换成整数
+print(age + 1, type(age))</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>请输入年龄：18 &lt;class 'str'&gt;
+19 &lt;class 'int'&gt;</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果直接写 <code>age + 1</code> 而没有先转换，程序会报错 TypeError。凡是需要用输入的数字做计算，都要先转换类型。</div><div class="tip"><span class="tip-tag">易错提醒</span>需要整数就转换成 <code>int()</code>，需要小数就转换成 <code>float()</code>。</div></div></div></details></article>
+<article class="q fill" id="c0-7"><div class="q-head"><span class="q-no">第 7 题</span></div><div class="stem">字典的键具有唯一性，同一个键在同一个字典中只能出现<span class="blank" title="填空">＿＿＿＿</span>次。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">1</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>字典用来存放“键: 值”对，键相当于名字，值相当于内容。在同一个字典中，<b>每个键只能出现一次</b>。如果对已经存在的键再次赋值，新的值会<b>替换</b>原来的值，而不会产生两个相同的键。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>d = {'a': 1, 'b': 2}
+d['a'] = 100           # 键 'a' 已经存在，这里是把它的值改成 100
+print(d)               # 字典中仍然只有两个键
+print(len(d))</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>{'a': 100, 'b': 2}
+2</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>可以把字典想象成通讯录：同一个人的电话号码只能存一个，新号码会覆盖旧的。</div></div></div></details></article>
+<article class="q fill" id="c0-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">在循环中，执行<span class="blank" title="填空">＿＿＿＿</span>语句可以跳过本次循环体中剩余的语句，直接进入下一次循环。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">continue</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>在循环里有两个用来控制流程的语句：<code>continue</code>（继续）表示<b>跳过本轮剩下的语句</b>，直接开始下一轮循环；<code>break</code>（中断）表示<b>结束整个循环</b>。题目描述的是“跳过本次，进入下一次”，所以是 <code>continue</code>。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>for i in range(5):
+    if i == 2:
+        continue          # i 等于 2 时，跳过后面的 print，直接进入下一轮
+    print(i)</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>0
+1
+3
+4</code></pre><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>for i in range(5):
+    if i == 2:
+        break             # i 等于 2 时，整个循环结束
+    print(i)</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>0
+1</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>对照记忆：continue 是“这一个不要了，后面的继续”；break 是“全部停止”。</div></div></div></details></article>
 <article class="q fill" id="c0-10"><div class="q-head"><span class="q-no">第 10 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>s = &#x27;abcdefgh&#x27;
-print(s[-3:])</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">fgh</span></div><p class="exp">切片 <code>[-3:]</code> 表示从倒数第 3 个字符取到末尾。</p></div></details></article>
+print(s[-3:])</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">fgh</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><b>切片</b> <code>s[起点:]</code> 表示从“起点”一直取到字符串的末尾。索引也可以是负数，从末尾往前数：-1 是最后一个字符，-2 是倒数第二个，以此类推。所以 <code>[-3:]</code> 表示从倒数第 3 个字符取到最后。</p></div><div class="out-label">运行结果</div><pre class="out"><code>fgh</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>字符串 'abcdefgh' 共有 8 个字符。从末尾往前数：h 是 -1，g 是 -2，f 是 -3。</li><li><code>s[-3:]</code>：从 -3（字符 f）开始，一直取到末尾。</li><li>得到的字符依次是 f、g、h，结果是 <code>fgh</code>。</li></ol></div><div class="tblwrap"><table class="tbl compact"><thead><tr><th>字符</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th><th>h</th></tr></thead><tbody><tr><td>正数索引</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>负数索引</td><td>-8</td><td>-7</td><td>-6</td><td>-5</td><td>-4</td><td>-3</td><td>-2</td><td>-1</td></tr></tbody></table></div><div class="tip"><span class="tip-tag">易错提醒</span>负数索引从 -1 开始，而不是从 0 开始，因为 -0 和 0 是同一个数。</div></div></div></details></article>
 <article class="q fill" id="c0-11"><div class="q-head"><span class="q-no">第 11 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>pi = 3.14159
-print(f&#x27;{pi:.2f}&#x27;)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">3.14</span></div><p class="exp">格式说明符 <code>.2f</code> 表示保留两位小数。</p></div></details></article>
+print(f&#x27;{pi:.2f}&#x27;)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">3.14</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>这是在 f 字符串里使用<b>格式说明符</b>。写在 <code>{}</code> 中的内容是“变量名:格式”，其中 <code>.2f</code> 表示“保留小数点后 2 位的浮点数”。Python 会自动对第三位进行四舍五入。</p></div><div class="out-label">运行结果</div><pre class="out"><code>3.14</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>pi 的值是 3.14159。</li><li><code>{pi:.2f}</code> 表示把 pi 的值保留两位小数。</li><li>小数点后第三位是 1，四舍五入后舍去，得到 <code>3.14</code>。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>pi = 3.14159
+print(f'{pi:.2f}')      # 保留两位小数
+print(f'{pi:.4f}')      # 保留四位小数
+print(f'{pi:10.2f}')    # 总宽度为 10 个字符，不够时在左边补空格</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>3.14
+3.1416
+      3.14</code></pre><div class="tip"><span class="tip-tag">易错提醒</span><code>.2f</code> 只改变显示的样子，变量 pi 本身的值并没有改变。</div></div></div></details></article>
 <article class="q fill" id="c0-15"><div class="q-head"><span class="q-no">第 15 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>total = 0
 i = 1
 while i &lt;= 4:
     total += i
     i += 1
-print(total)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">10</span></div><p class="exp">累加 1 + 2 + 3 + 4 = 10。</p></div></details></article>
+print(total)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">10</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>这是用 while 循环做<b>累加</b>。<code>total += i</code> 是 <code>total = total + i</code> 的简写，意思是把 i 加到 total 上。<code>i += 1</code> 让 i 每次增加 1，使循环能够最终结束。</p></div><div class="out-label">运行结果</div><pre class="out"><code>10</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>开始时 total = 0，i = 1。</li><li>第 1 轮：1 &lt;= 4 成立，total = 0 + 1 = 1，i 变为 2。</li><li>第 2 轮：2 &lt;= 4 成立，total = 1 + 2 = 3，i 变为 3。</li><li>第 3 轮：3 &lt;= 4 成立，total = 3 + 3 = 6，i 变为 4。</li><li>第 4 轮：4 &lt;= 4 成立，total = 6 + 4 = 10，i 变为 5。</li><li>第 5 次判断：5 &lt;= 4 不成立，循环结束。</li><li>输出 total，结果为 10。也就是 1 + 2 + 3 + 4 = 10。</li></ol></div><div class="tblwrap"><table class="tbl"><thead><tr><th>这是第几轮</th><th>循环前 i</th><th>循环前 total</th><th>执行后 total</th><th>执行后 i</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>2</td></tr><tr><td>2</td><td>2</td><td>1</td><td>3</td><td>3</td></tr><tr><td>3</td><td>3</td><td>3</td><td>6</td><td>4</td></tr><tr><td>4</td><td>4</td><td>6</td><td>10</td><td>5</td></tr><tr><td>第 5 次判断</td><td>5</td><td>10</td><td>条件不成立，循环结束</td><td>5</td></tr></tbody></table></div></div></div></details></article>
 <h3 class="cat" id="h-rest-c1">函数 <span class="cnt">5 道</span></h3>
-<article class="q fill" id="c1-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">调用函数时必须按照定义时的顺序和个数传递的参数称为<span class="blank" title="填空">＿＿＿＿</span>参数。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">位置</span></div><p class="exp">位置参数按顺序一一对应。</p></div></details></article>
-<article class="q fill" id="c1-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">定义函数时给参数预先指定一个值，这样的参数称为<span class="blank" title="填空">＿＿＿＿</span>参数。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">默认</span></div><p class="exp">默认参数在调用时可以省略。</p></div></details></article>
-<article class="q fill" id="c1-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">使用 **kwargs 定义不定长参数，函数内部获取到的参数类型是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">字典</span></div><p class="exp"><code>**kwargs</code> 把关键字参数收集为字典，<code>*args</code> 则收集为元组。</p></div></details></article>
+<article class="q fill" id="c1-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">调用函数时必须按照定义时的顺序和个数传递的参数称为<span class="blank" title="填空">＿＿＿＿</span>参数。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">位置</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>定义函数时写在括号中的变量叫<b>参数</b>，调用函数时传进去的值叫<b>实参</b>。最普通的参数叫<b>位置参数</b>：调用时传入的值按照<b>先后顺序</b>依次对应到各个参数上，个数也必须一致。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def introduce(name, age):      # name 和 age 是位置参数
+    print(f'我叫{name}，今年{age}岁')
+
+introduce('小明', 18)      # '小明' 对应 name，18 对应 age，顺序不能颠倒</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>我叫小明，今年18岁</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果把上面的调用写成 <code>introduce(18, '小明')</code>，18 就会被当作名字，'小明' 被当作年龄，结果就不对了。</div></div></div></details></article>
+<article class="q fill" id="c1-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">定义函数时给参数预先指定一个值，这样的参数称为<span class="blank" title="填空">＿＿＿＿</span>参数。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">默认</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>定义函数时，可以用等号给参数预先指定一个值，这种参数叫<b>默认参数</b>。调用函数时，如果没有给这个参数传值，它就使用预先指定的那个值；如果传了值，就使用传入的值。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def greet(name='访客'):        # name 是默认参数，默认值是 '访客'
+    print('你好，' + name)
+
+greet()                # 没有传值，使用默认值
+greet('小明')          # 传了值，使用传入的值</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>你好，访客
+你好，小明</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>默认参数必须写在普通参数的后面，例如 <code>def f(a, b=1)</code> 是正确的，而 <code>def f(a=1, b)</code> 是错误的。</div></div></div></details></article>
+<article class="q fill" id="c1-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">使用 **kwargs 定义不定长参数，函数内部获取到的参数类型是<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">字典</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>参数名前面加两个星号 <code>**</code>，表示它可以接收<b>任意多个</b>“名字=值”形式的参数。Python 会把这些参数收集起来，打包成一个<b>字典</b>：名字作为键，值作为值。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def show(**kwargs):
+    print(kwargs, type(kwargs))
+
+show(name='小明', age=18)      # 收集起来的结果是一个字典</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>{'name': '小明', 'age': 18} &lt;class 'dict'&gt;</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>对照记忆：一个星号 <code>*args</code> 收集按位置传的参数，得到元组；两个星号 <code>**kwargs</code> 收集按名字传的参数，得到字典。</div></div></div></details></article>
 <article class="q fill" id="c1-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def min_max(nums):
     return min(nums), max(nums)
 
 low, high = min_max([3, 1, 4, 1, 5])
-print(high - low)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">4</span></div><p class="exp">函数返回元组 (1, 5)，解包后 low = 1、high = 5，相减为 4。</p></div></details></article>
+print(high - low)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">4</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>函数的 return 后面用逗号写出多个值时，这些值会被打包成一个<b>元组</b>返回。可以用多个变量把它们分别接住，这种写法叫<b>解包赋值</b>，要求变量的个数与值的个数相同。</p></div><div class="out-label">运行结果</div><pre class="out"><code>4</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>列表 [3, 1, 4, 1, 5] 中，最小的数是 1，最大的数是 5。</li><li>函数返回 <code>1, 5</code>，也就是元组 (1, 5)。</li><li><code>low, high = (1, 5)</code>：按顺序对应，low 得到 1，high 得到 5。</li><li><code>high - low</code> 即 5 − 1 = 4。</li></ol></div></div></div></details></article>
 <article class="q fill" id="c1-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>count = 0
 
 def increase():
@@ -186,18 +335,50 @@ def increase():
     count = 10
 
 increase()
-print(count)</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">10</span></div><p class="exp"><code>global</code> 声明后，函数内对 count 的赋值修改的是全局变量。</p></div></details></article>
+print(count)</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">10</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>在函数内部给一个变量赋值时，Python 默认会把它当作这个函数自己的<b>局部变量</b>，不会影响函数外面同名的变量。如果确实想修改函数外面的<b>全局变量</b>，需要在赋值之前写上 <code>global 变量名</code>。</p></div><div class="out-label">运行结果</div><pre class="out"><code>10</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>count = 0</code> 写在函数外面，是全局变量。</li><li>函数 increase 中先写了 <code>global count</code>，表示“这里的 count 指的是外面那个全局变量”。</li><li>接着执行 <code>count = 10</code>，修改的是全局变量，它从 0 变成 10。</li><li><code>print(count)</code> 输出 10。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>count = 0
+
+def increase():
+    count = 10        # 没有写 global，这里创建的是函数内部的局部变量
+
+increase()
+print(count)          # 全局变量没有改变</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>0</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果把 <code>global count</code> 这一行删掉，输出的结果就会变成 0。这是这一知识点最常见的考法。</div></div></div></details></article>
 <h3 class="cat" id="h-rest-c2">面向对象 <span class="cnt">7 道</span></h3>
-<article class="q fill" id="c2-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">构成类的两个重要概念是属性和方法：属性对应事物的特征，方法对应事物的<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">行为</span></div><p class="exp">属性是「是什么」，方法是「能做什么」。</p></div></details></article>
-<article class="q fill" id="c2-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">属性名前添加<span class="blank" title="填空">＿＿＿＿</span>个下划线，该属性即成为私有属性，只能在类的内部访问。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">2</span></div><p class="exp">双下划线开头的属性是私有属性，如 <code>__value</code>。</p></div></details></article>
-<article class="q fill" id="c2-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">定义类中的方法时，第一个参数通常是<span class="blank" title="填空">＿＿＿＿</span>，代表当前实例对象本身。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">self</span></div><p class="exp">调用时 self 由解释器自动传入，不需要手动传。</p></div></details></article>
-<article class="q fill" id="c2-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">想要主动抛出一个异常，可以使用<span class="blank" title="填空">＿＿＿＿</span>语句。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">raise</span></div><p class="exp"><code>raise 异常对象</code> 主动抛出异常。</p></div></details></article>
+<article class="q fill" id="c2-1"><div class="q-head"><span class="q-no">第 1 题</span></div><div class="stem">构成类的两个重要概念是属性和方法：属性对应事物的特征，方法对应事物的<span class="blank" title="填空">＿＿＿＿</span>。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">行为</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>在面向对象编程中，把一类事物抽象成<b>类</b>。类包含两部分：<b>属性</b>描述事物“是什么样的”，是一些数据，例如学生的姓名、年龄；<b>方法</b>描述事物“能做什么”，是一些操作，例如学生“选课”“考试”。能做的事情就是事物的<b>行为</b>。</p></div><div class="tblwrap"><table class="tbl compact"><thead><tr><th>概念</th><th>描述的是什么</th><th>例子（学生类）</th><th>在代码中的形式</th></tr></thead><tbody><tr><td>属性</td><td>事物的特征、数据</td><td>姓名、年龄</td><td>写在类中的变量</td></tr><tr><td>方法</td><td>事物的行为、功能</td><td>学习、考试</td><td>写在类中的函数</td></tr></tbody></table></div><div class="tip"><span class="tip-tag">易错提醒</span>可以这样判断：属性回答“是什么”，通常是一个值；方法回答“做什么”，调用时需要加括号。</div></div></div></details></article>
+<article class="q fill" id="c2-2"><div class="q-head"><span class="q-no">第 2 题</span></div><div class="stem">属性名前添加<span class="blank" title="填空">＿＿＿＿</span>个下划线，该属性即成为私有属性，只能在类的内部访问。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">2</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>默认情况下，对象的属性在类的外面也可以访问。如果希望某个属性只能在本类的内部使用，可以在属性名前面加上<b>两个下划线</b>，这样的属性叫<b>私有属性</b>。在类的外部直接访问私有属性，程序会报错。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Person:
+    def __init__(self):
+        self.name = '小明'          # 普通属性
+        self.__age = 18             # 私有属性
+
+p = Person()
+print(p.name)                       # 普通属性，外部可以访问
+try:
+    print(p.__age)                  # 私有属性，外部不能访问
+except AttributeError as e:
+    print('出错了：', e)</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>小明
+出错了： 'Person' object has no attribute '__age'</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>是两个下划线。一个下划线开头的属性只是一种“约定”，表示不建议在外部使用，但仍然可以访问。</div></div></div></details></article>
+<article class="q fill" id="c2-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">定义类中的方法时，第一个参数通常是<span class="blank" title="填空">＿＿＿＿</span>，代表当前实例对象本身。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">self</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>类中的方法与普通函数的区别在于，它的第一个参数必须是 <code>self</code>。<code>self</code> 代表<b>调用这个方法的对象自己</b>。调用方法时不需要手动给 self 传值，Python 会自动把当前对象传进去。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Dog:
+    def __init__(self, name):
+        self.name = name             # 把名字存到“这个对象自己”身上
+
+    def bark(self):                  # 第一个参数是 self
+        print(self.name + '：汪汪')
+
+d = Dog('旺财')
+d.bark()            # 调用时只写 d.bark()，Python 自动把 d 传给 self</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>旺财：汪汪</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>定义方法时括号里忘记写 self，程序就会报错，这是初学者很常见的错误。</div></div></div></details></article>
+<article class="q fill" id="c2-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">想要主动抛出一个异常，可以使用<span class="blank" title="填空">＿＿＿＿</span>语句。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">raise</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>程序运行出错时，Python 会自动产生<b>异常</b>。程序员也可以自己判断情况，用 <code>raise</code> 语句<b>主动抛出</b>一个异常，例如 <code>raise ValueError('年龄不能为负数')</code>。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>age = -5
+if age &lt; 0:
+    raise ValueError('年龄不能为负数')       # 主动抛出异常</code></pre></div><div class="out-label">输出示例</div><pre class="out"><code>ValueError: 年龄不能为负数</code></pre><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>age = -5
+try:
+    if age &lt; 0:
+        raise ValueError('年龄不能为负数')
+except ValueError as e:                      # 用 try/except 接住这个异常
+    print('输入有误：', e)</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>输入有误： 年龄不能为负数</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>对照记忆：<code>raise</code> 用来抛出异常，<code>try/except</code> 用来捕获和处理异常。</div></div></div></details></article>
 <article class="q fill" id="c2-6"><div class="q-head"><span class="q-no">第 6 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Dog:
     def bark(self):
         print(&#x27;汪汪&#x27;)
 
 d = Dog()
-d.bark()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">汪汪</span></div><p class="exp">通过实例调用方法，执行方法体中的 <code>print</code>。</p></div></details></article>
+d.bark()</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">汪汪</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>这段代码先定义了一个类，再用这个类创建对象，最后调用对象的方法。<code>d = Dog()</code> 表示按照 Dog 这个类创建一个对象 d；<code>d.bark()</code> 表示让对象 d 执行 bark 方法。</p></div><div class="out-label">运行结果</div><pre class="out"><code>汪汪</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>class Dog:</code> 定义了一个类，其中有一个方法 bark。</li><li><code>d = Dog()</code> 创建一个 Dog 类型的对象，保存在变量 d 中。</li><li><code>d.bark()</code> 调用对象 d 的 bark 方法，执行方法中的 <code>print('汪汪')</code>。</li><li>输出“汪汪”。</li></ol></div></div></div></details></article>
 <article class="q fill" id="c2-7"><div class="q-head"><span class="q-no">第 7 题</span></div><div class="stem">运行下列代码，结果是<span class="blank" title="填空">＿＿＿＿</span>（填：正常输出 或 报错）：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Animal:
     pass
 
@@ -206,7 +387,18 @@ class Dog(Animal):
         print(&#x27;汪汪&#x27;)
 
 a = Animal()
-a.bark()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">报错</span></div><p class="exp"><code>bark</code> 是子类 Dog 新增的方法，父类 Animal 的实例没有这个方法，抛出 <code>AttributeError</code>。</p></div></details></article>
+a.bark()</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">报错</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>继承是<b>单向</b>的：子类可以使用父类的属性和方法，但是父类不能使用子类新增的属性和方法。bark 方法是在子类 Dog 中新定义的，父类 Animal 中没有这个方法。</p></div><div class="out-label">运行结果</div><pre class="out"><code>AttributeError（报错）</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>a = Animal()</code> 创建的是<b>父类</b> Animal 的对象。</li><li><code>a.bark()</code> 试图让这个对象执行 bark 方法。</li><li>但是 bark 方法只定义在子类 Dog 中，父类 Animal 中没有，所以程序报错 AttributeError。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Animal:
+    pass
+
+class Dog(Animal):
+    def bark(self):
+        print('汪汪')
+
+a = Animal()
+try:
+    a.bark()
+except AttributeError as e:
+    print('出错了：', e)</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>出错了： 'Animal' object has no attribute 'bark'</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>如果换成 <code>d = Dog(); d.bark()</code>，就可以正常输出“汪汪”。</div></div></div></details></article>
 <article class="q fill" id="c2-8"><div class="q-head"><span class="q-no">第 8 题</span></div><div class="stem">运行下列代码，先输出 new，再输出<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>class Demo:
     def __new__(cls, *args, **kwargs):
         print(&#x27;new&#x27;)
@@ -215,19 +407,32 @@ a.bark()</code></pre></div><details class="ans" open><summary>答案与解析</s
     def __init__(self):
         print(&#x27;init&#x27;)
 
-d = Demo()</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">init</span></div><p class="exp">创建实例时先执行 <code>__new__</code> 创建对象，再执行 <code>__init__</code> 初始化。</p></div></details></article>
+d = Demo()</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">init</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>创建对象时，Python 会自动依次调用两个方法：先调用 <code>__new__</code>，它的任务是<b>创建</b>对象并把这个对象返回；再调用 <code>__init__</code>，它的任务是给刚刚创建的对象<b>初始化</b>属性。<code>cls</code> 和 <code>self</code> 类似，代表类本身。</p></div><div class="out-label">运行结果</div><pre class="out"><code>new
+init</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>执行 <code>Demo()</code>，Python 先调用 <code>__new__</code> 方法，其中的 <code>print('new')</code> 被执行，输出 new。</li><li><code>__new__</code> 返回创建好的对象。</li><li>接着 Python 调用这个对象的 <code>__init__</code> 方法，其中的 <code>print('init')</code> 被执行，输出 init。</li><li>所以先输出 new，再输出 init。</li></ol></div><div class="tip"><span class="tip-tag">易错提醒</span>记忆方法：new 是“造出来”，init 是“做初始化”，先造出来才能做初始化。</div></div></div></details></article>
 <h3 class="cat" id="h-rest-c3">高级特性 <span class="cnt">2 道</span></h3>
-<article class="q fill" id="c3-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">类型注解 <code>dict[str, int]</code> 中，str 表示<span class="blank" title="填空">＿＿＿＿</span>的类型，int 表示值的类型。</div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">键</span></div><p class="exp"><code>dict[键类型, 值类型]</code>。</p></div></details></article>
+<article class="q fill" id="c3-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">类型注解 <code>dict[str, int]</code> 中，str 表示<span class="blank" title="填空">＿＿＿＿</span>的类型，int 表示值的类型。</div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">键</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>字典中的每一项都是“键: 值”。给字典写类型注解时，格式是 <code>dict[键的类型, 值的类型]</code>，方括号中先写键的类型，再写值的类型。<code>dict[str, int]</code> 表示一个字典，它的键都是字符串，值都是整数。</p></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>scores: dict[str, int] = {'语文': 90, '数学': 95}
+# 键 '语文'、'数学' 是字符串 str，值 90、95 是整数 int</code></pre></div><div class="tip"><span class="tip-tag">易错提醒</span>顺序是先键后值，与“键: 值”的书写顺序一致。</div></div></div></details></article>
 <article class="q fill" id="c3-5"><div class="q-head"><span class="q-no">第 5 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def hi():
     return &#x27;你好&#x27;
 
 f = hi
-print(f())</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">你好</span></div><p class="exp">函数名是对象的引用，<code>f = hi</code> 后调用 <code>f()</code> 与调用 <code>hi()</code> 等价。</p></div></details></article>
+print(f())</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">你好</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p>在 Python 中，函数也是一种<b>对象</b>，可以像数字、字符串一样被赋值给变量。函数名后面加括号表示调用函数，不加括号表示函数本身。</p></div><div class="out-label">运行结果</div><pre class="out"><code>你好</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li><code>def hi()</code> 定义了一个函数，它的返回值是 '你好'。</li><li><code>f = hi</code>：注意 hi 的后面没有括号，表示把函数本身赋给变量 f，此时函数还没有被执行。现在 f 和 hi 指向同一个函数。</li><li><code>f()</code>：加上括号表示调用函数，相当于 <code>hi()</code>，返回 '你好'。</li><li>输出“你好”。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>def hi():
+    return '你好'
+
+print(hi)       # 不加括号：输出函数对象本身，不会执行函数
+print(hi())     # 加括号：调用函数，输出它的返回值</code></pre></div><div class="out-label">输出示例</div><pre class="out"><code>&lt;function hi at 0x...&gt;
+你好</code></pre><div class="tip"><span class="tip-tag">易错提醒</span><code>f = hi</code> 和 <code>f = hi()</code> 的区别很重要：前者把函数赋给 f，之后可以调用 <code>f()</code>；后者先调用 hi，把它的返回值赋给 f，此时 f 就是字符串 '你好'。</div></div></div></details></article>
 <h3 class="cat" id="h-rest-c4">常用库 <span class="cnt">1 道</span></h3>
 <article class="q fill" id="c4-3"><div class="q-head"><span class="q-no">第 3 题</span></div><div class="stem">运行下列代码，输出结果是<span class="blank" title="填空">＿＿＿＿</span>：</div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>import pandas as pd
 
 s = pd.Series([10, 20, 30])
-print(s[1])</code></pre></div><details class="ans" open><summary>答案与解析</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">20</span></div><p class="exp">Series 默认使用 0、1、2 作为索引，<code>s[1]</code> 取第 2 个元素。</p></div></details></article>
+print(s[1])</code></pre></div><details class="ans" open><summary>答案与详解</summary><div class="ans-body"><div class="ans-row"><span class="ans-key">答案：</span><span class="fillchip">20</span></div><div class="detail"><div class="sec"><div class="sec-title">考查什么</div><p><code>pd.Series(列表)</code> 用一个列表创建 Series。如果不另外指定，Series 会自动给每个数据配上一个从 0 开始的整数编号，称为索引。<code>s[1]</code> 表示取出索引为 1 的数据，也就是第二个数据。</p></div><div class="out-label">运行结果</div><pre class="out"><code>20</code></pre><div class="sec"><div class="sec-title">逐步分析</div><ol class="steps"><li>创建 Series：索引 0 对应 10，索引 1 对应 20，索引 2 对应 30。</li><li><code>s[1]</code> 取出索引为 1 的数据。</li><li>索引 1 对应的是 20，输出 20。</li></ol></div><div class="codewrap"><button class="copy" type="button" title="复制代码">复制</button><pre class="code"><code>import pandas as pd
+
+s = pd.Series([10, 20, 30])
+print(s)          # 左边一列是索引，右边一列是数据</code></pre></div><div class="out-label">运行结果</div><pre class="out"><code>0    10
+1    20
+2    30
+dtype: int64</code></pre><div class="tip"><span class="tip-tag">易错提醒</span>索引从 0 开始，所以索引 1 对应的是第二个数据，而不是第一个。</div></div></div></details></article>
   </main>
 </div>
 <button id="totop" type="button" title="回到顶部">↑</button>
