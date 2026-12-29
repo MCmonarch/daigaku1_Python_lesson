@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>解析几何 · 题目精解（第 1–4 章）</title>
-<meta name="description" content="从向量代数到二次曲面的一般理论：按节覆盖核心题型，每道题给出可独立读通的思路、步骤与结论。图形先于公式，方法重于记忆。">
+<title>数学分析 · 题目精解（第 1–8 章）</title>
+<meta name="description" content="实数集与函数、极限与连续、导数与微分、中值定理、实数完备性、不定积分——按章覆盖核心题型，每个结论都从定义或定理出发。">
 <meta name="color-scheme" content="light dark">
 <script>
-(function(){try{var k='geo-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
 </script>
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -20,16 +20,16 @@ window.MathJax = {
 <script defer src="assets/mathjax.js"></script>
 </head>
 </head>
-<body data-subject="geo">
+<body data-subject="analysis">
 <div class="progress-bar"><span id="readbar"></span></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="解析几何题目精解首页">
-    <span class="brand-mark">几</span>
-    <span class="brand-text"><b>解析几何 · 题目精解</b><small>GEOMETRY · 题解</small></span>
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
   </a>
-  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html" class="active">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a></nav>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html" class="active">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html">第5章</a><a href="chapter-6.html">第6章</a><a href="chapter-7.html">第7章</a><a href="chapter-8.html">第8章</a></nav>
   <div class="topbar-right">
-    <a class="cross-link" href="../数学分析_前八章_题目精解/index.html">切换至 数学分析 →</a>
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
     <div class="theme-switch" role="group" aria-label="主题模式">
       <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
       <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
@@ -42,60 +42,51 @@ window.MathJax = {
   <section class="home-hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="hero-badge"><i></i>李养成《空间解析几何（新版）》· 第 1–4 章</span>
-        <h1>把空间想清楚，<br>把<em>向量与方程</em>算明白。</h1>
-        <p class="hero-lead">从向量代数到二次曲面的一般理论：按节覆盖核心题型，每道题给出可独立读通的思路、步骤与结论。图形先于公式，方法重于记忆。</p>
+        <span class="hero-badge"><i></i>华东师范大学《数学分析（第六版）》· 第 1–8 章</span>
+        <h1>把<em>极限</em>说严谨，<br>把每一道证明写完整。</h1>
+        <p class="hero-lead">实数集与函数、极限与连续、导数与微分、中值定理、实数完备性、不定积分——按章覆盖核心题型，每个结论都从定义或定理出发。</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="chapter-1.html">从第 1 章开始 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn-ghost" href="#chapters">查看章节导览 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
         </div>
         <div class="hero-stats">
-          <div class="hero-stat"><b>4</b><span>章 · 系统覆盖</span></div>
-          <div class="hero-stat"><b>25</b><span>节 · 按节编排</span></div>
-          <div class="hero-stat"><b>60</b><span>题 · 逐题详解</span></div>
+          <div class="hero-stat"><b>8</b><span>章 · 系统覆盖</span></div>
+          <div class="hero-stat"><b>31</b><span>节 · 按节编排</span></div>
+          <div class="hero-stat"><b>117</b><span>题 · 逐题详解</span></div>
           <div class="hero-stat"><b>100%</b><span>含思路与结论</span></div>
         </div>
       </div>
       <div class="hero-art">
         <svg viewBox="0 0 460 400" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient>
-    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".22"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".02"/></linearGradient>
+    <linearGradient id="aA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent-2)"/></linearGradient>
+    <linearGradient id="aB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".24"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient>
   </defs>
   <rect x="34" y="26" width="392" height="348" rx="28" fill="var(--surface)" stroke="var(--border)"/>
-  <g opacity=".55" stroke="var(--border)" stroke-width="1"><path d="M62 66h336M62 116h336M62 166h336M62 216h336M62 266h336M62 316h336M112 46v310M162 46v310M212 46v310M262 46v310M312 46v310M362 46v310"/></g>
-  <ellipse cx="258" cy="322" rx="118" ry="26" fill="url(#gB)"/>
-  <!-- 平面 -->
-  <path d="M92 270 L236 214 L404 250 L260 316 Z" fill="url(#gB)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round"/>
-  <!-- 平行六面体 -->
-  <g stroke="url(#gA)" stroke-width="2.2" stroke-linejoin="round">
-    <path d="M150 250 L206 196 L334 218 L278 274 Z" fill="var(--surface)" fill-opacity=".72"/>
-    <path d="M206 196 L222 126 L350 148 L334 218" fill="var(--surface)" fill-opacity=".55"/>
-    <path d="M150 250 L166 180 L294 202 L334 218 M166 180 L222 126 M294 202 L306 132 L350 148" fill="none" stroke-opacity=".55"/>
-    <path d="M150 250 L166 180 L222 126" fill="none" stroke-dasharray="5 6" stroke-opacity=".6"/>
-  </g>
-  <!-- 向量 -->
-  <g stroke-linecap="round">
-    <path d="M150 250 L266 166" stroke="var(--accent-2)" stroke-width="3"/>
-    <path d="M259 164l9 1-3 9" stroke="var(--accent-2)" stroke-width="3" fill="none"/>
-    <path d="M150 250 L302 262" stroke="var(--accent)" stroke-width="3"/>
-    <path d="M301 262l-10-5 1 10" fill="var(--accent)"/>
-    <path d="M150 250 L166 166" stroke="var(--warm)" stroke-width="3"/>
-    <path d="M166 166l-6 9 10 2" stroke="var(--warm)" stroke-width="3" fill="none"/>
-  </g>
+  <g opacity=".5" stroke="var(--border)" stroke-width="1"><path d="M62 86h336M62 136h336M62 186h336M62 236h336M62 286h336M112 56v300M162 56v300M212 56v300M262 56v300M312 56v300M362 56v300"/></g>
   <!-- 坐标轴 -->
-  <g stroke="var(--faint)" stroke-width="1.6" stroke-linecap="round">
-    <path d="M84 304V96"/><path d="M84 304h292"/><path d="M84 304l-80 44"/>
-    <path d="M84 96l-5 10h10zM376 304l-10-5v10zM4 348l11-1-5-9z" fill="var(--faint)" stroke="none"/>
+  <g stroke="var(--faint)" stroke-width="1.7" stroke-linecap="round">
+    <path d="M72 304H392"/><path d="M72 304V70"/>
+    <path d="M392 304l-11-5v10zM72 70l-5 11h10z" fill="var(--faint)" stroke="none"/>
   </g>
-  <!-- 顶点 -->
-  <g fill="var(--surface)" stroke="var(--accent)" stroke-width="2.5"><circle cx="150" cy="250" r="5"/><circle cx="206" cy="196" r="5"/><circle cx="334" cy="218" r="5"/><circle cx="278" cy="274" r="5"/></g>
-  <g font-family="Georgia,serif" font-style="italic" font-size="17" fill="var(--ink-2)">
-    <text x="275" y="158" fill="var(--accent-2)">a</text><text x="308" y="282" fill="var(--accent)">b</text><text x="138" y="160" fill="var(--warm)">c</text><text x="378" y="292" font-size="15">π</text>
+  <!-- ε 带 -->
+  <rect x="72" y="144" width="316" height="56" fill="var(--accent-soft)" opacity=".85"/>
+  <path d="M72 144h316M72 200h316" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="6 6" opacity=".65"/>
+  <!-- 黎曼和柱子 -->
+  <g fill="url(#aB)" stroke="var(--accent-2)" stroke-width="1.2" opacity=".9">
+    <rect x="100" y="232" width="30" height="72"/><rect x="130" y="214" width="30" height="90"/><rect x="160" y="186" width="30" height="118"/><rect x="190" y="156" width="30" height="148"/><rect x="220" y="140" width="30" height="164"/><rect x="250" y="152" width="30" height="152"/><rect x="280" y="182" width="30" height="122"/><rect x="310" y="214" width="30" height="90"/><rect x="340" y="240" width="30" height="64"/>
   </g>
-  <g font-family="Georgia,serif" font-size="12" fill="var(--muted)"><text x="64" y="89">z</text><text x="380" y="292">y</text><text x="14" y="362">x</text></g>
+  <!-- 曲线 -->
+  <path d="M80 296 C104 286 112 250 132 226 C152 202 166 160 196 140 C226 120 242 148 266 158 C296 172 310 214 336 236 C356 252 372 258 388 262" stroke="url(#aA)" stroke-width="3.6" stroke-linecap="round"/>
+  <g fill="var(--surface)" stroke="var(--accent)" stroke-width="2.6"><circle cx="196" cy="140" r="5"/><circle cx="266" cy="158" r="5"/><circle cx="336" cy="236" r="5"/></g>
+  <!-- 注释 -->
+  <g stroke="var(--warm)" stroke-width="1.4" stroke-dasharray="4 4"><path d="M78 172h310"/><path d="M78 200h310"/></g>
+  <g font-family="Georgia,serif" font-style="italic" font-size="16" fill="var(--ink-2)">
+    <text x="200" y="128" fill="var(--accent)">f(x)</text>
+  </g>
+  <g font-family="Georgia,serif" font-size="12" fill="var(--muted)"><text x="385" y="324">x</text><text x="56" y="78">y</text><text x="248" y="340">n → ∞</text></g>
 </svg>
-        <div class="float-tag ft1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span><b>先想几何</b><br>再落代数</span></div>
+        <div class="float-tag ft1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span><b>先写定义</b><br>再作估计</span></div>
         <div class="float-tag ft2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>思路 · 步骤 · 结论</b><br>每步都有依据</span></div>
         <div class="float-tag ft3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span><b>按节筛选</b><br>哪里薄弱补哪里</span></div>
       </div>
@@ -107,38 +98,74 @@ window.MathJax = {
       <div class="section-head">
         <div><span class="kicker">Chapter Guide</span><h2>章节导览</h2><p>每一章都是一条完整的方法链：先建立概念，再练透题型，最后用综合题串起来。点击卡片进入本章目录与题目精解。</p></div>
       </div>
-      <div class="chapter-grid"><a class="chapter-card" href="chapter-1.html" data-ch="1" data-total="16" data-num="01">
-  <div class="cc-top"><span class="cc-num">Chapter 01</span><span class="cc-count cc-count-mastered">共 16 题</span></div>
-  <h3>向量代数</h3>
-  <p class="cc-desc">向量是解析几何的语言。本章把向量的线性运算、内积、外积与混合积串成一条工具链：用线性运算处理共线、共面与定比分点，用内积处理长度与角度，用外积处理面积与垂直，用混合积处理体积与共面判定。题目以“几何条件 → 向量关系 → 坐标计算”为主线。</p>
-  <div class="cc-sections"><span>1.1 向量及其线性运算</span><span>1.2 标架与坐标</span><span>1.3 用向量线性运算解初等几何</span><span>1.4 向量的内积</span><span>1.5 向量的外积</span><span>1.6 向量的混合积</span></div>
+      <div class="chapter-grid"><a class="chapter-card" href="chapter-1.html" data-ch="1" data-total="14" data-num="01">
+  <div class="cc-top"><span class="cc-num">Chapter 01</span><span class="cc-count cc-count-mastered">共 14 题</span></div>
+  <h3>实数集与函数</h3>
+  <p class="cc-desc">数学分析的第一章解决“舞台”和“主角”的问题：实数集的序、确界原理，以及函数的定义与基本特性。题目看似朴素，却训练两件贯穿全书的硬功夫——用定义验证确界，用不等式完成估计。</p>
+  <div class="cc-sections"><span>1.1 实数</span><span>1.2 数集与确界原理</span><span>1.3 函数概念</span><span>1.4 具有某些特性的函数</span></div>
   <div class="cc-foot">
     <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
     <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
   </div>
-</a><a class="chapter-card" href="chapter-2.html" data-ch="2" data-total="16" data-num="02">
-  <div class="cc-top"><span class="cc-num">Chapter 02</span><span class="cc-count cc-count-mastered">共 16 题</span></div>
-  <h3>空间的平面与直线</h3>
-  <p class="cc-desc">平面与直线是空间中最基本的线性图形。本章围绕四个问题展开：怎样写出它们的方程；怎样判断平行、相交、异面与重合；怎样用平面束处理“过交线”的问题；怎样计算距离、夹角、投影与对称点。核心工具只有两个——法向量、方向向量，以及它们的叉积与点积。</p>
-  <div class="cc-sections"><span>2.1 平面和直线的方程</span><span>2.2 线性图形的位置关系</span><span>2.3 平面束</span><span>2.4 线性图形的度量关系</span></div>
+</a><a class="chapter-card" href="chapter-2.html" data-ch="2" data-total="14" data-num="02">
+  <div class="cc-top"><span class="cc-num">Chapter 02</span><span class="cc-count cc-count-mastered">共 14 题</span></div>
+  <h3>数列极限</h3>
+  <p class="cc-desc">数列极限是数学分析的第一个严谨概念。本章只做三件事：用 \(\varepsilon-N\) 语言证明极限、用收敛数列的性质做计算、用单调有界定理与柯西收敛准则判断“极限存在但不必先求出”。所有技巧都围绕“估计尾巴”展开。</p>
+  <div class="cc-sections"><span>2.1 数列极限概念</span><span>2.2 收敛数列的性质</span><span>2.3 数列极限存在的条件</span></div>
   <div class="cc-foot">
     <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
     <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
   </div>
-</a><a class="chapter-card" href="chapter-3.html" data-ch="3" data-total="15" data-num="03">
-  <div class="cc-top"><span class="cc-num">Chapter 03</span><span class="cc-count cc-count-mastered">共 15 题</span></div>
-  <h3>常见的曲面</h3>
-  <p class="cc-desc">本章从“轨迹条件 ↔ 方程”出发，依次认识柱面、锥面、旋转曲面、参数曲面与五种典型二次曲面，最后讨论二次直纹曲面的直母线。判断曲面类型的关键不是背方程，而是抓住“母线怎样运动”以及“平行截痕是什么”。</p>
-  <div class="cc-sections"><span>3.1 图形和方程</span><span>3.2 柱面和锥面</span><span>3.3 旋转曲面</span><span>3.4 曲线与曲面的参数方程，曲线族生成曲面</span><span>3.5 五种典型的二次曲面</span><span>3.6 二次直纹曲面</span><span>3.7 作简图</span></div>
+</a><a class="chapter-card" href="chapter-3.html" data-ch="3" data-total="14" data-num="03">
+  <div class="cc-top"><span class="cc-num">Chapter 03</span><span class="cc-count cc-count-mastered">共 14 题</span></div>
+  <h3>函数极限</h3>
+  <p class="cc-desc">函数极限把数列极限的“离散逼近”推广为“连续逼近”，多了自变量趋向的六种方式，也多了左右极限、单侧极限与海涅（Heine）归结原则。本章的重点是 \(\varepsilon-\delta\) 证明、保号性与迫敛性，以及两个重要极限 \(\lim_{x\to0}\frac{\sin x}{x}=1\) 与 \(\lim_{x\to\infty}(1+\frac1x)^x=e\)。</p>
+  <div class="cc-sections"><span>3.1 函数极限概念</span><span>3.2 函数极限的性质</span><span>3.3 函数极限存在的条件</span><span>3.4 两个重要极限</span><span>3.5 无穷小量与无穷大量</span></div>
   <div class="cc-foot">
     <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
     <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
   </div>
-</a><a class="chapter-card" href="chapter-4.html" data-ch="4" data-total="13" data-num="04">
-  <div class="cc-top"><span class="cc-num">Chapter 04</span><span class="cc-count cc-count-mastered">共 13 题</span></div>
-  <h3>二次曲面的一般理论</h3>
-  <p class="cc-desc">本章把二次曲面从“标准形”推进到“一般方程”：先做坐标变换，再用转轴消去交叉项；用不变量直接判定类型；用中心与渐近方向理解曲面形状；用径面、切平面研究对称与相切；最后把方法落到平面二次曲线上。计算虽长，但主线始终是“矩阵 + 特征值 + 配方”。</p>
-  <div class="cc-sections"><span>4.1 空间直角坐标变换</span><span>4.2 利用转轴化简二次曲面方程</span><span>4.3 二次曲面的分类</span><span>4.4 二次曲面的不变量</span><span>4.5 二次曲面的中心与渐近方向</span><span>4.6 二次曲面的径面</span><span>4.7 二次曲面的切线和切平面</span><span>4.8 平面二次曲线</span></div>
+</a><a class="chapter-card" href="chapter-4.html" data-ch="4" data-total="14" data-num="04">
+  <div class="cc-top"><span class="cc-num">Chapter 04</span><span class="cc-count cc-count-mastered">共 14 题</span></div>
+  <h3>函数的连续性</h3>
+  <p class="cc-desc">连续性把“极限值等于函数值”这一局部性质固定下来。本章讨论：怎样用定义验证连续、间断点如何分类、闭区间上连续函数的四大性质（有界、最值、介值、一致连续），以及初等函数的连续性如何用于求极限。</p>
+  <div class="cc-sections"><span>4.1 连续性概念</span><span>4.2 连续函数的性质</span><span>4.3 初等函数的连续性</span></div>
+  <div class="cc-foot">
+    <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
+    <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a><a class="chapter-card" href="chapter-5.html" data-ch="5" data-total="15" data-num="05">
+  <div class="cc-top"><span class="cc-num">Chapter 05</span><span class="cc-count cc-count-mastered">共 15 题</span></div>
+  <h3>导数和微分</h3>
+  <p class="cc-desc">导数刻画“瞬时变化率”，微分刻画“局部线性近似”。本章从定义出发，练熟求导法则、高阶导数、隐函数与参数方程求导，并理解“可导必连续”“微分是 Δy 的线性主部”这两条主线。</p>
+  <div class="cc-sections"><span>5.1 导数的概念</span><span>5.2 求导法则</span><span>5.3 高阶导数</span><span>5.4 隐函数与参数方程求导</span><span>5.5 微分</span></div>
+  <div class="cc-foot">
+    <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
+    <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a><a class="chapter-card" href="chapter-6.html" data-ch="6" data-total="15" data-num="06">
+  <div class="cc-top"><span class="cc-num">Chapter 06</span><span class="cc-count cc-count-mastered">共 15 题</span></div>
+  <h3>微分中值定理及其应用</h3>
+  <p class="cc-desc">中值定理把“函数的整体变化”与“某点的局部导数”接通，是导数应用的总枢纽。本章用罗尔、拉格朗日、柯西中值定理证明不等式与讨论单调性，用洛必达法则与泰勒公式处理未定式，并把导数用于极值、最值、凹凸性与函数作图。</p>
+  <div class="cc-sections"><span>6.1 拉格朗日定理和函数的单调性</span><span>6.2 柯西中值定理和不定式极限</span><span>6.3 泰勒公式</span><span>6.4 函数的极值、最值</span><span>6.5 函数的凹凸性与拐点</span></div>
+  <div class="cc-foot">
+    <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
+    <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a><a class="chapter-card" href="chapter-7.html" data-ch="7" data-total="14" data-num="07">
+  <div class="cc-top"><span class="cc-num">Chapter 07</span><span class="cc-count cc-count-mastered">共 14 题</span></div>
+  <h3>实数的完备性</h3>
+  <p class="cc-desc">实数集为什么“没有洞”？本章把确界原理、单调有界定理、区间套定理、聚点定理、有限覆盖定理与柯西准则串成等价的一整套语言，并引入上极限、下极限刻画有界数列的长期上下界。重点是掌握“用区间套找点”“用有限覆盖局部控整体”两类证明策略。</p>
+  <div class="cc-sections"><span>7.1 关于实数集完备性的基本定理</span><span>7.2 上极限和下极限</span></div>
+  <div class="cc-foot">
+    <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
+    <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a><a class="chapter-card" href="chapter-8.html" data-ch="8" data-total="17" data-num="08">
+  <div class="cc-top"><span class="cc-num">Chapter 08</span><span class="cc-count cc-count-mastered">共 17 题</span></div>
+  <h3>不定积分</h3>
+  <p class="cc-desc">不定积分是求导的逆运算。本章按“直接积分 → 换元 → 分部 → 有理函数”四条路线组织：换元用来“凑微分成复合结构”，分部用来“消去乘积中的多项式 / 反三角 / 对数因子”，有理函数则用部分分式一劳永逸。每题最后都可用求导验算。</p>
+  <div class="cc-sections"><span>8.1 不定积分概念与基本积分公式</span><span>8.2 换元积分法</span><span>8.3 分部积分法</span><span>8.4 有理函数的不定积分</span></div>
   <div class="cc-foot">
     <div class="cc-progress"><span>掌握进度</span><div class="cc-track"><i></i></div></div>
     <span class="cc-go">进入本章 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
@@ -149,8 +176,8 @@ window.MathJax = {
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="section-head"><div><span class="kicker">Learning Path</span><h2>这一门课的主线</h2><p>把 4 章压缩成一张路线图，先知道“为什么学”，再开始做题。</p></div></div>
-      <div class="path" style="--path-n:4"><div class="path-item"><b>第1章 · 向量代数</b><span>线性运算 → 内积 → 外积 → 混合积，四套工具逐层升级。</span></div><div class="path-item"><b>第2章 · 空间的平面与直线</b><span>建立方程 → 判断位置 → 平面束 → 距离与夹角。</span></div><div class="path-item"><b>第3章 · 常见的曲面</b><span>轨迹与方程 → 柱面 / 锥面 / 旋转面 → 参数曲面 → 二次曲面 → 直纹面。</span></div><div class="path-item"><b>第4章 · 二次曲面的一般理论</b><span>坐标变换 → 转轴化简 → 不变量分类 → 中心 · 径面 · 切线 → 平面二次曲线。</span></div></div>
+      <div class="section-head"><div><span class="kicker">Learning Path</span><h2>这一门课的主线</h2><p>把 8 章压缩成一张路线图，先知道“为什么学”，再开始做题。</p></div></div>
+      <div class="path" style="--path-n:4"><div class="path-item"><b>第1章 · 实数集与函数</b><span>实数性质 → 确界定义与确界原理 → 函数概念 → 有界、单调、奇偶、周期。</span></div><div class="path-item"><b>第2章 · 数列极限</b><span>定义（ε-N）→ 性质（唯一、有界、夹逼、四则）→ 存在准则（单调有界、Cauchy、Stolz）。</span></div><div class="path-item"><b>第3章 · 函数极限</b><span>ε-δ 定义 → 性质（唯一、局部有界、保号、迫敛）→ 左右极限与海涅原则 → 两个重要极限 → 无穷小阶的比较。</span></div><div class="path-item"><b>第4章 · 函数的连续性</b><span>一点连续 → 间断点分类 → 连续函数运算 → 闭区间性质（最值、零点、介值、一致连续）→ 初等函数。</span></div><div class="path-item"><b>第5章 · 导数和微分</b><span>导数定义 → 求导法则 → 高阶导数 → 隐函数 / 参数方程 → 微分与近似。</span></div><div class="path-item"><b>第6章 · 微分中值定理及其应用</b><span>中值定理（Rolle / Lagrange / Cauchy）→ 洛必达法则 → 泰勒公式 → 极值最值 → 凹凸性与拐点。</span></div><div class="path-item"><b>第7章 · 实数的完备性</b><span>区间套 → 聚点 / 致密性 → 有限覆盖 → 柯西准则 → 上极限与下极限。</span></div><div class="path-item"><b>第8章 · 不定积分</b><span>基本公式 → 第一类换元（凑微分）→ 第二类换元（三角代换）→ 分部积分 → 有理函数部分分式。</span></div></div>
     </div>
   </section>
 
@@ -167,14 +194,14 @@ window.MathJax = {
 
   <section class="section" style="padding-top:0">
     <div class="wrap">
-      <div class="source-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></svg><div><b>编排说明：</b>题目依据李养成《空间解析几何（新版）》· 第 1–4 章的课后习题与总练习题选编、重排，题面用规范记号重新表述；每题标注对应节次、题型与难度（基础 / 提高 / 挑战）。解析由“思路—步骤—结论”构成，关键处附方法提炼。数学公式离线渲染，断网也能正常阅读；右上角可切换浅色 / 深色 / 跟随系统。</div></div>
+      <div class="source-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6h.01"/></svg><div><b>编排说明：</b>题目依据华东师范大学《数学分析（第六版）》· 第 1–8 章的课后习题与总练习题选编、重排，题面用规范记号重新表述；每题标注对应节次、题型与难度（基础 / 提高 / 挑战）。解析由“思路—步骤—结论”构成，关键处附方法提炼。数学公式离线渲染，断网也能正常阅读；右上角可切换浅色 / 深色 / 跟随系统。</div></div>
     </div>
   </section>
 </main>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">几</span><span><b>解析几何 · 题目精解</b>　李养成《空间解析几何（新版）》· 第 1–4 章</span></div>
-    <div class="footer-links"><a href="chapter-1.html">第1章 向量代数</a> · <a href="chapter-2.html">第2章 空间的平面与直线</a> · <a href="chapter-3.html">第3章 常见的曲面</a> · <a href="chapter-4.html">第4章 二次曲面的一般理论</a></div>
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
   </div>
 </footer>
 <button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

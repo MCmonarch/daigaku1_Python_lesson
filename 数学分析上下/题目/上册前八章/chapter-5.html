@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第5章 导数和微分 · 数学分析题目精解</title>
+<meta name="description" content="导数刻画“瞬时变化率”，微分刻画“局部线性近似”。本章从定义出发，练熟求导法则、高阶导数、隐函数与参数方程求导，并理解“可导必连续”“微分是 Δy 的线性主部”这两条主线。">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/mathjax.js"></script>
+</head>
+</head>
+<body data-subject="analysis" id="top">
+<div class="progress-bar"><span id="readbar"></span></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
+  </a>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html" class="active">第5章</a><a href="chapter-6.html">第6章</a><a href="chapter-7.html">第7章</a><a href="chapter-8.html">第8章</a></nav>
+  <div class="topbar-right">
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
+    <div class="theme-switch" role="group" aria-label="主题模式">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>跟随系统</span></button>
+    </div>
+    <button class="menu-btn" type="button" aria-label="打开本章目录" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本章目录">
+  <div class="side-title">本章目录</div>
+  <div class="side-progress" id="side-progress">
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 15</b></span></div>
+    <div class="side-track"><i id="side-progress-bar"></i></div>
+  </div>
+  <nav class="side-nav">
+    <a href="#top" data-sec-link="top"><span class="sn">00</span>章节导览</a>
+    <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
+    <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
+    <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
+    <a href="#sec-5-1" data-sec-link="5.1"><span class="sn">5.1</span>导数的概念</a><div class="side-probs"><a href="#c5-p1" title="用定义求 \(\sqrt x\) 的导数"><i>01</i><span class="spt">用定义求 \(\sqrt x\) 的导数</span></a><a href="#c5-p2" title="证明绝对值函数在原点不可导"><i>02</i><span class="spt">证明绝对值函数在原点不可导</span></a><a href="#c5-p3" title="可导但导函数不连续的例子"><i>03</i><span class="spt">可导但导函数不连续的例子</span></a><a href="#c5-p4" title="证明可导必连续"><i>04</i><span class="spt">证明可导必连续</span></a><a href="#c5-p5" title="求曲线的切线与法线方程"><i>05</i><span class="spt">求曲线的切线与法线方程</span></a></div><a href="#sec-5-2" data-sec-link="5.2"><span class="sn">5.2</span>求导法则</a><div class="side-probs"><a href="#c5-p6" title="求含反三角函数的乘积导数"><i>06</i><span class="spt">求含反三角函数的乘积导数</span></a><a href="#c5-p7" title="求反双曲正弦型函数的导数"><i>07</i><span class="spt">求反双曲正弦型函数的导数</span></a><a href="#c5-p8" title="求复合的反正切型函数导数"><i>08</i><span class="spt">求复合的反正切型函数导数</span></a><a href="#c5-p9" title="求幂指函数 \(x^x\) 的导数"><i>09</i><span class="spt">求幂指函数 \(x^x\) 的导数</span></a></div><a href="#sec-5-3" data-sec-link="5.3"><span class="sn">5.3</span>高阶导数</a><div class="side-probs"><a href="#c5-p10" title="求 \(x^2e^x\) 的 \(n\) 阶导数"><i>10</i><span class="spt">求 \(x^2e^x\) 的 \(n\) 阶导数</span></a></div><a href="#sec-5-4" data-sec-link="5.4"><span class="sn">5.4</span>隐函数与参数方程求导</a><div class="side-probs"><a href="#c5-p11" title="笛卡尔叶形线的导数"><i>11</i><span class="spt">笛卡尔叶形线的导数</span></a><a href="#c5-p12" title="求圆的隐函数二阶导数"><i>12</i><span class="spt">求圆的隐函数二阶导数</span></a><a href="#c5-p13" title="摆线的一阶与二阶导数"><i>13</i><span class="spt">摆线的一阶与二阶导数</span></a><a href="#c5-p14" title="对数型参数方程求导"><i>14</i><span class="spt">对数型参数方程求导</span></a></div><a href="#sec-5-5" data-sec-link="5.5"><span class="sn">5.5</span>微分</a><div class="side-probs"><a href="#c5-p15" title="用微分近似计算 \(\sqrt{9.02}\)"><i>15</i><span class="spt">用微分近似计算 \(\sqrt{9.02}\)</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>实数集与函数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>数列极限</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>函数极限</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>函数的连续性</a><a href="chapter-5.html" class="ch-link active"><span class="sn">CH05</span>导数和微分</a><a href="chapter-6.html" class="ch-link"><span class="sn">CH06</span>微分中值定理及其应用</a><a href="chapter-7.html" class="ch-link"><span class="sn">CH07</span>实数的完备性</a><a href="chapter-8.html" class="ch-link"><span class="sn">CH08</span>不定积分</a>
+  </nav>
+  <div class="side-foot">数学分析 · 前8章题目精解<br>8 章 · 15 题 · 离线可用</div>
+</aside>
+  <main class="main">
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">数学分析</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第5章 导数和微分</span></nav>
+
+    <section class="chapter-hero" id="hero">
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 05</span><span>DERIVATIVES AND DIFFERENTIALS</span></div>
+      <h1>导数和微分</h1>
+      <p class="ch-intro">导数刻画“瞬时变化率”，微分刻画“局部线性近似”。本章从定义出发，练熟求导法则、高阶导数、隐函数与参数方程求导，并理解“可导必连续”“微分是 Δy 的线性主部”这两条主线。</p>
+      <div class="ch-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>5</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>15</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 2.5–3 小时</span>
+      </div>
+    </section>
+
+    <section class="toc-card" id="toc">
+      <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
+      <div class="toc-grid"><div class="toc-row">
+  <span class="tr-sec">5.1</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-5-1">导数的概念</a><div class="tr-links"><a href="#c5-p1">01</a><a href="#c5-p2">02</a><a href="#c5-p3">03</a><a href="#c5-p4">04</a><a href="#c5-p5">05</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">5.2</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-5-2">求导法则</a><div class="tr-links"><a href="#c5-p6">06</a><a href="#c5-p7">07</a><a href="#c5-p8">08</a><a href="#c5-p9">09</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">5.3</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-5-3">高阶导数</a><div class="tr-links"><a href="#c5-p10">10</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">5.4</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-5-4">隐函数与参数方程求导</a><div class="tr-links"><a href="#c5-p11">11</a><a href="#c5-p12">12</a><a href="#c5-p13">13</a><a href="#c5-p14">14</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">5.5</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-5-5">微分</a><div class="tr-links"><a href="#c5-p15">15</a></div></div>
+</div></div>
+    </section>
+
+    <section class="map-box" id="map">
+      <h2>本章知识地图</h2>
+      <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>导数定义</b><p>\(f'(x_0)=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}\)；可导 \(\Rightarrow\) 连续，连续不一定可导。</p></div><div class="map-item"><span class="mi-no">02</span><b>求导法则</b><p>和差积商、链式法则 \((f(g(x)))'=f'(g(x))g'(x)\)；先识别结构，再逐层求导。</p></div><div class="map-item"><span class="mi-no">03</span><b>高阶与隐函数</b><p>高阶导逐次求；隐函数方程两边对 \(x\) 求导，把 \(y\) 看成 \(x\) 的函数；参数方程 \(\frac{dy}{dx}=\frac{y'(t)}{x'(t)}\)。</p></div><div class="map-item"><span class="mi-no">04</span><b>微分</b><p>\(dy=f'(x)dx\)；\(\Delta y=dy+o(\Delta x)\)，可用于近似计算与误差估计。</p></div></div>
+    </section>
+
+    <div id="problems" style="scroll-margin-top:80px"></div>
+    <div class="tools" role="search">
+      <div class="tools-title"><b>15</b> 道题</div>
+      <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="5.1" aria-pressed="false">5.1</button><button class="sec-chip" type="button" data-sec-filter="5.2" aria-pressed="false">5.2</button><button class="sec-chip" type="button" data-sec-filter="5.3" aria-pressed="false">5.3</button><button class="sec-chip" type="button" data-sec-filter="5.4" aria-pressed="false">5.4</button><button class="sec-chip" type="button" data-sec-filter="5.5" aria-pressed="false">5.5</button></div>
+      <div class="tool-actions">
+        <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
+        <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
+      </div>
+    </div>
+    <div class="result-line">当前显示 <b id="result-num">15</b> / 15 题</div>
+    <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
+
+    <section aria-label="题目列表">
+      <div class="sec-divider" id="sec-5-1"><span class="sd-num">§5.1</span><h2>导数的概念</h2><span class="sd-count">5 题</span></div><article class="problem" id="c5-p1" data-sec="5.1" data-search="用定义求 \(\sqrt x\) 的导数 用导数定义求 \(f(x)=\sqrt x\) 在 \(x_0&gt;0\) 处的导数。 定义求导 对应习题 5.1">
+  <div class="p-head">
+    <span class="p-index">01</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.1</span>
+      <span class="chip tag">定义求导</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.1</span>
+  </div>
+  <h3>用定义求 \(\sqrt x\) 的导数</h3>
+  <div class="statement">用导数定义求 \(f(x)=\sqrt x\) 在 \(x_0&gt;0\) 处的导数。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>写出差商，分子有理化，约去 \(\Delta x\)，再令 \(\Delta x\to0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}=\frac{\sqrt{x_0+\Delta x}-\sqrt{x_0}}{\Delta x}.
+\]</li><li>分子有理化：\[
+=\frac{(x_0+\Delta x)-x_0}{\Delta x(\sqrt{x_0+\Delta x}+\sqrt{x_0})}=\frac1{\sqrt{x_0+\Delta x}+\sqrt{x_0}}.
+\]</li><li>令 \(\Delta x\to0\)（注意 \(x_0&gt;0\) 保证根号内为正），得\[
+f'(x_0)=\frac1{2\sqrt{x_0}}.
+\]</li><li>所以 \(f'(x)=\frac1{2\sqrt x}\ (x&gt;0)\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f'(x_0)=\dfrac1{2\sqrt{x_0}}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>用定义求导的三步：写差商 → 有理化 / 约分 → 取极限。\(x_0=0\) 时差商为 \(1/\sqrt{\Delta x}\to+\infty\)，故在 \(0\) 处不可导。</span></div>
+  </div>
+</article><article class="problem" id="c5-p2" data-sec="5.1" data-search="证明绝对值函数在原点不可导 证明 \(f(x)=|x|\) 在 \(x=0\) 处不可导。 不可导点 对应习题 5.1">
+  <div class="p-head">
+    <span class="p-index">02</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.1</span>
+      <span class="chip tag">不可导点</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.1</span>
+  </div>
+  <h3>证明绝对值函数在原点不可导</h3>
+  <div class="statement">证明 \(f(x)=|x|\) 在 \(x=0\) 处不可导。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分别看左右差商：\(x&gt;0\) 时差商为 \(1\)，\(x&lt;0\) 时为 \(-1\)，左右极限不相等。</div></div>
+    <div class="sol-body"><ol class="steps"><li>右导数：\(\lim\limits_{x\to0^+}\frac{|x|-0}{x-0}=\lim\limits_{x\to0^+}\frac xx=1\)。</li><li>左导数：\(\lim\limits_{x\to0^-}\frac{|x|-0}{x-0}=\lim\limits_{x\to0^-}\frac{-x}{x}=-1\)。</li><li>左右导数不相等，故 \(f'(0)\) 不存在。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f(x)=|x|\) 在 \(0\) 处不可导（左导数 \(-1\)，右导数 \(1\)）。</div></div>
+    <div class="note"><b>方法提炼</b><span>可导的充要条件是左右导数存在且相等；绝对值函数在“尖点”处不可导，几何上图像没有唯一切线。</span></div>
+  </div>
+</article><article class="problem" id="c5-p3" data-sec="5.1" data-search="可导但导函数不连续的例子 设\[ f(x)=\begin{cases}x^2\sin\dfrac1x,&amp;x\neq0,\\0,&amp;x=0.\end{cases} \] (1) 用定义求 \(f&#x27;(0)\)；(2) 求 \(x\neq0\) 时的 \(f&#x27;(x)\)，并说明 \(f&#x27;\) 在 \(0\) 处不连续。 可导但导数不连续 对应习题 5.1">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.1</span>
+      <span class="chip tag">可导但导数不连续</span>
+      <span class="chip lv lv3">挑战</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.1</span>
+  </div>
+  <h3>可导但导函数不连续的例子</h3>
+  <div class="statement">设\[
+f(x)=\begin{cases}x^2\sin\dfrac1x,&x\neq0,\\0,&x=0.\end{cases}
+\]
+(1) 用定义求 \(f'(0)\)；(2) 求 \(x\neq0\) 时的 \(f'(x)\)，并说明 \(f'\) 在 \(0\) 处不连续。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>在 \(0\) 处必须用定义（不能对 \(x^2\sin(1/x)\) 直接求导后代 \(0\)）；\(x\neq0\) 时用乘积、链式法则。最后看 \(f'(x)\) 当 \(x\to0\) 时是否趋于 \(f'(0)=0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>(1) 差商：\[
+\frac{f(x)-f(0)}{x-0}=\frac{x^2\sin\frac1x}{x}=x\sin\frac1x\longrightarrow0\quad(x\to0).
+\]</li><li>故 \(f'(0)=0\)。</li><li>(2) 当 \(x\neq0\) 时，\[
+f'(x)=2x\sin\frac1x+x^2\cos\frac1x\cdot\left(-\frac1{x^2}\right)=2x\sin\frac1x-\cos\frac1x.
+\]</li><li>当 \(x\to0\) 时，\(2x\sin(1/x)\to0\)，但 \(\cos(1/x)\) 在 \([-1,1]\) 内振荡，极限不存在。因此 \(\lim\limits_{x\to0}f'(x)\) 不存在，当然不等于 \(f'(0)=0\)，故 \(f'\) 在 \(0\) 处不连续。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f'(0)=0\)；\(x\neq0\) 时 \(f'(x)=2x\sin\frac1x-\cos\frac1x\)；\(f'\) 在 \(0\) 处不连续。</div></div>
+    <div class="note"><b>方法提炼</b><span>“可导”只要求 \(f'(x_0)\) 存在，不要求导函数在 \(x_0\) 连续；分段函数在分段点求导必须用定义。</span></div>
+  </div>
+</article><article class="problem" id="c5-p4" data-sec="5.1" data-search="证明可导必连续 证明：若 \(f\) 在 \(x_0\) 处可导，则 \(f\) 在 \(x_0\) 处连续。 可导与连续 对应习题 5.1">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.1</span>
+      <span class="chip tag">可导与连续</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.1</span>
+  </div>
+  <h3>证明可导必连续</h3>
+  <div class="statement">证明：若 \(f\) 在 \(x_0\) 处可导，则 \(f\) 在 \(x_0\) 处连续。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>把增量写成 \(\Delta y=\frac{\Delta y}{\Delta x}\cdot\Delta x\)，当 \(\Delta x\to0\) 时，前者趋于 \(f'(x_0)\)，后者趋于 \(0\)，故 \(\Delta y\to0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>设 \(f'(x_0)\) 存在。对 \(\Delta x\neq0\)，\[
+f(x_0+\Delta x)-f(x_0)=\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}\cdot\Delta x.
+\]</li><li>令 \(\Delta x\to0\)：第一因子 \(\to f'(x_0)\)（有限数），第二因子 \(\to0\)，故\[
+\lim_{\Delta x\to0}[f(x_0+\Delta x)-f(x_0)]=f'(x_0)\cdot0=0.
+\]</li><li>即 \(\lim\limits_{x\to x_0}f(x)=f(x_0)\)，所以 \(f\) 在 \(x_0\) 处连续。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>可导必连续。</div></div>
+    <div class="note"><b>方法提炼</b><span>逆命题不成立（如 \(|x|\) 在 \(0\) 处连续不可导）；因此“不连续”可直接推出“不可导”，常用来快速否定可导性。</span></div>
+  </div>
+</article><article class="problem" id="c5-p5" data-sec="5.1" data-search="求曲线的切线与法线方程 求曲线 \(y=x^3\) 在点 \((1,1)\) 处的切线方程与法线方程。 切线方程 对应习题 5.1">
+  <div class="p-head">
+    <span class="p-index">05</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.1</span>
+      <span class="chip tag">切线方程</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.1</span>
+  </div>
+  <h3>求曲线的切线与法线方程</h3>
+  <div class="statement">求曲线 \(y=x^3\) 在点 \((1,1)\) 处的切线方程与法线方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>导数 \(y'=3x^2\) 在 \(x=1\) 处为切线斜率 \(3\)；法线斜率是切线斜率的负倒数 \(-\frac13\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(y'=3x^2\)，在 \(x=1\) 处 \(k=3\)。</li><li>切线：\(y-1=3(x-1)\)，即 \(y=3x-2\)。</li><li>法线：\(y-1=-\frac13(x-1)\)，即 \(x+3y-4=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>切线 \(y=3x-2\)；法线 \(x+3y-4=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>切线斜率 \(k=f'(x_0)\)，法线斜率 \(-1/k\)（\(k\neq0\)）；切线方程与法线方程都过切点 \((x_0,f(x_0))\)。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-5-2"><span class="sd-num">§5.2</span><h2>求导法则</h2><span class="sd-count">4 题</span></div><article class="problem" id="c5-p6" data-sec="5.2" data-search="求含反三角函数的乘积导数 求函数 \(y=(x^2+1)\arctan x\) 的导数。 乘积法则 对应习题 5.2">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.2</span>
+      <span class="chip tag">乘积法则</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.2</span>
+  </div>
+  <h3>求含反三角函数的乘积导数</h3>
+  <div class="statement">求函数 \(y=(x^2+1)\arctan x\) 的导数。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>用乘积法则 \((uv)'=u'v+uv'\)，其中 \((x^2+1)'=2x,\ (\arctan x)'=\frac1{1+x^2}\)。后两项恰好约掉。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+y'=2x\arctan x+(x^2+1)\cdot\frac1{1+x^2}.
+\]</li><li>第二项 \((x^2+1)\cdot\frac1{1+x^2}=1\)，故\[
+y'=2x\arctan x+1.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y'=2x\arctan x+1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>乘积法则不是“各自求导再相乘”；遇到 \((x^2+1)\arctan x\) 这类组合，常有一项与反三角函数的导数恰好相消。</span></div>
+  </div>
+</article><article class="problem" id="c5-p7" data-sec="5.2" data-search="求反双曲正弦型函数的导数 求函数 \(y=\ln\left(x+\sqrt{1+x^2}\right)\) 的导数。 链式法则 对应习题 5.2">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.2</span>
+      <span class="chip tag">链式法则</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.2</span>
+  </div>
+  <h3>求反双曲正弦型函数的导数</h3>
+  <div class="statement">求函数 \(y=\ln\left(x+\sqrt{1+x^2}\right)\) 的导数。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>由外向内用链式法则：外层 \(\ln u\)，中层 \(u=x+\sqrt{1+x^2}\)，内层根式。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+y'=\frac1{x+\sqrt{1+x^2}}\cdot\left(1+\frac{2x}{2\sqrt{1+x^2}}\right).
+\]</li><li>括号内通分：\[
+1+\frac{x}{\sqrt{1+x^2}}=\frac{\sqrt{1+x^2}+x}{\sqrt{1+x^2}}.
+\]</li><li>与分母约去 \(x+\sqrt{1+x^2}\)：\[
+y'=\frac1{\sqrt{1+x^2}}.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y'=\dfrac1{\sqrt{1+x^2}}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这是反双曲正弦的导数；与第 1 章奇函数题中的函数是同一个，记住它的导数形式对积分也有用。</span></div>
+  </div>
+</article><article class="problem" id="c5-p8" data-sec="5.2" data-search="求复合的反正切型函数导数 求函数 \(y=\arctan\dfrac{x-1}{x+1}\) 的导数（\(x\neq-1\)）。 复合函数 对应习题 5.2">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.2</span>
+      <span class="chip tag">复合函数</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.2</span>
+  </div>
+  <h3>求复合的反正切型函数导数</h3>
+  <div class="statement">求函数 \(y=\arctan\dfrac{x-1}{x+1}\) 的导数（\(x\neq-1\)）。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先算内层 \(u=\frac{x-1}{x+1}\) 的导数，再用 \((\arctan u)'=\frac{u'}{1+u^2}\)，最后化简。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+u'=\frac{(x+1)-(x-1)}{(x+1)^2}=\frac2{(x+1)^2}.
+\]</li><li>\[
+1+u^2=1+\frac{(x-1)^2}{(x+1)^2}=\frac{(x+1)^2+(x-1)^2}{(x+1)^2}=\frac{2x^2+2}{(x+1)^2}.
+\]</li><li>所以\[
+y'=\frac{u'}{1+u^2}=\frac{\frac2{(x+1)^2}}{\frac{2(x^2+1)}{(x+1)^2}}=\frac1{x^2+1}.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y'=\dfrac1{x^2+1}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这个结果与 \((\arctan x)'=\frac1{1+x^2}\) 相同，说明在不跨过 \(x=-1\) 的区间上，\(\arctan\frac{x-1}{x+1}\) 与 \(\arctan x\) 只差一个常数（分段常数的差）。</span></div>
+  </div>
+</article><article class="problem" id="c5-p9" data-sec="5.2" data-search="求幂指函数 \(x^x\) 的导数 求函数 \(y=x^x\ (x&gt;0)\) 的导数。 对数求导法 对应习题 5.2">
+  <div class="p-head">
+    <span class="p-index">09</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.2</span>
+      <span class="chip tag">对数求导法</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.2</span>
+  </div>
+  <h3>求幂指函数 \(x^x\) 的导数</h3>
+  <div class="statement">求函数 \(y=x^x\ (x&gt;0)\) 的导数。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>幂指函数既不是纯幂也不是纯指数。两边取对数得 \(\ln y=x\ln x\)，再对 \(x\) 求导（左边用隐函数求导）。</div></div>
+    <div class="sol-body"><ol class="steps"><li>两边取对数：\(\ln y=x\ln x\)。</li><li>两边对 \(x\) 求导：\(\frac{y'}{y}=\ln x+x\cdot\frac1x=\ln x+1\)。</li><li>所以 \(y'=y(\ln x+1)=x^x(\ln x+1)\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y'=x^x(\ln x+1)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>幂指函数 \(u^v\) 的标准做法：取对数变 \(v\ln u\)，再隐函数求导；也可写成 \(e^{v\ln u}\) 用链式法则，结果相同。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-5-3"><span class="sd-num">§5.3</span><h2>高阶导数</h2><span class="sd-count">1 题</span></div><article class="problem" id="c5-p10" data-sec="5.3" data-search="求 \(x^2e^x\) 的 \(n\) 阶导数 求函数 \(y=x^2e^x\) 的 \(n\) 阶导数 \(y^{(n)}\)。 高阶导数 对应习题 5.3">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.3</span>
+      <span class="chip tag">高阶导数</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.3</span>
+  </div>
+  <h3>求 \(x^2e^x\) 的 \(n\) 阶导数</h3>
+  <div class="statement">求函数 \(y=x^2e^x\) 的 \(n\) 阶导数 \(y^{(n)}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>用莱布尼茨公式 \((uv)^{(n)}=\sum_{k=0}^n C_n^k u^{(k)}v^{(n-k)}\)，取 \(u=x^2\)（三阶以上导数为零），只保留前三项。</div></div>
+    <div class="sol-body"><ol class="steps"><li>取 \(u=x^2,\ v=e^x\)。则 \(u'=2x,\ u''=2,\ u^{(k)}=0\ (k\ge3)\)，且 \(v^{(m)}=e^x\) 对一切 \(m\)。</li><li>莱布尼茨公式：\[
+y^{(n)}=C_n^0x^2e^x+C_n^1(2x)e^x+C_n^2\cdot2\cdot e^x.
+\]</li><li>整理得\[
+y^{(n)}=e^x\left[x^2+2nx+n(n-1)\right].
+\]</li><li>检验 \(n=1\)：\(e^x(x^2+2x)\)，而直接求导 \(2xe^x+x^2e^x\) 一致；\(n=2\)：\(e^x(x^2+4x+2)\)，也一致。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y^{(n)}=e^x\left[x^2+2nx+n(n-1)\right]\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>莱布尼茨公式中，\(C_n^2\cdot2=n(n-1)\)；遇到多项式乘指数函数，多项式次数决定只需算前几项。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-5-4"><span class="sd-num">§5.4</span><h2>隐函数与参数方程求导</h2><span class="sd-count">4 题</span></div><article class="problem" id="c5-p11" data-sec="5.4" data-search="笛卡尔叶形线的导数 设 \(y=y(x)\) 由方程 \(x^3+y^3-3axy=0\ (a&gt;0)\) 确定，求 \(\dfrac{dy}{dx}\)。 隐函数求导 对应习题 5.4">
+  <div class="p-head">
+    <span class="p-index">11</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.4</span>
+      <span class="chip tag">隐函数求导</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.4</span>
+  </div>
+  <h3>笛卡尔叶形线的导数</h3>
+  <div class="statement">设 \(y=y(x)\) 由方程 \(x^3+y^3-3axy=0\ (a&gt;0)\) 确定，求 \(\dfrac{dy}{dx}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>方程两边对 \(x\) 求导，把 \(y\) 看成 \(x\) 的函数（\(y^3\) 用链式法则得 \(3y^2y'\)，\(xy\) 用乘积法则得 \(y+xy'\)），再解出 \(y'\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>两边对 \(x\) 求导：\[
+3x^2+3y^2y'-3a(y+xy')=0.
+\]</li><li>除以 \(3\) 并整理：\((y^2-ax)y'=ay-x^2\)。</li><li>所以\[
+y'=\frac{ay-x^2}{y^2-ax}.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{dy}{dx}=\dfrac{ay-x^2}{y^2-ax}\)（在 \(y^2-ax\neq0\) 处）。</div></div>
+    <div class="note"><b>方法提炼</b><span>隐函数求导：每一项对 \(x\) 求导，凡含 \(y\) 的项都要乘 \(y'\)；最后把含 \(y'\) 的项移到一边。</span></div>
+  </div>
+</article><article class="problem" id="c5-p12" data-sec="5.4" data-search="求圆的隐函数二阶导数 设 \(y=y(x)\) 由 \(x^2+y^2=1\) 确定（\(y\neq0\)），求 \(y&#x27;&#x27;\)。 隐函数二阶导 对应习题 5.4">
+  <div class="p-head">
+    <span class="p-index">12</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.4</span>
+      <span class="chip tag">隐函数二阶导</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.4</span>
+  </div>
+  <h3>求圆的隐函数二阶导数</h3>
+  <div class="statement">设 \(y=y(x)\) 由 \(x^2+y^2=1\) 确定（\(y\neq0\)），求 \(y''\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先求 \(y'=-x/y\)，再对 \(x\) 求导（商的求导，注意 \(y\) 是 \(x\) 的函数），最后用 \(x^2+y^2=1\) 化简。</div></div>
+    <div class="sol-body"><ol class="steps"><li>两边对 \(x\) 求导：\(2x+2yy'=0\Rightarrow y'=-\frac xy\)。</li><li>再对 \(x\) 求导：\[
+y''=-\frac{y-xy'}{y^2}.
+\]</li><li>代入 \(y'=-\frac xy\)：\[
+y''=-\frac{y+\frac{x^2}{y}}{y^2}=-\frac{y^2+x^2}{y^3}=-\frac1{y^3}.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y''=-\dfrac1{y^3}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>隐函数二阶导的常见错误是忘记对 \(y'\) 再用一次链式法则；算完用原方程化简，结果往往很简洁。</span></div>
+  </div>
+</article><article class="problem" id="c5-p13" data-sec="5.4" data-search="摆线的一阶与二阶导数 设摆线的参数方程为 \(x=a(t-\sin t),\ y=a(1-\cos t)\ (a&gt;0)\)。求 \(\dfrac{dy}{dx}\) 与 \(\dfrac{d^2y}{dx^2}\)。 参数方程求导 对应习题 5.4">
+  <div class="p-head">
+    <span class="p-index">13</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.4</span>
+      <span class="chip tag">参数方程求导</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.4</span>
+  </div>
+  <h3>摆线的一阶与二阶导数</h3>
+  <div class="statement">设摆线的参数方程为 \(x=a(t-\sin t),\ y=a(1-\cos t)\ (a&gt;0)\)。求 \(\dfrac{dy}{dx}\) 与 \(\dfrac{d^2y}{dx^2}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>一阶：\(\frac{dy}{dx}=\frac{y'(t)}{x'(t)}\)。二阶：\(\frac{d^2y}{dx^2}=\frac{1}{x'(t)}\frac{d}{dt}\left(\frac{dy}{dx}\right)\)，不要直接把 \(y''(t)/x''(t)\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(x'(t)=a(1-\cos t),\ y'(t)=a\sin t\)。故\[
+\frac{dy}{dx}=\frac{\sin t}{1-\cos t}=\frac{2\sin\frac t2\cos\frac t2}{2\sin^2\frac t2}=\cot\frac t2\quad(t\neq2k\pi).
+\]</li><li>对 \(t\) 求导：\(\frac{d}{dt}\left(\cot\frac t2\right)=-\frac1{2\sin^2\frac t2}\)。</li><li>所以\[
+\frac{d^2y}{dx^2}=\frac{1}{x'(t)}\cdot\left(-\frac1{2\sin^2\frac t2}\right)=\frac{1}{a(1-\cos t)}\cdot\left(-\frac1{2\sin^2\frac t2}\right).
+\]</li><li>用 \(1-\cos t=2\sin^2\frac t2\)：\[
+\frac{d^2y}{dx^2}=-\frac1{4a\sin^4\frac t2}.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{dy}{dx}=\cot\dfrac t2\)，\(\dfrac{d^2y}{dx^2}=-\dfrac1{4a\sin^4\frac t2}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>参数方程二阶导公式：\(\frac{d^2y}{dx^2}=\frac{y''(t)x'(t)-y'(t)x''(t)}{[x'(t)]^3}\)，等价于“对一阶导再对 \(t\) 求导，除以 \(x'(t)\)”。</span></div>
+  </div>
+</article><article class="problem" id="c5-p14" data-sec="5.4" data-search="对数型参数方程求导 设 \(x=\ln(1+t^2),\ y=t-\arctan t\)。求 \(\dfrac{dy}{dx}\)。 参数方程求导 对应习题 5.4">
+  <div class="p-head">
+    <span class="p-index">14</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.4</span>
+      <span class="chip tag">参数方程求导</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.4</span>
+  </div>
+  <h3>对数型参数方程求导</h3>
+  <div class="statement">设 \(x=\ln(1+t^2),\ y=t-\arctan t\)。求 \(\dfrac{dy}{dx}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分别求 \(x'(t),y'(t)\)，再作商并化简。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(x'(t)=\frac{2t}{1+t^2}\)，\(y'(t)=1-\frac1{1+t^2}=\frac{t^2}{1+t^2}\)。</li><li>\[
+\frac{dy}{dx}=\frac{y'(t)}{x'(t)}=\frac{\frac{t^2}{1+t^2}}{\frac{2t}{1+t^2}}=\frac t2.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{dy}{dx}=\dfrac t2\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>参数方程求导先分别求导再作商，分母 \(1+t^2\) 往往会约掉；注意 \(t=0\) 时 \(x'(0)=0\)，需单独看。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-5-5"><span class="sd-num">§5.5</span><h2>微分</h2><span class="sd-count">1 题</span></div><article class="problem" id="c5-p15" data-sec="5.5" data-search="用微分近似计算 \(\sqrt{9.02}\) 利用微分近似计算 \(\sqrt{9.02}\)，并估计误差的量级。 微分近似 对应习题 5.5">
+  <div class="p-head">
+    <span class="p-index">15</span>
+    <div class="p-meta">
+      <span class="chip sec">§5.5</span>
+      <span class="chip tag">微分近似</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 5.5</span>
+  </div>
+  <h3>用微分近似计算 \(\sqrt{9.02}\)</h3>
+  <div class="statement">利用微分近似计算 \(\sqrt{9.02}\)，并估计误差的量级。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(f(x)=\sqrt x,\ x_0=9,\ \Delta x=0.02\)。则 \(f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x\)，其中 \(f'(9)=\frac1{2\sqrt9}=\frac16\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(f(9)=3,\ f'(9)=\frac16\)。</li><li>微分 \(dy=f'(9)\Delta x=\frac16\times0.02=\frac1{300}\approx0.003333\)。</li><li>所以 \(\sqrt{9.02}\approx3+0.003333=3.003333\)。</li><li>误差量级由二阶项控制：\(f''(x)=-\frac1{4x^{3/2}}\)，在 \(x\in[9,9.02]\) 上 \(|f''|\le\frac1{4\cdot27}=\frac1{108}\)，余项约 \(\frac12|f''||\Delta x|^2&lt;2\times10^{-6}\)，故近似值精确到小数点后 5 位左右。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\sqrt{9.02}\approx3.00333\)（误差约 \(2\times10^{-6}\) 量级）。</div></div>
+    <div class="note"><b>方法提炼</b><span>微分近似：\(f(x_0+\Delta x)\approx f(x_0)+f'(x_0)\Delta x\)，适用于 \(|\Delta x|\) 很小且 \(f''\) 有界的情形；误差是 \((\Delta x)^2\) 量级，不是 \(\Delta x\) 量级。</span></div>
+  </div>
+</article>
+    </section>
+
+    <nav class="pager" aria-label="章节切换">
+      <a href="chapter-4.html"><small>← 上一章</small><b>第4章 · 函数的连续性</b></a>
+      <a class="next" href="chapter-6.html"><small>下一章 →</small><b>第6章 · 微分中值定理及其应用</b></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
+  </div>
+</footer>
+<button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="scrim"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

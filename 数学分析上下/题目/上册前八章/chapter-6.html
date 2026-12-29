@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第6章 微分中值定理及其应用 · 数学分析题目精解</title>
+<meta name="description" content="中值定理把“函数的整体变化”与“某点的局部导数”接通，是导数应用的总枢纽。本章用罗尔、拉格朗日、柯西中值定理证明不等式与讨论单调性，用洛必达法则与泰勒公式处理未定式，并把导数用于极值、最值、凹凸性与函">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/mathjax.js"></script>
+</head>
+</head>
+<body data-subject="analysis" id="top">
+<div class="progress-bar"><span id="readbar"></span></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
+  </a>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html">第5章</a><a href="chapter-6.html" class="active">第6章</a><a href="chapter-7.html">第7章</a><a href="chapter-8.html">第8章</a></nav>
+  <div class="topbar-right">
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
+    <div class="theme-switch" role="group" aria-label="主题模式">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>跟随系统</span></button>
+    </div>
+    <button class="menu-btn" type="button" aria-label="打开本章目录" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本章目录">
+  <div class="side-title">本章目录</div>
+  <div class="side-progress" id="side-progress">
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 15</b></span></div>
+    <div class="side-track"><i id="side-progress-bar"></i></div>
+  </div>
+  <nav class="side-nav">
+    <a href="#top" data-sec-link="top"><span class="sn">00</span>章节导览</a>
+    <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
+    <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
+    <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
+    <a href="#sec-6-1" data-sec-link="6.1"><span class="sn">6.1</span>拉格朗日定理和函数的单调性</a><div class="side-probs"><a href="#c6-p1" title="证明三次方程有且仅有一个实根"><i>01</i><span class="spt">证明三次方程有且仅有一个实根</span></a><a href="#c6-p2" title="证明反正切函数的增量不等式"><i>02</i><span class="spt">证明反正切函数的增量不等式</span></a><a href="#c6-p3" title="证明 \(|\sin x-\sin y|\le|x-y|\)"><i>03</i><span class="spt">证明 \(|\sin x-\sin y|\le|x-y|\)</span></a><a href="#c6-p4" title="证明 \(\dfrac{x}{1+x}&lt;\ln(1+x)&lt;x\ (x&gt;0)\)"><i>04</i><span class="spt">证明 \(\dfrac{x}{1+x}&lt;\ln(1+x)&lt;x\ (x&gt;0)\)</span></a></div><a href="#sec-6-2" data-sec-link="6.2"><span class="sn">6.2</span>柯西中值定理和不定式极限</a><div class="side-probs"><a href="#c6-p5" title="求 \(0/0\) 型极限"><i>05</i><span class="spt">求 \(0/0\) 型极限</span></a><a href="#c6-p6" title="求三角未定式的极限"><i>06</i><span class="spt">求三角未定式的极限</span></a><a href="#c6-p7" title="求 \(x\ln x\) 在 \(0^+\) 处的极限"><i>07</i><span class="spt">求 \(x\ln x\) 在 \(0^+\) 处的极限</span></a></div><a href="#sec-6-3" data-sec-link="6.3"><span class="sn">6.3</span>泰勒公式</a><div class="side-probs"><a href="#c6-p8" title="写出 \(\ln(1+x)\) 的带拉格朗日余项的麦克劳林公式"><i>08</i><span class="spt">写出 \(\ln(1+x)\) 的带拉格朗日余项的麦克劳林公式</span></a><a href="#c6-p9" title="用泰勒公式证明指数不等式"><i>09</i><span class="spt">用泰勒公式证明指数不等式</span></a><a href="#c6-p10" title="用泰勒展开求抵消型极限"><i>10</i><span class="spt">用泰勒展开求抵消型极限</span></a></div><a href="#sec-6-4" data-sec-link="6.4"><span class="sn">6.4</span>函数的极值、最值</a><div class="side-probs"><a href="#c6-p11" title="求四次多项式的单调区间与极值"><i>11</i><span class="spt">求四次多项式的单调区间与极值</span></a><a href="#c6-p12" title="圆内接矩形的最大面积"><i>12</i><span class="spt">圆内接矩形的最大面积</span></a><a href="#c6-p13" title="求 \(x^{1/x}\) 的最大值"><i>13</i><span class="spt">求 \(x^{1/x}\) 的最大值</span></a></div><a href="#sec-6-5" data-sec-link="6.5"><span class="sn">6.5</span>函数的凹凸性与拐点</a><div class="side-probs"><a href="#c6-p14" title="求三次函数的凹凸区间与拐点"><i>14</i><span class="spt">求三次函数的凹凸区间与拐点</span></a><a href="#c6-p15" title="证明 \(e^x\ge1+x\)"><i>15</i><span class="spt">证明 \(e^x\ge1+x\)</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>实数集与函数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>数列极限</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>函数极限</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>函数的连续性</a><a href="chapter-5.html" class="ch-link"><span class="sn">CH05</span>导数和微分</a><a href="chapter-6.html" class="ch-link active"><span class="sn">CH06</span>微分中值定理及其应用</a><a href="chapter-7.html" class="ch-link"><span class="sn">CH07</span>实数的完备性</a><a href="chapter-8.html" class="ch-link"><span class="sn">CH08</span>不定积分</a>
+  </nav>
+  <div class="side-foot">数学分析 · 前8章题目精解<br>8 章 · 15 题 · 离线可用</div>
+</aside>
+  <main class="main">
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">数学分析</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第6章 微分中值定理及其应用</span></nav>
+
+    <section class="chapter-hero" id="hero">
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 06</span><span>MEAN VALUE THEOREMS AND APPLICATIONS</span></div>
+      <h1>微分中值定理及其应用</h1>
+      <p class="ch-intro">中值定理把“函数的整体变化”与“某点的局部导数”接通，是导数应用的总枢纽。本章用罗尔、拉格朗日、柯西中值定理证明不等式与讨论单调性，用洛必达法则与泰勒公式处理未定式，并把导数用于极值、最值、凹凸性与函数作图。</p>
+      <div class="ch-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>5</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>15</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 3–3.5 小时</span>
+      </div>
+    </section>
+
+    <section class="toc-card" id="toc">
+      <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
+      <div class="toc-grid"><div class="toc-row">
+  <span class="tr-sec">6.1</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-6-1">拉格朗日定理和函数的单调性</a><div class="tr-links"><a href="#c6-p1">01</a><a href="#c6-p2">02</a><a href="#c6-p3">03</a><a href="#c6-p4">04</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">6.2</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-6-2">柯西中值定理和不定式极限</a><div class="tr-links"><a href="#c6-p5">05</a><a href="#c6-p6">06</a><a href="#c6-p7">07</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">6.3</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-6-3">泰勒公式</a><div class="tr-links"><a href="#c6-p8">08</a><a href="#c6-p9">09</a><a href="#c6-p10">10</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">6.4</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-6-4">函数的极值、最值</a><div class="tr-links"><a href="#c6-p11">11</a><a href="#c6-p12">12</a><a href="#c6-p13">13</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">6.5</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-6-5">函数的凹凸性与拐点</a><div class="tr-links"><a href="#c6-p14">14</a><a href="#c6-p15">15</a></div></div>
+</div></div>
+    </section>
+
+    <section class="map-box" id="map">
+      <h2>本章知识地图</h2>
+      <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>中值定理</b><p>Rolle：端点相等则中间有水平切线；Lagrange：\(f(b)-f(a)=f'(\xi)(b-a)\)；Cauchy：两函数增量比等于导数比。</p></div><div class="map-item"><span class="mi-no">02</span><b>未定式</b><p>洛必达法则处理 \(0/0,\infty/\infty\)；每次使用前先验证条件，能化简 / 等价替换就先做。</p></div><div class="map-item"><span class="mi-no">03</span><b>泰勒公式</b><p>\(f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_n(x)\)；拉格朗日余项可用来证明不等式与估计误差。</p></div><div class="map-item"><span class="mi-no">04</span><b>极值 · 凹凸</b><p>极值看一阶导数变号（或二阶导符号）；凹凸看 \(f''\) 符号，\(f''\) 变号点为拐点。</p></div></div>
+    </section>
+
+    <div id="problems" style="scroll-margin-top:80px"></div>
+    <div class="tools" role="search">
+      <div class="tools-title"><b>15</b> 道题</div>
+      <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="6.1" aria-pressed="false">6.1</button><button class="sec-chip" type="button" data-sec-filter="6.2" aria-pressed="false">6.2</button><button class="sec-chip" type="button" data-sec-filter="6.3" aria-pressed="false">6.3</button><button class="sec-chip" type="button" data-sec-filter="6.4" aria-pressed="false">6.4</button><button class="sec-chip" type="button" data-sec-filter="6.5" aria-pressed="false">6.5</button></div>
+      <div class="tool-actions">
+        <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
+        <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
+      </div>
+    </div>
+    <div class="result-line">当前显示 <b id="result-num">15</b> / 15 题</div>
+    <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
+
+    <section aria-label="题目列表">
+      <div class="sec-divider" id="sec-6-1"><span class="sd-num">§6.1</span><h2>拉格朗日定理和函数的单调性</h2><span class="sd-count">4 题</span></div><article class="problem" id="c6-p1" data-sec="6.1" data-search="证明三次方程有且仅有一个实根 证明方程 \(x^3+3x-1=0\) 在 \(\mathbb R\) 上有且仅有一个实根。 单调性与根 对应习题 6.1">
+  <div class="p-head">
+    <span class="p-index">01</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.1</span>
+      <span class="chip tag">单调性与根</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.1</span>
+  </div>
+  <h3>证明三次方程有且仅有一个实根</h3>
+  <div class="statement">证明方程 \(x^3+3x-1=0\) 在 \(\mathbb R\) 上有且仅有一个实根。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>存在性用零点定理；唯一性用导数判断函数严格单调。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(f(x)=x^3+3x-1\)。\(f(0)=-1&lt;0,\ f(1)=3&gt;0\)，由零点定理，存在 \(\xi\in(0,1)\) 使 \(f(\xi)=0\)。</li><li>\(f'(x)=3x^2+3&gt;0\) 对一切 \(x\in\mathbb R\) 成立，所以 \(f\) 在 \(\mathbb R\) 上严格递增。</li><li>严格递增函数每个函数值至多取一次，故零点至多一个。结合存在性，实根有且仅有一个。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>方程在 \(\mathbb R\) 上有且仅有一个实根。</div></div>
+    <div class="note"><b>方法提炼</b><span>“有且仅有”标准组合：零点定理管存在，单调性管唯一；\(f'(x)&gt;0\) 在整个区间成立即可推出严格增。</span></div>
+  </div>
+</article><article class="problem" id="c6-p2" data-sec="6.1" data-search="证明反正切函数的增量不等式 设 \(0&lt;a&lt;b\)。证明：\[ \frac{b-a}{1+b^2}&lt;\arctan b-\arctan a&lt;\frac{b-a}{1+a^2}. \] Lagrange 中值定理 对应习题 6.1">
+  <div class="p-head">
+    <span class="p-index">02</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.1</span>
+      <span class="chip tag">Lagrange 中值定理</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.1</span>
+  </div>
+  <h3>证明反正切函数的增量不等式</h3>
+  <div class="statement">设 \(0&lt;a&lt;b\)。证明：\[
+\frac{b-a}{1+b^2}&lt;\arctan b-\arctan a&lt;\frac{b-a}{1+a^2}.
+\]</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>对 \(f(x)=\arctan x\) 在 \([a,b]\) 上用拉格朗日中值定理：\(\arctan b-\arctan a=\frac{b-a}{1+\xi^2}\)，其中 \(a&lt;\xi&lt;b\)。再由 \(a^2&lt;\xi^2&lt;b^2\) 得两个方向的放缩。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(f(x)=\arctan x\) 在 \([a,b]\) 上连续、在 \((a,b)\) 内可导，且 \(f'(x)=\frac1{1+x^2}\)。</li><li>由拉格朗日中值定理，存在 \(\xi\in(a,b)\) 使\[
+\arctan b-\arctan a=f'(\xi)(b-a)=\frac{b-a}{1+\xi^2}.
+\]</li><li>因为 \(0&lt;a&lt;\xi&lt;b\)，所以 \(1+a^2&lt;1+\xi^2&lt;1+b^2\)，取倒数得\[
+\frac1{1+b^2}&lt;\frac1{1+\xi^2}&lt;\frac1{1+a^2}.
+\]</li><li>两边乘 \(b-a&gt;0\)，即得所证不等式。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>不等式成立；中间值在 \(\xi\in(a,b)\) 处取到。</div></div>
+    <div class="note"><b>方法提炼</b><span>用中值定理证不等式：把函数差写成 \(f'(\xi)(b-a)\)，再根据 \(\xi\) 的范围给出 \(f'(\xi)\) 的上下界。</span></div>
+  </div>
+</article><article class="problem" id="c6-p3" data-sec="6.1" data-search="证明 \(|\sin x-\sin y|\le|x-y|\) 证明：对任意 \(x,y\in\mathbb R\)，有 \(|\sin x-\sin y|\le|x-y|\)。 正弦的 Lipschitz 连续性 对应习题 6.1">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.1</span>
+      <span class="chip tag">正弦的 Lipschitz 连续性</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.1</span>
+  </div>
+  <h3>证明 \(|\sin x-\sin y|\le|x-y|\)</h3>
+  <div class="statement">证明：对任意 \(x,y\in\mathbb R\)，有 \(|\sin x-\sin y|\le|x-y|\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>若 \(x=y\) 显然；否则对 \(\sin t\) 在以 \(x,y\) 为端点的闭区间上用拉格朗日中值定理，再用 \(|\cos\xi|\le1\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>若 \(x=y\)，两边为 \(0\)，结论成立。设 \(x&lt;y\)。</li><li>\(\sin t\) 在 \([x,y]\) 上连续、在 \((x,y)\) 内可导，由拉格朗日中值定理，存在 \(\xi\in(x,y)\) 使\[
+\sin y-\sin x=\cos\xi\cdot(y-x).
+\]</li><li>取绝对值：\(|\sin y-\sin x|=|\cos\xi|\,|y-x|\le|y-x|\)。\(x&gt;y\) 时同理。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>对一切 \(x,y\in\mathbb R\)，\(|\sin x-\sin y|\le|x-y|\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这说明 \(\sin x\) 是 Lipschitz 常数为 \(1\) 的函数；一般地，若 \(|f'(x)|\le M\)，则 \(|f(x)-f(y)|\le M|x-y|\)。</span></div>
+  </div>
+</article><article class="problem" id="c6-p4" data-sec="6.1" data-search="证明 \(\dfrac{x}{1+x}&lt;\ln(1+x)&lt;x\ (x&gt;0)\) 证明：当 \(x&gt;0\) 时，\[ \frac{x}{1+x}&lt;\ln(1+x)&lt;x. \] 对数不等式 对应习题 6.1">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.1</span>
+      <span class="chip tag">对数不等式</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.1</span>
+  </div>
+  <h3>证明 \(\dfrac{x}{1+x}&lt;\ln(1+x)&lt;x\ (x&gt;0)\)</h3>
+  <div class="statement">证明：当 \(x&gt;0\) 时，\[
+\frac{x}{1+x}&lt;\ln(1+x)&lt;x.
+\]</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分别构造两个函数：\(f(x)=\ln(1+x)-x\) 证明右边，\(g(x)=\ln(1+x)-\frac{x}{1+x}\) 证明左边。两者在 \(0\) 处为 \(0\)，用导数判断单调性。</div></div>
+    <div class="sol-body"><ol class="steps"><li><b>右边：</b>令 \(f(x)=\ln(1+x)-x\ (x\ge0)\)。\(f(0)=0\)，且\[
+f'(x)=\frac1{1+x}-1=-\frac{x}{1+x}&lt;0\quad(x&gt;0),
+\]
+所以 \(f\) 在 \([0,+\infty)\) 上严格递减，当 \(x&gt;0\) 时 \(f(x)&lt;f(0)=0\)，即 \(\ln(1+x)&lt;x\)。</li><li><b>左边：</b>令 \(g(x)=\ln(1+x)-\frac{x}{1+x}\ (x\ge0)\)。\(g(0)=0\)，且\[
+g'(x)=\frac1{1+x}-\frac{(1+x)-x}{(1+x)^2}=\frac1{1+x}-\frac1{(1+x)^2}=\frac{x}{(1+x)^2}&gt;0\quad(x&gt;0).
+\]</li><li>所以 \(g\) 在 \([0,+\infty)\) 上严格递增，当 \(x&gt;0\) 时 \(g(x)&gt;g(0)=0\)，即 \(\ln(1+x)&gt;\frac{x}{1+x}\)。</li><li>两式合并即得结论。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>当 \(x&gt;0\) 时 \(\dfrac{x}{1+x}&lt;\ln(1+x)&lt;x\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>证明形如 \(f(x)&gt;0\ (x&gt;0)\) 的不等式，常设辅助函数 \(F\)，验证 \(F(0)=0\) 且 \(F'&gt;0\)（或 \(F'&lt;0\)）。两个方向需要两个不同的辅助函数。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-6-2"><span class="sd-num">§6.2</span><h2>柯西中值定理和不定式极限</h2><span class="sd-count">3 题</span></div><article class="problem" id="c6-p5" data-sec="6.2" data-search="求 \(0/0\) 型极限 求极限：\(\lim\limits_{x\to0}\dfrac{e^x-1-x}{x^2}\)。 洛必达法则 对应习题 6.2">
+  <div class="p-head">
+    <span class="p-index">05</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.2</span>
+      <span class="chip tag">洛必达法则</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.2</span>
+  </div>
+  <h3>求 \(0/0\) 型极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}\dfrac{e^x-1-x}{x^2}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>这是 \(\frac00\) 型。验证分子分母趋于 \(0\)、可导且分母导数不为零，用洛必达法则；一次求导后仍是 \(\frac00\)，再用一次。</div></div>
+    <div class="sol-body"><ol class="steps"><li>当 \(x\to0\) 时，分子 \(e^x-1-x\to0\)，分母 \(x^2\to0\)，为 \(\frac00\) 型。</li><li>第一次洛必达：\[
+\lim_{x\to0}\frac{e^x-1-x}{x^2}=\lim_{x\to0}\frac{e^x-1}{2x}.
+\]</li><li>右边仍为 \(\frac00\) 型（分子 \(\to0\)，分母 \(\to0\)），第二次洛必达：\[
+\lim_{x\to0}\frac{e^x-1}{2x}=\lim_{x\to0}\frac{e^x}{2}=\frac12.
+\]</li><li>故原极限为 \(\frac12\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(\frac12\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>洛必达法则每次使用前都要检查是否仍为 \(\frac00\) 或 \(\frac{\infty}{\infty}\)；若某一步不再是未定式，应立即停止并代入。</span></div>
+  </div>
+</article><article class="problem" id="c6-p6" data-sec="6.2" data-search="求三角未定式的极限 求极限：\(\lim\limits_{x\to0}\dfrac{\tan x-x}{x-\sin x}\)。 洛必达法则 对应习题 6.2">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.2</span>
+      <span class="chip tag">洛必达法则</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.2</span>
+  </div>
+  <h3>求三角未定式的极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}\dfrac{\tan x-x}{x-\sin x}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>\(\frac00\) 型，用洛必达法则后化为 \(\frac{\sec^2x-1}{1-\cos x}\)，再用等价无穷小 \(\sec^2x-1=\tan^2x\sim x^2\)、\(1-\cos x\sim\frac12x^2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>验证为 \(\frac00\) 型，第一次洛必达：\[
+\lim_{x\to0}\frac{\tan x-x}{x-\sin x}=\lim_{x\to0}\frac{\sec^2x-1}{1-\cos x}.
+\]</li><li>化简：\(\sec^2x-1=\tan^2x\sim x^2\)，\(1-\cos x\sim\frac12x^2\)。</li><li>所以极限为 \(\frac{x^2}{\frac12x^2}=2\)。（继续用两次洛必达也会得到 \(2\)，但等价无穷小更快。）</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(2\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>洛必达与等价无穷小可以配合：求导一次后若出现熟悉的等价无穷小，就直接替换，避免越求导越复杂。</span></div>
+  </div>
+</article><article class="problem" id="c6-p7" data-sec="6.2" data-search="求 \(x\ln x\) 在 \(0^+\) 处的极限 求极限：\(\lim\limits_{x\to0^+}x\ln x\)。 0·∞ 型 对应习题 6.2">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.2</span>
+      <span class="chip tag">0·∞ 型</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.2</span>
+  </div>
+  <h3>求 \(x\ln x\) 在 \(0^+\) 处的极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0^+}x\ln x\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>这是 \(0\cdot(-\infty)\) 型，把它写成 \(\frac{\ln x}{1/x}\)，化为 \(\frac{\infty}{\infty}\) 型后再用洛必达法则。</div></div>
+    <div class="sol-body"><ol class="steps"><li>当 \(x\to0^+\) 时，\(x\to0,\ \ln x\to-\infty\)。改写：\[
+x\ln x=\frac{\ln x}{1/x},
+\]
+分子 \(\to-\infty\)，分母 \(\to+\infty\)，是 \(\frac{\infty}{\infty}\) 型。</li><li>洛必达：\[
+\lim_{x\to0^+}\frac{\ln x}{1/x}=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(0\cdot\infty\) 型标准处理：把“较简单的一部分”放到分母变成倒数，化为 \(\frac00\) 或 \(\frac{\infty}{\infty}\)；\(x\ln x\to0\) 也是后续幂指函数极限的基本工具。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-6-3"><span class="sd-num">§6.3</span><h2>泰勒公式</h2><span class="sd-count">3 题</span></div><article class="problem" id="c6-p8" data-sec="6.3" data-search="写出 \(\ln(1+x)\) 的带拉格朗日余项的麦克劳林公式 写出 \(f(x)=\ln(1+x)\) 的带拉格朗日余项的 \(n\) 阶麦克劳林公式。 麦克劳林公式 对应习题 6.3">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.3</span>
+      <span class="chip tag">麦克劳林公式</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.3</span>
+  </div>
+  <h3>写出 \(\ln(1+x)\) 的带拉格朗日余项的麦克劳林公式</h3>
+  <div class="statement">写出 \(f(x)=\ln(1+x)\) 的带拉格朗日余项的 \(n\) 阶麦克劳林公式。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先求 \(f^{(k)}(x)=(-1)^{k-1}\frac{(k-1)!}{(1+x)^k}\ (k\ge1)\)，在 \(x_0=0\) 处得 \(f^{(k)}(0)=(-1)^{k-1}(k-1)!\)；再套麦克劳林公式并写出余项。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(f(0)=\ln1=0\)；对 \(k\ge1\)，\[
+f^{(k)}(x)=(-1)^{k-1}\frac{(k-1)!}{(1+x)^k},\qquad f^{(k)}(0)=(-1)^{k-1}(k-1)!.
+\]</li><li>因此 \(\frac{f^{(k)}(0)}{k!}=\frac{(-1)^{k-1}}k\)。带拉格朗日余项的麦克劳林公式为\[
+\ln(1+x)=x-\frac{x^2}{2}+\frac{x^3}{3}-\cdots+(-1)^{n-1}\frac{x^n}{n}+R_n(x),
+\]</li><li>其中\[
+R_n(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}x^{n+1}=(-1)^n\frac{x^{n+1}}{(n+1)(1+\theta x)^{n+1}},\qquad 0&lt;\theta&lt;1.
+\]</li><li>公式对 \(x&gt;-1\) 成立；使用时需保证 \(1+\theta x&gt;0\)，即 \(x&gt;-1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\ln(1+x)=\sum_{k=1}^n(-1)^{k-1}\dfrac{x^k}{k}+(-1)^n\dfrac{x^{n+1}}{(n+1)(1+\theta x)^{n+1}}\ (0&lt;\theta&lt;1)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>余项中 \(\theta\) 依赖 \(x\) 和 \(n\)，只知 \(0&lt;\theta&lt;1\)；若只做定性估计，常把分母放缩为 \((1+\theta x)^{n+1}\ge1\)（当 \(x&gt;0\)）。</span></div>
+  </div>
+</article><article class="problem" id="c6-p9" data-sec="6.3" data-search="用泰勒公式证明指数不等式 证明：当 \(x&gt;0\) 时，\(e^x&gt;1+x+\dfrac{x^2}{2}\)。 泰勒证明不等式 对应习题 6.3">
+  <div class="p-head">
+    <span class="p-index">09</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.3</span>
+      <span class="chip tag">泰勒证明不等式</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.3</span>
+  </div>
+  <h3>用泰勒公式证明指数不等式</h3>
+  <div class="statement">证明：当 \(x&gt;0\) 时，\(e^x&gt;1+x+\dfrac{x^2}{2}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>对 \(e^x\) 在 \(0\) 处写二阶麦克劳林公式，余项为 \(\frac{e^{\theta x}}{6}x^3\)，在 \(x&gt;0\) 时严格为正。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(f(x)=e^x\) 在 \([0,x]\) 上满足二阶麦克劳林公式条件，存在 \(\theta\in(0,1)\) 使\[
+e^x=1+x+\frac{x^2}{2}+\frac{e^{\theta x}}{6}x^3.
+\]</li><li>因为 \(x&gt;0\)，所以 \(e^{\theta x}&gt;0,\ x^3&gt;0\)，余项 \(\frac{e^{\theta x}}6x^3&gt;0\)。</li><li>故 \(e^x&gt;1+x+\frac{x^2}{2}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>不等式成立；实际上 \(e^x=1+x+\frac{x^2}{2}+R_2\)，余项为正。</div></div>
+    <div class="note"><b>方法提炼</b><span>带拉格朗日余项的泰勒公式证不等式：只要余项符号确定，就能得到严格不等式；这是“用多项式逼近超越函数”的典型例子。</span></div>
+  </div>
+</article><article class="problem" id="c6-p10" data-sec="6.3" data-search="用泰勒展开求抵消型极限 求极限：\[ \lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^4}. \] 泰勒求极限 对应习题 6.3">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.3</span>
+      <span class="chip tag">泰勒求极限</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.3</span>
+  </div>
+  <h3>用泰勒展开求抵消型极限</h3>
+  <div class="statement">求极限：\[
+\lim_{x\to0}\frac{\cos x-e^{-x^2/2}}{x^4}.
+\]</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分母是 \(x^4\)，分子中 \(\cos x\) 与 \(e^{-x^2/2}\) 的前三项恰好抵消，需要展开到 \(x^4\) 项：\(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\)，\(e^{-x^2/2}=1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4)\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\cos x=1-\frac{x^2}{2}+\frac{x^4}{24}+o(x^4)\ (x\to0)\)。</li><li>令 \(t=-x^2/2\)，由 \(e^t=1+t+\frac{t^2}{2}+o(t^2)\) 得\[
+e^{-x^2/2}=1-\frac{x^2}{2}+\frac12\cdot\frac{x^4}{4}+o(x^4)=1-\frac{x^2}{2}+\frac{x^4}{8}+o(x^4).
+\]</li><li>相减：\[
+\cos x-e^{-x^2/2}=\left(\frac1{24}-\frac18\right)x^4+o(x^4)=-\frac1{12}x^4+o(x^4).
+\]</li><li>除以 \(x^4\) 并令 \(x\to0\)，得极限 \(-\frac1{12}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(-\frac1{12}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>分子出现“前几阶抵消”时，泰勒展开的阶数要由分母阶数决定；展开到第一个不抵消的非零项为止，通常比反复洛必达更快。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-6-4"><span class="sd-num">§6.4</span><h2>函数的极值、最值</h2><span class="sd-count">3 题</span></div><article class="problem" id="c6-p11" data-sec="6.4" data-search="求四次多项式的单调区间与极值 求函数 \(f(x)=x^4-2x^2\) 的单调区间与极值。 极值 对应习题 6.4">
+  <div class="p-head">
+    <span class="p-index">11</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.4</span>
+      <span class="chip tag">极值</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.4</span>
+  </div>
+  <h3>求四次多项式的单调区间与极值</h3>
+  <div class="statement">求函数 \(f(x)=x^4-2x^2\) 的单调区间与极值。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>求 \(f'(x)=4x(x-1)(x+1)\)，用分界点 \(-1,0,1\) 划分区间，列表判断导数符号；极值点为导数变号点。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(f'(x)=4x^3-4x=4x(x-1)(x+1)\)，驻点为 \(x=-1,0,1\)。</li><li>符号讨论：\(x&lt;-1\) 时 \(f'&lt;0\)；\(-1&lt;x&lt;0\) 时 \(f'&gt;0\)；\(0&lt;x&lt;1\) 时 \(f'&lt;0\)；\(x&gt;1\) 时 \(f'&gt;0\)。</li><li>所以单调增区间为 \((-1,0)\) 与 \((1,+\infty)\)，单调减区间为 \((-\infty,-1)\) 与 \((0,1)\)。</li><li>\(x=-1\) 处由减变增，极小值 \(f(-1)=1-2=-1\)；\(x=0\) 处由增变减，极大值 \(f(0)=0\)；\(x=1\) 处由减变增，极小值 \(f(1)=1-2=-1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>增区间 \((-1,0)\cup(1,+\infty)\)，减区间 \((-\infty,-1)\cup(0,1)\)；极大值 \(f(0)=0\)，极小值 \(f(\pm1)=-1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>极值第一判别法：\(f'\) 在 \(x_0\) 两侧变号才有极值；若 \(f'\) 不变号（如 \(x^3\) 在 \(0\)）则不是极值点。</span></div>
+  </div>
+</article><article class="problem" id="c6-p12" data-sec="6.4" data-search="圆内接矩形的最大面积 在半径为 \(R\) 的圆内接矩形中，求面积最大的矩形的边长与面积。 最值应用 对应习题 6.4">
+  <div class="p-head">
+    <span class="p-index">12</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.4</span>
+      <span class="chip tag">最值应用</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.4</span>
+  </div>
+  <h3>圆内接矩形的最大面积</h3>
+  <div class="statement">在半径为 \(R\) 的圆内接矩形中，求面积最大的矩形的边长与面积。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>设矩形中心在圆心，半边长分别为 \(x,y&gt;0\)，约束 \(x^2+y^2=R^2\)，面积 \(S=4xy\)。把 \(y=\sqrt{R^2-x^2}\) 代入，化为一元函数求最大值。</div></div>
+    <div class="sol-body"><ol class="steps"><li>设矩形两组对边分别平行于两条直径，半边长 \(x,y\in(0,R)\)，则 \(x^2+y^2=R^2\)，面积 \(S=4xy=4x\sqrt{R^2-x^2}\)。</li><li>求导：\[
+S'(x)=4\sqrt{R^2-x^2}+4x\cdot\frac{-x}{\sqrt{R^2-x^2}}=\frac{4(R^2-2x^2)}{\sqrt{R^2-x^2}}.
+\]</li><li>令 \(S'(x)=0\) 得 \(x=\frac{R}{\sqrt2}\)（结合 \(0&lt;x&lt;R\)）。当 \(x&lt;\frac R{\sqrt2}\) 时 \(S'&gt;0\)，当 \(x&gt;\frac R{\sqrt2}\) 时 \(S'&lt;0\)，故为唯一极大值点，也是最大值点。</li><li>此时 \(y=\sqrt{R^2-\frac{R^2}{2}}=\frac R{\sqrt2}\)，矩形为正方形，边长 \(2x=\sqrt2R\)，面积 \(S_{\max}=4\cdot\frac{R^2}{2}=2R^2\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>最大矩形为正方形，边长 \(\sqrt2R\)，最大面积 \(2R^2\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>实际最值问题：先设变量、写约束、把目标化为一元函数，再在定义区间内求唯一驻点；由实际意义说明它确为最大值。</span></div>
+  </div>
+</article><article class="problem" id="c6-p13" data-sec="6.4" data-search="求 \(x^{1/x}\) 的最大值 求函数 \(f(x)=x^{1/x}\) 在 \((0,+\infty)\) 上的最大值。 幂指函数最值 对应习题 6.4">
+  <div class="p-head">
+    <span class="p-index">13</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.4</span>
+      <span class="chip tag">幂指函数最值</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.4</span>
+  </div>
+  <h3>求 \(x^{1/x}\) 的最大值</h3>
+  <div class="statement">求函数 \(f(x)=x^{1/x}\) 在 \((0,+\infty)\) 上的最大值。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取对数 \(g(x)=\ln f(x)=\frac{\ln x}{x}\)，求其最大值；指数函数单调，\(g\) 的最大值点也是 \(f\) 的最大值点。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(g(x)=\frac{\ln x}{x}\)，\[
+g'(x)=\frac{\frac1x\cdot x-\ln x}{x^2}=\frac{1-\ln x}{x^2}.
+\]</li><li>当 \(0&lt;x&lt;e\) 时 \(g'&gt;0\)；当 \(x&gt;e\) 时 \(g'&lt;0\)。故 \(g\) 在 \(x=e\) 处取唯一极大值也是最大值 \(g(e)=\frac1e\)。</li><li>由于 \(f(x)=e^{g(x)}\) 单调递增，\(f\) 在 \(x=e\) 处取最大值 \(e^{1/e}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>最大值 \(e^{1/e}\)，在 \(x=e\) 处取得。</div></div>
+    <div class="note"><b>方法提炼</b><span>幂指函数求最值先取对数，把幂变乘积；若先对 \(f\) 直接求导，表达式复杂且容易出错。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-6-5"><span class="sd-num">§6.5</span><h2>函数的凹凸性与拐点</h2><span class="sd-count">2 题</span></div><article class="problem" id="c6-p14" data-sec="6.5" data-search="求三次函数的凹凸区间与拐点 求函数 \(f(x)=x^3-3x^2\) 的凹凸区间与拐点。 凹凸性与拐点 对应习题 6.5">
+  <div class="p-head">
+    <span class="p-index">14</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.5</span>
+      <span class="chip tag">凹凸性与拐点</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.5</span>
+  </div>
+  <h3>求三次函数的凹凸区间与拐点</h3>
+  <div class="statement">求函数 \(f(x)=x^3-3x^2\) 的凹凸区间与拐点。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>求二阶导数 \(f''(x)=6x-6\)，以 \(x=1\) 为分界判断符号：\(f''&gt;0\) 为凹（下凸），\(f''&lt;0\) 为凸（上凸）；变号点处是拐点。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(f'(x)=3x^2-6x\)，\(f''(x)=6x-6=6(x-1)\)。</li><li>当 \(x&lt;1\) 时 \(f''&lt;0\)，曲线为凸（上凸，开口向下）；当 \(x&gt;1\) 时 \(f''&gt;0\)，曲线为凹（下凸，开口向上）。</li><li>在 \(x=1\) 两侧 \(f''\) 由负变正，且 \(f(1)=1-3=-2\)，故拐点为 \((1,-2)\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>凸区间 \((-\infty,1)\)，凹区间 \((1,+\infty)\)；拐点 \((1,-2)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>拐点必须是凹凸性改变的点，且要在曲线上写成坐标 \((x_0,f(x_0))\)；仅 \(f''(x_0)=0\) 但不变号（如 \(x^4\) 在 \(0\)）不是拐点。</span></div>
+  </div>
+</article><article class="problem" id="c6-p15" data-sec="6.5" data-search="证明 \(e^x\ge1+x\) 证明：对一切 \(x\in\mathbb R\)，\(e^x\ge1+x\)，且等号当且仅当 \(x=0\) 时成立。 指数不等式 对应习题 6.5">
+  <div class="p-head">
+    <span class="p-index">15</span>
+    <div class="p-meta">
+      <span class="chip sec">§6.5</span>
+      <span class="chip tag">指数不等式</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 6.5</span>
+  </div>
+  <h3>证明 \(e^x\ge1+x\)</h3>
+  <div class="statement">证明：对一切 \(x\in\mathbb R\)，\(e^x\ge1+x\)，且等号当且仅当 \(x=0\) 时成立。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(f(x)=e^x-1-x\)，求导得 \(f'(x)=e^x-1\)，在 \(x=0\) 处取唯一极小值（也是最小值）\(f(0)=0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(f(x)=e^x-1-x\)，则 \(f'(x)=e^x-1\)。</li><li>当 \(x&lt;0\) 时 \(f'(x)&lt;0\)，\(f\) 严格递减；当 \(x&gt;0\) 时 \(f'(x)&gt;0\)，\(f\) 严格递增。故 \(f\) 在 \(x=0\) 处取唯一极小值，也是全局最小值。</li><li>\(f(0)=1-1-0=0\)，所以对一切 \(x\)，\(f(x)\ge0\)，即 \(e^x\ge1+x\)。</li><li>由于 \(f\) 在 \(x&lt;0\) 严格减、在 \(x&gt;0\) 严格增，等号仅在 \(x=0\) 时成立。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(e^x\ge1+x\)，等号当且仅当 \(x=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这是最常用的指数不等式，也是“切线不等式”：曲线 \(y=e^x\) 在 \((0,1)\) 处的切线为 \(y=1+x\)，且曲线位于切线上方（因为 \(e^x\) 严格凸）。</span></div>
+  </div>
+</article>
+    </section>
+
+    <nav class="pager" aria-label="章节切换">
+      <a href="chapter-5.html"><small>← 上一章</small><b>第5章 · 导数和微分</b></a>
+      <a class="next" href="chapter-7.html"><small>下一章 →</small><b>第7章 · 实数的完备性</b></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
+  </div>
+</footer>
+<button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="scrim"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

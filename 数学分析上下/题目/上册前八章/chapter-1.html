@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>第1章 向量代数 · 解析几何题目精解</title>
-<meta name="description" content="向量是解析几何的语言。本章把向量的线性运算、内积、外积与混合积串成一条工具链：用线性运算处理共线、共面与定比分点，用内积处理长度与角度，用外积处理面积与垂直，用混合积处理体积与共面判定。题目以“几何条">
+<title>第1章 实数集与函数 · 数学分析题目精解</title>
+<meta name="description" content="数学分析的第一章解决“舞台”和“主角”的问题：实数集的序、确界原理，以及函数的定义与基本特性。题目看似朴素，却训练两件贯穿全书的硬功夫——用定义验证确界，用不等式完成估计。">
 <meta name="color-scheme" content="light dark">
 <script>
-(function(){try{var k='geo-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
 </script>
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -20,16 +20,16 @@ window.MathJax = {
 <script defer src="assets/mathjax.js"></script>
 </head>
 </head>
-<body data-subject="geo" id="top">
+<body data-subject="analysis" id="top">
 <div class="progress-bar"><span id="readbar"></span></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="解析几何题目精解首页">
-    <span class="brand-mark">几</span>
-    <span class="brand-text"><b>解析几何 · 题目精解</b><small>GEOMETRY · 题解</small></span>
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
   </a>
-  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html" class="active">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a></nav>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html" class="active">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html">第5章</a><a href="chapter-6.html">第6章</a><a href="chapter-7.html">第7章</a><a href="chapter-8.html">第8章</a></nav>
   <div class="topbar-right">
-    <a class="cross-link" href="../数学分析_前八章_题目精解/index.html">切换至 数学分析 →</a>
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
     <div class="theme-switch" role="group" aria-label="主题模式">
       <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
       <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
@@ -42,7 +42,7 @@ window.MathJax = {
   <aside class="sidebar" id="sidebar" aria-label="本章目录">
   <div class="side-title">本章目录</div>
   <div class="side-progress" id="side-progress">
-    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 16</b></span></div>
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 14</b></span></div>
     <div class="side-track"><i id="side-progress-bar"></i></div>
   </div>
   <nav class="side-nav">
@@ -50,23 +50,23 @@ window.MathJax = {
     <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
     <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
     <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
-    <a href="#sec-1-1" data-sec-link="1.1"><span class="sn">1.1</span>向量及其线性运算</a><div class="side-probs"><a href="#c1-p1" title="平行六面体中的相等向量与相反向量"><i>01</i><span class="spt">平行六面体中的相等向量与相反向量</span></a><a href="#c1-p2" title="用三条棱向量表示体对角线与面对角线"><i>02</i><span class="spt">用三条棱向量表示体对角线与面对角线</span></a><a href="#c1-p3" title="证明 \(A,B,D\) 三点共线"><i>03</i><span class="spt">证明 \(A,B,D\) 三点共线</span></a><a href="#c1-p4" title="空间四边形中对角线中点与四边向量的恒等式"><i>04</i><span class="spt">空间四边形中对角线中点与四边向量的恒等式</span></a></div><a href="#sec-1-2" data-sec-link="1.2"><span class="sn">1.2</span>标架与坐标</a><div class="side-probs"><a href="#c1-p5" title="三等分点的坐标"><i>05</i><span class="spt">三等分点的坐标</span></a><a href="#c1-p6" title="判断三向量是否共面，并把第四向量用基底表示"><i>06</i><span class="spt">判断三向量是否共面，并把第四向量用基底表示</span></a></div><a href="#sec-1-3" data-sec-link="1.3"><span class="sn">1.3</span>用向量线性运算解初等几何</a><div class="side-probs"><a href="#c1-p7" title="用坐标法证明三角形三条中线交于一点"><i>07</i><span class="spt">用坐标法证明三角形三条中线交于一点</span></a><a href="#c1-p8" title="梅涅劳斯（Menelaus）定理的向量证明"><i>08</i><span class="spt">梅涅劳斯（Menelaus）定理的向量证明</span></a></div><a href="#sec-1-4" data-sec-link="1.4"><span class="sn">1.4</span>向量的内积</a><div class="side-probs"><a href="#c1-p9" title="由模长与夹角计算四个内积式"><i>09</i><span class="spt">由模长与夹角计算四个内积式</span></a><a href="#c1-p10" title="用向量法证明余弦定理与菱形对角线定理"><i>10</i><span class="spt">用向量法证明余弦定理与菱形对角线定理</span></a><a href="#c1-p11" title="求向量的方向余弦与方向角"><i>11</i><span class="spt">求向量的方向余弦与方向角</span></a></div><a href="#sec-1-5" data-sec-link="1.5"><span class="sn">1.5</span>向量的外积</a><div class="side-probs"><a href="#c1-p12" title="求与两向量都垂直的向量"><i>12</i><span class="spt">求与两向量都垂直的向量</span></a><a href="#c1-p13" title="验证外积不满足结合律"><i>13</i><span class="spt">验证外积不满足结合律</span></a></div><a href="#sec-1-6" data-sec-link="1.6"><span class="sn">1.6</span>向量的混合积</a><div class="side-probs"><a href="#c1-p14" title="判断共面并求平行六面体体积"><i>14</i><span class="spt">判断共面并求平行六面体体积</span></a><a href="#c1-p15" title="证明 \((\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2\)"><i>15</i><span class="spt">证明 \((\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2\)</span></a><a href="#c1-p16" title="用混合积表示向量在基底下的分解系数"><i>16</i><span class="spt">用混合积表示向量在基底下的分解系数</span></a></div>
-    <a href="chapter-1.html" class="ch-link active"><span class="sn">CH01</span>向量代数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>空间的平面与直线</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>常见的曲面</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>二次曲面的一般理论</a>
+    <a href="#sec-1-1" data-sec-link="1.1"><span class="sn">1.1</span>实数</a><div class="side-probs"><a href="#c1-p1" title="有理数与无理数的和、积仍为无理数"><i>01</i><span class="spt">有理数与无理数的和、积仍为无理数</span></a><a href="#c1-p2" title="证明根式差的绝对值不等式并说明几何意义"><i>02</i><span class="spt">证明根式差的绝对值不等式并说明几何意义</span></a><a href="#c1-p3" title="证明 \(\sqrt2\) 是无理数"><i>03</i><span class="spt">证明 \(\sqrt2\) 是无理数</span></a><a href="#c1-p4" title="三个绝对值之和的最小值"><i>04</i><span class="spt">三个绝对值之和的最小值</span></a></div><a href="#sec-1-2" data-sec-link="1.2"><span class="sn">1.2</span>数集与确界原理</a><div class="side-probs"><a href="#c1-p5" title="依定义求数集的上、下确界"><i>05</i><span class="spt">依定义求数集的上、下确界</span></a><a href="#c1-p6" title="证明 \(\sup(A+B)=\sup A+\sup B\)"><i>06</i><span class="spt">证明 \(\sup(A+B)=\sup A+\sup B\)</span></a><a href="#c1-p7" title="相反数集的确界"><i>07</i><span class="spt">相反数集的确界</span></a></div><a href="#sec-1-3" data-sec-link="1.3"><span class="sn">1.3</span>函数概念</a><div class="side-probs"><a href="#c1-p8" title="求含根式与对数的函数定义域"><i>08</i><span class="spt">求含根式与对数的函数定义域</span></a><a href="#c1-p9" title="求函数的反函数"><i>09</i><span class="spt">求函数的反函数</span></a><a href="#c1-p10" title="把复合函数分解为基本初等函数"><i>10</i><span class="spt">把复合函数分解为基本初等函数</span></a></div><a href="#sec-1-4" data-sec-link="1.4"><span class="sn">1.4</span>具有某些特性的函数</a><div class="side-probs"><a href="#c1-p11" title="证明对数型函数是奇函数"><i>11</i><span class="spt">证明对数型函数是奇函数</span></a><a href="#c1-p12" title="证明 \(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格增"><i>12</i><span class="spt">证明 \(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格增</span></a><a href="#c1-p13" title="狄利克雷函数的有界性、奇偶性、周期性与单调性"><i>13</i><span class="spt">狄利克雷函数的有界性、奇偶性、周期性与单调性</span></a><a href="#c1-p14" title="把定义在对称区间上的函数分解为奇函数与偶函数之和"><i>14</i><span class="spt">把定义在对称区间上的函数分解为奇函数与偶函数之和</span></a></div>
+    <a href="chapter-1.html" class="ch-link active"><span class="sn">CH01</span>实数集与函数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>数列极限</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>函数极限</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>函数的连续性</a><a href="chapter-5.html" class="ch-link"><span class="sn">CH05</span>导数和微分</a><a href="chapter-6.html" class="ch-link"><span class="sn">CH06</span>微分中值定理及其应用</a><a href="chapter-7.html" class="ch-link"><span class="sn">CH07</span>实数的完备性</a><a href="chapter-8.html" class="ch-link"><span class="sn">CH08</span>不定积分</a>
   </nav>
-  <div class="side-foot">解析几何 · 前4章题目精解<br>4 章 · 16 题 · 离线可用</div>
+  <div class="side-foot">数学分析 · 前8章题目精解<br>8 章 · 14 题 · 离线可用</div>
 </aside>
   <main class="main">
-    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">解析几何</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第1章 向量代数</span></nav>
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">数学分析</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第1章 实数集与函数</span></nav>
 
     <section class="chapter-hero" id="hero">
-      <div class="ch-kicker"><span class="ch-badge">CHAPTER 01</span><span>VECTOR ALGEBRA</span></div>
-      <h1>向量代数</h1>
-      <p class="ch-intro">向量是解析几何的语言。本章把向量的线性运算、内积、外积与混合积串成一条工具链：用线性运算处理共线、共面与定比分点，用内积处理长度与角度，用外积处理面积与垂直，用混合积处理体积与共面判定。题目以“几何条件 → 向量关系 → 坐标计算”为主线。</p>
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 01</span><span>REAL NUMBERS AND FUNCTIONS</span></div>
+      <h1>实数集与函数</h1>
+      <p class="ch-intro">数学分析的第一章解决“舞台”和“主角”的问题：实数集的序、确界原理，以及函数的定义与基本特性。题目看似朴素，却训练两件贯穿全书的硬功夫——用定义验证确界，用不等式完成估计。</p>
       <div class="ch-meta">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>6</b> 个节次</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>16</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>4</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>14</b> 道精选题</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 2.5–3 小时</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 2–2.5 小时</span>
       </div>
     </section>
 
@@ -74,409 +74,349 @@ window.MathJax = {
       <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
       <div class="toc-grid"><div class="toc-row">
   <span class="tr-sec">1.1</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-1-1">向量及其线性运算</a><div class="tr-links"><a href="#c1-p1">01</a><a href="#c1-p2">02</a><a href="#c1-p3">03</a><a href="#c1-p4">04</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-1-1">实数</a><div class="tr-links"><a href="#c1-p1">01</a><a href="#c1-p2">02</a><a href="#c1-p3">03</a><a href="#c1-p4">04</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">1.2</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-1-2">标架与坐标</a><div class="tr-links"><a href="#c1-p5">05</a><a href="#c1-p6">06</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-1-2">数集与确界原理</a><div class="tr-links"><a href="#c1-p5">05</a><a href="#c1-p6">06</a><a href="#c1-p7">07</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">1.3</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-1-3">用向量线性运算解初等几何</a><div class="tr-links"><a href="#c1-p7">07</a><a href="#c1-p8">08</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-1-3">函数概念</a><div class="tr-links"><a href="#c1-p8">08</a><a href="#c1-p9">09</a><a href="#c1-p10">10</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">1.4</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-1-4">向量的内积</a><div class="tr-links"><a href="#c1-p9">09</a><a href="#c1-p10">10</a><a href="#c1-p11">11</a></div></div>
-</div><div class="toc-row">
-  <span class="tr-sec">1.5</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-1-5">向量的外积</a><div class="tr-links"><a href="#c1-p12">12</a><a href="#c1-p13">13</a></div></div>
-</div><div class="toc-row">
-  <span class="tr-sec">1.6</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-1-6">向量的混合积</a><div class="tr-links"><a href="#c1-p14">14</a><a href="#c1-p15">15</a><a href="#c1-p16">16</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-1-4">具有某些特性的函数</a><div class="tr-links"><a href="#c1-p11">11</a><a href="#c1-p12">12</a><a href="#c1-p13">13</a><a href="#c1-p14">14</a></div></div>
 </div></div>
     </section>
 
     <section class="map-box" id="map">
       <h2>本章知识地图</h2>
       <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
-      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>线性运算</b><p>加法、数乘与线性组合；共线 \(\vec a\parallel\vec b\)、共面 \((\vec a,\vec b,\vec c)=0\) 是两条基本判据。</p></div><div class="map-item"><span class="mi-no">02</span><b>标架与坐标</b><p>仿射标架下点与向量一一对应；定比分点公式与中点公式是坐标法的起点。</p></div><div class="map-item"><span class="mi-no">03</span><b>内积</b><p>\(\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta\)；负责长度、夹角、方向余弦与垂直判定。</p></div><div class="map-item"><span class="mi-no">04</span><b>外积与混合积</b><p>\(|\vec a\times\vec b|\) 是平行四边形面积；\((\vec a,\vec b,\vec c)\) 是平行六面体有向体积。</p></div></div>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>实数与不等式</b><p>有理数对四则运算封闭；无理数不能用有理数有限表示；绝对值不等式是最常用的估计工具。</p></div><div class="map-item"><span class="mi-no">02</span><b>确界</b><p>\(\sup S\)：最小的上界；\(\inf S\)：最大的下界。证明分两步：① 是界；② 任意小扰动不再是界。</p></div><div class="map-item"><span class="mi-no">03</span><b>函数</b><p>定义域与对应法则共同决定函数；复合、反函数、初等函数是后续极限的载体。</p></div><div class="map-item"><span class="mi-no">04</span><b>四大特性</b><p>有界性、单调性、奇偶性、周期性；判断时都回到定义，不能只凭图像印象。</p></div></div>
     </section>
 
     <div id="problems" style="scroll-margin-top:80px"></div>
     <div class="tools" role="search">
-      <div class="tools-title"><b>16</b> 道题</div>
+      <div class="tools-title"><b>14</b> 道题</div>
       <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
-      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="1.1" aria-pressed="false">1.1</button><button class="sec-chip" type="button" data-sec-filter="1.2" aria-pressed="false">1.2</button><button class="sec-chip" type="button" data-sec-filter="1.3" aria-pressed="false">1.3</button><button class="sec-chip" type="button" data-sec-filter="1.4" aria-pressed="false">1.4</button><button class="sec-chip" type="button" data-sec-filter="1.5" aria-pressed="false">1.5</button><button class="sec-chip" type="button" data-sec-filter="1.6" aria-pressed="false">1.6</button></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="1.1" aria-pressed="false">1.1</button><button class="sec-chip" type="button" data-sec-filter="1.2" aria-pressed="false">1.2</button><button class="sec-chip" type="button" data-sec-filter="1.3" aria-pressed="false">1.3</button><button class="sec-chip" type="button" data-sec-filter="1.4" aria-pressed="false">1.4</button></div>
       <div class="tool-actions">
         <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
         <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
       </div>
     </div>
-    <div class="result-line">当前显示 <b id="result-num">16</b> / 16 题</div>
+    <div class="result-line">当前显示 <b id="result-num">14</b> / 14 题</div>
     <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
 
     <section aria-label="题目列表">
-      <div class="sec-divider" id="sec-1-1"><span class="sd-num">§1.1</span><h2>向量及其线性运算</h2><span class="sd-count">4 题</span></div><article class="problem" id="c1-p1" data-sec="1.1" data-search="平行六面体中的相等向量与相反向量 设 \(ABCD-EFGH\) 是平行六面体，底面为 \(ABCD\)，顶面为 \(EFGH\)，侧棱为 \(AE,BF,CG,DH\)。判断下列各对向量中，哪些相等、哪些互为相反向量： (1) \(\overrightarrow{AB}\) 与 \(\overrightarrow{CD}\)；(2) \(\overrightarrow{AE}\) 与 \(\overrightarrow{CG}\)；(3) \(\overrightarrow{AC}\) 与 \(\overrightarrow{EG}\)；(4) \(\overrightarrow{AD}\) 与 \(\overrightarrow{GF}\)；(5) \(\overrightarrow{BE}\) 与 \(\overrightarrow{CH}\)。 相等与相反向量 对应习题 1.1 · 第 1 题">
+      <div class="sec-divider" id="sec-1-1"><span class="sd-num">§1.1</span><h2>实数</h2><span class="sd-count">4 题</span></div><article class="problem" id="c1-p1" data-sec="1.1" data-search="有理数与无理数的和、积仍为无理数 设 \(a\) 为有理数，\(x\) 为无理数。证明：(1) \(a+x\) 是无理数；(2) 当 \(a\neq0\) 时，\(ax\) 是无理数。 有理数与无理数 对应习题 1.1 · 第 1 题">
   <div class="p-head">
     <span class="p-index">01</span>
     <div class="p-meta">
       <span class="chip sec">§1.1</span>
-      <span class="chip tag">相等与相反向量</span>
+      <span class="chip tag">有理数与无理数</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 1.1 · 第 1 题</span>
   </div>
-  <h3>平行六面体中的相等向量与相反向量</h3>
-  <div class="statement">设 \(ABCD-EFGH\) 是平行六面体，底面为 \(ABCD\)，顶面为 \(EFGH\)，侧棱为 \(AE,BF,CG,DH\)。判断下列各对向量中，哪些相等、哪些互为相反向量：<br>(1) \(\overrightarrow{AB}\) 与 \(\overrightarrow{CD}\)；(2) \(\overrightarrow{AE}\) 与 \(\overrightarrow{CG}\)；(3) \(\overrightarrow{AC}\) 与 \(\overrightarrow{EG}\)；(4) \(\overrightarrow{AD}\) 与 \(\overrightarrow{GF}\)；(5) \(\overrightarrow{BE}\) 与 \(\overrightarrow{CH}\)。</div>
+  <h3>有理数与无理数的和、积仍为无理数</h3>
+  <div class="statement">设 \(a\) 为有理数，\(x\) 为无理数。证明：(1) \(a+x\) 是无理数；(2) 当 \(a\neq0\) 时，\(ax\) 是无理数。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>平行六面体的每个面都是平行四边形，对边平行且相等。把每个向量平移到同一起点 \(A\)（或直接看方向与长度），方向相同且长度相等即相等，方向相反且长度相等即互为相反向量。</div></div>
-    <div class="sol-body"><ol class="steps"><li><b>看底面 \(ABCD\)：</b>\(AB\parallel DC\) 且 \(AB=DC\)，但 \(\overrightarrow{AB}\) 与 \(\overrightarrow{CD}\) 方向相反，故 \(\overrightarrow{AB}=-\overrightarrow{CD}\)，二者互为相反向量。</li><li><b>看侧面 \(ADHE\) 与 \(BCGF\)：</b>\(\overrightarrow{AE}\) 与 \(\overrightarrow{CG}\) 都竖直向上、长度相等，故 \(\overrightarrow{AE}=\overrightarrow{CG}\)。</li><li><b>看对角面 \(ACGE\)：</b>它是平行四边形，故 \(\overrightarrow{AC}=\overrightarrow{EG}\)。</li><li><b>看面 \(ADGF\) 或利用 \(\overrightarrow{AD}=\overrightarrow{BC}\)：</b>\(\overrightarrow{GF}\) 与 \(\overrightarrow{BC}\) 方向相反，于是 \(\overrightarrow{AD}=-\overrightarrow{GF}\)，二者互为相反向量。</li><li><b>看侧面 \(ABFE\) 与 \(DCGH\)：</b>\(\overrightarrow{BE}\) 与 \(\overrightarrow{CH}\) 都沿侧棱向上且长度相等，故 \(\overrightarrow{BE}=\overrightarrow{CH}\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>相等向量：(2) \(\overrightarrow{AE}=\overrightarrow{CG}\)，(3) \(\overrightarrow{AC}=\overrightarrow{EG}\)，(5) \(\overrightarrow{BE}=\overrightarrow{CH}\)；互为相反向量：(1) \(\overrightarrow{AB}=-\overrightarrow{CD}\)，(4) \(\overrightarrow{AD}=-\overrightarrow{GF}\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>判断相等 / 相反只看“方向 + 长度”，与起点位置无关；在平行六面体中优先找平行四边形对边。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>用反证法。若结论是有理数，利用有理数对减法、除法的封闭性，反推出 \(x\) 是有理数，与已知矛盾。</div></div>
+    <div class="sol-body"><ol class="steps"><li>(1) 假设 \(a+x\) 是有理数，记为 \(r\)。因为 \(a\) 是有理数，所以 \(x=r-a\) 也是有理数（两个有理数之差仍为有理数），这与 \(x\) 是无理数矛盾。故 \(a+x\) 是无理数。</li><li>(2) 假设 \(ax\) 是有理数，记为 \(s\)。因为 \(a\neq0\) 且 \(a,s\) 均为有理数，所以 \(x=s/a\) 是有理数，矛盾。故 \(ax\) 是无理数。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>(1) \(a+x\) 为无理数；(2) 当 \(a\neq0\) 时 \(ax\) 为无理数。</div></div>
+    <div class="note"><b>方法提炼</b><span>“有理数 + 无理数 = 无理数”“非零有理数 × 无理数 = 无理数”是基本封闭性结论；反证法只需用到有理数对四则运算封闭。</span></div>
   </div>
-</article><article class="problem" id="c1-p2" data-sec="1.1" data-search="用三条棱向量表示体对角线与面对角线 在平行六面体 \(ABCD-EFGH\) 中，令 \(\overrightarrow{AB}=\vec a,\ \overrightarrow{AD}=\vec b,\ \overrightarrow{AE}=\vec c\)。试用 \(\vec a,\vec b,\vec c\) 表示 \(\overrightarrow{AG},\ \overrightarrow{BH},\ \overrightarrow{CE},\ \overrightarrow{DF}\)。 用基底表示向量 对应习题 1.1 · 第 2 题">
+</article><article class="problem" id="c1-p2" data-sec="1.1" data-search="证明根式差的绝对值不等式并说明几何意义 设 \(a,b,c\in\mathbb R\)。证明：\[ \left|\sqrt{a^2+b^2}-\sqrt{a^2+c^2}\right|\le |b-c|. \]并说明它的几何意义。 根式不等式 对应习题 1.1 · 第 6 题">
   <div class="p-head">
     <span class="p-index">02</span>
     <div class="p-meta">
       <span class="chip sec">§1.1</span>
-      <span class="chip tag">用基底表示向量</span>
-      <span class="chip lv lv1">基础</span>
+      <span class="chip tag">根式不等式</span>
+      <span class="chip lv lv2">提高</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.1 · 第 2 题</span>
+    <span class="chip src">对应习题 1.1 · 第 6 题</span>
   </div>
-  <h3>用三条棱向量表示体对角线与面对角线</h3>
-  <div class="statement">在平行六面体 \(ABCD-EFGH\) 中，令 \(\overrightarrow{AB}=\vec a,\ \overrightarrow{AD}=\vec b,\ \overrightarrow{AE}=\vec c\)。试用 \(\vec a,\vec b,\vec c\) 表示 \(\overrightarrow{AG},\ \overrightarrow{BH},\ \overrightarrow{CE},\ \overrightarrow{DF}\)。</div>
+  <h3>证明根式差的绝对值不等式并说明几何意义</h3>
+  <div class="statement">设 \(a,b,c\in\mathbb R\)。证明：\[
+\left|\sqrt{a^2+b^2}-\sqrt{a^2+c^2}\right|\le |b-c|.
+\]并说明它的几何意义。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>以 \(A\) 为原点，把每个向量写成“终点位置向量 − 起点位置向量”。位置向量沿三条棱逐段相加即可。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(\overrightarrow{AG}=\overrightarrow{AB}+\overrightarrow{BC}+\overrightarrow{CG}=\vec a+\vec b+\vec c\)，其中用到 \(\overrightarrow{BC}=\overrightarrow{AD}=\vec b,\ \overrightarrow{CG}=\overrightarrow{AE}=\vec c\)。</li><li>\(\overrightarrow{BH}=\overrightarrow{BA}+\overrightarrow{AD}+\overrightarrow{DH}=-\vec a+\vec b+\vec c\)。</li><li>\(\overrightarrow{CE}=\overrightarrow{CD}+\overrightarrow{DA}+\overrightarrow{AE}=-\vec a-\vec b+\vec c\)。</li><li>\(\overrightarrow{DF}=\overrightarrow{DA}+\overrightarrow{AB}+\overrightarrow{BF}=-\vec b+\vec a+\vec c=\vec a-\vec b+\vec c\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(\overrightarrow{AG}=\vec a+\vec b+\vec c,\ \overrightarrow{BH}=-\vec a+\vec b+\vec c,\ \overrightarrow{CE}=-\vec a-\vec b+\vec c,\ \overrightarrow{DF}=\vec a-\vec b+\vec c\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>体对角线 \(AG\) 是“三棱之和”；其余三条体对角线只需把不沿该方向的棱换成负号。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>对根式差有理化：\(\sqrt{A}-\sqrt{B}=\frac{A-B}{\sqrt A+\sqrt B}\)。关键估计分母 \(\sqrt{a^2+b^2}+\sqrt{a^2+c^2}\ge |b|+|c|\)，再配成 \(|b-c|\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>若 \(|b|=|c|\)，左边为 \(0\)，结论显然。下面设 \(\sqrt{a^2+b^2}+\sqrt{a^2+c^2}&gt;0\)，有理化得\[
+\left|\sqrt{a^2+b^2}-\sqrt{a^2+c^2}\right|=\frac{|(a^2+b^2)-(a^2+c^2)|}{\sqrt{a^2+b^2}+\sqrt{a^2+c^2}}=\frac{|b^2-c^2|}{\sqrt{a^2+b^2}+\sqrt{a^2+c^2}}.
+\]</li><li>由 \(\sqrt{a^2+b^2}\ge |b|,\ \sqrt{a^2+c^2}\ge |c|\)，分母 \(\ge |b|+|c|\)。又 \(|b^2-c^2|=|b-c|\,|b+c|\le |b-c|(|b|+|c|)\)。</li><li>所以左边 \(\le \frac{|b-c|(|b|+|c|)}{|b|+|c|}=|b-c|\)。</li><li>几何意义：在平面直角坐标系中，点 \(P(a,b)\) 到原点 \(O\) 的距离为 \(\sqrt{a^2+b^2}\)；点 \(Q(a,c)\) 在过 \(P\) 的竖直线上，且 \(PQ=|b-c|\)。不等式就是三角形两边之差不超过第三边：\(\big||OP|-|OQ|\big|\le |PQ|\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>不等式成立；几何上表示三角形中两边之差不超过第三边。</div></div>
+    <div class="note"><b>方法提炼</b><span>根式差问题优先“有理化”；分母放缩时保留 \(|b|+|c|\)，恰好与分子分解出的 \(|b+c|\le |b|+|c|\) 约掉。</span></div>
   </div>
-</article><article class="problem" id="c1-p3" data-sec="1.1" data-search="证明 \(A,B,D\) 三点共线 设向量 \(\vec e_1,\vec e_2\) 不共线，且 \(\overrightarrow{AB}=\vec e_1+\vec e_2,\ \overrightarrow{BC}=3\vec e_1+7\vec e_2,\ \overrightarrow{CD}=2\vec e_1-2\vec e_2\)。证明 \(A,B,D\) 三点共线。 三点共线 对应习题 1.1 · 第 5 题">
+</article><article class="problem" id="c1-p3" data-sec="1.1" data-search="证明 \(\sqrt2\) 是无理数 证明：\(\sqrt2\) 不是有理数。 无理数证明 对应习题 1.1 · 第 8 题">
   <div class="p-head">
     <span class="p-index">03</span>
     <div class="p-meta">
       <span class="chip sec">§1.1</span>
-      <span class="chip tag">三点共线</span>
+      <span class="chip tag">无理数证明</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 1.1 · 第 8 题</span>
+  </div>
+  <h3>证明 \(\sqrt2\) 是无理数</h3>
+  <div class="statement">证明：\(\sqrt2\) 不是有理数。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>反证，设 \(\sqrt2=p/q\) 为最简分数（\(p,q\) 互素），平方得 \(p^2=2q^2\)，推出 \(p,q\) 都是偶数，与互素矛盾。</div></div>
+    <div class="sol-body"><ol class="steps"><li>假设 \(\sqrt2\in\mathbb Q\)，则可写成既约分数 \(\sqrt2=\frac pq\)，其中 \(p,q\in\mathbb N_+\)，\(\gcd(p,q)=1\)。</li><li>两边平方得 \(p^2=2q^2\)，故 \(p^2\) 为偶数。若 \(p\) 为奇数，则 \(p^2\) 为奇数，矛盾，所以 \(p\) 为偶数。设 \(p=2k\)。</li><li>代入得 \(4k^2=2q^2\)，即 \(q^2=2k^2\)。同理 \(q\) 也是偶数。</li><li>于是 \(p,q\) 有公因数 \(2\)，与 \(\gcd(p,q)=1\) 矛盾。故假设不成立，\(\sqrt2\) 是无理数。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\sqrt2\) 是无理数。</div></div>
+    <div class="note"><b>方法提炼</b><span>“既约分数 + 奇偶性”是证明根号无理数的标准套路；对 \(\sqrt p\)（\(p\) 不是完全平方数）可类似地用素因子分解或最小反例法。</span></div>
+  </div>
+</article><article class="problem" id="c1-p4" data-sec="1.1" data-search="三个绝对值之和的最小值 证明：对任何 \(x\in\mathbb R\)，有 \(|x-1|+|x-2|+|x-3|\ge2\)，并说明等号何时成立。 绝对值不等式 对应习题 1.1 · 第 5 题">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§1.1</span>
+      <span class="chip tag">绝对值不等式</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 1.1 · 第 5 题</span>
   </div>
-  <h3>证明 \(A,B,D\) 三点共线</h3>
-  <div class="statement">设向量 \(\vec e_1,\vec e_2\) 不共线，且 \(\overrightarrow{AB}=\vec e_1+\vec e_2,\ \overrightarrow{BC}=3\vec e_1+7\vec e_2,\ \overrightarrow{CD}=2\vec e_1-2\vec e_2\)。证明 \(A,B,D\) 三点共线。</div>
+  <h3>三个绝对值之和的最小值</h3>
+  <div class="statement">证明：对任何 \(x\in\mathbb R\)，有 \(|x-1|+|x-2|+|x-3|\ge2\)，并说明等号何时成立。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>要证 \(A,B,D\) 共线，只需找同一个起点 \(B\) 出发的两个向量 \(\overrightarrow{BA}\) 与 \(\overrightarrow{BD}\) 成比例；这里直接从 \(B\) 出发计算 \(\overrightarrow{BD}\) 更省事。</div></div>
-    <div class="sol-body"><ol class="steps"><li>由向量加法（首尾相接），\(\overrightarrow{BD}=\overrightarrow{BC}+\overrightarrow{CD}\)。</li><li>代入得 \(\overrightarrow{BD}=(3\vec e_1+7\vec e_2)+(2\vec e_1-2\vec e_2)=5\vec e_1+5\vec e_2=5(\vec e_1+\vec e_2)\)。</li><li>而 \(\overrightarrow{AB}=\vec e_1+\vec e_2\)，所以 \(\overrightarrow{BD}=5\overrightarrow{AB}\)，即 \(\overrightarrow{BD}\parallel\overrightarrow{AB}\)。</li><li>这两向量有公共点 \(B\)，故 \(A,B,D\) 三点在同一直线上。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(\overrightarrow{BD}=5\overrightarrow{AB}\)，故 \(A,B,D\) 三点共线。</div></div>
-    <div class="note"><b>方法提炼</b><span>证三点共线，优先把向量都化成“同一起点”的两个向量，再看是否成比例；不要忘记说明公共点。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>按零点 \(1,2,3\) 分段去掉绝对值，得到分段一次函数；分别求每段的最小值，再比较。</div></div>
+    <div class="sol-body"><ol class="steps"><li>当 \(x&lt;1\) 时，原式 \(=(1-x)+(2-x)+(3-x)=6-3x&gt;3&gt;2\)。</li><li>当 \(1\le x\le2\) 时，原式 \(=(x-1)+(2-x)+(3-x)=4-x\)，其值随 \(x\) 增大而减小，最小在 \(x=2\) 处取得，等于 \(2\)。</li><li>当 \(2\le x\le3\) 时，原式 \(=(x-1)+(x-2)+(3-x)=x\)，其值随 \(x\) 增大而增大，最小在 \(x=2\) 处取得，等于 \(2\)。</li><li>当 \(x&gt;3\) 时，原式 \(=(x-1)+(x-2)+(x-3)=3x-6&gt;3&gt;2\)。</li><li>综上，原式 \(\ge2\)，且等号仅在 \(x=2\) 时成立。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>最小值 \(2\)，当且仅当 \(x=2\) 时取等号。</div></div>
+    <div class="note"><b>方法提炼</b><span>含多个绝对值之和的函数，分段讨论最稳；几何上它表示数轴上动点到 \(1,2,3\) 的距离之和，取中间点时最小。</span></div>
   </div>
-</article><article class="problem" id="c1-p4" data-sec="1.1" data-search="空间四边形中对角线中点与四边向量的恒等式 设空间四边形 \(ABCD\) 的对角线 \(AC\) 与 \(BD\) 的中点分别为 \(M,N\)。证明：\[ \overrightarrow{AB}+\overrightarrow{CB}+\overrightarrow{AD}+\overrightarrow{CD}=4\overrightarrow{MN}. \] 中点向量恒等式 对应习题 1.1 · 第 10 题">
-  <div class="p-head">
-    <span class="p-index">04</span>
-    <div class="p-meta">
-      <span class="chip sec">§1.1</span>
-      <span class="chip tag">中点向量恒等式</span>
-      <span class="chip lv lv2">提高</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.1 · 第 10 题</span>
-  </div>
-  <h3>空间四边形中对角线中点与四边向量的恒等式</h3>
-  <div class="statement">设空间四边形 \(ABCD\) 的对角线 \(AC\) 与 \(BD\) 的中点分别为 \(M,N\)。证明：\[
-\overrightarrow{AB}+\overrightarrow{CB}+\overrightarrow{AD}+\overrightarrow{CD}=4\overrightarrow{MN}.
-\]</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>取任意原点 \(O\)，把 \(M,N\) 用 \(A,B,C,D\) 的位置向量表示，再把左边每一项都写成“终点 − 起点”，比较系数。</div></div>
-    <div class="sol-body"><ol class="steps"><li>设 \(A,B,C,D\) 的位置向量分别为 \(\vec a,\vec b,\vec c,\vec d\)，则 \(\vec m=\frac{\vec a+\vec c}{2}\)，\(\vec n=\frac{\vec b+\vec d}{2}\)。</li><li>左边 \(=({\vec b}-{\vec a})+({\vec b}-{\vec c})+({\vec d}-{\vec a})+({\vec d}-{\vec c})=2(\vec b+\vec d)-2(\vec a+\vec c)\)。</li><li>右边 \(4\overrightarrow{MN}=4(\vec n-\vec m)=4\left(\frac{\vec b+\vec d}{2}-\frac{\vec a+\vec c}{2}\right)=2(\vec b+\vec d)-2(\vec a+\vec c)\)。</li><li>两边相等，恒等式成立。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>等式成立，且证明与原点 \(O\) 的选取无关。</div></div>
-    <div class="note"><b>方法提炼</b><span>遇到线段中点，立刻写成两端点位置向量的平均值；这是向量法处理中点问题的通用入口。</span></div>
-  </div>
-</article><div class="sec-divider" id="sec-1-2"><span class="sd-num">§1.2</span><h2>标架与坐标</h2><span class="sd-count">2 题</span></div><article class="problem" id="c1-p5" data-sec="1.2" data-search="三等分点的坐标 已知 \(A(7,-4,1)\)，\(B(-2,2,4)\)，将线段 \(AB\) 三等分，求两个分点的坐标。 定比分点 对应习题 1.2 · 第 6 题">
+</article><div class="sec-divider" id="sec-1-2"><span class="sd-num">§1.2</span><h2>数集与确界原理</h2><span class="sd-count">3 题</span></div><article class="problem" id="c1-p5" data-sec="1.2" data-search="依定义求数集的上、下确界 求数集 \(S=\left\{1-\dfrac1n:\ n\in\mathbb N_+\right\}\) 的上、下确界，并依定义加以验证。 确界的定义 对应习题 1.2 · 第 4 题">
   <div class="p-head">
     <span class="p-index">05</span>
     <div class="p-meta">
       <span class="chip sec">§1.2</span>
-      <span class="chip tag">定比分点</span>
+      <span class="chip tag">确界的定义</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 1.2 · 第 4 题</span>
+  </div>
+  <h3>依定义求数集的上、下确界</h3>
+  <div class="statement">求数集 \(S=\left\{1-\dfrac1n:\ n\in\mathbb N_+\right\}\) 的上、下确界，并依定义加以验证。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先观察数列 \(1-\frac1n\) 从 \(0\) 递增趋于 \(1\)。猜测 \(\inf S=0,\ \sup S=1\)。按定义验证两条：界性 + “任意小扰动不再是界”。</div></div>
+    <div class="sol-body"><ol class="steps"><li><b>下确界 \(0\)：</b>对一切 \(n\ge1\)，\(1-\frac1n\ge0\)，故 \(0\) 是下界，且 \(0=1-\frac11\in S\)。对任意 \(\varepsilon&gt;0\)，取 \(n=1\)，则 \(1-\frac11=0&lt;\varepsilon\)，所以任何正数都不是下界。因此 \(\inf S=0=\min S\)。</li><li><b>上确界 \(1\)：</b>对一切 \(n\ge1\)，\(1-\frac1n&lt;1\)，故 \(1\) 是上界。对任意 \(\varepsilon&gt;0\)，取 \(n&gt;\frac1\varepsilon\)（阿基米德性），则 \(1-\frac1n&gt;1-\varepsilon\)，说明 \(1-\varepsilon\) 不是上界。因此 \(\sup S=1\)。</li><li>由于 \(1-\frac1n=1\) 等价于 \(\frac1n=0\)，无正整数解，所以 \(1\notin S\)，上确界取不到。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\inf S=0\)（且为最小值），\(\sup S=1\)（取不到）。</div></div>
+    <div class="note"><b>方法提炼</b><span>验证上确界的两条缺一不可：只证“是上界”不够，还必须对任意 \(\varepsilon&gt;0\) 找到集合内比 \(M-\varepsilon\) 更大的元素。</span></div>
+  </div>
+</article><article class="problem" id="c1-p6" data-sec="1.2" data-search="证明 \(\sup(A+B)=\sup A+\sup B\) 设 \(A,B\) 都是非空有界数集，定义 \(A+B=\{z=x+y:\ x\in A,\ y\in B\}\)。证明：\[ \sup(A+B)=\sup A+\sup B,\qquad \inf(A+B)=\inf A+\inf B. \] 上确界的运算 对应习题 1.2 · 第 7 题">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§1.2</span>
+      <span class="chip tag">上确界的运算</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 1.2 · 第 7 题</span>
+  </div>
+  <h3>证明 \(\sup(A+B)=\sup A+\sup B\)</h3>
+  <div class="statement">设 \(A,B\) 都是非空有界数集，定义 \(A+B=\{z=x+y:\ x\in A,\ y\in B\}\)。证明：\[
+\sup(A+B)=\sup A+\sup B,\qquad \inf(A+B)=\inf A+\inf B.
+\]</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>记 \(M=\sup A,\ N=\sup B\)。先证 \(M+N\) 是 \(A+B\) 的上界；再对任意 \(\varepsilon&gt;0\)，分别利用上确界定义找到 \(x\in A\) 接近 \(M\)、\(y\in B\) 接近 \(N\)，使 \(x+y&gt;M+N-\varepsilon\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>由上确界定义，对一切 \(x\in A\) 有 \(x\le M\)，对一切 \(y\in B\) 有 \(y\le N\)，故 \(x+y\le M+N\)，即 \(M+N\) 是 \(A+B\) 的上界。</li><li>任给 \(\varepsilon&gt;0\)。由 \(M=\sup A\)，存在 \(x_0\in A\) 使 \(x_0&gt;M-\frac\varepsilon2\)；由 \(N=\sup B\)，存在 \(y_0\in B\) 使 \(y_0&gt;N-\frac\varepsilon2\)。</li><li>于是 \(x_0+y_0\in A+B\)，且 \(x_0+y_0&gt;M+N-\varepsilon\)，说明 \(M+N-\varepsilon\) 不是 \(A+B\) 的上界。</li><li>综上，\(\sup(A+B)=M+N=\sup A+\sup B\)。</li><li>下确界同理：\(m=\inf A,\ n=\inf B\) 时 \(m+n\) 是下界；对任意 \(\varepsilon&gt;0\)，取 \(x_0&lt;m+\frac\varepsilon2,\ y_0&lt;n+\frac\varepsilon2\)，则 \(x_0+y_0&lt;m+n+\varepsilon\)，故 \(\inf(A+B)=m+n\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\sup(A+B)=\sup A+\sup B,\ \inf(A+B)=\inf A+\inf B\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>证明“上确界 = 某数”的固定模板：① 证它是上界；② 用 \(\varepsilon/2\) 各取一次，凑出 \(\varepsilon\)。注意需要 \(A,B\) 非空有界以保证确界存在。</span></div>
+  </div>
+</article><article class="problem" id="c1-p7" data-sec="1.2" data-search="相反数集的确界 设 \(S\) 为非空有界数集，定义 \(-S=\{x:\ -x\in S\}\)。证明：(1) \(\inf(-S)=-\sup S\)；(2) \(\sup(-S)=-\inf S\)。 确界与相反数 对应习题 1.2 · 第 6 题">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§1.2</span>
+      <span class="chip tag">确界与相反数</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 1.2 · 第 6 题</span>
   </div>
-  <h3>三等分点的坐标</h3>
-  <div class="statement">已知 \(A(7,-4,1)\)，\(B(-2,2,4)\)，将线段 \(AB\) 三等分，求两个分点的坐标。</div>
+  <h3>相反数集的确界</h3>
+  <div class="statement">设 \(S\) 为非空有界数集，定义 \(-S=\{x:\ -x\in S\}\)。证明：(1) \(\inf(-S)=-\sup S\)；(2) \(\sup(-S)=-\inf S\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>三等分点 \(P,Q\) 满足 \(\overrightarrow{AP}=\frac13\overrightarrow{AB}\)，\(\overrightarrow{AQ}=\frac23\overrightarrow{AB}\)。用“起点坐标 + 比例 × 方向向量”即可。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(\overrightarrow{AB}=(-2-7,\ 2-(-4),\ 4-1)=(-9,6,3)\)。</li><li>第一个分点 \(P=A+\frac13\overrightarrow{AB}=(7,-4,1)+(-3,2,1)=(4,-2,2)\)。</li><li>第二个分点 \(Q=A+\frac23\overrightarrow{AB}=(7,-4,1)+(-6,4,2)=(1,0,3)\)。</li><li>检验：\(Q-P=(-3,2,1)=\frac13\overrightarrow{AB}\)，且 \(B-Q=(-3,2,1)\)，三段确实相等。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>两个三等分点分别为 \((1,0,3)\) 与 \((4,-2,2)\)（由 \(A\) 到 \(B\) 的顺序）。</div></div>
-    <div class="note"><b>方法提炼</b><span>定比分点公式：若 \(\overrightarrow{AP}=\lambda\overrightarrow{AB}\)，则 \(P=A+\lambda(B-A)\)，\(\lambda\in\mathbb R\)。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>把 \(S\) 的上确界定义“翻译”成 \(-S\) 的下确界定义：\(x\le M\) 等价于 \(-x\ge -M\)；逼近 \(M\) 也就等价于 \(-x\) 逼近 \(-M\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>设 \(M=\sup S\)。对一切 \(s\in S\) 有 \(s\le M\)，故对一切 \(t=-s\in -S\) 有 \(t\ge -M\)，即 \(-M\) 是 \(-S\) 的下界。</li><li>任给 \(\varepsilon&gt;0\)，由上确界定义，存在 \(s_0\in S\) 使 \(s_0&gt;M-\varepsilon\)。令 \(t_0=-s_0\in -S\)，则 \(t_0&lt;-M+\varepsilon\)，说明 \(-M+\varepsilon\) 不是 \(-S\) 的下界。</li><li>所以 \(\inf(-S)=-M=-\sup S\)。</li><li>对 (2)，设 \(m=\inf S\)。对一切 \(s\in S\) 有 \(s\ge m\)，故对一切 \(t=-s\in -S\) 有 \(t\le -m\)，即 \(-m\) 是 \(-S\) 的上界。任给 \(\varepsilon&gt;0\)，由下确界定义存在 \(s_0\in S\) 使 \(s_0&lt;m+\varepsilon\)；令 \(t_0=-s_0\in -S\)，则 \(t_0&gt;-m-\varepsilon\)，说明 \(-m-\varepsilon\) 不是上界。所以 \(\sup(-S)=-m=-\inf S\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\inf(-S)=-\sup S,\ \sup(-S)=-\inf S\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>“取相反数”把上界变成下界、把上确界变成下确界；这类题的关键是逐字改写定义，不要只凭直觉。</span></div>
   </div>
-</article><article class="problem" id="c1-p6" data-sec="1.2" data-search="判断三向量是否共面，并把第四向量用基底表示 (1) 判断 \(\vec a=(5,2,1),\ \vec b=(-1,4,2),\ \vec c=(-1,-1,5)\) 是否共面；若共面，能否把 \(\vec c\) 写成 \(\vec a,\vec b\) 的线性组合？ (2) 已知 \(\vec a=(1,5,3),\ \vec b=(6,-4,-2),\ \vec c=(0,-5,7),\ \vec d=(20,-27,35)\)，证明 \(\vec a,\vec b,\vec c\) 不共面，并把 \(\vec d\) 表示为它们的线性组合。 共面判定与线性表示 对应习题 1.2 · 第 7、8 题">
-  <div class="p-head">
-    <span class="p-index">06</span>
-    <div class="p-meta">
-      <span class="chip sec">§1.2</span>
-      <span class="chip tag">共面判定与线性表示</span>
-      <span class="chip lv lv2">提高</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.2 · 第 7、8 题</span>
-  </div>
-  <h3>判断三向量是否共面，并把第四向量用基底表示</h3>
-  <div class="statement">(1) 判断 \(\vec a=(5,2,1),\ \vec b=(-1,4,2),\ \vec c=(-1,-1,5)\) 是否共面；若共面，能否把 \(\vec c\) 写成 \(\vec a,\vec b\) 的线性组合？<br>(2) 已知 \(\vec a=(1,5,3),\ \vec b=(6,-4,-2),\ \vec c=(0,-5,7),\ \vec d=(20,-27,35)\)，证明 \(\vec a,\vec b,\vec c\) 不共面，并把 \(\vec d\) 表示为它们的线性组合。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>三向量共面当且仅当混合积（行列式）为零；若混合积非零，它们构成空间的一组基，第四向量可唯一地线性表示。表示系数可用待定系数法解线性方程组。</div></div>
-    <div class="sol-body"><ol class="steps"><li><b>(1) 算混合积：</b>\[
-(\vec a,\vec b,\vec c)=\begin{vmatrix}5&-1&-1\\2&4&-1\\1&2&5\end{vmatrix}=5(20+2)+1(10+1)-1(4-4)=121\neq0.
-\]</li><li>混合积不为零，故三向量不共面；不共面的三向量线性无关，因此 \(\vec c\) 不能写成 \(\vec a,\vec b\) 的线性组合。</li><li><b>(2) 先证不共面：</b>\[
-(\vec a,\vec b,\vec c)=\begin{vmatrix}1&6&0\\5&-4&-5\\3&-2&7\end{vmatrix}=1(-28-10)-6(35+15)= -38-300=-338\neq0.
-\]</li><li>故 \(\vec a,\vec b,\vec c\) 不共面。设 \(\vec d=x\vec a+y\vec b+z\vec c\)，比较坐标得 \(\begin{cases}x+6y=20,\\5x-4y-5z=-27,\\3x-2y+7z=35.\end{cases}\)</li><li>由第一式 \(x=20-6y\)，代入后两式：\(100-30y-4y-5z=-27\Rightarrow 34y+5z=127\)；\(60-18y-2y+7z=35\Rightarrow 20y-7z=25\)。解得 \(y=3,\ z=5,\ x=2\)。</li><li>验证：\(2\vec a+3\vec b+5\vec c=(2,10,6)+(18,-12,-6)+(0,-25,35)=(20,-27,35)=\vec d\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>(1) 不共面，\(\vec c\) 不能表示为 \(\vec a,\vec b\) 的线性组合；(2) \(\vec d=2\vec a+3\vec b+5\vec c\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>三向量共面 \(\iff\) 混合积为零 \(\iff\) 对应行列式为零；混合积非零时，表示系数存在且唯一。</span></div>
-  </div>
-</article><div class="sec-divider" id="sec-1-3"><span class="sd-num">§1.3</span><h2>用向量线性运算解初等几何</h2><span class="sd-count">2 题</span></div><article class="problem" id="c1-p7" data-sec="1.3" data-search="用坐标法证明三角形三条中线交于一点 在 \(\triangle ABC\) 中，设 \(D,E,F\) 分别是边 \(BC,CA,AB\) 的中点。用坐标（位置向量）法证明 \(AD,BE,CF\) 三线交于一点，并求出该点的位置向量。 中线共点 对应习题 1.3 · 第 4 题">
-  <div class="p-head">
-    <span class="p-index">07</span>
-    <div class="p-meta">
-      <span class="chip sec">§1.3</span>
-      <span class="chip tag">中线共点</span>
-      <span class="chip lv lv1">基础</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.3 · 第 4 题</span>
-  </div>
-  <h3>用坐标法证明三角形三条中线交于一点</h3>
-  <div class="statement">在 \(\triangle ABC\) 中，设 \(D,E,F\) 分别是边 \(BC,CA,AB\) 的中点。用坐标（位置向量）法证明 \(AD,BE,CF\) 三线交于一点，并求出该点的位置向量。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>把顶点看作位置向量 \(\vec a,\vec b,\vec c\)。中线 \(AD\) 上的点可写成 \((1-t)\vec a+t\frac{\vec b+\vec c}{2}\)。猜出重心 \(\vec g=\frac{\vec a+\vec b+\vec c}{3}\)，只需验证它落在三条中线上。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(BC\) 的中点 \(D\) 的位置向量为 \(\vec d=\frac{\vec b+\vec c}{2}\)，故中线 \(AD\) 的参数式为 \(\vec r=(1-t)\vec a+t\vec d\)。</li><li>取 \(t=\frac23\)，得 \(\vec r=\frac13\vec a+\frac23\cdot\frac{\vec b+\vec c}{2}=\frac{\vec a+\vec b+\vec c}{3}=:\vec g\)。所以 \(G\in AD\)。</li><li>同理，\(E=\frac{\vec c+\vec a}{2}\)，中线 \(BE\) 上取 \(t=\frac23\) 也得到同一个 \(\vec g\)；\(F=\frac{\vec a+\vec b}{2}\)，中线 \(CF\) 上取 \(t=\frac23\) 仍得到 \(\vec g\)。</li><li>三条中线都经过点 \(G\)，且 \(AG:GD=2:1\)（因为 \(t=\frac23\)），故三线共点。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>三条中线交于重心 \(G\)，其位置向量为 \(\vec g=\frac{\vec a+\vec b+\vec c}{3}\)，且重心分每条中线为 \(2:1\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>证“三线共点”的坐标套路：写出每条线的参数式，找一个对所有线都成立的特殊参数值（这里是 \(t=\frac23\)）。</span></div>
-  </div>
-</article><article class="problem" id="c1-p8" data-sec="1.3" data-search="梅涅劳斯（Menelaus）定理的向量证明 在 \(\triangle ABC\) 中，点 \(P,Q,R\) 分别在直线 \(AB,BC,CA\) 上，且（有向线段意义下）\[ \frac{AP}{PB}=\lambda,\qquad \frac{BQ}{QC}=\mu,\qquad \frac{CR}{RA}=\nu . \]证明：\(P,Q,R\) 三点共线的充要条件是 \(\lambda\mu\nu=-1\)。 梅涅劳斯定理 对应习题 1.3 · 第 5 题">
+</article><div class="sec-divider" id="sec-1-3"><span class="sd-num">§1.3</span><h2>函数概念</h2><span class="sd-count">3 题</span></div><article class="problem" id="c1-p8" data-sec="1.3" data-search="求含根式与对数的函数定义域 求函数 \(y=\sqrt{x^2-1}+\lg(1-x)\) 的定义域。 函数定义域 对应习题 1.3 · 第 4 题（改编）">
   <div class="p-head">
     <span class="p-index">08</span>
     <div class="p-meta">
       <span class="chip sec">§1.3</span>
-      <span class="chip tag">梅涅劳斯定理</span>
-      <span class="chip lv lv3">挑战</span>
+      <span class="chip tag">函数定义域</span>
+      <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.3 · 第 5 题</span>
+    <span class="chip src">对应习题 1.3 · 第 4 题（改编）</span>
   </div>
-  <h3>梅涅劳斯（Menelaus）定理的向量证明</h3>
-  <div class="statement">在 \(\triangle ABC\) 中，点 \(P,Q,R\) 分别在直线 \(AB,BC,CA\) 上，且（有向线段意义下）\[
-\frac{AP}{PB}=\lambda,\qquad \frac{BQ}{QC}=\mu,\qquad \frac{CR}{RA}=\nu .
-\]证明：\(P,Q,R\) 三点共线的充要条件是 \(\lambda\mu\nu=-1\)。</div>
+  <h3>求含根式与对数的函数定义域</h3>
+  <div class="statement">求函数 \(y=\sqrt{x^2-1}+\lg(1-x)\) 的定义域。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>取仿射标架 \(\{A;\overrightarrow{AB},\overrightarrow{AC}\}\)，把 \(P,Q,R\) 的坐标用 \(\lambda,\mu,\nu\) 表示，再用“三点共线 ⇔ 坐标行列式为零”。有向比自动处理了“点在延长线上”的情形。</div></div>
-    <div class="sol-body"><ol class="steps"><li>令 \(\vec e_1=\overrightarrow{AB},\ \vec e_2=\overrightarrow{AC}\)，则 \(A=(0,0),B=(1,0),C=(0,1)\)。</li><li>由 \(\overrightarrow{AP}=\lambda\overrightarrow{PB}\) 得 \(P-A=\lambda(B-P)\)，即 \((1+\lambda)P=\lambda B\)，故 \(P=\left(\frac{\lambda}{1+\lambda},0\right)\)。</li><li>同理由 \(\overrightarrow{BQ}=\mu\overrightarrow{QC}\) 得 \(Q-B=\mu(C-Q)\)，\((1+\mu)Q=B+\mu C\)，故 \(Q=\left(\frac1{1+\mu},\frac{\mu}{1+\mu}\right)\)。</li><li>由 \(\overrightarrow{CR}=\nu\overrightarrow{RA}\) 得 \(R-C=\nu(A-R)\)，\((1+\nu)R=C\)，故 \(R=\left(0,\frac1{1+\nu}\right)\)。</li><li>三点共线的充要条件是齐次坐标行列式为零：\[
-\begin{vmatrix}\lambda&0&1+\lambda\\1&\mu&1+\mu\\0&1&1+\nu\end{vmatrix}=0,
-\]
-这里已给三行分别乘了 \(1+\lambda,1+\mu,1+\nu\)（均非零）。展开得 \(\lambda[\mu(1+\nu)-(1+\mu)]+(1+\lambda)=\lambda\mu\nu+1=0\)。</li><li>所以 \(P,Q,R\) 共线 \(\iff \lambda\mu\nu=-1\)。当某点在端点时按极限或有向线段约定理解，结论仍一致。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(P,Q,R\) 三点共线 \(\iff \lambda\mu\nu=-1\)（有向比值）。</div></div>
-    <div class="note"><b>方法提炼</b><span>梅涅劳斯定理用有向比写最简洁；若用普通长度比，条件写成“乘积等于 \(1\)，且三点中恰有一点在边的延长线上”。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>函数有意义的条件：被开方数非负；对数的真数大于零。联立两个不等式求交集。</div></div>
+    <div class="sol-body"><ol class="steps"><li>根式有意义：\(x^2-1\ge0\Rightarrow x\le-1\) 或 \(x\ge1\)。</li><li>对数有意义：\(1-x&gt;0\Rightarrow x&lt;1\)。</li><li>取交集：\(\{x:\ x\le-1\text{ 或 }x\ge1\}\cap\{x:\ x&lt;1\}=\{x:\ x\le-1\}=(-\infty,-1]\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>定义域为 \((-\infty,-1]\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>定义域是使所有运算同时有意义的实数集合；先分别列条件，再取交集，最后写成区间。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-1-4"><span class="sd-num">§1.4</span><h2>向量的内积</h2><span class="sd-count">3 题</span></div><article class="problem" id="c1-p9" data-sec="1.4" data-search="由模长与夹角计算四个内积式 已知 \(|\vec a|=3,\ |\vec b|=4\)，\(\vec a\) 与 \(\vec b\) 的夹角为 \(\frac{2\pi}{3}\)。计算： (1) \((\vec a+\vec b)^2\)；(2) \((\vec a+\vec b)\cdot(\vec a-\vec b)\)；(3) \((3\vec a-2\vec b)\cdot(\vec a+2\vec b)\)；(4) \((3\vec a+2\vec b)^2\)。 内积运算 对应习题 1.4 · 第 1 题">
+</article><article class="problem" id="c1-p9" data-sec="1.3" data-search="求函数的反函数 求函数 \(f(x)=1+\ln(x-1)\) 的定义域、值域与反函数 \(f^{-1}(x)\)。 反函数 对应习题 1.3">
   <div class="p-head">
     <span class="p-index">09</span>
     <div class="p-meta">
-      <span class="chip sec">§1.4</span>
-      <span class="chip tag">内积运算</span>
+      <span class="chip sec">§1.3</span>
+      <span class="chip tag">反函数</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.4 · 第 1 题</span>
+    <span class="chip src">对应习题 1.3</span>
   </div>
-  <h3>由模长与夹角计算四个内积式</h3>
-  <div class="statement">已知 \(|\vec a|=3,\ |\vec b|=4\)，\(\vec a\) 与 \(\vec b\) 的夹角为 \(\frac{2\pi}{3}\)。计算：<br>(1) \((\vec a+\vec b)^2\)；(2) \((\vec a+\vec b)\cdot(\vec a-\vec b)\)；(3) \((3\vec a-2\vec b)\cdot(\vec a+2\vec b)\)；(4) \((3\vec a+2\vec b)^2\)。</div>
+  <h3>求函数的反函数</h3>
+  <div class="statement">求函数 \(f(x)=1+\ln(x-1)\) 的定义域、值域与反函数 \(f^{-1}(x)\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>先算 \(\vec a\cdot\vec b=|\vec a||\vec b|\cos\frac{2\pi}{3}=3\cdot4\cdot(-\frac12)=-6\)，再把所求式按多项式展开，用 \(\vec a^2=9,\ \vec b^2=16\) 代入。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(\vec a\cdot\vec b=3\times4\times\cos 120^\circ=-6\)。</li><li>(1) \((\vec a+\vec b)^2=\vec a^2+2\vec a\cdot\vec b+\vec b^2=9+2(-6)+16=13\)。</li><li>(2) \((\vec a+\vec b)\cdot(\vec a-\vec b)=\vec a^2-\vec b^2=9-16=-7\)。</li><li>(3) \((3\vec a-2\vec b)\cdot(\vec a+2\vec b)=3\vec a^2+6\vec a\cdot\vec b-2\vec a\cdot\vec b-4\vec b^2=3(9)+4(-6)-4(16)=27-24-64=-61\)。</li><li>(4) \((3\vec a+2\vec b)^2=9\vec a^2+12\vec a\cdot\vec b+4\vec b^2=81+12(-6)+64=73\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>(1) \(13\)；(2) \(-7\)；(3) \(-61\)；(4) \(73\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>内积满足分配律但不满足“向量结合律”；展开时把 \(\vec a\cdot\vec b\) 当作数来算，不要漏掉交叉项系数 \(2\)。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>先由对数真数大于零得定义域；由 \(\ln\) 的值域为 \(\mathbb R\) 得值域。解方程 \(y=1+\ln(x-1)\) 反解 \(x\)，再交换 \(x,y\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>定义域：\(x-1&gt;0\Rightarrow x&gt;1\)，即 \((1,+\infty)\)。因为 \(\ln(x-1)\) 可取遍全体实数，值域为 \(\mathbb R\)。</li><li>令 \(y=1+\ln(x-1)\)，则 \(\ln(x-1)=y-1\)，故 \(x-1=e^{y-1}\)，即 \(x=1+e^{y-1}\)。</li><li>交换 \(x,y\)，得 \(f^{-1}(x)=1+e^{x-1}\)，其定义域为 \(\mathbb R\)，值域为 \((1,+\infty)\)。</li><li>检验：\(f(f^{-1}(x))=1+\ln(1+e^{x-1}-1)=1+(x-1)=x\)；\(f^{-1}(f(x))=1+e^{(1+\ln(x-1))-1}=1+(x-1)=x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>定义域 \((1,+\infty)\)，值域 \(\mathbb R\)；反函数 \(f^{-1}(x)=1+e^{x-1}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>反函数的定义域是原函数的值域、值域是原函数的定义域；求完后代回检验是最稳妥的检查方式。</span></div>
   </div>
-</article><article class="problem" id="c1-p10" data-sec="1.4" data-search="用向量法证明余弦定理与菱形对角线定理 用向量法证明： (1) 在 \(\triangle ABC\) 中，\(a^2=b^2+c^2-2bc\cos A\)，其中 \(a=BC,\ b=CA,\ c=AB\)； (2) 平行四边形成为菱形的充要条件是两条对角线互相垂直。 余弦定理与菱形 对应习题 1.4 · 第 7 题">
+</article><article class="problem" id="c1-p10" data-sec="1.3" data-search="把复合函数分解为基本初等函数 把下列函数分解为基本初等函数的复合：(1) \(y=(1+x^2)^{10}\)；(2) \(y=(\arcsin x)^2\)；(3) \(y=\lg(1+\sqrt{1+x})\)。 复合函数 对应习题 1.3 · 第 7 题">
   <div class="p-head">
     <span class="p-index">10</span>
     <div class="p-meta">
-      <span class="chip sec">§1.4</span>
-      <span class="chip tag">余弦定理与菱形</span>
+      <span class="chip sec">§1.3</span>
+      <span class="chip tag">复合函数</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.4 · 第 7 题</span>
+    <span class="chip src">对应习题 1.3 · 第 7 题</span>
   </div>
-  <h3>用向量法证明余弦定理与菱形对角线定理</h3>
-  <div class="statement">用向量法证明：<br>(1) 在 \(\triangle ABC\) 中，\(a^2=b^2+c^2-2bc\cos A\)，其中 \(a=BC,\ b=CA,\ c=AB\)；<br>(2) 平行四边形成为菱形的充要条件是两条对角线互相垂直。</div>
+  <h3>把复合函数分解为基本初等函数</h3>
+  <div class="statement">把下列函数分解为基本初等函数的复合：(1) \(y=(1+x^2)^{10}\)；(2) \(y=(\arcsin x)^2\)；(3) \(y=\lg(1+\sqrt{1+x})\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>(1) 把 \(BC\) 写成 \(AC-AB\)，对模长平方用内积展开，出现 \(AB\cdot AC=bc\cos A\)。(2) 设邻边为 \(\vec a,\vec b\)，两条对角线为 \(\vec a+\vec b\) 与 \(\vec a-\vec b\)，垂直等价于内积为零。</div></div>
-    <div class="sol-body"><ol class="steps"><li><b>(1)</b> \(\overrightarrow{BC}=\overrightarrow{AC}-\overrightarrow{AB}\)，故\[
-a^2=|\overrightarrow{BC}|^2=|\overrightarrow{AC}|^2+|\overrightarrow{AB}|^2-2\overrightarrow{AC}\cdot\overrightarrow{AB}=b^2+c^2-2bc\cos A.
-\]</li><li><b>(2)</b> 设平行四边形邻边向量为 \(\vec a=\overrightarrow{AB},\ \vec b=\overrightarrow{AD}\)，则对角线向量为 \(\vec d_1=\vec a+\vec b,\ \vec d_2=\vec a-\vec b\)。</li><li>两对角线垂直 \(\iff \vec d_1\cdot\vec d_2=0\iff (\vec a+\vec b)\cdot(\vec a-\vec b)=|\vec a|^2-|\vec b|^2=0\iff |\vec a|=|\vec b|\)。</li><li>邻边相等的平行四边形正是菱形，故结论成立。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>(1) 余弦定理得证；(2) 对角线垂直 \(\iff |\vec a|=|\vec b|\iff\) 平行四边形为菱形。</div></div>
-    <div class="note"><b>方法提炼</b><span>余弦定理的本质是“向量的模长平方 = 模长平方和 − 2 倍内积”；菱形判定本质是“邻边等长”。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>由外向内逐层设中间变量，每一步都应是基本初等函数（幂、指、对、三角、反三角）或其简单线性组合。</div></div>
+    <div class="sol-body"><ol class="steps"><li>(1) 外层幂函数，内层多项式：\(y=u^{10},\ u=1+x^2\)。</li><li>(2) 外层幂函数，内层反三角函数：\(y=u^2,\ u=\arcsin x\)。</li><li>(3) 外层对数函数，中层根式，内层一次函数：\(y=\lg u,\ u=1+v,\ v=\sqrt{w},\ w=1+x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>(1) \(y=u^{10},\ u=1+x^2\)；(2) \(y=u^2,\ u=\arcsin x\)；(3) \(y=\lg u,\ u=1+\sqrt w,\ w=1+x\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>分解不是唯一（如 (1) 也可设 \(u=1+x^2\) 后不再拆），原则是拆到每一层都是基本初等函数即可。</span></div>
   </div>
-</article><article class="problem" id="c1-p11" data-sec="1.4" data-search="求向量的方向余弦与方向角 设向量 \(\vec a\) 的直角坐标为 \((2,1,-2)\)，求它的模、方向余弦与三个方向角。 方向余弦 对应习题 1.4 · 第 9 题">
+</article><div class="sec-divider" id="sec-1-4"><span class="sd-num">§1.4</span><h2>具有某些特性的函数</h2><span class="sd-count">4 题</span></div><article class="problem" id="c1-p11" data-sec="1.4" data-search="证明对数型函数是奇函数 证明 \(f(x)=\ln(x+\sqrt{1+x^2})\) 是 \(\mathbb R\) 上的奇函数。 奇偶性 对应习题 1.4 · 第 4 题">
   <div class="p-head">
     <span class="p-index">11</span>
     <div class="p-meta">
       <span class="chip sec">§1.4</span>
-      <span class="chip tag">方向余弦</span>
+      <span class="chip tag">奇偶性</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.4 · 第 9 题</span>
+    <span class="chip src">对应习题 1.4 · 第 4 题</span>
   </div>
-  <h3>求向量的方向余弦与方向角</h3>
-  <div class="statement">设向量 \(\vec a\) 的直角坐标为 \((2,1,-2)\)，求它的模、方向余弦与三个方向角。</div>
+  <h3>证明对数型函数是奇函数</h3>
+  <div class="statement">证明 \(f(x)=\ln(x+\sqrt{1+x^2})\) 是 \(\mathbb R\) 上的奇函数。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>在直角坐标系中，若 \(\vec a=(x,y,z)\)，则方向余弦为 \(\left(\frac{x}{|\vec a|},\frac{y}{|\vec a|},\frac{z}{|\vec a|}\right)\)，方向角取 \([0,\pi]\) 内满足相应余弦值的角。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(|\vec a|=\sqrt{2^2+1^2+(-2)^2}=\sqrt9=3\)。</li><li>方向余弦：\(\cos\alpha=\frac{2}{3},\ \cos\beta=\frac{1}{3},\ \cos\gamma=-\frac{2}{3}\)。</li><li>方向角：\(\alpha=\arccos\frac23,\ \beta=\arccos\frac13,\ \gamma=\arccos\left(-\frac23\right)=\pi-\arccos\frac23\)。</li><li>检验：\(\cos^2\alpha+\cos^2\beta+\cos^2\gamma=\frac49+\frac19+\frac49=1\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(|\vec a|=3\)，方向余弦为 \(\left(\frac23,\frac13,-\frac23\right)\)，方向角为 \(\alpha=\arccos\frac23,\ \beta=\arccos\frac13,\ \gamma=\pi-\arccos\frac23\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>方向余弦恒满足平方和为 \(1\)；\(\gamma\) 为钝角时余弦为负，不要把负号漏掉。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>先说明定义域关于原点对称（实际上为 \(\mathbb R\)），再验证 \(f(-x)=-f(x)\)。对数的负号来自真数互为倒数：\(( \sqrt{1+x^2}-x)(\sqrt{1+x^2}+x)=1\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>对任意 \(x\in\mathbb R\)，\(\sqrt{1+x^2}&gt;|x|\ge -x\)，故 \(x+\sqrt{1+x^2}&gt;0\)，定义域为 \(\mathbb R\)，关于原点对称。</li><li>\[
+f(-x)=\ln(-x+\sqrt{1+x^2})=\ln\left(\sqrt{1+x^2}-x\right).
+\]</li><li>分子有理化：\(\sqrt{1+x^2}-x=\frac{(1+x^2)-x^2}{\sqrt{1+x^2}+x}=\frac1{\sqrt{1+x^2}+x}\)。</li><li>所以 \(f(-x)=\ln\frac1{x+\sqrt{1+x^2}}=-\ln(x+\sqrt{1+x^2})=-f(x)\)。故 \(f\) 为奇函数。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f(-x)=-f(x)\)，故为奇函数。</div></div>
+    <div class="note"><b>方法提炼</b><span>这个函数是反双曲正弦 \(\operatorname{arsinh}x\)；它的奇性来自 \(\sqrt{1+x^2}-x\) 与 \(\sqrt{1+x^2}+x\) 互为倒数。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-1-5"><span class="sd-num">§1.5</span><h2>向量的外积</h2><span class="sd-count">2 题</span></div><article class="problem" id="c1-p12" data-sec="1.5" data-search="求与两向量都垂直的向量 在直角坐标系中，已知 \(\vec a=(2,-3,1),\ \vec b=(1,-2,3)\)。求与 \(\vec a,\vec b\) 都垂直且满足下列条件之一的向量 \(\vec c\)： (1) \(\vec c\) 为单位向量；(2) \(\vec c\cdot\vec d=10\)，其中 \(\vec d=(2,1,-7)\)。 外积与垂直向量 对应习题 1.5 · 第 3 题">
+</article><article class="problem" id="c1-p12" data-sec="1.4" data-search="证明 \(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格增 证明：\(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格递增。 单调性 对应习题 1.4 · 第 12 题">
   <div class="p-head">
     <span class="p-index">12</span>
     <div class="p-meta">
-      <span class="chip sec">§1.5</span>
-      <span class="chip tag">外积与垂直向量</span>
+      <span class="chip sec">§1.4</span>
+      <span class="chip tag">单调性</span>
       <span class="chip lv lv2">提高</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.5 · 第 3 题</span>
+    <span class="chip src">对应习题 1.4 · 第 12 题</span>
   </div>
-  <h3>求与两向量都垂直的向量</h3>
-  <div class="statement">在直角坐标系中，已知 \(\vec a=(2,-3,1),\ \vec b=(1,-2,3)\)。求与 \(\vec a,\vec b\) 都垂直且满足下列条件之一的向量 \(\vec c\)：<br>(1) \(\vec c\) 为单位向量；(2) \(\vec c\cdot\vec d=10\)，其中 \(\vec d=(2,1,-7)\)。</div>
+  <h3>证明 \(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格增</h3>
+  <div class="statement">证明：\(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格递增。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>与 \(\vec a,\vec b\) 都垂直的向量必平行于 \(\vec a\times\vec b\)，故可设 \(\vec c=t(\vec a\times\vec b)\)。先算出 \(\vec a\times\vec b\)，再由单位长度或内积条件定出 \(t\)。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\[
-\vec a\times\vec b=\begin{vmatrix}\vec i&\vec j&\vec k\\2&-3&1\\1&-2&3\end{vmatrix}=(-9+2)\vec i-(6-1)\vec j+(-4+3)\vec k=(-7,-5,-1).
-\]</li><li>其模 \(|\vec a\times\vec b|=\sqrt{49+25+1}=5\sqrt3\)。任何与 \(\vec a,\vec b\) 都垂直的向量为 \(\vec c=t(-7,-5,-1)\)。</li><li><b>(1)</b> \(|\vec c|=|t|\cdot5\sqrt3=1\Rightarrow t=\pm\frac1{5\sqrt3}=\pm\frac{\sqrt3}{15}\)，故 \(\vec c=\pm\frac{\sqrt3}{15}(-7,-5,-1)\)（两个方向相反的单位向量）。</li><li><b>(2)</b> \(\vec c\cdot\vec d=t[(-7)\cdot2+(-5)\cdot1+(-1)\cdot(-7)]=t(-14-5+7)=-12t\)。令 \(-12t=10\)，得 \(t=-\frac56\)。</li><li>于是 \(\vec c=-\frac56(-7,-5,-1)=\left(\frac{35}{6},\frac{25}{6},\frac{5}{6}\right)\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>(1) \(\vec c=\pm\frac{\sqrt3}{15}(-7,-5,-1)\)；(2) \(\vec c=\left(\frac{35}{6},\frac{25}{6},\frac{5}{6}\right)\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>垂直于两个不共线向量的方向由外积唯一确定（差一个数乘因子）；单位化时别丢正负两个解。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>任取 \(x_1&lt;x_2\)，要证 \(f(x_2)-f(x_1)&gt;0\)。用和差化积把正弦差写成 \(2\cos\frac{x_1+x_2}{2}\sin\frac{x_2-x_1}{2}\)，再用 \(|\sin t|&lt;|t|\) 控制其绝对值严格小于 \(x_2-x_1\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>任取 \(x_1&lt;x_2\)，记 \(h=x_2-x_1&gt;0\)。则\[
+\sin x_2-\sin x_1=2\cos\frac{x_1+x_2}{2}\sin\frac{x_2-x_1}{2}.
+\]</li><li>取绝对值：\(|\sin x_2-\sin x_1|\le 2\left|\sin\frac h2\right|&lt;2\cdot\frac h2=h\)。这里用了对 \(t&gt;0\) 有 \(|\sin t|&lt;t\)。</li><li>因此 \(\sin x_2-\sin x_1&gt;-h\)，从而\[
+f(x_2)-f(x_1)=(x_2-x_1)+(\sin x_2-\sin x_1)&gt;h-h=0.
+\]</li><li>由 \(x_1&lt;x_2\) 的任意性，\(f\) 在 \(\mathbb R\) 上严格递增。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f(x)=x+\sin x\) 在 \(\mathbb R\) 上严格递增。</div></div>
+    <div class="note"><b>方法提炼</b><span>证明含三角函数的单调性，常把三角差化积后用 \(|\sin t|\le |t|\)；严格不等号来自 \(t&gt;0\) 时 \(|\sin t|&lt;t\)。</span></div>
   </div>
-</article><article class="problem" id="c1-p13" data-sec="1.5" data-search="验证外积不满足结合律 已知 \(\vec a=(2,-3,1),\ \vec b=(-3,1,2),\ \vec c=(1,2,3)\)。分别计算 \(\vec a\times(\vec b\times\vec c)\) 与 \((\vec a\times\vec b)\times\vec c\)，并说明外积不满足结合律。 二重外积 对应习题 1.5 · 第 9 题">
+</article><article class="problem" id="c1-p13" data-sec="1.4" data-search="狄利克雷函数的有界性、奇偶性、周期性与单调性 讨论狄利克雷函数\[ D(x)=\begin{cases}1,&amp;x\in\mathbb Q,\\0,&amp;x\in\mathbb R\setminus\mathbb Q\end{cases} \]的有界性、奇偶性、周期性与单调性。 周期性 对应习题 1.4 · 第 11 题">
   <div class="p-head">
     <span class="p-index">13</span>
     <div class="p-meta">
-      <span class="chip sec">§1.5</span>
-      <span class="chip tag">二重外积</span>
+      <span class="chip sec">§1.4</span>
+      <span class="chip tag">周期性</span>
       <span class="chip lv lv2">提高</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.5 · 第 9 题</span>
+    <span class="chip src">对应习题 1.4 · 第 11 题</span>
   </div>
-  <h3>验证外积不满足结合律</h3>
-  <div class="statement">已知 \(\vec a=(2,-3,1),\ \vec b=(-3,1,2),\ \vec c=(1,2,3)\)。分别计算 \(\vec a\times(\vec b\times\vec c)\) 与 \((\vec a\times\vec b)\times\vec c\)，并说明外积不满足结合律。</div>
+  <h3>狄利克雷函数的有界性、奇偶性、周期性与单调性</h3>
+  <div class="statement">讨论狄利克雷函数\[
+D(x)=\begin{cases}1,&x\in\mathbb Q,\\0,&x\in\mathbb R\setminus\mathbb Q\end{cases}
+\]的有界性、奇偶性、周期性与单调性。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>先算括号内的外积，再算外层外积；两个结果不同即说明结合律不成立。计算时用行列式，注意 \(-\vec j\) 那一项的符号。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(\vec b\times\vec c=\begin{vmatrix}\vec i&\vec j&\vec k\\-3&1&2\\1&2&3\end{vmatrix}=(3-4)\vec i-(-9-2)\vec j+(-6-1)\vec k=(-1,11,-7)\)。</li><li>\[
-\vec a\times(\vec b\times\vec c)=\begin{vmatrix}\vec i&\vec j&\vec k\\2&-3&1\\-1&11&-7\end{vmatrix}=(21-11)\vec i-(-14+1)\vec j+(22-3)\vec k=(10,13,19).
-\]</li><li>\(\vec a\times\vec b=\begin{vmatrix}\vec i&\vec j&\vec k\\2&-3&1\\-3&1&2\end{vmatrix}=(-6-1)\vec i-(4+3)\vec j+(2-9)\vec k=(-7,-7,-7)\)。</li><li>\[
-(\vec a\times\vec b)\times\vec c=\begin{vmatrix}\vec i&\vec j&\vec k\\-7&-7&-7\\1&2&3\end{vmatrix}=(-21+14)\vec i-(-21+7)\vec j+(-14+7)\vec k=(-7,14,-7).
-\]</li><li>\((10,13,19)\neq(-7,14,-7)\)，故一般地 \(\vec a\times(\vec b\times\vec c)\neq(\vec a\times\vec b)\times\vec c\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(\vec a\times(\vec b\times\vec c)=(10,13,19)\)，\((\vec a\times\vec b)\times\vec c=(-7,14,-7)\)，两者不等，外积不满足结合律。</div></div>
-    <div class="note"><b>方法提炼</b><span>二重外积公式：\(\vec a\times(\vec b\times\vec c)=(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c\)，结果落在 \(\vec b,\vec c\) 张成的平面内；外积只满足反交换律与分配律。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>直接按有理数、无理数在四则运算下的封闭性判断：取相反数、加有理数都不改变“有理性 / 无理性”；任何区间内既有有理数又有无理数，所以不存在单调性。</div></div>
+    <div class="sol-body"><ol class="steps"><li><b>有界性：</b>对一切 \(x\in\mathbb R\)，\(0\le D(x)\le1\)，故有界。</li><li><b>奇偶性：</b>\(x\) 为有理数 \(\iff -x\) 为有理数，所以 \(D(-x)=D(x)\)，是偶函数。</li><li><b>周期性：</b>任取 \(r\in\mathbb Q\)，\(x+r\) 与 \(x\) 同为有理数或同为无理数，故 \(D(x+r)=D(x)\)，每个非零有理数都是周期。但不存在最小正周期：若 \(T&gt;0\) 是周期，则对任意有理数 \(r\) 也需成立，而正有理数可以任意小。</li><li><b>单调性：</b>任取区间 \(I\)，其中既有有理数 \(r\) 又有无理数 \(s\)，且 \(D(r)=1&gt;0=D(s)\)；交换次序又有 \(D(s)&lt;D(r)\)。所以 \(D\) 在任何区间上都不单调，更不在 \(\mathbb R\) 上单调。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>有界；偶函数；以任意非零有理数为周期，无最小正周期；在任何区间上都不单调。</div></div>
+    <div class="note"><b>方法提炼</b><span>狄利克雷函数是检验定义理解的“试金石”：它有界、偶、周期，但处处不连续、处处不可导（后续会学到），且没有单调区间。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-1-6"><span class="sd-num">§1.6</span><h2>向量的混合积</h2><span class="sd-count">3 题</span></div><article class="problem" id="c1-p14" data-sec="1.6" data-search="判断共面并求平行六面体体积 在直角坐标系中，判断下列各组向量是否共面；若不共面，求以它们为相邻棱的平行六面体体积： (1) \(\vec a=(3,4,5),\ \vec b=(1,2,2),\ \vec c=(9,14,16)\)； (2) \(\vec a=(3,0,-1),\ \vec b=(2,-4,3),\ \vec c=(-1,-2,2)\)。 混合积与体积 对应习题 1.6 · 第 3 题">
+</article><article class="problem" id="c1-p14" data-sec="1.4" data-search="把定义在对称区间上的函数分解为奇函数与偶函数之和 设 \(f\) 定义在 \([-a,a]\) 上。证明 \(f\) 可以表示为一个偶函数与一个奇函数之和。 奇偶分解 对应习题 1.4 · 第 6 题">
   <div class="p-head">
     <span class="p-index">14</span>
     <div class="p-meta">
-      <span class="chip sec">§1.6</span>
-      <span class="chip tag">混合积与体积</span>
+      <span class="chip sec">§1.4</span>
+      <span class="chip tag">奇偶分解</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.6 · 第 3 题</span>
+    <span class="chip src">对应习题 1.4 · 第 6 题</span>
   </div>
-  <h3>判断共面并求平行六面体体积</h3>
-  <div class="statement">在直角坐标系中，判断下列各组向量是否共面；若不共面，求以它们为相邻棱的平行六面体体积：<br>(1) \(\vec a=(3,4,5),\ \vec b=(1,2,2),\ \vec c=(9,14,16)\)；<br>(2) \(\vec a=(3,0,-1),\ \vec b=(2,-4,3),\ \vec c=(-1,-2,2)\)。</div>
+  <h3>把定义在对称区间上的函数分解为奇函数与偶函数之和</h3>
+  <div class="statement">设 \(f\) 定义在 \([-a,a]\) 上。证明 \(f\) 可以表示为一个偶函数与一个奇函数之和。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>三向量共面 \(\iff\) 混合积为零；平行六面体体积 \(V=|(\vec a,\vec b,\vec c)|\)。直接算三阶行列式。</div></div>
-    <div class="sol-body"><ol class="steps"><li><b>(1)</b> \[
-(\vec a,\vec b,\vec c)=\begin{vmatrix}3&4&5\\1&2&2\\9&14&16\end{vmatrix}=3(32-28)-4(16-18)+5(14-18)=12+8-20=0.
-\]</li><li>混合积为零，三向量共面，不能构成平行六面体（体积为 \(0\)）。</li><li><b>(2)</b> \[
-(\vec a,\vec b,\vec c)=\begin{vmatrix}3&0&-1\\2&-4&3\\-1&-2&2\end{vmatrix}=3(-8+6)-0+(-1)(-4-4)=-6+8=2.
-\]</li><li>混合积非零，三向量不共面，体积 \(V=|2|=2\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>(1) 共面；(2) 不共面，体积 \(V=2\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>混合积的符号表示 \(\vec a,\vec b,\vec c\) 依序构成右手系（正）或左手系（负），体积要取绝对值。</span></div>
-  </div>
-</article><article class="problem" id="c1-p15" data-sec="1.6" data-search="证明 \((\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2\) 设 \(\vec a,\vec b,\vec c\) 为任意三个向量。证明：\[ (\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2. \] 混合积恒等式 对应习题 1.6 · 第 4 题">
-  <div class="p-head">
-    <span class="p-index">15</span>
-    <div class="p-meta">
-      <span class="chip sec">§1.6</span>
-      <span class="chip tag">混合积恒等式</span>
-      <span class="chip lv lv2">提高</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.6 · 第 4 题</span>
-  </div>
-  <h3>证明 \((\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2\)</h3>
-  <div class="statement">设 \(\vec a,\vec b,\vec c\) 为任意三个向量。证明：\[
-(\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2.
-\]</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>把左边看作 \((\vec a\times\vec b)\cdot[(\vec b\times\vec c)\times(\vec c\times\vec a)]\)，对中括号用二重外积公式；注意 \((\vec b\times\vec c)\cdot\vec c=0\)。最后再用一次混合积的定义。</div></div>
-    <div class="sol-body"><ol class="steps"><li>由混合积定义，左边 \(=(\vec a\times\vec b)\cdot\big[(\vec b\times\vec c)\times(\vec c\times\vec a)\big]\)。</li><li>对 \((\vec b\times\vec c)\times(\vec c\times\vec a)\) 用二重外积公式 \(\vec u\times(\vec v\times\vec w)=(\vec u\cdot\vec w)\vec v-(\vec u\cdot\vec v)\vec w\)，取 \(\vec u=\vec b\times\vec c,\ \vec v=\vec c,\ \vec w=\vec a\)，得\[
-(\vec b\times\vec c)\times(\vec c\times\vec a)=\big[(\vec b\times\vec c)\cdot\vec a\big]\vec c-\big[(\vec b\times\vec c)\cdot\vec c\big]\vec a.
-\]</li><li>其中 \((\vec b\times\vec c)\cdot\vec c=0\)，且 \((\vec b\times\vec c)\cdot\vec a=(\vec b,\vec c,\vec a)=(\vec a,\vec b,\vec c)\)（轮换不改变混合积）。故中括号整体等于 \((\vec a,\vec b,\vec c)\vec c\)。</li><li>所以左边 \(=(\vec a,\vec b,\vec c)\,[(\vec a\times\vec b)\cdot\vec c]=(\vec a,\vec b,\vec c)(\vec a,\vec b,\vec c)=(\vec a,\vec b,\vec c)^2\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\((\vec a\times\vec b,\ \vec b\times\vec c,\ \vec c\times\vec a)=(\vec a,\vec b,\vec c)^2\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>处理混合积恒等式，两个高频动作：轮换因子不变号、交换两个因子变号；遇到二重外积就用公式展开。</span></div>
-  </div>
-</article><article class="problem" id="c1-p16" data-sec="1.6" data-search="用混合积表示向量在基底下的分解系数 设 \(\vec a,\vec b,\vec c\) 不共面。证明任意向量 \(\vec d\) 可唯一地分解为 \(\vec d=\alpha\vec a+\beta\vec b+\gamma\vec c\)，并求系数 \(\alpha,\beta,\gamma\)（用混合积表示）。 向量分解公式 对应习题 1.6 · 第 5 题">
-  <div class="p-head">
-    <span class="p-index">16</span>
-    <div class="p-meta">
-      <span class="chip sec">§1.6</span>
-      <span class="chip tag">向量分解公式</span>
-      <span class="chip lv lv2">提高</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 1.6 · 第 5 题</span>
-  </div>
-  <h3>用混合积表示向量在基底下的分解系数</h3>
-  <div class="statement">设 \(\vec a,\vec b,\vec c\) 不共面。证明任意向量 \(\vec d\) 可唯一地分解为 \(\vec d=\alpha\vec a+\beta\vec b+\gamma\vec c\)，并求系数 \(\alpha,\beta,\gamma\)（用混合积表示）。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>分别用 \(\vec b\times\vec c\)、\(\vec c\times\vec a\)、\(\vec a\times\vec b\) 与分解式作内积：每一项中“另一个向量与自己的外积”点乘为零，只剩目标系数乘以 \((\vec a,\vec b,\vec c)\)。</div></div>
-    <div class="sol-body"><ol class="steps"><li>存在唯一性：\(\vec a,\vec b,\vec c\) 不共面，故混合积 \(\Delta=(\vec a,\vec b,\vec c)\neq0\)，它们构成空间的一组基，任意 \(\vec d\) 可唯一地线性表示。</li><li>设 \(\vec d=\alpha\vec a+\beta\vec b+\gamma\vec c\)。两边与 \(\vec b\times\vec c\) 作内积，因 \((\vec b,\vec c,\vec a)=(\vec c,\vec a,\vec b)=\Delta\) 且 \((\vec b,\vec c,\vec b)=(\vec b,\vec c,\vec c)=0\)，得\[
-\vec d\cdot(\vec b\times\vec c)=\alpha\Delta \quad\Longrightarrow\quad \alpha=\frac{(\vec d,\vec b,\vec c)}{(\vec a,\vec b,\vec c)}.
-\]</li><li>同理，两边分别与 \(\vec c\times\vec a\)、\(\vec a\times\vec b\) 作内积，得\[
-\beta=\frac{(\vec a,\vec d,\vec c)}{(\vec a,\vec b,\vec c)},\qquad \gamma=\frac{(\vec a,\vec b,\vec d)}{(\vec a,\vec b,\vec c)}.
-\]</li><li>因此 \(\vec d=\dfrac{(\vec d,\vec b,\vec c)}{(\vec a,\vec b,\vec c)}\vec a+\dfrac{(\vec a,\vec d,\vec c)}{(\vec a,\vec b,\vec c)}\vec b+\dfrac{(\vec a,\vec b,\vec d)}{(\vec a,\vec b,\vec c)}\vec c\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>分解唯一，系数为 \(\alpha=\dfrac{(\vec d,\vec b,\vec c)}{\Delta},\ \beta=\dfrac{(\vec a,\vec d,\vec c)}{\Delta},\ \gamma=\dfrac{(\vec a,\vec b,\vec d)}{\Delta}\)，其中 \(\Delta=(\vec a,\vec b,\vec c)\neq0\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>这个公式就是三维的“克莱姆法则”的向量形式；也说明点乘外积可以像“探测器”一样把某一个坐标筛出来。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>对称地取 \(f(x)\) 与 \(f(-x)\)：相加保留偶部、相减保留奇部。构造 \(g(x)=\frac{f(x)+f(-x)}2\) 与 \(h(x)=\frac{f(x)-f(-x)}2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(g(x)=\frac{f(x)+f(-x)}2,\ h(x)=\frac{f(x)-f(-x)}2,\ x\in[-a,a]\)。</li><li>验证奇偶性：\[
+g(-x)=\frac{f(-x)+f(x)}2=g(x),\qquad h(-x)=\frac{f(-x)-f(x)}2=-h(x).
+\]
+故 \(g\) 为偶函数，\(h\) 为奇函数。</li><li>相加：\(g(x)+h(x)=\frac{f(x)+f(-x)+f(x)-f(-x)}2=f(x)\)。分解完成。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f(x)=\dfrac{f(x)+f(-x)}2+\dfrac{f(x)-f(-x)}2\)，前者为偶函数，后者为奇函数。</div></div>
+    <div class="note"><b>方法提炼</b><span>这个分解是唯一的：偶部与奇部由 \(f\) 唯一确定。后续傅里叶级数中也会反复使用。</span></div>
   </div>
 </article>
     </section>
 
     <nav class="pager" aria-label="章节切换">
       <span class="pager a disabled"><small>← 上一章</small><b>已是第一章</b></span>
-      <a class="next" href="chapter-2.html"><small>下一章 →</small><b>第2章 · 空间的平面与直线</b></a>
+      <a class="next" href="chapter-2.html"><small>下一章 →</small><b>第2章 · 数列极限</b></a>
     </nav>
   </main>
 </div>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">几</span><span><b>解析几何 · 题目精解</b>　李养成《空间解析几何（新版）》· 第 1–4 章</span></div>
-    <div class="footer-links"><a href="chapter-1.html">第1章 向量代数</a> · <a href="chapter-2.html">第2章 空间的平面与直线</a> · <a href="chapter-3.html">第3章 常见的曲面</a> · <a href="chapter-4.html">第4章 二次曲面的一般理论</a></div>
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
   </div>
 </footer>
 <button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

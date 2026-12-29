@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第8章 不定积分 · 数学分析题目精解</title>
+<meta name="description" content="不定积分是求导的逆运算。本章按“直接积分 → 换元 → 分部 → 有理函数”四条路线组织：换元用来“凑微分成复合结构”，分部用来“消去乘积中的多项式 / 反三角 / 对数因子”，有理函数则用部分分式一">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/mathjax.js"></script>
+</head>
+</head>
+<body data-subject="analysis" id="top">
+<div class="progress-bar"><span id="readbar"></span></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
+  </a>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html">第5章</a><a href="chapter-6.html">第6章</a><a href="chapter-7.html">第7章</a><a href="chapter-8.html" class="active">第8章</a></nav>
+  <div class="topbar-right">
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
+    <div class="theme-switch" role="group" aria-label="主题模式">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>跟随系统</span></button>
+    </div>
+    <button class="menu-btn" type="button" aria-label="打开本章目录" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本章目录">
+  <div class="side-title">本章目录</div>
+  <div class="side-progress" id="side-progress">
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 17</b></span></div>
+    <div class="side-track"><i id="side-progress-bar"></i></div>
+  </div>
+  <nav class="side-nav">
+    <a href="#top" data-sec-link="top"><span class="sn">00</span>章节导览</a>
+    <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
+    <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
+    <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
+    <a href="#sec-8-1" data-sec-link="8.1"><span class="sn">8.1</span>不定积分概念与基本积分公式</a><div class="side-probs"><a href="#c8-p1" title="用基本积分公式直接求不定积分"><i>01</i><span class="spt">用基本积分公式直接求不定积分</span></a><a href="#c8-p2" title="由切线斜率与过点条件求曲线方程"><i>02</i><span class="spt">由切线斜率与过点条件求曲线方程</span></a></div><a href="#sec-8-2" data-sec-link="8.2"><span class="sn">8.2</span>换元积分法</a><div class="side-probs"><a href="#c8-p3" title="凑微分求 \(2xe^{x^2}\) 的不定积分"><i>03</i><span class="spt">凑微分求 \(2xe^{x^2}\) 的不定积分</span></a><a href="#c8-p4" title="求 \(x\sqrt{1+x^2}\) 的不定积分"><i>04</i><span class="spt">求 \(x\sqrt{1+x^2}\) 的不定积分</span></a><a href="#c8-p5" title="求 \(\dfrac1{x\ln x}\) 的不定积分"><i>05</i><span class="spt">求 \(\dfrac1{x\ln x}\) 的不定积分</span></a><a href="#c8-p6" title="三角代换求 \(\sqrt{1-x^2}\) 的不定积分"><i>06</i><span class="spt">三角代换求 \(\sqrt{1-x^2}\) 的不定积分</span></a><a href="#c8-p7" title="求 \(\dfrac1{\sqrt{a^2-x^2}}\) 的不定积分"><i>07</i><span class="spt">求 \(\dfrac1{\sqrt{a^2-x^2}}\) 的不定积分</span></a><a href="#c8-p8" title="求 \(\dfrac1{1+e^x}\) 的不定积分"><i>08</i><span class="spt">求 \(\dfrac1{1+e^x}\) 的不定积分</span></a><a href="#c8-p9" title="求 \(\sin^3x\) 的不定积分"><i>09</i><span class="spt">求 \(\sin^3x\) 的不定积分</span></a><a href="#c8-p10" title="求 \(\dfrac1{1+\sqrt x}\) 的不定积分"><i>10</i><span class="spt">求 \(\dfrac1{1+\sqrt x}\) 的不定积分</span></a></div><a href="#sec-8-3" data-sec-link="8.3"><span class="sn">8.3</span>分部积分法</a><div class="side-probs"><a href="#c8-p11" title="求 \(xe^x\) 的不定积分"><i>11</i><span class="spt">求 \(xe^x\) 的不定积分</span></a><a href="#c8-p12" title="求 \(x\ln x\) 的不定积分"><i>12</i><span class="spt">求 \(x\ln x\) 的不定积分</span></a><a href="#c8-p13" title="求 \(\arctan x\) 的不定积分"><i>13</i><span class="spt">求 \(\arctan x\) 的不定积分</span></a><a href="#c8-p14" title="求 \(e^x\sin x\) 的不定积分"><i>14</i><span class="spt">求 \(e^x\sin x\) 的不定积分</span></a><a href="#c8-p15" title="求 \(\ln^2x\) 的不定积分"><i>15</i><span class="spt">求 \(\ln^2x\) 的不定积分</span></a></div><a href="#sec-8-4" data-sec-link="8.4"><span class="sn">8.4</span>有理函数的不定积分</a><div class="side-probs"><a href="#c8-p16" title="求分母为不可约二次式的有理积分"><i>16</i><span class="spt">求分母为不可约二次式的有理积分</span></a><a href="#c8-p17" title="用部分分式求有理积分"><i>17</i><span class="spt">用部分分式求有理积分</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>实数集与函数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>数列极限</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>函数极限</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>函数的连续性</a><a href="chapter-5.html" class="ch-link"><span class="sn">CH05</span>导数和微分</a><a href="chapter-6.html" class="ch-link"><span class="sn">CH06</span>微分中值定理及其应用</a><a href="chapter-7.html" class="ch-link"><span class="sn">CH07</span>实数的完备性</a><a href="chapter-8.html" class="ch-link active"><span class="sn">CH08</span>不定积分</a>
+  </nav>
+  <div class="side-foot">数学分析 · 前8章题目精解<br>8 章 · 17 题 · 离线可用</div>
+</aside>
+  <main class="main">
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">数学分析</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第8章 不定积分</span></nav>
+
+    <section class="chapter-hero" id="hero">
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 08</span><span>INDEFINITE INTEGRALS</span></div>
+      <h1>不定积分</h1>
+      <p class="ch-intro">不定积分是求导的逆运算。本章按“直接积分 → 换元 → 分部 → 有理函数”四条路线组织：换元用来“凑微分成复合结构”，分部用来“消去乘积中的多项式 / 反三角 / 对数因子”，有理函数则用部分分式一劳永逸。每题最后都可用求导验算。</p>
+      <div class="ch-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>4</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>17</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 3–3.5 小时</span>
+      </div>
+    </section>
+
+    <section class="toc-card" id="toc">
+      <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
+      <div class="toc-grid"><div class="toc-row">
+  <span class="tr-sec">8.1</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-8-1">不定积分概念与基本积分公式</a><div class="tr-links"><a href="#c8-p1">01</a><a href="#c8-p2">02</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">8.2</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-8-2">换元积分法</a><div class="tr-links"><a href="#c8-p3">03</a><a href="#c8-p4">04</a><a href="#c8-p5">05</a><a href="#c8-p6">06</a><a href="#c8-p7">07</a><a href="#c8-p8">08</a><a href="#c8-p9">09</a><a href="#c8-p10">10</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">8.3</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-8-3">分部积分法</a><div class="tr-links"><a href="#c8-p11">11</a><a href="#c8-p12">12</a><a href="#c8-p13">13</a><a href="#c8-p14">14</a><a href="#c8-p15">15</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">8.4</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-8-4">有理函数的不定积分</a><div class="tr-links"><a href="#c8-p16">16</a><a href="#c8-p17">17</a></div></div>
+</div></div>
+    </section>
+
+    <section class="map-box" id="map">
+      <h2>本章知识地图</h2>
+      <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>原函数与不定积分</b><p>\(\int f(x)\,dx=F(x)+C\iff F'(x)=f(x)\)；求不定积分就是找“导数等于被积函数”的全体原函数。</p></div><div class="map-item"><span class="mi-no">02</span><b>换元法</b><p>第一类：凑微分 \(\int f(u)u'\,dx=\int f(u)\,du\)；第二类：\(x=\varphi(t)\)，三角代换处理 \(\sqrt{a^2-x^2},\sqrt{x^2\pm a^2}\)。</p></div><div class="map-item"><span class="mi-no">03</span><b>分部积分</b><p>\(\int u\,dv=uv-\int v\,du\)；优先让 \(u\) 取“求导后变简单”的因子（对数、反三角、多项式）。</p></div><div class="map-item"><span class="mi-no">04</span><b>有理函数</b><p>假分式先除；真分式部分分式分解；四项基本积分：多项式、\(\frac1{x-a}\)、\(\frac{1}{(x-a)^k}\)、\(\frac{px+q}{x^2+px+q}\)。</p></div></div>
+    </section>
+
+    <div id="problems" style="scroll-margin-top:80px"></div>
+    <div class="tools" role="search">
+      <div class="tools-title"><b>17</b> 道题</div>
+      <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="8.1" aria-pressed="false">8.1</button><button class="sec-chip" type="button" data-sec-filter="8.2" aria-pressed="false">8.2</button><button class="sec-chip" type="button" data-sec-filter="8.3" aria-pressed="false">8.3</button><button class="sec-chip" type="button" data-sec-filter="8.4" aria-pressed="false">8.4</button></div>
+      <div class="tool-actions">
+        <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
+        <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
+      </div>
+    </div>
+    <div class="result-line">当前显示 <b id="result-num">17</b> / 17 题</div>
+    <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
+
+    <section aria-label="题目列表">
+      <div class="sec-divider" id="sec-8-1"><span class="sd-num">§8.1</span><h2>不定积分概念与基本积分公式</h2><span class="sd-count">2 题</span></div><article class="problem" id="c8-p1" data-sec="8.1" data-search="用基本积分公式直接求不定积分 求不定积分：\[ \int\left(3x^4-\frac2x+5e^x-4\sin x\right)\,dx. \] 直接积分 对应习题 8.1">
+  <div class="p-head">
+    <span class="p-index">01</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.1</span>
+      <span class="chip tag">直接积分</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.1</span>
+  </div>
+  <h3>用基本积分公式直接求不定积分</h3>
+  <div class="statement">求不定积分：\[
+\int\left(3x^4-\frac2x+5e^x-4\sin x\right)\,dx.
+\]</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>逐项用基本公式：\(\int x^n\,dx=\frac{x^{n+1}}{n+1}+C\ (n\neq-1)\)，\(\int\frac{dx}{x}=\ln|x|+C\)，\(\int e^x\,dx=e^x+C\)，\(\int\sin x\,dx=-\cos x+C\)；最后统一加一个常数 \(C\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>逐项积分：\[
+\int 3x^4\,dx=\frac{3x^5}{5}+C_1,\qquad \int-\frac2x\,dx=-2\ln|x|+C_2,
+\]</li><li>\[
+\int 5e^x\,dx=5e^x+C_3,\qquad \int(-4\sin x)\,dx=4\cos x+C_4.
+\]</li><li>合并常数 \(C=C_1+C_2+C_3+C_4\)，得\[
+\int\left(3x^4-\frac2x+5e^x-4\sin x\right)dx=\frac{3x^5}{5}-2\ln|x|+5e^x+4\cos x+C.
+\]</li><li>验算：求导得 \(3x^4-\frac2x+5e^x-4\sin x\)，与被积函数一致。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{3x^5}{5}-2\ln|x|+5e^x+4\cos x+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>不定积分的结果必须带任意常数 \(C\)；\(\frac1x\) 的积分要写 \(\ln|x|\)，绝对值不能省。</span></div>
+  </div>
+</article><article class="problem" id="c8-p2" data-sec="8.1" data-search="由切线斜率与过点条件求曲线方程 已知曲线 \(y=f(x)\) 上任一点处的切线斜率为 \(2x\)，且曲线经过点 \((1,2)\)。求曲线方程。 原函数概念 对应习题 8.1">
+  <div class="p-head">
+    <span class="p-index">02</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.1</span>
+      <span class="chip tag">原函数概念</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.1</span>
+  </div>
+  <h3>由切线斜率与过点条件求曲线方程</h3>
+  <div class="statement">已知曲线 \(y=f(x)\) 上任一点处的切线斜率为 \(2x\)，且曲线经过点 \((1,2)\)。求曲线方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>切线斜率就是导数：\(f'(x)=2x\)，所以 \(f(x)=\int 2x\,dx=x^2+C\)；再用过点条件定出 \(C\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>由题意 \(f'(x)=2x\)，故\[
+f(x)=\int 2x\,dx=x^2+C.
+\]</li><li>代入 \(f(1)=2\)：\(2=1+C\Rightarrow C=1\)。</li><li>所以曲线方程为 \(y=x^2+1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(y=x^2+1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>不定积分给出“一族曲线”，几何上彼此竖直平移；初始条件用来在这族曲线中选定一条。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-8-2"><span class="sd-num">§8.2</span><h2>换元积分法</h2><span class="sd-count">8 题</span></div><article class="problem" id="c8-p3" data-sec="8.2" data-search="凑微分求 \(2xe^{x^2}\) 的不定积分 求不定积分：\(\displaystyle\int 2x e^{x^2}\,dx\)。 第一类换元 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">第一类换元</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>凑微分求 \(2xe^{x^2}\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int 2x e^{x^2}\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>注意到 \((x^2)'=2x\)，令 \(u=x^2\)，则 \(du=2x\,dx\)，原式化为 \(\int e^u\,du\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(u=x^2\)，则 \(du=2x\,dx\)，\[
+\int 2xe^{x^2}dx=\int e^u\,du=e^u+C.
+\]</li><li>回代 \(u=x^2\)，得 \(e^{x^2}+C\)。验算：\((e^{x^2})'=2xe^{x^2}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(e^{x^2}+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>凑微分的关键是看出被积函数中“多出来的因子”恰是内层函数的导数；熟练后可直接写 \(\int e^{x^2}d(x^2)\)。</span></div>
+  </div>
+</article><article class="problem" id="c8-p4" data-sec="8.2" data-search="求 \(x\sqrt{1+x^2}\) 的不定积分 求不定积分：\(\displaystyle\int x\sqrt{1+x^2}\,dx\)。 第一类换元 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">第一类换元</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>求 \(x\sqrt{1+x^2}\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int x\sqrt{1+x^2}\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(u=1+x^2\)，则 \(du=2x\,dx\)，\(x\,dx=\frac12du\)，原式化为 \(\frac12\int u^{1/2}\,du\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(u=1+x^2\)，\(du=2x\,dx\)，\[
+\int x\sqrt{1+x^2}dx=\frac12\int u^{1/2}du=\frac12\cdot\frac23u^{3/2}+C=\frac13u^{3/2}+C.
+\]</li><li>回代得 \(\frac13(1+x^2)^{3/2}+C\)。验算：导数为 \(\frac13\cdot\frac32(1+x^2)^{1/2}\cdot2x=x\sqrt{1+x^2}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac13(1+x^2)^{3/2}+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>遇到 \(x^{2k+1}\sqrt{a+x^2}\) 型，令 \(u=a+x^2\) 把奇次幂的 \(x\) 吸收进 \(du\)，剩下的是 \(u\) 的幂函数。</span></div>
+  </div>
+</article><article class="problem" id="c8-p5" data-sec="8.2" data-search="求 \(\dfrac1{x\ln x}\) 的不定积分 求不定积分：\(\displaystyle\int\frac{dx}{x\ln x}\)。 第一类换元 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">05</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">第一类换元</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>求 \(\dfrac1{x\ln x}\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\frac{dx}{x\ln x}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(u=\ln x\)，则 \(du=\frac{dx}{x}\)，原式 \(=\int\frac{du}{u}=\ln|u|+C\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(u=\ln x\)（\(x&gt;0,\ x\neq1\)），则 \(du=\frac{dx}{x}\)，\[
+\int\frac{dx}{x\ln x}=\int\frac{du}{u}=\ln|u|+C.
+\]</li><li>回代得 \(\ln|\ln x|+C\)。验算：导数为 \(\frac1{\ln x}\cdot\frac1x=\frac1{x\ln x}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\ln|\ln x|+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>看到 \(\frac{dx}{x}\) 就想 \(d(\ln x)\)；这类“对数里套对数”的积分，绝对值符号要保留。</span></div>
+  </div>
+</article><article class="problem" id="c8-p6" data-sec="8.2" data-search="三角代换求 \(\sqrt{1-x^2}\) 的不定积分 求不定积分：\(\displaystyle\int\sqrt{1-x^2}\,dx\)。 第二类换元 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">第二类换元</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>三角代换求 \(\sqrt{1-x^2}\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\sqrt{1-x^2}\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(x=\sin t,\ t\in(-\frac\pi2,\frac\pi2)\)，则 \(\sqrt{1-x^2}=\cos t,\ dx=\cos t\,dt\)，原式化为 \(\int\cos^2t\,dt\)，再用降幂公式。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(x=\sin t\)，则 \(dx=\cos t\,dt\)，\(\sqrt{1-x^2}=\cos t\)（因为 \(t\in(-\frac\pi2,\frac\pi2)\) 时 \(\cos t&gt;0\)）。\[
+\int\sqrt{1-x^2}dx=\int\cos^2t\,dt=\int\frac{1+\cos2t}{2}dt=\frac t2+\frac{\sin2t}{4}+C.
+\]</li><li>回代：\(t=\arcsin x\)，\(\sin2t=2\sin t\cos t=2x\sqrt{1-x^2}\)。</li><li>所以\[
+\int\sqrt{1-x^2}dx=\frac12\arcsin x+\frac12x\sqrt{1-x^2}+C.
+\]</li><li>验算：导数为 \(\frac1{2\sqrt{1-x^2}}+\frac12\sqrt{1-x^2}-\frac{x^2}{2\sqrt{1-x^2}}=\frac{1+(1-x^2)-x^2}{2\sqrt{1-x^2}}=\sqrt{1-x^2}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac12\arcsin x+\dfrac12x\sqrt{1-x^2}+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(\sqrt{a^2-x^2}\) 用 \(x=a\sin t\)；回代时用直角三角形读出 \(\cos t=\frac{\sqrt{a^2-x^2}}a\)，可避免反三角恒等式出错。</span></div>
+  </div>
+</article><article class="problem" id="c8-p7" data-sec="8.2" data-search="求 \(\dfrac1{\sqrt{a^2-x^2}}\) 的不定积分 设 \(a&gt;0\)。求不定积分：\(\displaystyle\int\frac{dx}{\sqrt{a^2-x^2}}\)。 第二类换元 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">第二类换元</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>求 \(\dfrac1{\sqrt{a^2-x^2}}\) 的不定积分</h3>
+  <div class="statement">设 \(a&gt;0\)。求不定积分：\(\displaystyle\int\frac{dx}{\sqrt{a^2-x^2}}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(x=a\sin t\)，则 \(dx=a\cos t\,dt\)，分母 \(=a\cos t\)，约去后得 \(\int dt\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(x=a\sin t,\ t\in(-\frac\pi2,\frac\pi2)\)，则 \(dx=a\cos t\,dt\)，\(\sqrt{a^2-x^2}=a\cos t&gt;0\)。</li><li>\[
+\int\frac{dx}{\sqrt{a^2-x^2}}=\int\frac{a\cos t\,dt}{a\cos t}=\int dt=t+C=\arcsin\frac xa+C.
+\]</li><li>（也可写为 \(-\arccos\frac xa+C\)，两者差常数 \(\frac\pi2\)。）</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\arcsin\dfrac xa+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这是基本积分公式之一；注意定义域 \(|x|&lt;a\)，且结果求导为 \(\frac{1/a}{\sqrt{1-(x/a)^2}}=\frac1{\sqrt{a^2-x^2}}\)。</span></div>
+  </div>
+</article><article class="problem" id="c8-p8" data-sec="8.2" data-search="求 \(\dfrac1{1+e^x}\) 的不定积分 求不定积分：\(\displaystyle\int\frac{dx}{1+e^x}\)。 第一类换元 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">第一类换元</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>求 \(\dfrac1{1+e^x}\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\frac{dx}{1+e^x}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>两种做法：① 分子分母同乘 \(e^{-x}\)，令 \(u=1+e^{-x}\)；② 代数变形 \(\frac1{1+e^x}=1-\frac{e^x}{1+e^x}\)，后者凑 \(d(1+e^x)\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>变形：\[
+\frac1{1+e^x}=\frac{(1+e^x)-e^x}{1+e^x}=1-\frac{e^x}{1+e^x}.
+\]</li><li>积分：\[
+\int\frac{dx}{1+e^x}=\int dx-\int\frac{e^x}{1+e^x}dx=x-\int\frac{d(1+e^x)}{1+e^x}.
+\]</li><li>\[
+=x-\ln(1+e^x)+C.
+\]</li><li>验算：导数 \(1-\frac{e^x}{1+e^x}=\frac{1}{1+e^x}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(x-\ln(1+e^x)+C\)（等价地 \(-\ln(1+e^{-x})+C\)）。</div></div>
+    <div class="note"><b>方法提炼</b><span>分子分母同除以 \(e^x\) 得 \(\int\frac{e^{-x}}{1+e^{-x}}dx=-\ln(1+e^{-x})+C\)，两种答案只差常数：\(x-\ln(1+e^x)=-\ln(1+e^{-x})\)。</span></div>
+  </div>
+</article><article class="problem" id="c8-p9" data-sec="8.2" data-search="求 \(\sin^3x\) 的不定积分 求不定积分：\(\displaystyle\int\sin^3x\,dx\)。 三角积分 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">09</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">三角积分</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>求 \(\sin^3x\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\sin^3x\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>拆出一个 \(\sin x\) 作为 \(d(-\cos x)\)，剩下 \(\sin^2x=1-\cos^2x\)，令 \(u=\cos x\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\int\sin^3x\,dx=\int\sin^2x\sin x\,dx=-\int(1-\cos^2x)d(\cos x).
+\]</li><li>令 \(u=\cos x\)：\[
+-\int(1-u^2)du=-u+\frac{u^3}{3}+C=-\cos x+\frac{\cos^3x}{3}+C.
+\]</li><li>验算：导数 \(\sin x-\cos^2x\sin x=\sin x(1-\cos^2x)=\sin^3x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(-\cos x+\dfrac{\cos^3x}{3}+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(\sin\) 的奇次幂：拆一个 \(\sin x\) 凑 \(d(\cos x)\)；\(\cos\) 的奇次幂同理拆 \(\cos x\) 凑 \(d(\sin x)\)。偶次幂则用倍角降幂。</span></div>
+  </div>
+</article><article class="problem" id="c8-p10" data-sec="8.2" data-search="求 \(\dfrac1{1+\sqrt x}\) 的不定积分 求不定积分：\(\displaystyle\int\frac{dx}{1+\sqrt x}\)。 根式代换 对应习题 8.2">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.2</span>
+      <span class="chip tag">根式代换</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.2</span>
+  </div>
+  <h3>求 \(\dfrac1{1+\sqrt x}\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\frac{dx}{1+\sqrt x}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(t=\sqrt x\)，则 \(x=t^2,\ dx=2t\,dt\)，被积函数化为有理函数 \(\frac{2t}{1+t}\)，再做多项式除法。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(t=\sqrt x\ (t\ge0)\)，则 \(dx=2t\,dt\)，\[
+\int\frac{dx}{1+\sqrt x}=\int\frac{2t}{1+t}dt=2\int\left(1-\frac1{1+t}\right)dt.
+\]</li><li>\[
+=2t-2\ln(1+t)+C.
+\]</li><li>回代 \(t=\sqrt x\)：\[
+=2\sqrt x-2\ln(1+\sqrt x)+C.
+\]</li><li>验算：导数 \(=\frac1{\sqrt x}-\frac{2}{1+\sqrt x}\cdot\frac1{2\sqrt x}=\frac{1+\sqrt x-1}{\sqrt x(1+\sqrt x)}=\frac1{1+\sqrt x}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(2\sqrt x-2\ln(1+\sqrt x)+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>遇到 \(\sqrt[n]{ax+b}\) 型，令 \(t=\sqrt[n]{ax+b}\) 把无理积分化为有理积分；这是最通用的“去根号”手段。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-8-3"><span class="sd-num">§8.3</span><h2>分部积分法</h2><span class="sd-count">5 题</span></div><article class="problem" id="c8-p11" data-sec="8.3" data-search="求 \(xe^x\) 的不定积分 求不定积分：\(\displaystyle\int xe^x\,dx\)。 分部积分 对应习题 8.3">
+  <div class="p-head">
+    <span class="p-index">11</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.3</span>
+      <span class="chip tag">分部积分</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.3</span>
+  </div>
+  <h3>求 \(xe^x\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int xe^x\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(u=x,\ dv=e^x\,dx\)，则 \(du=dx,\ v=e^x\)，用 \(\int u\,dv=uv-\int v\,du\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\int xe^x\,dx=\int x\,d(e^x)=xe^x-\int e^x\,dx=xe^x-e^x+C.
+\]</li><li>整理得 \((x-1)e^x+C\)。验算：导数 \(e^x+(x-1)e^x=xe^x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\((x-1)e^x+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>分部积分选 \(u\) 的口诀“反对幂指三”：反三角、对数优先当 \(u\)，多项式可被求导降次，指数、三角函数放进 \(dv\)。</span></div>
+  </div>
+</article><article class="problem" id="c8-p12" data-sec="8.3" data-search="求 \(x\ln x\) 的不定积分 求不定积分：\(\displaystyle\int x\ln x\,dx\)。 分部积分 对应习题 8.3">
+  <div class="p-head">
+    <span class="p-index">12</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.3</span>
+      <span class="chip tag">分部积分</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.3</span>
+  </div>
+  <h3>求 \(x\ln x\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int x\ln x\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(u=\ln x,\ dv=x\,dx\)，则 \(du=\frac1x dx,\ v=\frac{x^2}{2}\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\int x\ln x\,dx=\frac{x^2}{2}\ln x-\int\frac{x^2}{2}\cdot\frac1x\,dx=\frac{x^2}{2}\ln x-\frac12\int x\,dx.
+\]</li><li>\[
+=\frac{x^2}{2}\ln x-\frac{x^2}{4}+C.
+\]</li><li>验算：导数 \(x\ln x+\frac{x^2}{2}\cdot\frac1x-\frac x2=x\ln x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{x^2}{2}\ln x-\dfrac{x^2}{4}+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>对数函数求导后变成有理函数，是分部积分中理想的第一因子；幂函数放进 \(dv\) 后次数升高，但积分更容易。</span></div>
+  </div>
+</article><article class="problem" id="c8-p13" data-sec="8.3" data-search="求 \(\arctan x\) 的不定积分 求不定积分：\(\displaystyle\int\arctan x\,dx\)。 分部积分 对应习题 8.3">
+  <div class="p-head">
+    <span class="p-index">13</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.3</span>
+      <span class="chip tag">分部积分</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.3</span>
+  </div>
+  <h3>求 \(\arctan x\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\arctan x\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>把 \(\arctan x\) 看成 \(\arctan x\cdot1\)，取 \(u=\arctan x,\ dv=dx\)，则 \(du=\frac{dx}{1+x^2},\ v=x\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\int\arctan x\,dx=x\arctan x-\int\frac{x}{1+x^2}dx.
+\]</li><li>而 \(\frac{x}{1+x^2}=\frac12\cdot\frac{2x}{1+x^2}\)，故\[
+\int\frac{x}{1+x^2}dx=\frac12\ln(1+x^2)+C.
+\]</li><li>所以\[
+\int\arctan x\,dx=x\arctan x-\frac12\ln(1+x^2)+C.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(x\arctan x-\dfrac12\ln(1+x^2)+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>单独的反三角函数或对数函数没有现成原函数公式，标准技巧就是“乘 1 后分部积分”。</span></div>
+  </div>
+</article><article class="problem" id="c8-p14" data-sec="8.3" data-search="求 \(e^x\sin x\) 的不定积分 求不定积分：\(\displaystyle\int e^x\sin x\,dx\)。 循环分部 对应习题 8.3">
+  <div class="p-head">
+    <span class="p-index">14</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.3</span>
+      <span class="chip tag">循环分部</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.3</span>
+  </div>
+  <h3>求 \(e^x\sin x\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int e^x\sin x\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分部积分两次，会出现原积分 \(I\) 的方程；移项解出 \(I\)。也可用复数法，但这里展示标准的循环分部。</div></div>
+    <div class="sol-body"><ol class="steps"><li>记 \(I=\int e^x\sin x\,dx\)。取 \(u=\sin x,\ dv=e^x dx\)：\[
+I=e^x\sin x-\int e^x\cos x\,dx.
+\]</li><li>对 \(\int e^x\cos x\,dx\) 再分部，取 \(u=\cos x,\ dv=e^xdx\)：\[
+\int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx=e^x\cos x+I.
+\]</li><li>代回：\(I=e^x\sin x-e^x\cos x-I\)，故 \(2I=e^x(\sin x-\cos x)\)，\[
+I=\frac{e^x(\sin x-\cos x)}2+C.
+\]</li><li>验算：导数 \(=\frac{e^x(\sin x-\cos x)+e^x(\cos x+\sin x)}2=e^x\sin x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{e^x(\sin x-\cos x)}2+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>循环分部时要保持“同一类因子当 \(u\)”的一致性（两次都选三角或两次都选指数），否则会回到原式 \(I=I\) 得不出结果。</span></div>
+  </div>
+</article><article class="problem" id="c8-p15" data-sec="8.3" data-search="求 \(\ln^2x\) 的不定积分 求不定积分：\(\displaystyle\int\ln^2x\,dx\)。 分部积分 对应习题 8.3">
+  <div class="p-head">
+    <span class="p-index">15</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.3</span>
+      <span class="chip tag">分部积分</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.3</span>
+  </div>
+  <h3>求 \(\ln^2x\) 的不定积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\ln^2x\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(u=\ln^2x,\ dv=dx\)，则 \(du=2\ln x\cdot\frac1x dx,\ v=x\)；剩下 \(\int\ln x\,dx\)，再分部一次。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\int\ln^2x\,dx=x\ln^2x-\int x\cdot2\ln x\cdot\frac1x\,dx=x\ln^2x-2\int\ln x\,dx.
+\]</li><li>而 \(\int\ln x\,dx=x\ln x-x+C_1\)（取 \(u=\ln x,\ dv=dx\)）。</li><li>所以\[
+\int\ln^2x\,dx=x\ln^2x-2(x\ln x-x)+C=x\ln^2x-2x\ln x+2x+C.
+\]</li><li>验算：导数 \(=\ln^2x+2\ln x-2\ln x-2+2=\ln^2x\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(x\ln^2x-2x\ln x+2x+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(\ln^kx\) 型每分部一次对数次数降低一次；反复使用 \(\int\ln x\,dx=x\ln x-x+C\) 即可。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-8-4"><span class="sd-num">§8.4</span><h2>有理函数的不定积分</h2><span class="sd-count">2 题</span></div><article class="problem" id="c8-p16" data-sec="8.4" data-search="求分母为不可约二次式的有理积分 求不定积分：\(\displaystyle\int\frac{x+1}{x^2-4x+5}\,dx\)。 有理函数 对应习题 8.4">
+  <div class="p-head">
+    <span class="p-index">16</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.4</span>
+      <span class="chip tag">有理函数</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.4</span>
+  </div>
+  <h3>求分母为不可约二次式的有理积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\frac{x+1}{x^2-4x+5}\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分母配方为 \((x-2)^2+1\)。把分子写成“分母导数的一半 + 常数”：\((x^2-4x+5)'=2x-4\)，故 \(x+1=\frac12(2x-4)+3\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\frac{x+1}{x^2-4x+5}=\frac12\cdot\frac{2x-4}{x^2-4x+5}+\frac3{(x-2)^2+1}.
+\]</li><li>积分：\[
+\int\frac{x+1}{x^2-4x+5}dx=\frac12\ln(x^2-4x+5)+3\int\frac{dx}{(x-2)^2+1}.
+\]</li><li>\[
+=\frac12\ln(x^2-4x+5)+3\arctan(x-2)+C.
+\]</li><li>验算：导数 \(=\frac12\cdot\frac{2x-4}{x^2-4x+5}+\frac3{(x-2)^2+1}=\frac{x+1}{x^2-4x+5}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac12\ln(x^2-4x+5)+3\arctan(x-2)+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>分母为 \(x^2+px+q\) 且不可约时，分子拆成“\(\lambda\cdot\) 分母导数 \(+\mu\)”，分别得到对数与反正切；\(\ln\) 内 \(x^2-4x+5&gt;0\) 恒成立，可省绝对值。</span></div>
+  </div>
+</article><article class="problem" id="c8-p17" data-sec="8.4" data-search="用部分分式求有理积分 求不定积分：\(\displaystyle\int\frac{2x+3}{(x-1)(x+2)}\,dx\)。 部分分式 对应习题 8.4">
+  <div class="p-head">
+    <span class="p-index">17</span>
+    <div class="p-meta">
+      <span class="chip sec">§8.4</span>
+      <span class="chip tag">部分分式</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 8.4</span>
+  </div>
+  <h3>用部分分式求有理积分</h3>
+  <div class="statement">求不定积分：\(\displaystyle\int\frac{2x+3}{(x-1)(x+2)}\,dx\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>真分式分解为 \(\frac{A}{x-1}+\frac{B}{x+2}\)。通分比较分子：\(2x+3=A(x+2)+B(x-1)\)；令 \(x=1\) 得 \(A=\frac53\)，令 \(x=-2\) 得 \(B=\frac13\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>设\[
+\frac{2x+3}{(x-1)(x+2)}=\frac{A}{x-1}+\frac{B}{x+2}.
+\]通分得 \(2x+3=A(x+2)+B(x-1)\)。</li><li>令 \(x=1\)：\(5=3A\Rightarrow A=\frac53\)；令 \(x=-2\)：\(-1=-3B\Rightarrow B=\frac13\)。</li><li>所以\[
+\int\frac{2x+3}{(x-1)(x+2)}dx=\frac53\int\frac{dx}{x-1}+\frac13\int\frac{dx}{x+2}.
+\]</li><li>\[
+=\frac53\ln|x-1|+\frac13\ln|x+2|+C.
+\]</li><li>验算：导数 \(\frac{5}{3(x-1)}+\frac{1}{3(x+2)}=\frac{5(x+2)+(x-1)}{3(x-1)(x+2)}=\frac{6x+9}{3(x-1)(x+2)}=\frac{2x+3}{(x-1)(x+2)}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\dfrac53\ln|x-1|+\dfrac13\ln|x+2|+C\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>部分分式的“赋值法”只对一次因式最快；若有重因式或不可约二次因式，需设更高次项或一次分子，再比较系数。</span></div>
+  </div>
+</article>
+    </section>
+
+    <nav class="pager" aria-label="章节切换">
+      <a href="chapter-7.html"><small>← 上一章</small><b>第7章 · 实数的完备性</b></a>
+      <a class="next" href="index.html"><small>回到总览 →</small><b>章节导览</b></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
+  </div>
+</footer>
+<button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="scrim"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

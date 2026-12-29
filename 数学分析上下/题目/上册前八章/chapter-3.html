@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>第3章 常见的曲面 · 解析几何题目精解</title>
-<meta name="description" content="本章从“轨迹条件 ↔ 方程”出发，依次认识柱面、锥面、旋转曲面、参数曲面与五种典型二次曲面，最后讨论二次直纹曲面的直母线。判断曲面类型的关键不是背方程，而是抓住“母线怎样运动”以及“平行截痕是什么”。">
+<title>第3章 函数极限 · 数学分析题目精解</title>
+<meta name="description" content="函数极限把数列极限的“离散逼近”推广为“连续逼近”，多了自变量趋向的六种方式，也多了左右极限、单侧极限与海涅（Heine）归结原则。本章的重点是 \(\varepsilon-\delta\) 证明、保">
 <meta name="color-scheme" content="light dark">
 <script>
-(function(){try{var k='geo-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
 </script>
 <link rel="stylesheet" href="assets/style.css">
 <script>
@@ -20,16 +20,16 @@ window.MathJax = {
 <script defer src="assets/mathjax.js"></script>
 </head>
 </head>
-<body data-subject="geo" id="top">
+<body data-subject="analysis" id="top">
 <div class="progress-bar"><span id="readbar"></span></div>
 <header class="topbar">
-  <a class="brand" href="index.html" aria-label="解析几何题目精解首页">
-    <span class="brand-mark">几</span>
-    <span class="brand-text"><b>解析几何 · 题目精解</b><small>GEOMETRY · 题解</small></span>
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
   </a>
-  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html" class="active">第3章</a><a href="chapter-4.html">第4章</a></nav>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html" class="active">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html">第5章</a><a href="chapter-6.html">第6章</a><a href="chapter-7.html">第7章</a><a href="chapter-8.html">第8章</a></nav>
   <div class="topbar-right">
-    <a class="cross-link" href="../数学分析_前八章_题目精解/index.html">切换至 数学分析 →</a>
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
     <div class="theme-switch" role="group" aria-label="主题模式">
       <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
       <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
@@ -42,7 +42,7 @@ window.MathJax = {
   <aside class="sidebar" id="sidebar" aria-label="本章目录">
   <div class="side-title">本章目录</div>
   <div class="side-progress" id="side-progress">
-    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 15</b></span></div>
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 14</b></span></div>
     <div class="side-track"><i id="side-progress-bar"></i></div>
   </div>
   <nav class="side-nav">
@@ -50,23 +50,23 @@ window.MathJax = {
     <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
     <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
     <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
-    <a href="#sec-3-1" data-sec-link="3.1"><span class="sn">3.1</span>图形和方程</a><div class="side-probs"><a href="#c3-p1" title="把二次方程配方成球面方程"><i>01</i><span class="spt">把二次方程配方成球面方程</span></a></div><a href="#sec-3-2" data-sec-link="3.2"><span class="sn">3.2</span>柱面和锥面</a><div class="side-probs"><a href="#c3-p2" title="求母线为斜方向的柱面方程"><i>02</i><span class="spt">求母线为斜方向的柱面方程</span></a><a href="#c3-p3" title="由顶点与准线求锥面方程"><i>03</i><span class="spt">由顶点与准线求锥面方程</span></a><a href="#c3-p4" title="识别锥面并指出顶点与一条准线"><i>04</i><span class="spt">识别锥面并指出顶点与一条准线</span></a></div><a href="#sec-3-3" data-sec-link="3.3"><span class="sn">3.3</span>旋转曲面</a><div class="side-probs"><a href="#c3-p5" title="抛物线绕坐标轴旋转"><i>05</i><span class="spt">抛物线绕坐标轴旋转</span></a><a href="#c3-p6" title="直线绕 \(z\) 轴旋转所得曲面"><i>06</i><span class="spt">直线绕 \(z\) 轴旋转所得曲面</span></a><a href="#c3-p7" title="椭圆绕 \(z\) 轴旋转"><i>07</i><span class="spt">椭圆绕 \(z\) 轴旋转</span></a></div><a href="#sec-3-4" data-sec-link="3.4"><span class="sn">3.4</span>曲线与曲面的参数方程，曲线族生成曲面</a><div class="side-probs"><a href="#c3-p8" title="圆柱螺线的方程与几何特征"><i>08</i><span class="spt">圆柱螺线的方程与几何特征</span></a><a href="#c3-p9" title="消去参数识别参数曲面"><i>09</i><span class="spt">消去参数识别参数曲面</span></a></div><a href="#sec-3-5" data-sec-link="3.5"><span class="sn">3.5</span>五种典型的二次曲面</a><div class="side-probs"><a href="#c3-p10" title="识别二次曲面的类型与对称轴"><i>10</i><span class="spt">识别二次曲面的类型与对称轴</span></a><a href="#c3-p11" title="配方并判断一般二次方程表示的曲面"><i>11</i><span class="spt">配方并判断一般二次方程表示的曲面</span></a><a href="#c3-p12" title="双曲抛物面的截痕分析"><i>12</i><span class="spt">双曲抛物面的截痕分析</span></a></div><a href="#sec-3-6" data-sec-link="3.6"><span class="sn">3.6</span>二次直纹曲面</a><div class="side-probs"><a href="#c3-p13" title="单叶双曲面的两族直母线"><i>13</i><span class="spt">单叶双曲面的两族直母线</span></a><a href="#c3-p14" title="双曲抛物面上的两族直母线"><i>14</i><span class="spt">双曲抛物面上的两族直母线</span></a></div><a href="#sec-3-7" data-sec-link="3.7"><span class="sn">3.7</span>作简图</a><div class="side-probs"><a href="#c3-p15" title="用截痕法分析椭球面并描述简图"><i>15</i><span class="spt">用截痕法分析椭球面并描述简图</span></a></div>
-    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>向量代数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>空间的平面与直线</a><a href="chapter-3.html" class="ch-link active"><span class="sn">CH03</span>常见的曲面</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>二次曲面的一般理论</a>
+    <a href="#sec-3-1" data-sec-link="3.1"><span class="sn">3.1</span>函数极限概念</a><div class="side-probs"><a href="#c3-p1" title="一次函数的 ε-δ 极限证明"><i>01</i><span class="spt">一次函数的 ε-δ 极限证明</span></a><a href="#c3-p2" title="分式函数的 ε-δ 极限证明"><i>02</i><span class="spt">分式函数的 ε-δ 极限证明</span></a><a href="#c3-p3" title="二次函数的 ε-δ 极限证明"><i>03</i><span class="spt">二次函数的 ε-δ 极限证明</span></a></div><a href="#sec-3-2" data-sec-link="3.2"><span class="sn">3.2</span>函数极限的性质</a><div class="side-probs"><a href="#c3-p4" title="由极限保号性推出局部保号"><i>04</i><span class="spt">由极限保号性推出局部保号</span></a><a href="#c3-p5" title="用迫敛性求 \(x\sin(1/x)\) 的极限"><i>05</i><span class="spt">用迫敛性求 \(x\sin(1/x)\) 的极限</span></a></div><a href="#sec-3-3" data-sec-link="3.3"><span class="sn">3.3</span>函数极限存在的条件</a><div class="side-probs"><a href="#c3-p6" title="取整函数在整数点的极限不存在"><i>06</i><span class="spt">取整函数在整数点的极限不存在</span></a><a href="#c3-p7" title="证明 \(\sin(1/x)\) 在 \(0\) 处极限不存在"><i>07</i><span class="spt">证明 \(\sin(1/x)\) 在 \(0\) 处极限不存在</span></a><a href="#c3-p8" title="有理化求根式极限"><i>08</i><span class="spt">有理化求根式极限</span></a></div><a href="#sec-3-4" data-sec-link="3.4"><span class="sn">3.4</span>两个重要极限</a><div class="side-probs"><a href="#c3-p9" title="证明 \(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)"><i>09</i><span class="spt">证明 \(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)</span></a><a href="#c3-p10" title="求 \(1-\cos x\) 与 \(x^2\) 之比的极限"><i>10</i><span class="spt">求 \(1-\cos x\) 与 \(x^2\) 之比的极限</span></a><a href="#c3-p11" title="求 \((1+2x)^{1/x}\) 的极限"><i>11</i><span class="spt">求 \((1+2x)^{1/x}\) 的极限</span></a></div><a href="#sec-3-5" data-sec-link="3.5"><span class="sn">3.5</span>无穷小量与无穷大量</a><div class="side-probs"><a href="#c3-p12" title="比较 \(1-\cos x\) 与 \(\tan x-\sin x\) 的阶"><i>12</i><span class="spt">比较 \(1-\cos x\) 与 \(\tan x-\sin x\) 的阶</span></a><a href="#c3-p13" title="用等价无穷小求极限"><i>13</i><span class="spt">用等价无穷小求极限</span></a><a href="#c3-p14" title="按定义证明 \(1/x\) 在 \(0^+\) 处为无穷大量"><i>14</i><span class="spt">按定义证明 \(1/x\) 在 \(0^+\) 处为无穷大量</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>实数集与函数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>数列极限</a><a href="chapter-3.html" class="ch-link active"><span class="sn">CH03</span>函数极限</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>函数的连续性</a><a href="chapter-5.html" class="ch-link"><span class="sn">CH05</span>导数和微分</a><a href="chapter-6.html" class="ch-link"><span class="sn">CH06</span>微分中值定理及其应用</a><a href="chapter-7.html" class="ch-link"><span class="sn">CH07</span>实数的完备性</a><a href="chapter-8.html" class="ch-link"><span class="sn">CH08</span>不定积分</a>
   </nav>
-  <div class="side-foot">解析几何 · 前4章题目精解<br>4 章 · 15 题 · 离线可用</div>
+  <div class="side-foot">数学分析 · 前8章题目精解<br>8 章 · 14 题 · 离线可用</div>
 </aside>
   <main class="main">
-    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">解析几何</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第3章 常见的曲面</span></nav>
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">数学分析</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第3章 函数极限</span></nav>
 
     <section class="chapter-hero" id="hero">
-      <div class="ch-kicker"><span class="ch-badge">CHAPTER 03</span><span>CURVES AND SURFACES</span></div>
-      <h1>常见的曲面</h1>
-      <p class="ch-intro">本章从“轨迹条件 ↔ 方程”出发，依次认识柱面、锥面、旋转曲面、参数曲面与五种典型二次曲面，最后讨论二次直纹曲面的直母线。判断曲面类型的关键不是背方程，而是抓住“母线怎样运动”以及“平行截痕是什么”。</p>
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 03</span><span>LIMITS OF FUNCTIONS</span></div>
+      <h1>函数极限</h1>
+      <p class="ch-intro">函数极限把数列极限的“离散逼近”推广为“连续逼近”，多了自变量趋向的六种方式，也多了左右极限、单侧极限与海涅（Heine）归结原则。本章的重点是 \(\varepsilon-\delta\) 证明、保号性与迫敛性，以及两个重要极限 \(\lim_{x\to0}\frac{\sin x}{x}=1\) 与 \(\lim_{x\to\infty}(1+\frac1x)^x=e\)。</p>
       <div class="ch-meta">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>7</b> 个节次</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>15</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>5</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>14</b> 道精选题</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 3–3.5 小时</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 2.5–3 小时</span>
       </div>
     </section>
 
@@ -74,398 +74,358 @@ window.MathJax = {
       <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
       <div class="toc-grid"><div class="toc-row">
   <span class="tr-sec">3.1</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-1">图形和方程</a><div class="tr-links"><a href="#c3-p1">01</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-3-1">函数极限概念</a><div class="tr-links"><a href="#c3-p1">01</a><a href="#c3-p2">02</a><a href="#c3-p3">03</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">3.2</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-2">柱面和锥面</a><div class="tr-links"><a href="#c3-p2">02</a><a href="#c3-p3">03</a><a href="#c3-p4">04</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-3-2">函数极限的性质</a><div class="tr-links"><a href="#c3-p4">04</a><a href="#c3-p5">05</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">3.3</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-3">旋转曲面</a><div class="tr-links"><a href="#c3-p5">05</a><a href="#c3-p6">06</a><a href="#c3-p7">07</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-3-3">函数极限存在的条件</a><div class="tr-links"><a href="#c3-p6">06</a><a href="#c3-p7">07</a><a href="#c3-p8">08</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">3.4</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-4">曲线与曲面的参数方程，曲线族生成曲面</a><div class="tr-links"><a href="#c3-p8">08</a><a href="#c3-p9">09</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-3-4">两个重要极限</a><div class="tr-links"><a href="#c3-p9">09</a><a href="#c3-p10">10</a><a href="#c3-p11">11</a></div></div>
 </div><div class="toc-row">
   <span class="tr-sec">3.5</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-5">五种典型的二次曲面</a><div class="tr-links"><a href="#c3-p10">10</a><a href="#c3-p11">11</a><a href="#c3-p12">12</a></div></div>
-</div><div class="toc-row">
-  <span class="tr-sec">3.6</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-6">二次直纹曲面</a><div class="tr-links"><a href="#c3-p13">13</a><a href="#c3-p14">14</a></div></div>
-</div><div class="toc-row">
-  <span class="tr-sec">3.7</span>
-  <div class="tr-body"><a class="tr-title" href="#sec-3-7">作简图</a><div class="tr-links"><a href="#c3-p15">15</a></div></div>
+  <div class="tr-body"><a class="tr-title" href="#sec-3-5">无穷小量与无穷大量</a><div class="tr-links"><a href="#c3-p12">12</a><a href="#c3-p13">13</a><a href="#c3-p14">14</a></div></div>
 </div></div>
     </section>
 
     <section class="map-box" id="map">
       <h2>本章知识地图</h2>
       <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
-      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>轨迹 ↔ 方程</b><p>曲面是满足某一几何条件的点的集合；建立方程就是把“距离、角度、共面”等条件坐标化。</p></div><div class="map-item"><span class="mi-no">02</span><b>柱面 · 锥面</b><p>柱面：母线平行定方向；锥面：母线过定点。消参数时抓住“母线上的点与准线上的点共线”。</p></div><div class="map-item"><span class="mi-no">03</span><b>旋转曲面</b><p>绕 \(z\) 轴旋转：把方程中的 \(y^2\)（或 \(x^2\)）换成 \(x^2+y^2\)，另一个变量不变。</p></div><div class="map-item"><span class="mi-no">04</span><b>二次曲面 · 直纹面</b><p>五种标准形靠“配方 + 截痕”识别；单叶双曲面与双曲抛物面上有两族直母线。</p></div></div>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>ε-δ 语言</b><p>\(\lim_{x\to x_0}f(x)=A\)：对任意 \(\varepsilon&gt;0\)，存在 \(\delta&gt;0\)，当 \(0&lt;|x-x_0|&lt;\delta\) 时 \(|f(x)-A|&lt;\varepsilon\)。注意 \(x_0\) 处可以无定义。</p></div><div class="map-item"><span class="mi-no">02</span><b>性质</b><p>唯一性、局部有界性、局部保号性、保不等式性、迫敛性、四则运算；复合函数极限要小心内层不能取到极限值。</p></div><div class="map-item"><span class="mi-no">03</span><b>存在条件</b><p>左右极限存在且相等 ⇔ 极限存在；海涅原则：任何趋于 \(x_0\) 的数列，其函数值都趋于同一数。</p></div><div class="map-item"><span class="mi-no">04</span><b>重要极限与无穷小</b><p>\(\frac{\sin x}{x}\to1\)、\((1+x)^{1/x}\to e\)；等价无穷小替换只能在乘除因子中整体使用。</p></div></div>
     </section>
 
     <div id="problems" style="scroll-margin-top:80px"></div>
     <div class="tools" role="search">
-      <div class="tools-title"><b>15</b> 道题</div>
+      <div class="tools-title"><b>14</b> 道题</div>
       <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
-      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="3.1" aria-pressed="false">3.1</button><button class="sec-chip" type="button" data-sec-filter="3.2" aria-pressed="false">3.2</button><button class="sec-chip" type="button" data-sec-filter="3.3" aria-pressed="false">3.3</button><button class="sec-chip" type="button" data-sec-filter="3.4" aria-pressed="false">3.4</button><button class="sec-chip" type="button" data-sec-filter="3.5" aria-pressed="false">3.5</button><button class="sec-chip" type="button" data-sec-filter="3.6" aria-pressed="false">3.6</button><button class="sec-chip" type="button" data-sec-filter="3.7" aria-pressed="false">3.7</button></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="3.1" aria-pressed="false">3.1</button><button class="sec-chip" type="button" data-sec-filter="3.2" aria-pressed="false">3.2</button><button class="sec-chip" type="button" data-sec-filter="3.3" aria-pressed="false">3.3</button><button class="sec-chip" type="button" data-sec-filter="3.4" aria-pressed="false">3.4</button><button class="sec-chip" type="button" data-sec-filter="3.5" aria-pressed="false">3.5</button></div>
       <div class="tool-actions">
         <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
         <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
       </div>
     </div>
-    <div class="result-line">当前显示 <b id="result-num">15</b> / 15 题</div>
+    <div class="result-line">当前显示 <b id="result-num">14</b> / 14 题</div>
     <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
 
     <section aria-label="题目列表">
-      <div class="sec-divider" id="sec-3-1"><span class="sd-num">§3.1</span><h2>图形和方程</h2><span class="sd-count">1 题</span></div><article class="problem" id="c3-p1" data-sec="3.1" data-search="把二次方程配方成球面方程 讨论方程 \(x^2+y^2+z^2-2x+4y-6z+5=0\) 所表示的曲面。 配方与识别 对应习题 3.1">
+      <div class="sec-divider" id="sec-3-1"><span class="sd-num">§3.1</span><h2>函数极限概念</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p1" data-sec="3.1" data-search="一次函数的 ε-δ 极限证明 按 \(\varepsilon-\delta\) 定义证明：\(\lim\limits_{x\to2}(3x+1)=7\)。 ε-δ 证明 对应习题 3.1">
   <div class="p-head">
     <span class="p-index">01</span>
     <div class="p-meta">
       <span class="chip sec">§3.1</span>
-      <span class="chip tag">配方与识别</span>
+      <span class="chip tag">ε-δ 证明</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 3.1</span>
   </div>
-  <h3>把二次方程配方成球面方程</h3>
-  <div class="statement">讨论方程 \(x^2+y^2+z^2-2x+4y-6z+5=0\) 所表示的曲面。</div>
+  <h3>一次函数的 ε-δ 极限证明</h3>
+  <div class="statement">按 \(\varepsilon-\delta\) 定义证明：\(\lim\limits_{x\to2}(3x+1)=7\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>分别对 \(x,y,z\) 配方，把方程写成 \((x-a)^2+(y-b)^2+(z-c)^2=R\) 的形式，再根据 \(R\) 的符号判断是球面、点还是虚轨迹。</div></div>
-    <div class="sol-body"><ol class="steps"><li>对 \(x\)：\(x^2-2x=(x-1)^2-1\)；对 \(y\)：\(y^2+4y=(y+2)^2-4\)；对 \(z\)：\(z^2-6z=(z-3)^2-9\)。</li><li>代入原方程：\((x-1)^2+(y+2)^2+(z-3)^2-1-4-9+5=0\)，即\[
-(x-1)^2+(y+2)^2+(z-3)^2=9.
-\]</li><li>右边 \(9=3^2&gt;0\)，所以这是以 \(C(1,-2,3)\) 为球心、半径 \(R=3\) 的球面。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>球面，球心 \((1,-2,3)\)，半径 \(3\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>配方的常数项别算错：左边每个完全平方多加了“半系数平方”，最后要在右边补回来。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>直接作差 \(|(3x+1)-7|=3|x-2|\)，令它小于 \(\varepsilon\) 得 \(|x-2|&lt;\varepsilon/3\)，取 \(\delta=\varepsilon/3\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>对任意 \(\varepsilon&gt;0\)，取 \(\delta=\frac\varepsilon3&gt;0\)。</li><li>当 \(0&lt;|x-2|&lt;\delta\) 时，\[
+|(3x+1)-7|=3|x-2|&lt;3\delta=3\cdot\frac\varepsilon3=\varepsilon.
+\]</li><li>由定义，\(\lim\limits_{x\to2}(3x+1)=7\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(7\)，可取 \(\delta=\varepsilon/3\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>一次函数最简单：误差与 \(|x-x_0|\) 成正比，比例系数就是斜率的绝对值。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-3-2"><span class="sd-num">§3.2</span><h2>柱面和锥面</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p2" data-sec="3.2" data-search="求母线为斜方向的柱面方程 求以曲线 \(\Gamma:\begin{cases}x^2+y^2=1,\\ z=0\end{cases}\) 为准线、母线方向为 \(\vec v=(1,1,1)\) 的柱面方程。 斜柱面 对应习题 3.2">
+</article><article class="problem" id="c3-p2" data-sec="3.1" data-search="分式函数的 ε-δ 极限证明 按定义证明：\(\lim\limits_{x\to1}\dfrac{2x+1}{x+1}=\dfrac32\)。 ε-δ 证明 对应习题 3.1">
   <div class="p-head">
     <span class="p-index">02</span>
     <div class="p-meta">
-      <span class="chip sec">§3.2</span>
-      <span class="chip tag">斜柱面</span>
-      <span class="chip lv lv2">提高</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.2</span>
-  </div>
-  <h3>求母线为斜方向的柱面方程</h3>
-  <div class="statement">求以曲线 \(\Gamma:\begin{cases}x^2+y^2=1,\\ z=0\end{cases}\) 为准线、母线方向为 \(\vec v=(1,1,1)\) 的柱面方程。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>点 \(P(x,y,z)\) 在柱面上 \(\iff\) 过 \(P\) 沿方向 \(\vec v\) 的直线与准线 \(\Gamma\) 相交。把这条直线参数化，令它落到平面 \(z=0\) 上，得到交点，再把交点代入准线方程。</div></div>
-    <div class="sol-body"><ol class="steps"><li>过 \(P(x,y,z)\) 沿 \(\vec v\) 的直线为 \((x+t,\ y+t,\ z+t)\)。</li><li>它与平面 \(z=0\) 相交需 \(z+t=0\Rightarrow t=-z\)，交点坐标为 \(Q(x-z,\ y-z,\ 0)\)。</li><li>要求 \(Q\) 在准线圆 \(x^2+y^2=1,\ z=0\) 上，即\[
-(x-z)^2+(y-z)^2=1.
-\]</li><li>这就是所求柱面方程（母线平行于 \((1,1,1)\) 的斜椭圆柱面）。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\((x-z)^2+(y-z)^2=1\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>求斜柱面的通法：把动点沿母线方向“推”到准线所在平面上，再让落点满足准线方程。</span></div>
-  </div>
-</article><article class="problem" id="c3-p3" data-sec="3.2" data-search="由顶点与准线求锥面方程 求以原点 \(O\) 为顶点、以圆 \(\Gamma:\begin{cases}x^2+y^2=4,\\ z=2\end{cases}\) 为准线的锥面方程。 锥面 对应习题 3.2">
-  <div class="p-head">
-    <span class="p-index">03</span>
-    <div class="p-meta">
-      <span class="chip sec">§3.2</span>
-      <span class="chip tag">锥面</span>
+      <span class="chip sec">§3.1</span>
+      <span class="chip tag">ε-δ 证明</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.2</span>
+    <span class="chip src">对应习题 3.1</span>
   </div>
-  <h3>由顶点与准线求锥面方程</h3>
-  <div class="statement">求以原点 \(O\) 为顶点、以圆 \(\Gamma:\begin{cases}x^2+y^2=4,\\ z=2\end{cases}\) 为准线的锥面方程。</div>
+  <h3>分式函数的 ε-δ 极限证明</h3>
+  <div class="statement">按定义证明：\(\lim\limits_{x\to1}\dfrac{2x+1}{x+1}=\dfrac32\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>锥面上任一点 \(P(x,y,z)\)（\(P\neq O\)）与顶点 \(O\) 的连线必与准线相交。写出直线 \(OP\)，令它与平面 \(z=2\) 相交，把交点代入准线方程。</div></div>
-    <div class="sol-body"><ol class="steps"><li>直线 \(OP\) 上的点为 \(t(x,y,z)\)。令 \(tz=2\)，得 \(t=\frac2z\)（锥面上非顶点的点满足 \(z\neq0\)）。</li><li>交点为 \(\left(\frac{2x}{z},\frac{2y}{z},2\right)\)。要求它在圆 \(x^2+y^2=4,\ z=2\) 上：\[
-\left(\frac{2x}{z}\right)^2+\left(\frac{2y}{z}\right)^2=4\Rightarrow x^2+y^2=z^2.
-\]</li><li>当 \(z=0\) 时方程给出 \(x=y=0\)，恰为顶点 \(O\)，所以顶点也包含在曲面内。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>锥面方程为 \(x^2+y^2=z^2\)，顶点为原点。</div></div>
-    <div class="note"><b>方法提炼</b><span>锥面方程的特点是“齐次”：若 \((x,y,z)\) 在锥面上，则对任意 \(t\)，\(t(x,y,z)\) 也在锥面上（顶点为原点时）。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>作差得 \(\frac{|x-1|}{2|x+1|}\)。先限制 \(|x-1|&lt;1\)，把分母中的 \(|x+1|\) 控制为大于 \(1\)，从而把误差放大为 \(\frac{|x-1|}{2}\)，再令它小于 \(\varepsilon\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\left|\frac{2x+1}{x+1}-\frac32\right|=\left|\frac{2(2x+1)-3(x+1)}{2(x+1)}\right|=\frac{|x-1|}{2|x+1|}.
+\]</li><li>先限制 \(|x-1|&lt;1\)，则 \(x\in(0,2)\)，故 \(x+1&gt;1\)，从而 \(\frac1{|x+1|}&lt;1\)。于是\[
+\frac{|x-1|}{2|x+1|}&lt;\frac{|x-1|}{2}.
+\]</li><li>对任意 \(\varepsilon&gt;0\)，取 \(\delta=\min\{1,2\varepsilon\}\)。当 \(0&lt;|x-1|&lt;\delta\) 时，上面两个条件都满足，故误差 \(&lt;\varepsilon\)。</li><li>由定义，极限为 \(\frac32\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(\frac32\)，可取 \(\delta=\min\{1,2\varepsilon\}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>分式极限的 ε-δ 证明通常分两步限制：先用“\(\delta\le1\)”把分母控制住，再解出 \(\delta\)；最终取两者的最小值。</span></div>
   </div>
-</article><article class="problem" id="c3-p4" data-sec="3.2" data-search="识别锥面并指出顶点与一条准线 证明方程 \(z^2=4(x^2+y^2)\) 表示一个锥面，并指出它的顶点和位于平面 \(z=2\) 上的一条准线。 识别锥面 对应习题 3.2 · 第 4 题（改编）">
+</article><article class="problem" id="c3-p3" data-sec="3.1" data-search="二次函数的 ε-δ 极限证明 按定义证明：\(\lim\limits_{x\to1}x^2=1\)。 ε-δ 证明 对应习题 3.1">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§3.1</span>
+      <span class="chip tag">ε-δ 证明</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 3.1</span>
+  </div>
+  <h3>二次函数的 ε-δ 极限证明</h3>
+  <div class="statement">按定义证明：\(\lim\limits_{x\to1}x^2=1\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>\(|x^2-1|=|x-1||x+1|\)，先限制 \(|x-1|&lt;1\) 得 \(0&lt;x&lt;2\)，于是 \(|x+1|&lt;3\)，再取 \(\delta=\min\{1,\varepsilon/3\}\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>先设 \(|x-1|&lt;1\)，则 \(0&lt;x&lt;2\)，从而 \(|x+1|&lt;3\)。于是\[
+|x^2-1|=|x-1||x+1|&lt;3|x-1|.
+\]</li><li>任给 \(\varepsilon&gt;0\)，取 \(\delta=\min\{1,\varepsilon/3\}\)。当 \(0&lt;|x-1|&lt;\delta\) 时，\(|x-1|&lt;1\) 且 \(|x-1|&lt;\varepsilon/3\)，所以 \(|x^2-1|&lt;3\cdot\frac\varepsilon3=\varepsilon\)。</li><li>故 \(\lim\limits_{x\to1}x^2=1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>二次函数的关键是先“局部有界”控制 \(|x+1|\)；若不限制 \(\delta\le1\)，\(|x+1|\) 会随 \(x\) 增大而失控。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-3-2"><span class="sd-num">§3.2</span><h2>函数极限的性质</h2><span class="sd-count">2 题</span></div><article class="problem" id="c3-p4" data-sec="3.2" data-search="由极限保号性推出局部保号 设 \(\lim\limits_{x\to x_0}f(x)=A&gt;0\)。证明：存在 \(\delta&gt;0\)，当 \(0&lt;|x-x_0|&lt;\delta\) 时，\(f(x)&gt;\dfrac A2&gt;0\)。 局部保号性 对应习题 3.2">
   <div class="p-head">
     <span class="p-index">04</span>
     <div class="p-meta">
       <span class="chip sec">§3.2</span>
-      <span class="chip tag">识别锥面</span>
+      <span class="chip tag">局部保号性</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.2 · 第 4 题（改编）</span>
+    <span class="chip src">对应习题 3.2</span>
   </div>
-  <h3>识别锥面并指出顶点与一条准线</h3>
-  <div class="statement">证明方程 \(z^2=4(x^2+y^2)\) 表示一个锥面，并指出它的顶点和位于平面 \(z=2\) 上的一条准线。</div>
+  <h3>由极限保号性推出局部保号</h3>
+  <div class="statement">设 \(\lim\limits_{x\to x_0}f(x)=A&gt;0\)。证明：存在 \(\delta&gt;0\)，当 \(0&lt;|x-x_0|&lt;\delta\) 时，\(f(x)&gt;\dfrac A2&gt;0\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>把方程写成“二次齐次”形式，或把它与“过顶点、过准线的直线”对照。令 \(z=2\) 看截线，再验证锥面由原点与该截线上点的连线扫出。</div></div>
-    <div class="sol-body"><ol class="steps"><li>在平面 \(z=2\) 上，方程变为 \(4=4(x^2+y^2)\)，即 \(x^2+y^2=1\)，这是一条圆 \(\Gamma\)。</li><li>任取 \(\Gamma\) 上一点 \(Q(x_0,y_0,2)\)，直线 \(OQ\) 上的点为 \(t(x_0,y_0,2)\)。代入左边 \(z^2\) 得 \((2t)^2=4t^2\)，代入右边 \(4(x^2+y^2)\) 得 \(4t^2(x_0^2+y_0^2)=4t^2\)，恒成立。</li><li>所以整条直线 \(OQ\) 都在曲面上；让 \(Q\) 遍取 \(\Gamma\)，这些过原点的直线扫出整个曲面，故它是顶点为 \(O\) 的锥面。</li><li>标准形可写为 \(\frac{x^2}{1^2}+\frac{y^2}{1^2}=\frac{z^2}{2^2}\)（二次锥面），顶点 \(O(0,0,0)\)，准线可取 \(\begin{cases}x^2+y^2=1,\\ z=2.\end{cases}\)</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>顶点 \(O(0,0,0)\)；准线可取 \(\begin{cases}x^2+y^2=1,\\ z=2.\end{cases}\)</div></div>
-    <div class="note"><b>方法提炼</b><span>方程中每一项都是二次且没有一次项、常数项（齐次），通常以原点为顶点；要证“确实是锥面”，最好写出准线并验证连线在曲面上。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>取 \(\varepsilon=\frac A2\)。极限定义保证在充分小的空心邻域内 \(f(x)\) 落在 \((A-\varepsilon,A+\varepsilon)\) 内，其左端点恰为 \(A/2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>取 \(\varepsilon=\frac A2&gt;0\)。由 \(\lim\limits_{x\to x_0}f(x)=A\)，存在 \(\delta&gt;0\)，当 \(0&lt;|x-x_0|&lt;\delta\) 时，\(|f(x)-A|&lt;\frac A2\)。</li><li>去掉绝对值：\(A-\frac A2&lt;f(x)&lt;A+\frac A2\)，即 \(f(x)&gt;\frac A2&gt;0\)。</li><li>结论得证。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>取 \(\delta\) 对应于 \(\varepsilon=A/2\) 即可。</div></div>
+    <div class="note"><b>方法提炼</b><span>保号性后续常用于证明“极限非零则局部同号”以及反证法（如导数为正推出单调）。\(\varepsilon\) 取为极限绝对值的一半是标准技巧。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-3-3"><span class="sd-num">§3.3</span><h2>旋转曲面</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p5" data-sec="3.3" data-search="抛物线绕坐标轴旋转 求曲线 \(\begin{cases}y^2=2z,\\ x=0\end{cases}\) 绕 \(z\) 轴旋转所得旋转曲面的方程。 旋转曲面 对应习题 3.3">
+</article><article class="problem" id="c3-p5" data-sec="3.2" data-search="用迫敛性求 \(x\sin(1/x)\) 的极限 求极限：\(\lim\limits_{x\to0}x\sin\dfrac1x\)。 迫敛性 对应习题 3.2">
   <div class="p-head">
     <span class="p-index">05</span>
     <div class="p-meta">
-      <span class="chip sec">§3.3</span>
-      <span class="chip tag">旋转曲面</span>
+      <span class="chip sec">§3.2</span>
+      <span class="chip tag">迫敛性</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.3</span>
+    <span class="chip src">对应习题 3.2</span>
   </div>
-  <h3>抛物线绕坐标轴旋转</h3>
-  <div class="statement">求曲线 \(\begin{cases}y^2=2z,\\ x=0\end{cases}\) 绕 \(z\) 轴旋转所得旋转曲面的方程。</div>
+  <h3>用迫敛性求 \(x\sin(1/x)\) 的极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}x\sin\dfrac1x\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>曲线在 \(yOz\) 平面内，绕 \(z\) 轴旋转时，\(z\) 坐标不变，点到 \(z\) 轴的距离 \(r=\sqrt{x^2+y^2}\) 等于原来的 \(|y|\)。把原方程中的 \(y^2\) 换成 \(x^2+y^2\) 即可。</div></div>
-    <div class="sol-body"><ol class="steps"><li>设原点为 \(P(x,y,z)\)，它由曲线上点 \(P_0(0,y_0,z_0)\) 旋转而来，则 \(z=z_0\)，且 \(x^2+y^2=y_0^2\)。</li><li>\(P_0\) 在曲线上：\(y_0^2=2z_0\)。消去 \(y_0,z_0\)：\(x^2+y^2=2z\)。</li><li>这是以 \(z\) 轴为对称轴的旋转抛物面（也是椭圆抛物面的特殊情形）。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(x^2+y^2=2z\)（旋转抛物面）。</div></div>
-    <div class="note"><b>方法提炼</b><span>绕 \(z\) 轴：\(y^2\to x^2+y^2\)；绕 \(y\) 轴：\(z^2\to x^2+z^2\)；绕 \(x\) 轴：\(y^2\to y^2+z^2\)。口诀：“绕谁谁不变，另一个平方换成两个平方之和”。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>虽然 \(\sin(1/x)\) 在 \(0\) 附近振荡，但有界：\(|\sin(1/x)|\le1\)。因此 \(0\le|x\sin(1/x)|\le|x|\)，由迫敛性或“无穷小 × 有界量 = 无穷小”得极限 \(0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>对一切 \(x\neq0\)，\(\left|\sin\frac1x\right|\le1\)，故 \(0\le\left|x\sin\frac1x\right|\le|x|\)。</li><li>当 \(x\to0\) 时 \(|x|\to0\)，由迫敛性，\(\lim\limits_{x\to0}\left|x\sin\frac1x\right|=0\)，从而 \(\lim\limits_{x\to0}x\sin\frac1x=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>“无穷小量乘以有界函数仍是无穷小量”是重要结论；它不要求振荡部分有极限，只要有界。</span></div>
   </div>
-</article><article class="problem" id="c3-p6" data-sec="3.3" data-search="直线绕 \(z\) 轴旋转所得曲面 求直线 \(\begin{cases}z=y,\\ x=0\end{cases}\) 绕 \(z\) 轴旋转所得旋转曲面的方程，并指出曲面名称。 直线旋转成锥面 对应习题 3.3">
+</article><div class="sec-divider" id="sec-3-3"><span class="sd-num">§3.3</span><h2>函数极限存在的条件</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p6" data-sec="3.3" data-search="取整函数在整数点的极限不存在 设 \(f(x)=[x]\) 为取整函数。讨论 \(\lim\limits_{x\to0}f(x)\) 是否存在。 左右极限 对应习题 3.1">
   <div class="p-head">
     <span class="p-index">06</span>
     <div class="p-meta">
       <span class="chip sec">§3.3</span>
-      <span class="chip tag">直线旋转成锥面</span>
+      <span class="chip tag">左右极限</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.3</span>
+    <span class="chip src">对应习题 3.1</span>
   </div>
-  <h3>直线绕 \(z\) 轴旋转所得曲面</h3>
-  <div class="statement">求直线 \(\begin{cases}z=y,\\ x=0\end{cases}\) 绕 \(z\) 轴旋转所得旋转曲面的方程，并指出曲面名称。</div>
+  <h3>取整函数在整数点的极限不存在</h3>
+  <div class="statement">设 \(f(x)=[x]\) 为取整函数。讨论 \(\lim\limits_{x\to0}f(x)\) 是否存在。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>直线在 \(yOz\) 平面内，且过原点。旋转时 \(z\) 不变，半径 \(\sqrt{x^2+y^2}=|y_0|=|z_0|=|z|\)，故得锥面。</div></div>
-    <div class="sol-body"><ol class="steps"><li>设旋转后的点为 \(P(x,y,z)\)，对应直线上点 \(P_0(0,y_0,z_0)\)。则 \(z=z_0\) 且 \(x^2+y^2=y_0^2\)。</li><li>由直线方程 \(z_0=y_0\)，得 \(x^2+y^2=z^2\)。</li><li>这是顶点在原点、轴为 \(z\) 轴的圆锥面（母线与轴夹角 \(45^\circ\)）。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(x^2+y^2=z^2\)（圆锥面）。</div></div>
-    <div class="note"><b>方法提炼</b><span>直线绕与它相交的轴旋转得到锥面；若直线平行于轴，则得到圆柱面。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>在 \(0\) 的两侧，取整函数分别为 \(-1\) 与 \(0\)，左右极限不相等，故极限不存在。</div></div>
+    <div class="sol-body"><ol class="steps"><li>当 \(x\to0^-\) 时，\(-1&lt;x&lt;0\)，故 \([x]=-1\)，所以 \(\lim\limits_{x\to0^-}[x]=-1\)。</li><li>当 \(x\to0^+\) 时，\(0&lt;x&lt;1\)，故 \([x]=0\)，所以 \(\lim\limits_{x\to0^+}[x]=0\)。</li><li>左右极限存在但不相等（\(-1\neq0\)），故 \(\lim\limits_{x\to0}[x]\) 不存在。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限不存在（左极限 \(-1\)，右极限 \(0\)）。</div></div>
+    <div class="note"><b>方法提炼</b><span>分段函数在分段点、取整函数在整数点，都必须分别看左右极限；左右极限相等是极限存在的充要条件。</span></div>
   </div>
-</article><article class="problem" id="c3-p7" data-sec="3.3" data-search="椭圆绕 \(z\) 轴旋转 求曲线 \(\begin{cases}\dfrac{x^2}{a^2}+\dfrac{z^2}{c^2}=1,\\[4pt] y=0\end{cases}\) 绕 \(z\) 轴旋转所得曲面的方程（\(a,c&gt;0\)）。 椭圆旋转成椭球 对应习题 3.3">
+</article><article class="problem" id="c3-p7" data-sec="3.3" data-search="证明 \(\sin(1/x)\) 在 \(0\) 处极限不存在 证明：\(\lim\limits_{x\to0}\sin\dfrac1x\) 不存在。 海涅原则 对应习题 3.3">
   <div class="p-head">
     <span class="p-index">07</span>
     <div class="p-meta">
       <span class="chip sec">§3.3</span>
-      <span class="chip tag">椭圆旋转成椭球</span>
+      <span class="chip tag">海涅原则</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 3.3</span>
+  </div>
+  <h3>证明 \(\sin(1/x)\) 在 \(0\) 处极限不存在</h3>
+  <div class="statement">证明：\(\lim\limits_{x\to0}\sin\dfrac1x\) 不存在。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>用海涅归结原则：找两个都趋于 \(0\) 的数列 \(\{x_n\},\{y_n\}\)，使对应的函数值趋于不同的数（一个为 \(0\)，一个为 \(1\)）。</div></div>
+    <div class="sol-body"><ol class="steps"><li>取 \(x_n=\frac1{n\pi}\to0\ (n\to\infty)\)。则 \(\sin\frac1{x_n}=\sin(n\pi)=0\to0\)。</li><li>取 \(y_n=\frac1{\frac\pi2+2n\pi}\to0\)。则 \(\sin\frac1{y_n}=\sin\left(\frac\pi2+2n\pi\right)=1\to1\)。</li><li>两个数列都趋于 \(0\)，但函数值分别趋于 \(0\) 与 \(1\)，由海涅原则，极限不存在。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限不存在。</div></div>
+    <div class="note"><b>方法提炼</b><span>海涅原则的意义：函数极限存在 \(\Rightarrow\) 沿任何趋于 \(x_0\) 的数列，函数值都趋于同一极限。找两条“路径”得到不同结果即可否定存在。</span></div>
+  </div>
+</article><article class="problem" id="c3-p8" data-sec="3.3" data-search="有理化求根式极限 求极限：\(\lim\limits_{x\to0}\dfrac{\sqrt{1+x}-1}{x}\)。 根式极限 对应习题 3.3">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§3.3</span>
+      <span class="chip tag">根式极限</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 3.3</span>
   </div>
-  <h3>椭圆绕 \(z\) 轴旋转</h3>
-  <div class="statement">求曲线 \(\begin{cases}\dfrac{x^2}{a^2}+\dfrac{z^2}{c^2}=1,\\[4pt] y=0\end{cases}\) 绕 \(z\) 轴旋转所得曲面的方程（\(a,c&gt;0\)）。</div>
+  <h3>有理化求根式极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}\dfrac{\sqrt{1+x}-1}{x}\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>绕 \(z\) 轴旋转，\(z\) 不变，\(x^2\) 换成 \(x^2+y^2\)。</div></div>
-    <div class="sol-body"><ol class="steps"><li>设旋转曲面上点 \(P(x,y,z)\) 由曲线上点 \(P_0(x_0,0,z_0)\) 旋转得到，则 \(z=z_0\)，\(x^2+y^2=x_0^2\)。</li><li>\(P_0\) 满足 \(\frac{x_0^2}{a^2}+\frac{z_0^2}{c^2}=1\)，代入 \(x_0^2=x^2+y^2,\ z_0=z\)：\[
-\frac{x^2+y^2}{a^2}+\frac{z^2}{c^2}=1.
-\]</li><li>当 \(a=c\) 时得到球面 \(x^2+y^2+z^2=a^2\)；一般情形是旋转椭球面。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(\dfrac{x^2+y^2}{a^2}+\dfrac{z^2}{c^2}=1\)（旋转椭球面）。</div></div>
-    <div class="note"><b>方法提炼</b><span>曲线绕哪条轴旋转，就保留哪条轴的变量，把另一个变量的平方换成“该变量与垂直方向变量的平方和”。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>分子有理化：乘除 \(\sqrt{1+x}+1\)，约去 \(x\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\frac{\sqrt{1+x}-1}{x}=\frac{(\sqrt{1+x}-1)(\sqrt{1+x}+1)}{x(\sqrt{1+x}+1)}=\frac{(1+x)-1}{x(\sqrt{1+x}+1)}=\frac1{\sqrt{1+x}+1}.
+\]</li><li>当 \(x\to0\) 时 \(\sqrt{1+x}\to1\)，故极限为 \(\frac1{1+1}=\frac12\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(\frac12\)；即 \(\sqrt{1+x}-1\sim\frac12x\ (x\to0)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>根式差先有理化，往往能直接约掉致零因子；这也是得到等价无穷小 \(\sqrt{1+x}-1\sim\frac12x\) 的最快方式。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-3-4"><span class="sd-num">§3.4</span><h2>曲线与曲面的参数方程，曲线族生成曲面</h2><span class="sd-count">2 题</span></div><article class="problem" id="c3-p8" data-sec="3.4" data-search="圆柱螺线的方程与几何特征 已知曲线的参数方程为\[ \Gamma:\begin{cases}x=a\cos t,\\ y=a\sin t,\\ z=bt,\end{cases}\quad t\in\mathbb R\ (a&gt;0,\ b&gt;0). \] 说明它是一条什么曲线，写出它所在的一个柱面方程，并说明参数 \(b\) 的几何意义。 参数曲线 对应习题 3.4">
-  <div class="p-head">
-    <span class="p-index">08</span>
-    <div class="p-meta">
-      <span class="chip sec">§3.4</span>
-      <span class="chip tag">参数曲线</span>
-      <span class="chip lv lv1">基础</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.4</span>
-  </div>
-  <h3>圆柱螺线的方程与几何特征</h3>
-  <div class="statement">已知曲线的参数方程为\[
-\Gamma:\begin{cases}x=a\cos t,\\ y=a\sin t,\\ z=bt,\end{cases}\quad t\in\mathbb R\ (a&gt;0,\ b&gt;0).
-\]
-说明它是一条什么曲线，写出它所在的一个柱面方程，并说明参数 \(b\) 的几何意义。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>前两个坐标说明点在半径为 \(a\) 的圆柱面上；第三个坐标随参数匀速上升。消去 \(t\) 时，注意反三角函数的多值性，最好保留“柱面 + 参数关系”的等价描述。</div></div>
-    <div class="sol-body"><ol class="steps"><li>由 \(x=a\cos t,\ y=a\sin t\) 得 \(x^2+y^2=a^2(\cos^2t+\sin^2t)=a^2\)，故曲线在圆柱面 \(x^2+y^2=a^2\) 上。</li><li>参数增大 \(2\pi\) 时，\(x,y\) 回到原值，而 \(z\) 增加 \(2\pi b\)，所以这是等距上升的圆柱螺线，螺距为 \(2\pi b\)。</li><li>因为 \(t=\frac zb\)，也可写成 \(x=a\cos\frac zb,\ y=a\sin\frac zb\)。若用反三角函数，需按象限分段；因此在实数范围它不能用一个简单的 \(y=f(x,z)\) 表示。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>圆柱螺线，位于圆柱面 \(x^2+y^2=a^2\) 上；等价方程 \(x=a\cos\frac zb,\ y=a\sin\frac zb\)；螺距 \(2\pi b\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>参数方程消参时，若出现平方关系，往往只得到“曲线所在曲面”而会引入多余点；要完整描述，需保留参数或限定范围。</span></div>
-  </div>
-</article><article class="problem" id="c3-p9" data-sec="3.4" data-search="消去参数识别参数曲面 已知曲面的参数方程为\[ \vec r(u,v)=(u\cos v,\ u\sin v,\ u^2),\qquad u\ge0,\ v\in[0,2\pi). \] 消去参数 \(u,v\)，指出该曲面的名称。 参数曲面 对应习题 3.4">
+</article><div class="sec-divider" id="sec-3-4"><span class="sd-num">§3.4</span><h2>两个重要极限</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p9" data-sec="3.4" data-search="证明 \(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\) 证明第一个重要极限：\(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)。 重要极限 对应习题 3.4">
   <div class="p-head">
     <span class="p-index">09</span>
     <div class="p-meta">
       <span class="chip sec">§3.4</span>
-      <span class="chip tag">参数曲面</span>
+      <span class="chip tag">重要极限</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 3.4</span>
+  </div>
+  <h3>证明 \(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)</h3>
+  <div class="statement">证明第一个重要极限：\(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先看 \(0&lt;x&lt;\frac\pi2\)：比较三个图形面积——三角形 \(OAB\)、扇形 \(OAB\)、切线三角形 \(OAC\)，得 \(\sin x&lt;x&lt;\tan x\)，除以 \(x\) 并取倒数得 \(\cos x&lt;\frac{\sin x}{x}&lt;1\)。由偶性推广到 \(x\to0^-\)，再用迫敛性。</div></div>
+    <div class="sol-body"><ol class="steps"><li>设 \(0&lt;x&lt;\frac\pi2\)。在单位圆中，设 \(\angle AOB=x\)，过 \(B\) 作切线交 \(OA\) 延长线于 \(C\)。则 \(\triangle OAB\) 的面积 \(&lt;\) 扇形 \(OAB\) 的面积 \(&lt;\) \(\triangle OAC\) 的面积，即\[
+\frac12\sin x&lt;\frac12 x&lt;\frac12\tan x.
+\]</li><li>除以 \(\frac12 x&gt;0\)：\(\frac{\sin x}{x}&lt;1&lt;\frac{\tan x}{x}\)。由后一个不等式 \(\frac{\sin x}{x}&gt;\cos x\)，故\[
+\cos x&lt;\frac{\sin x}{x}&lt;1.
+\]</li><li>当 \(x\to0^+\) 时，\(\cos x\to1\)（余弦连续），由迫敛性 \(\lim\limits_{x\to0^+}\frac{\sin x}{x}=1\)。</li><li>当 \(x\to0^-\) 时，令 \(t=-x&gt;0\)，\(\frac{\sin x}{x}=\frac{-\sin t}{-t}=\frac{\sin t}{t}\to1\)。左右极限都为 \(1\)，故 \(\lim\limits_{x\to0}\frac{\sin x}{x}=1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\lim\limits_{x\to0}\dfrac{\sin x}{x}=1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这个极限是三角函数求导与等价无穷小的基石；注意 \(\frac{\sin x}{x}\) 是偶函数，所以两侧极限相同。</span></div>
+  </div>
+</article><article class="problem" id="c3-p10" data-sec="3.4" data-search="求 \(1-\cos x\) 与 \(x^2\) 之比的极限 求极限：\(\lim\limits_{x\to0}\dfrac{1-\cos x}{x^2}\)。 重要极限应用 对应习题 3.4">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§3.4</span>
+      <span class="chip tag">重要极限应用</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 3.4</span>
   </div>
-  <h3>消去参数识别参数曲面</h3>
-  <div class="statement">已知曲面的参数方程为\[
-\vec r(u,v)=(u\cos v,\ u\sin v,\ u^2),\qquad u\ge0,\ v\in[0,2\pi).
-\]
-消去参数 \(u,v\)，指出该曲面的名称。</div>
+  <h3>求 \(1-\cos x\) 与 \(x^2\) 之比的极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}\dfrac{1-\cos x}{x^2}\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>前两个分量形如极坐标，平方和为 \(u^2\)，而第三个分量恰为 \(u^2\)。因此 \(z=x^2+y^2\)。</div></div>
-    <div class="sol-body"><ol class="steps"><li>\(x^2+y^2=u^2\cos^2v+u^2\sin^2v=u^2\)。</li><li>又 \(z=u^2\)，故 \(z=x^2+y^2\)。</li><li>因为 \(u\ge0\)，对任意 \((x,y)\in\mathbb R^2\)，取 \(u=\sqrt{x^2+y^2}\) 即可实现，所以没有额外限制。曲面是旋转抛物面。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(z=x^2+y^2\)，旋转抛物面。</div></div>
-    <div class="note"><b>方法提炼</b><span>看到 \((u\cos v,u\sin v)\) 就想到极坐标：\(x^2+y^2=u^2\)；再看第三个分量与 \(u\) 的关系。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>用半角公式 \(1-\cos x=2\sin^2\frac x2\)，再凑成 \(\left(\frac{\sin(x/2)}{x/2}\right)^2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(1-\cos x=2\sin^2\frac x2\)，故\[
+\frac{1-\cos x}{x^2}=\frac{2\sin^2\frac x2}{x^2}=\frac12\left(\frac{\sin\frac x2}{\frac x2}\right)^2.
+\]</li><li>当 \(x\to0\) 时 \(\frac x2\to0\)，由重要极限 \(\frac{\sin(x/2)}{x/2}\to1\)，所以原式 \(\to\frac12\cdot1^2=\frac12\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(\frac12\)；即 \(1-\cos x\sim\frac12x^2\ (x\to0)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(1-\cos x\sim\frac12x^2\) 是最常用的等价无穷小之一；用半角公式比直接洛必达更早可用（此时还没学导数）。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-3-5"><span class="sd-num">§3.5</span><h2>五种典型的二次曲面</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p10" data-sec="3.5" data-search="识别二次曲面的类型与对称轴 指出曲面 \(9x^2-4y^2+36z^2=36\) 的类型、对称轴，并说明它与坐标平面的截痕。 识别单叶双曲面 对应习题 3.5">
-  <div class="p-head">
-    <span class="p-index">10</span>
-    <div class="p-meta">
-      <span class="chip sec">§3.5</span>
-      <span class="chip tag">识别单叶双曲面</span>
-      <span class="chip lv lv1">基础</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.5</span>
-  </div>
-  <h3>识别二次曲面的类型与对称轴</h3>
-  <div class="statement">指出曲面 \(9x^2-4y^2+36z^2=36\) 的类型、对称轴，并说明它与坐标平面的截痕。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>两边除以 \(36\) 化成标准形，看正负号：两个正号、一个负号且右边为 \(1\)，是单叶双曲面，负号对应的变量是对称轴。</div></div>
-    <div class="sol-body"><ol class="steps"><li>两边除以 \(36\)：\[
-\frac{x^2}{4}-\frac{y^2}{9}+z^2=1,\qquad\text{即}\qquad \frac{x^2}{4}+z^2-\frac{y^2}{9}=1.
-\]</li><li>这是以 \(y\) 轴为对称轴的单叶双曲面，\(a=2,\ b=3,\ c=1\)。</li><li>与 \(x=0\) 的交线：\(z^2-\frac{y^2}{9}=1\)，是 \(yOz\) 平面内的双曲线；与 \(y=0\) 的交线：\(\frac{x^2}{4}+z^2=1\)，是椭圆；与 \(z=0\) 的交线：\(\frac{x^2}{4}-\frac{y^2}{9}=1\)，是双曲线。</li><li>用平面 \(y=k\) 截：\(\frac{x^2}{4}+z^2=1+\frac{k^2}{9}\)，对任意 \(k\) 都是椭圆且随 \(|k|\) 增大而增大，说明中间“连通成一片”，是单叶而非双叶。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>单叶双曲面，对称轴为 \(y\) 轴；\(y=k\) 截痕为椭圆 \(\frac{x^2}{4(1+k^2/9)}+\frac{z^2}{1+k^2/9}=1\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>标准形右边为 \(1\) 时：两正一负 \(\Rightarrow\) 单叶双曲面，一正两负 \(\Rightarrow\) 双叶双曲面；负号对应的变量是轴。</span></div>
-  </div>
-</article><article class="problem" id="c3-p11" data-sec="3.5" data-search="配方并判断一般二次方程表示的曲面 化简并识别曲面 \(x^2+2y^2+z^2-2x+4y-2z+3=0\)。 配方识别椭球面 对应习题 3.5">
+</article><article class="problem" id="c3-p11" data-sec="3.4" data-search="求 \((1+2x)^{1/x}\) 的极限 求极限：\(\lim\limits_{x\to0}(1+2x)^{1/x}\)。 第二个重要极限 对应习题 3.4">
   <div class="p-head">
     <span class="p-index">11</span>
     <div class="p-meta">
-      <span class="chip sec">§3.5</span>
-      <span class="chip tag">配方识别椭球面</span>
+      <span class="chip sec">§3.4</span>
+      <span class="chip tag">第二个重要极限</span>
       <span class="chip lv lv2">提高</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.5</span>
+    <span class="chip src">对应习题 3.4</span>
   </div>
-  <h3>配方并判断一般二次方程表示的曲面</h3>
-  <div class="statement">化简并识别曲面 \(x^2+2y^2+z^2-2x+4y-2z+3=0\)。</div>
+  <h3>求 \((1+2x)^{1/x}\) 的极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}(1+2x)^{1/x}\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>按变量分别配方，化成 \(\frac{(x-a)^2}{\alpha^2}+\frac{(y-b)^2}{\beta^2}+\frac{(z-c)^2}{\gamma^2}=1\)。</div></div>
-    <div class="sol-body"><ol class="steps"><li>分组配方：\[
-x^2-2x=(x-1)^2-1,\quad 2y^2+4y=2(y+1)^2-2,\quad z^2-2z=(z-1)^2-1.
-\]</li><li>代入原方程：\((x-1)^2+2(y+1)^2+(z-1)^2-1-2-1+3=0\)，即\[
-(x-1)^2+2(y+1)^2+(z-1)^2=1.
-\]</li><li>写成标准形：\[
-\frac{(x-1)^2}{1^2}+\frac{(y+1)^2}{\left(\frac1{\sqrt2}\right)^2}+\frac{(z-1)^2}{1^2}=1.
-\]</li><li>这是中心在 \((1,-1,1)\) 的椭球面，沿 \(x,y,z\) 方向的半轴依次为 \(1,\frac1{\sqrt2},1\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>椭球面，中心 \((1,-1,1)\)，半轴 \(1,\frac{\sqrt2}{2},1\)。</div></div>
-    <div class="note"><b>方法提炼</b><span>一般二次方程先配方；若右边为 \(0\) 可能是点，为负数则是虚轨迹，需按符号讨论。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>令 \(t=2x\to0\)，则 \((1+2x)^{1/x}=(1+t)^{2/t}=\left[(1+t)^{1/t}\right]^2\)，用第二个重要极限 \((1+t)^{1/t}\to e\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(t=2x\)，当 \(x\to0\) 时 \(t\to0\)，且 \(\frac1x=\frac2t\)。</li><li>\[
+(1+2x)^{1/x}=(1+t)^{2/t}=\left[(1+t)^{1/t}\right]^2.
+\]</li><li>由 \(\lim\limits_{t\to0}(1+t)^{1/t}=e\) 及幂函数的连续性，原极限 \(=e^2\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(e^2\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>处理 \(1^\infty\) 型极限的通用做法：凑成 \((1+u)^{1/u}\to e\)，其中 \(u\to0\)。注意底数、指数要同步配平。</span></div>
   </div>
-</article><article class="problem" id="c3-p12" data-sec="3.5" data-search="双曲抛物面的截痕分析 指出曲面 \(z=\dfrac{x^2}{4}-\dfrac{y^2}{9}\) 的名称，并分析用平面 \(z=k\)、\(x=x_0\)、\(y=y_0\) 截得的截痕。 双曲抛物面 对应习题 3.5">
+</article><div class="sec-divider" id="sec-3-5"><span class="sd-num">§3.5</span><h2>无穷小量与无穷大量</h2><span class="sd-count">3 题</span></div><article class="problem" id="c3-p12" data-sec="3.5" data-search="比较 \(1-\cos x\) 与 \(\tan x-\sin x\) 的阶 当 \(x\to0\) 时，确定无穷小量 \(1-\cos x\) 与 \(\tan x-\sin x\) 关于 \(x\) 的阶，并比较二者。 无穷小阶 对应习题 3.5">
   <div class="p-head">
     <span class="p-index">12</span>
     <div class="p-meta">
       <span class="chip sec">§3.5</span>
-      <span class="chip tag">双曲抛物面</span>
+      <span class="chip tag">无穷小阶</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
     <span class="chip src">对应习题 3.5</span>
   </div>
-  <h3>双曲抛物面的截痕分析</h3>
-  <div class="statement">指出曲面 \(z=\dfrac{x^2}{4}-\dfrac{y^2}{9}\) 的名称，并分析用平面 \(z=k\)、\(x=x_0\)、\(y=y_0\) 截得的截痕。</div>
+  <h3>比较 \(1-\cos x\) 与 \(\tan x-\sin x\) 的阶</h3>
+  <div class="statement">当 \(x\to0\) 时，确定无穷小量 \(1-\cos x\) 与 \(\tan x-\sin x\) 关于 \(x\) 的阶，并比较二者。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>固定 \(z\) 得双曲线（\(k\neq0\)）或两条相交直线（\(k=0\)）；固定 \(x\) 或 \(y\) 得开口方向相反的抛物线。这正是马鞍面的特征。</div></div>
-    <div class="sol-body"><ol class="steps"><li><b>\(z=k\)：</b>\(\frac{x^2}{4}-\frac{y^2}{9}=k\)。当 \(k&gt;0\) 时是开口沿 \(x\) 方向的双曲线；当 \(k&lt;0\) 时是开口沿 \(y\) 方向的双曲线；当 \(k=0\) 时分解为 \(\left(\frac x2-\frac y3\right)\left(\frac x2+\frac y3\right)=0\)，即两条相交直线。</li><li><b>\(x=x_0\)：</b>\(z=\frac{x_0^2}{4}-\frac{y^2}{9}\)，是 \(yOz\) 平面内开口向下的抛物线。</li><li><b>\(y=y_0\)：</b>\(z=\frac{x^2}{4}-\frac{y_0^2}{9}\)，是 \(xOz\) 平面内开口向上的抛物线。</li><li>沿 \(x\) 方向、沿 \(y\) 方向的弯曲方向相反，像马鞍，故称为双曲抛物面（马鞍面）。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>双曲抛物面（马鞍面）；水平截痕为双曲线（\(k=0\) 时退化为两条相交直线），竖直截痕为开口方向相反的抛物线。</div></div>
-    <div class="note"><b>方法提炼</b><span>判断马鞍面：一个方向“向上弯”、垂直方向“向下弯”；\(z=0\) 截出两条相交直线是它的标志性特征。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>把 \(\tan x-\sin x\) 因式分解为 \(\tan x(1-\cos x)\)，再用 \(\tan x\sim x\) 与 \(1-\cos x\sim\frac12x^2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(1-\cos x=2\sin^2\frac x2\sim2\cdot\left(\frac x2\right)^2=\frac12x^2\)，故 \(1-\cos x\) 是二阶无穷小。</li><li>\(\tan x-\sin x=\frac{\sin x}{\cos x}-\sin x=\tan x(1-\cos x)\)。</li><li>当 \(x\to0\) 时 \(\tan x\sim x\)，\(1-\cos x\sim\frac12x^2\)，故\[
+\tan x-\sin x\sim x\cdot\frac12x^2=\frac12x^3,
+\]
+它是三阶无穷小。</li><li>比较：\(\frac{\tan x-\sin x}{1-\cos x}=\tan x\to0\)，所以 \(\tan x-\sin x\) 是比 \(1-\cos x\) 高阶的无穷小。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(1-\cos x\) 为二阶无穷小；\(\tan x-\sin x\) 为三阶无穷小，后者是前者的高阶无穷小。</div></div>
+    <div class="note"><b>方法提炼</b><span>等价无穷小相乘可以替换，相减则不一定（可能抵消主部）；\(\tan x-\sin x\) 先提公因式 \(\tan x\) 再替换最安全。</span></div>
   </div>
-</article><div class="sec-divider" id="sec-3-6"><span class="sd-num">§3.6</span><h2>二次直纹曲面</h2><span class="sd-count">2 题</span></div><article class="problem" id="c3-p13" data-sec="3.6" data-search="单叶双曲面的两族直母线 设单叶双曲面 \(\Sigma:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1\ (a,b,c&gt;0)\)。对任意 \(\lambda\neq0\)，考虑两平面\[ \begin{cases}\dfrac xa+\dfrac zc=\lambda\left(1+\dfrac yb\right),\\[4pt] \dfrac xa-\dfrac zc=\dfrac1\lambda\left(1-\dfrac yb\right).\end{cases} \] 证明：它们的交线 \(L_\lambda\) 是一条直线，且整条直线都在曲面 \(\Sigma\) 上；再写出经过点 \((a,0,0)\) 的两条直母线。 单叶双曲面的直母线 对应习题 3.6">
+</article><article class="problem" id="c3-p13" data-sec="3.5" data-search="用等价无穷小求极限 求极限：\(\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{x^3}\)。 等价无穷小 对应习题 3.5">
   <div class="p-head">
     <span class="p-index">13</span>
     <div class="p-meta">
-      <span class="chip sec">§3.6</span>
-      <span class="chip tag">单叶双曲面的直母线</span>
-      <span class="chip lv lv3">挑战</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.6</span>
-  </div>
-  <h3>单叶双曲面的两族直母线</h3>
-  <div class="statement">设单叶双曲面 \(\Sigma:\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}-\dfrac{z^2}{c^2}=1\ (a,b,c&gt;0)\)。对任意 \(\lambda\neq0\)，考虑两平面\[
-\begin{cases}\dfrac xa+\dfrac zc=\lambda\left(1+\dfrac yb\right),\\[4pt] \dfrac xa-\dfrac zc=\dfrac1\lambda\left(1-\dfrac yb\right).\end{cases}
-\]
-证明：它们的交线 \(L_\lambda\) 是一条直线，且整条直线都在曲面 \(\Sigma\) 上；再写出经过点 \((a,0,0)\) 的两条直母线。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>两平面不平行，交线自然是直线。要证它在曲面上，把两式相乘，左边用平方差公式、右边也乘开，直接得到双曲面方程。过 \((a,0,0)\) 分别代入两族方程定参数。</div></div>
-    <div class="sol-body"><ol class="steps"><li>两平面的法向量分别为 \(\left(\frac1a,-\lambda,\frac1c\right)\) 与 \(\left(\frac1a,\frac1\lambda,-\frac1c\right)\)，二者不成比例，故交线 \(L_\lambda\) 是直线。</li><li>把两式左右分别相乘：\[
-\left(\frac xa+\frac zc\right)\left(\frac xa-\frac zc\right)=\lambda\left(1+\frac yb\right)\cdot\frac1\lambda\left(1-\frac yb\right).
-\]</li><li>即 \(\frac{x^2}{a^2}-\frac{z^2}{c^2}=1-\frac{y^2}{b^2}\)，移项得 \(\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1\)。所以 \(L_\lambda\) 上每一点都在 \(\Sigma\) 上。</li><li>同理，另一族直母线为\[
-M_\mu:\begin{cases}\dfrac xa+\dfrac zc=\mu\left(1-\dfrac yb\right),\\[4pt] \dfrac xa-\dfrac zc=\dfrac1\mu\left(1+\dfrac yb\right),\end{cases}\quad \mu\neq0.
-\]</li><li>代入 \((a,0,0)\)：对 \(L_\lambda\)，\(1=\lambda,\ 1=\frac1\lambda\)，得 \(\lambda=1\)；对 \(M_\mu\)，同样得 \(\mu=1\)。</li><li>\(\lambda=1\) 时两式相加、相减分别得 \(x=a,\ \frac yb=\frac zc\)；\(\mu=1\) 时得 \(x=a,\ \frac yb=-\frac zc\)。故过 \((a,0,0)\) 的两条直母线为 \(x=a,\ y/b=z/c\) 与 \(x=a,\ y/b=-z/c\)。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(L_\lambda\) 与 \(M_\mu\) 都是单叶双曲面上的直线；过 \((a,0,0)\) 的两条直母线为 \(\begin{cases}x=a,\\ y/b=z/c\end{cases}\) 与 \(\begin{cases}x=a,\\ y/b=-z/c.\end{cases}\)</div></div>
-    <div class="note"><b>方法提炼</b><span>单叶双曲面是“直纹”的：每一点恰好穿过两族直母线各一条；证明的代数核心就是平方差公式。</span></div>
-  </div>
-</article><article class="problem" id="c3-p14" data-sec="3.6" data-search="双曲抛物面上的两族直母线 证明曲面 \(\Sigma:z=\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}\) 上存在两族直母线：对任意 \(\lambda\neq0\)，\[ L_\lambda:\begin{cases}\dfrac xa-\dfrac yb=\lambda,\\[4pt] \dfrac xa+\dfrac yb=\dfrac z\lambda,\end{cases} \qquad M_\mu:\begin{cases}\dfrac xa+\dfrac yb=\mu,\\[4pt] \dfrac xa-\dfrac yb=\dfrac z\mu.\end{cases} \] 并说明 \(L_\lambda,M_\mu\) 为什么是直线。 双曲抛物面的直母线 对应习题 3.6">
-  <div class="p-head">
-    <span class="p-index">14</span>
-    <div class="p-meta">
-      <span class="chip sec">§3.6</span>
-      <span class="chip tag">双曲抛物面的直母线</span>
-      <span class="chip lv lv2">提高</span>
-    </div>
-    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.6</span>
-  </div>
-  <h3>双曲抛物面上的两族直母线</h3>
-  <div class="statement">证明曲面 \(\Sigma:z=\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}\) 上存在两族直母线：对任意 \(\lambda\neq0\)，\[
-L_\lambda:\begin{cases}\dfrac xa-\dfrac yb=\lambda,\\[4pt] \dfrac xa+\dfrac yb=\dfrac z\lambda,\end{cases}
-\qquad
-M_\mu:\begin{cases}\dfrac xa+\dfrac yb=\mu,\\[4pt] \dfrac xa-\dfrac yb=\dfrac z\mu.\end{cases}
-\]
-并说明 \(L_\lambda,M_\mu\) 为什么是直线。</div>
-  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
-  <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>每一族由两个平行于同一坐标轴的平面组成，两平面不平行，交线是直线。把两方程相乘，左边为平方差，右边为 \(z\)，立即得到曲面方程。</div></div>
-    <div class="sol-body"><ol class="steps"><li>以 \(L_\lambda\) 为例：第一个平面平行于 \(z\) 轴（缺少 \(z\)），第二个平面也平行于 \(z\) 轴但法向量不同，两平面不平行，交线是一条直线。</li><li>将 \(L_\lambda\) 的两式相乘：\[
-\left(\frac xa-\frac yb\right)\left(\frac xa+\frac yb\right)=\lambda\cdot\frac z\lambda=z,
-\]
-即 \(\frac{x^2}{a^2}-\frac{y^2}{b^2}=z\)，所以 \(L_\lambda\subset\Sigma\)。</li><li>对 \(M_\mu\) 同理，两式相乘也得到同一曲面方程，故 \(M_\mu\subset\Sigma\)。</li><li>因此双曲抛物面上也有两族直母线；例如 \(z=0\) 时，\(L_\lambda\) 与 \(M_\mu\) 分别给出 \(x/a-y/b=\lambda\) 与 \(x/a+y/b=\mu\)，它们正是两族平行直线中的代表。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>\(L_\lambda\) 与 \(M_\mu\) 都是直线且整条落在 \(\Sigma\) 上，构成双曲抛物面的两族直母线。</div></div>
-    <div class="note"><b>方法提炼</b><span>双曲抛物面 \(z=\frac{x^2}{a^2}-\frac{y^2}{b^2}\) 没有一次项且是“两个一次式之积 = \(z\)”的结构，这正适合拆成两族平面交线。</span></div>
-  </div>
-</article><div class="sec-divider" id="sec-3-7"><span class="sd-num">§3.7</span><h2>作简图</h2><span class="sd-count">1 题</span></div><article class="problem" id="c3-p15" data-sec="3.7" data-search="用截痕法分析椭球面并描述简图 用平行截痕法分析曲面 \(4x^2+9y^2+z^2=36\)，指出它与三条坐标轴的交点，并说明作图要点。 截痕与简图 对应习题 3.7">
-  <div class="p-head">
-    <span class="p-index">15</span>
-    <div class="p-meta">
-      <span class="chip sec">§3.7</span>
-      <span class="chip tag">截痕与简图</span>
+      <span class="chip sec">§3.5</span>
+      <span class="chip tag">等价无穷小</span>
       <span class="chip lv lv1">基础</span>
     </div>
     <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
-    <span class="chip src">对应习题 3.7</span>
+    <span class="chip src">对应习题 3.5</span>
   </div>
-  <h3>用截痕法分析椭球面并描述简图</h3>
-  <div class="statement">用平行截痕法分析曲面 \(4x^2+9y^2+z^2=36\)，指出它与三条坐标轴的交点，并说明作图要点。</div>
+  <h3>用等价无穷小求极限</h3>
+  <div class="statement">求极限：\(\lim\limits_{x\to0}\dfrac{\tan x-\sin x}{x^3}\)。</div>
   <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
   <div class="solution">
-    <div class="idea"><span class="ib">思路</span><div>先化标准形看三条半轴，再分别用 \(x=k,\ y=k,\ z=k\) 去截，确认截痕都是椭圆（或点），从而画出三个坐标平面上的主椭圆。</div></div>
-    <div class="sol-body"><ol class="steps"><li>标准形：\(\frac{x^2}{9}+\frac{y^2}{4}+\frac{z^2}{36}=1\)，是椭球面，沿 \(x,y,z\) 轴的半轴分别为 \(3,2,6\)。</li><li>与 \(x\) 轴交点 \((\pm3,0,0)\)，与 \(y\) 轴交点 \((0,\pm2,0)\)，与 \(z\) 轴交点 \((0,0,\pm6)\)。</li><li>用 \(z=k\) 截（\(|k|&lt;6\)）：\(4x^2+9y^2=36-k^2\)，即 \(\frac{x^2}{(36-k^2)/4}+\frac{y^2}{(36-k^2)/9}=1\)，是椭圆；\(|k|=6\) 时缩为一点 \((0,0,\pm6)\)。</li><li>同理，\(x=k\)（\(|k|&lt;3\)）与 \(y=k\)（\(|k|&lt;2\)）的截痕也都是椭圆。</li><li>作简图：先画 \(xOy\) 面内的椭圆 \(4x^2+9y^2=36\)，再画 \(xOz\) 面内的椭圆 \(4x^2+z^2=36\) 和 \(yOz\) 面内的椭圆 \(9y^2+z^2=36\)，用平滑曲线连接三个顶点即可。</li></ol></div>
-    <div class="answer"><span class="ab">结论</span><div>椭球面 \(\frac{x^2}{9}+\frac{y^2}{4}+\frac{z^2}{36}=1\)，截痕均为椭圆（或点）；三坐标面上的主椭圆决定简图轮廓。</div></div>
-    <div class="note"><b>方法提炼</b><span>画二次曲面简图的标准步骤：标准形 → 三个坐标面上的截痕 → 连接六个顶点；不必逐点描图。</span></div>
+    <div class="idea"><span class="ib">思路</span><div>由上一题 \(\tan x-\sin x=\tan x(1-\cos x)\)，分别用 \(\tan x\sim x\)、\(1-\cos x\sim\frac12x^2\) 替换（整体为乘积）。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\[
+\frac{\tan x-\sin x}{x^3}=\frac{\tan x(1-\cos x)}{x^3}=\frac{\tan x}{x}\cdot\frac{1-\cos x}{x^2}.
+\]</li><li>当 \(x\to0\) 时，\(\frac{\tan x}{x}=\frac{\sin x}{x}\cdot\frac1{\cos x}\to1\cdot1=1\)；\(\frac{1-\cos x}{x^2}\to\frac12\)。</li><li>故原极限 \(=1\cdot\frac12=\frac12\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>极限为 \(\frac12\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>等价无穷小替换本质是乘除因子替换；把差式因式分解成乘积后再替换，既简洁又避免“抵消错误”。</span></div>
+  </div>
+</article><article class="problem" id="c3-p14" data-sec="3.5" data-search="按定义证明 \(1/x\) 在 \(0^+\) 处为无穷大量 按定义证明：\(\lim\limits_{x\to0^+}\dfrac1x=+\infty\)。 无穷大量 对应习题 3.5">
+  <div class="p-head">
+    <span class="p-index">14</span>
+    <div class="p-meta">
+      <span class="chip sec">§3.5</span>
+      <span class="chip tag">无穷大量</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 3.5</span>
+  </div>
+  <h3>按定义证明 \(1/x\) 在 \(0^+\) 处为无穷大量</h3>
+  <div class="statement">按定义证明：\(\lim\limits_{x\to0^+}\dfrac1x=+\infty\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>定义：对任意 \(M&gt;0\)（无论多大），存在 \(\delta&gt;0\)，当 \(0&lt;x&lt;\delta\) 时 \(\frac1x&gt;M\)。解不等式 \(\frac1x&gt;M\Leftrightarrow x&lt;\frac1M\)，取 \(\delta=\frac1M\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>任给 \(M&gt;0\)，取 \(\delta=\frac1M&gt;0\)。</li><li>当 \(0&lt;x&lt;\delta=\frac1M\) 时，\(\frac1x&gt;M\)。</li><li>由右极限为 \(+\infty\) 的定义，\(\lim\limits_{x\to0^+}\frac1x=+\infty\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\lim\limits_{x\to0^+}\frac1x=+\infty\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(+\infty\) 不是数，而是“函数值无限增大”的记号；证明时对任意大的 \(M\) 找 \(\delta\)，与极限定义中“任意小 ε 找 δ”同理。</span></div>
   </div>
 </article>
     </section>
 
     <nav class="pager" aria-label="章节切换">
-      <a href="chapter-2.html"><small>← 上一章</small><b>第2章 · 空间的平面与直线</b></a>
-      <a class="next" href="chapter-4.html"><small>下一章 →</small><b>第4章 · 二次曲面的一般理论</b></a>
+      <a href="chapter-2.html"><small>← 上一章</small><b>第2章 · 数列极限</b></a>
+      <a class="next" href="chapter-4.html"><small>下一章 →</small><b>第4章 · 函数的连续性</b></a>
     </nav>
   </main>
 </div>
 <footer class="site-footer">
   <div class="wrap footer-inner">
-    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">几</span><span><b>解析几何 · 题目精解</b>　李养成《空间解析几何（新版）》· 第 1–4 章</span></div>
-    <div class="footer-links"><a href="chapter-1.html">第1章 向量代数</a> · <a href="chapter-2.html">第2章 空间的平面与直线</a> · <a href="chapter-3.html">第3章 常见的曲面</a> · <a href="chapter-4.html">第4章 二次曲面的一般理论</a></div>
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
   </div>
 </footer>
 <button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>

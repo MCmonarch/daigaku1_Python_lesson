@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第7章 实数的完备性 · 数学分析题目精解</title>
+<meta name="description" content="实数集为什么“没有洞”？本章把确界原理、单调有界定理、区间套定理、聚点定理、有限覆盖定理与柯西准则串成等价的一整套语言，并引入上极限、下极限刻画有界数列的长期上下界。重点是掌握“用区间套找点”“用有限">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var k='analysis-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/mathjax.js"></script>
+</head>
+</head>
+<body data-subject="analysis" id="top">
+<div class="progress-bar"><span id="readbar"></span></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="数学分析题目精解首页">
+    <span class="brand-mark">析</span>
+    <span class="brand-text"><b>数学分析 · 题目精解</b><small>ANALYSIS · 题解</small></span>
+  </a>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a><a href="chapter-5.html">第5章</a><a href="chapter-6.html">第6章</a><a href="chapter-7.html" class="active">第7章</a><a href="chapter-8.html">第8章</a></nav>
+  <div class="topbar-right">
+    <a class="cross-link" href="../解析几何_前四章_题目精解/index.html">切换至 解析几何 →</a>
+    <div class="theme-switch" role="group" aria-label="主题模式">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>跟随系统</span></button>
+    </div>
+    <button class="menu-btn" type="button" aria-label="打开本章目录" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本章目录">
+  <div class="side-title">本章目录</div>
+  <div class="side-progress" id="side-progress">
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 14</b></span></div>
+    <div class="side-track"><i id="side-progress-bar"></i></div>
+  </div>
+  <nav class="side-nav">
+    <a href="#top" data-sec-link="top"><span class="sn">00</span>章节导览</a>
+    <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
+    <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
+    <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
+    <a href="#sec-7-1" data-sec-link="7.1"><span class="sn">7.1</span>关于实数集完备性的基本定理</a><div class="side-probs"><a href="#c7-p1" title="区间套的公共点存在且唯一"><i>01</i><span class="spt">区间套的公共点存在且唯一</span></a><a href="#c7-p2" title="用区间套定理证明连续函数的零点定理"><i>02</i><span class="spt">用区间套定理证明连续函数的零点定理</span></a><a href="#c7-p3" title="求数列的聚点、上极限与下极限"><i>03</i><span class="spt">求数列的聚点、上极限与下极限</span></a><a href="#c7-p4" title="证明有界数列必有收敛子列"><i>04</i><span class="spt">证明有界数列必有收敛子列</span></a><a href="#c7-p5" title="开区间上的开覆盖可以没有有限子覆盖"><i>05</i><span class="spt">开区间上的开覆盖可以没有有限子覆盖</span></a><a href="#c7-p6" title="用有限覆盖定理证明闭区间上连续函数有界"><i>06</i><span class="spt">用有限覆盖定理证明闭区间上连续函数有界</span></a><a href="#c7-p7" title="有理数列在有理数集中可以没有极限"><i>07</i><span class="spt">有理数列在有理数集中可以没有极限</span></a><a href="#c7-p8" title="用确界原理证明单调有界定理"><i>08</i><span class="spt">用确界原理证明单调有界定理</span></a><a href="#c7-p9" title="用有限覆盖定理证明康托尔定理"><i>09</i><span class="spt">用有限覆盖定理证明康托尔定理</span></a></div><a href="#sec-7-2" data-sec-link="7.2"><span class="sn">7.2</span>上极限和下极限</a><div class="side-probs"><a href="#c7-p10" title="求 \((-1)^n+1/n\) 的上、下极限"><i>10</i><span class="spt">求 \((-1)^n+1/n\) 的上、下极限</span></a><a href="#c7-p11" title="三角函数数列的上、下极限"><i>11</i><span class="spt">三角函数数列的上、下极限</span></a><a href="#c7-p12" title="证明收敛的充要条件是上、下极限相等"><i>12</i><span class="spt">证明收敛的充要条件是上、下极限相等</span></a><a href="#c7-p13" title="证明 \(\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n\)"><i>13</i><span class="spt">证明 \(\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n\)</span></a><a href="#c7-p14" title="上极限是数列的最大聚点"><i>14</i><span class="spt">上极限是数列的最大聚点</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>实数集与函数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>数列极限</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>函数极限</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>函数的连续性</a><a href="chapter-5.html" class="ch-link"><span class="sn">CH05</span>导数和微分</a><a href="chapter-6.html" class="ch-link"><span class="sn">CH06</span>微分中值定理及其应用</a><a href="chapter-7.html" class="ch-link active"><span class="sn">CH07</span>实数的完备性</a><a href="chapter-8.html" class="ch-link"><span class="sn">CH08</span>不定积分</a>
+  </nav>
+  <div class="side-foot">数学分析 · 前8章题目精解<br>8 章 · 14 题 · 离线可用</div>
+</aside>
+  <main class="main">
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">数学分析</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第7章 实数的完备性</span></nav>
+
+    <section class="chapter-hero" id="hero">
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 07</span><span>COMPLETENESS OF THE REAL NUMBERS</span></div>
+      <h1>实数的完备性</h1>
+      <p class="ch-intro">实数集为什么“没有洞”？本章把确界原理、单调有界定理、区间套定理、聚点定理、有限覆盖定理与柯西准则串成等价的一整套语言，并引入上极限、下极限刻画有界数列的长期上下界。重点是掌握“用区间套找点”“用有限覆盖局部控整体”两类证明策略。</p>
+      <div class="ch-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>2</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>14</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 3–3.5 小时</span>
+      </div>
+    </section>
+
+    <section class="toc-card" id="toc">
+      <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
+      <div class="toc-grid"><div class="toc-row">
+  <span class="tr-sec">7.1</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-7-1">关于实数集完备性的基本定理</a><div class="tr-links"><a href="#c7-p1">01</a><a href="#c7-p2">02</a><a href="#c7-p3">03</a><a href="#c7-p4">04</a><a href="#c7-p5">05</a><a href="#c7-p6">06</a><a href="#c7-p7">07</a><a href="#c7-p8">08</a><a href="#c7-p9">09</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">7.2</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-7-2">上极限和下极限</a><div class="tr-links"><a href="#c7-p10">10</a><a href="#c7-p11">11</a><a href="#c7-p12">12</a><a href="#c7-p13">13</a><a href="#c7-p14">14</a></div></div>
+</div></div>
+    </section>
+
+    <section class="map-box" id="map">
+      <h2>本章知识地图</h2>
+      <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>六大等价定理</b><p>确界原理、单调有界定理、区间套定理、聚点定理、有限覆盖定理、柯西收敛准则在 \(\mathbb R\) 上等价，是实数完备性的不同表述。</p></div><div class="map-item"><span class="mi-no">02</span><b>区间套</b><p>闭区间列 \([a_n,b_n]\) 满足 \([a_{n+1},b_{n+1}]\subset[a_n,b_n]\) 且 \(b_n-a_n\to0\)，则存在唯一公共点。</p></div><div class="map-item"><span class="mi-no">03</span><b>聚点 · 致密性</b><p>有界数列必有收敛子列；\(\xi\) 是聚点 \(\iff\) 存在互异点列趋于 \(\xi\)；等价地，任意邻域含无穷多项。</p></div><div class="map-item"><span class="mi-no">04</span><b>上极限 · 下极限</b><p>\(\limsup a_n\) 是最大聚点（最大子列极限），\(\liminf a_n\) 是最小聚点；收敛 \(\iff\limsup=\liminf\)。</p></div></div>
+    </section>
+
+    <div id="problems" style="scroll-margin-top:80px"></div>
+    <div class="tools" role="search">
+      <div class="tools-title"><b>14</b> 道题</div>
+      <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="7.1" aria-pressed="false">7.1</button><button class="sec-chip" type="button" data-sec-filter="7.2" aria-pressed="false">7.2</button></div>
+      <div class="tool-actions">
+        <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
+        <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
+      </div>
+    </div>
+    <div class="result-line">当前显示 <b id="result-num">14</b> / 14 题</div>
+    <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
+
+    <section aria-label="题目列表">
+      <div class="sec-divider" id="sec-7-1"><span class="sd-num">§7.1</span><h2>关于实数集完备性的基本定理</h2><span class="sd-count">9 题</span></div><article class="problem" id="c7-p1" data-sec="7.1" data-search="区间套的公共点存在且唯一 设 \(\{[a_n,b_n]\}\) 是闭区间套，即 \([a_{n+1},b_{n+1}]\subset[a_n,b_n]\) 且 \(\lim\limits_{n\to\infty}(b_n-a_n)=0\)。证明：存在唯一的 \(\xi\)，使 \(\xi\in[a_n,b_n]\) 对一切 \(n\) 成立。 区间套定理 对应习题 7.1">
+  <div class="p-head">
+    <span class="p-index">01</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">区间套定理</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1</span>
+  </div>
+  <h3>区间套的公共点存在且唯一</h3>
+  <div class="statement">设 \(\{[a_n,b_n]\}\) 是闭区间套，即 \([a_{n+1},b_{n+1}]\subset[a_n,b_n]\) 且 \(\lim\limits_{n\to\infty}(b_n-a_n)=0\)。证明：存在唯一的 \(\xi\)，使 \(\xi\in[a_n,b_n]\) 对一切 \(n\) 成立。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>\(\{a_n\}\) 单调增且有上界 \(b_1\)，\(\{b_n\}\) 单调减且有下界 \(a_1\)；设极限为 \(\alpha,\beta\)。由 \(0\le\beta-\alpha\le b_n-a_n\to0\) 得 \(\alpha=\beta=\xi\)。唯一性由夹逼。</div></div>
+    <div class="sol-body"><ol class="steps"><li>由区间套条件，\(a_1\le a_2\le\cdots\le a_n\le\cdots\le b_n\le\cdots\le b_2\le b_1\)。所以 \(\{a_n\}\) 单调增且有上界 \(b_1\)，\(\{b_n\}\) 单调减且有下界 \(a_1\)。</li><li>由单调有界定理，设 \(a_n\to\alpha,\ b_n\to\beta\)。因为对一切 \(n\) 有 \(a_n\le b_n\)，取极限得 \(\alpha\le\beta\)。</li><li>又 \(0\le\beta-\alpha=\lim(b_n-a_n)=0\)，故 \(\alpha=\beta=:\xi\)。</li><li>对每个固定的 \(n\)，当 \(m\ge n\) 时 \(a_n\le a_m\le b_m\le b_n\)；令 \(m\to\infty\) 得 \(a_n\le\xi\le b_n\)。所以 \(\xi\) 属于所有区间。</li><li>唯一性：若 \(\xi'\) 也属于所有 \([a_n,b_n]\)，则对一切 \(n\) 有 \(|\xi'-\xi|\le b_n-a_n\to0\)，故 \(\xi'=\xi\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>存在唯一公共点 \(\xi=\lim a_n=\lim b_n\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>区间套的两个条件缺一不可：闭区间保证极限点不“漏出去”，长度趋于 \(0\) 保证公共点唯一。开区间套 \((0,\frac1n)\) 就没有公共点。</span></div>
+  </div>
+</article><article class="problem" id="c7-p2" data-sec="7.1" data-search="用区间套定理证明连续函数的零点定理 设 \(f\) 在 \([a,b]\) 上连续，且 \(f(a)&lt;0&lt;f(b)\)。用区间套定理证明：存在 \(\xi\in(a,b)\)，使 \(f(\xi)=0\)。 区间套证零点定理 对应习题 7.1">
+  <div class="p-head">
+    <span class="p-index">02</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">区间套证零点定理</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1</span>
+  </div>
+  <h3>用区间套定理证明连续函数的零点定理</h3>
+  <div class="statement">设 \(f\) 在 \([a,b]\) 上连续，且 \(f(a)&lt;0&lt;f(b)\)。用区间套定理证明：存在 \(\xi\in(a,b)\)，使 \(f(\xi)=0\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>不断把区间二等分，保留“左端函数值为负、右端函数值为正”的那一半；得到闭区间套，长度趋于 \(0\)。公共点处由连续性从两侧夹出 \(f(\xi)=0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>记 \(a_0=a,\ b_0=b\)。取中点 \(c_0=\frac{a_0+b_0}{2}\)。若 \(f(c_0)=0\)，取 \(\xi=c_0\) 即可；否则若 \(f(c_0)&gt;0\)，令 \([a_1,b_1]=[a_0,c_0]\)，若 \(f(c_0)&lt;0\)，令 \([a_1,b_1]=[c_0,b_0]\)。无论如何，\(f(a_1)&lt;0&lt;f(b_1)\)，且 \(b_1-a_1=\frac{b-a}{2}\)。</li><li>重复此过程：若某一步中点函数值为 \(0\) 则已得零点；否则得到闭区间套 \(\{[a_n,b_n]\}\)，满足 \(f(a_n)&lt;0&lt;f(b_n)\) 且 \(b_n-a_n=\frac{b-a}{2^n}\to0\)。</li><li>由区间套定理，存在唯一 \(\xi\in[a_n,b_n]\ (\forall n)\)。因为 \(a_n\le\xi\le b_n\) 且 \(a_n,b_n\to\xi\)，由 \(f\) 在 \(\xi\) 处连续，\(f(a_n)\to f(\xi)\)，\(f(b_n)\to f(\xi)\)。</li><li>又 \(f(a_n)&lt;0\Rightarrow f(\xi)\le0\)，\(f(b_n)&gt;0\Rightarrow f(\xi)\ge0\)，故 \(f(\xi)=0\)。由于 \(f(a)&lt;0&lt;f(b)\)，零点必在 \((a,b)\) 内。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>存在 \(\xi\in(a,b)\) 使 \(f(\xi)=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>二分法的理论依据就是区间套定理：每一步都把“变号区间”长度减半，极限点被两侧函数值符号夹住，连续性保证符号信息传到极限点。</span></div>
+  </div>
+</article><article class="problem" id="c7-p3" data-sec="7.1" data-search="求数列的聚点、上极限与下极限 求数列 \(a_n=(-1)^n\left(1+\dfrac1n\right)\) 的全部聚点、上极限与下极限。 聚点 对应习题 7.1">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">聚点</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1</span>
+  </div>
+  <h3>求数列的聚点、上极限与下极限</h3>
+  <div class="statement">求数列 \(a_n=(-1)^n\left(1+\dfrac1n\right)\) 的全部聚点、上极限与下极限。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>分别看偶数项与奇数项两个子列：偶数项趋于 \(1\)，奇数项趋于 \(-1\)。它们构成全部聚点，最大者为上极限、最小者为下极限。</div></div>
+    <div class="sol-body"><ol class="steps"><li>偶数项：\(a_{2k}=1+\frac1{2k}\to1\ (k\to\infty)\)，故 \(1\) 是聚点。</li><li>奇数项：\(a_{2k-1}=-\left(1+\frac1{2k-1}\right)\to-1\ (k\to\infty)\)，故 \(-1\) 是聚点。</li><li>该数列只有奇、偶两个子列极限（任何子列都落在其一或两者之间振荡），所以聚点集合为 \(\{-1,1\}\)。</li><li>因此 \(\limsup\limits_{n\to\infty}a_n=\max\{-1,1\}=1\)，\(\liminf\limits_{n\to\infty}a_n=\min\{-1,1\}=-1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>聚点 \(-1,1\)；\(\limsup a_n=1\)，\(\liminf a_n=-1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>对只有有限种项的数列，聚点就是其子列极限；上极限是最大聚点，下极限是最小聚点，而不是“最大项 / 最小项”。</span></div>
+  </div>
+</article><article class="problem" id="c7-p4" data-sec="7.1" data-search="证明有界数列必有收敛子列 证明（致密性定理 / Bolzano-Weierstrass）：任何有界数列 \(\{a_n\}\) 都存在收敛子列。 致密性定理 对应习题 7.1">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">致密性定理</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1</span>
+  </div>
+  <h3>证明有界数列必有收敛子列</h3>
+  <div class="statement">证明（致密性定理 / Bolzano-Weierstrass）：任何有界数列 \(\{a_n\}\) 都存在收敛子列。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先证“任何数列都有单调子列”，再用单调有界定理。构造单调子列用“峰值”语言：若没有峰值（每项之后都有更大的项），就取严格递增子列；若有峰值，从最后一个峰值开始向右取不增子列。</div></div>
+    <div class="sol-body"><ol class="steps"><li>称 \(a_n\) 为一个“峰值”，如果对一切 \(k&gt;n\) 都有 \(a_k\le a_n\)。</li><li><b>情形一：</b>没有峰值。则对每个 \(n\)，存在 \(k_1&gt;n\) 使 \(a_{k_1}&gt;a_n\)。从 \(n_1=1\) 开始，取 \(n_2&gt;n_1\) 使 \(a_{n_2}&gt;a_{n_1}\)，再取 \(n_3&gt;n_2\) 使 \(a_{n_3}&gt;a_{n_2}\)，如此得严格递增子列 \(\{a_{n_k}\}\)。</li><li><b>情形二：</b>有峰值。取其中一个峰值 \(a_{n_1}\)。若它之后还有峰值，取 \(n_2&gt;n_1\) 为峰值的下标；由于 \(a_{n_1}\) 是峰值且 \(n_2&gt;n_1\)，有 \(a_{n_2}\le a_{n_1}\)。继续取下去：若峰值只有有限个，从最后一个峰值之后向右取严格递增子列（因为后面没有峰值，每一项之后都有更大的项）；若峰值有无穷多个，就得到不增子列 \(a_{n_1}\ge a_{n_2}\ge\cdots\)。</li><li>总之，\(\{a_n\}\) 有单调子列 \(\{a_{n_k}\}\)。由于原数列有界，该子列也有界。由单调有界定理，该子列收敛。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>有界数列必有收敛子列。</div></div>
+    <div class="note"><b>方法提炼</b><span>“任何数列都有单调子列”是数列版的致密性引理；它与区间套定理、聚点定理等价，是证明最值定理、柯西准则等的基础。</span></div>
+  </div>
+</article><article class="problem" id="c7-p5" data-sec="7.1" data-search="开区间上的开覆盖可以没有有限子覆盖 考虑开区间 \((0,1)\) 的开覆盖 \(\mathcal U=\left\{\left(\frac1n,1\right):\ n=2,3,\dots\right\}\)。证明：\(\mathcal U\) 覆盖 \((0,1)\)，但不存在有限子覆盖。 有限覆盖 对应习题 7.1 · 第 4 题">
+  <div class="p-head">
+    <span class="p-index">05</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">有限覆盖</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1 · 第 4 题</span>
+  </div>
+  <h3>开区间上的开覆盖可以没有有限子覆盖</h3>
+  <div class="statement">考虑开区间 \((0,1)\) 的开覆盖 \(\mathcal U=\left\{\left(\frac1n,1\right):\ n=2,3,\dots\right\}\)。证明：\(\mathcal U\) 覆盖 \((0,1)\)，但不存在有限子覆盖。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>覆盖性：任取 \(x\in(0,1)\)，取 \(n&gt;\frac1x\)，则 \(x\in(\frac1n,1)\)。无有限子覆盖：任取有限个 \(U_{n_1},\dots,U_{n_k}\)，取 \(N=\max n_i\)，它们的并是 \((\frac1N,1)\)，漏掉了靠近 \(0\) 的点。</div></div>
+    <div class="sol-body"><ol class="steps"><li>任取 \(x\in(0,1)\)。由阿基米德性，存在正整数 \(n\) 使 \(n&gt;\frac1x\)（且 \(n\ge2\)），则 \(\frac1n&lt;x&lt;1\)，故 \(x\in(\frac1n,1)\)。所以 \(\mathcal U\) 覆盖 \((0,1)\)。</li><li>任取有限子族 \(\left(\frac1{n_1},1\right),\dots,\left(\frac1{n_k},1\right)\)，令 \(N=\max\{n_1,\dots,n_k\}\)。由于 \(\frac1{n_i}\ge\frac1N\)，每个区间都包含于 \(\left(\frac1N,1\right)\)，故其并集 \(=\left(\frac1N,1\right)\)。</li><li>取 \(x_0=\frac1{N+2}\in(0,1)\)，则 \(x_0&lt;\frac1N\)，故 \(x_0\) 不在该并集中。所以这个有限子族不能覆盖 \((0,1)\)。</li><li>因此 \(\mathcal U\) 没有有限子覆盖。这说明有限覆盖定理要求被覆盖的集合是闭区间，不能随意推广到开区间。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\mathcal U\) 是 \((0,1)\) 的开覆盖，但无有限子覆盖。</div></div>
+    <div class="note"><b>方法提炼</b><span>直观上，靠近 \(0\) 的点需要越来越大的 \(n\)；有限个区间只能延伸到某个最远的 \(\frac1N\)，覆盖不到 \((0,\frac1N]\)。</span></div>
+  </div>
+</article><article class="problem" id="c7-p6" data-sec="7.1" data-search="用有限覆盖定理证明闭区间上连续函数有界 设 \(f\) 在 \([a,b]\) 上连续。用有限覆盖定理证明：\(f\) 在 \([a,b]\) 上有界。 有限覆盖证有界性 对应习题 7.1">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">有限覆盖证有界性</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1</span>
+  </div>
+  <h3>用有限覆盖定理证明闭区间上连续函数有界</h3>
+  <div class="statement">设 \(f\) 在 \([a,b]\) 上连续。用有限覆盖定理证明：\(f\) 在 \([a,b]\) 上有界。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>对每个 \(x\in[a,b]\)，由局部有界性找开区间 \(U_x\) 使其上 \(|f|\le M_x\)；这些 \(U_x\) 覆盖 \([a,b]\)，取出有限个，取最大 \(M\) 即可。</div></div>
+    <div class="sol-body"><ol class="steps"><li>任取 \(x\in[a,b]\)。由 \(f\) 在 \(x\) 处连续，取 \(\varepsilon=1\)，存在 \(\delta_x&gt;0\)，当 \(t\in U(x,\delta_x)\cap[a,b]\) 时 \(|f(t)-f(x)|&lt;1\)，从而 \(|f(t)|\le|f(x)|+1=:M_x\)。</li><li>开区间族 \(\mathcal U=\{U(x,\delta_x):\ x\in[a,b]\}\) 覆盖闭区间 \([a,b]\)。</li><li>由有限覆盖定理，存在有限个点 \(x_1,\dots,x_m\in[a,b]\)，使 \(\bigcup_{i=1}^m U(x_i,\delta_{x_i})\supset[a,b]\)。</li><li>令 \(M=\max\{M_{x_1},\dots,M_{x_m}\}\)。对任意 \(t\in[a,b]\)，存在 \(i\) 使 \(t\in U(x_i,\delta_{x_i})\)，故 \(|f(t)|\le M_{x_i}\le M\)。所以 \(f\) 在 \([a,b]\) 上有界。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f\) 在 \([a,b]\) 上有界。</div></div>
+    <div class="note"><b>方法提炼</b><span>有限覆盖定理的典型用法：“每点局部有界 / 局部保号 / 局部一致连续” + 有限覆盖 = “整个闭区间上整体成立”。</span></div>
+  </div>
+</article><article class="problem" id="c7-p7" data-sec="7.1" data-search="有理数列在有理数集中可以没有极限 在有理数集 \(\mathbb Q\) 中，柯西收敛准则是否成立？举例说明。 有理数集不完备 对应习题 7.1 · 第 4 题">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">有理数集不完备</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1 · 第 4 题</span>
+  </div>
+  <h3>有理数列在有理数集中可以没有极限</h3>
+  <div class="statement">在有理数集 \(\mathbb Q\) 中，柯西收敛准则是否成立？举例说明。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(\sqrt2\) 的十进制不足近似值，得到有理数柯西列；它在 \(\mathbb R\) 中收敛到 \(\sqrt2\notin\mathbb Q\)，因此在 \(\mathbb Q\) 中不收敛。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(a_n\) 为 \(\sqrt2\) 的 \(n\) 位不足十进制近似（即 \(a_n=\frac{\lfloor 10^n\sqrt2\rfloor}{10^n}\)）。每个 \(a_n\) 是有限小数，属于 \(\mathbb Q\)。</li><li>对任意 \(m&gt;n\)，\(|a_m-a_n|&lt;\frac1{10^n}\)（因为两者都是 \(\sqrt2\) 的近似且误差不超过 \(10^{-n}\)）。对任意 \(\varepsilon&gt;0\)，取 \(N=\lceil\lg\frac1\varepsilon\rceil\)，当 \(m,n&gt;N\) 时 \(|a_m-a_n|&lt;\varepsilon\)，故 \(\{a_n\}\) 是 \(\mathbb Q\) 中的柯西列。</li><li>在 \(\mathbb R\) 中，\(0&lt;\sqrt2-a_n\le10^{-n}\to0\)，故 \(a_n\to\sqrt2\)。若在 \(\mathbb Q\) 中 \(a_n\to q\in\mathbb Q\)，则由极限唯一性 \(q=\sqrt2\)，但 \(\sqrt2\notin\mathbb Q\)，矛盾。</li><li>所以这个有理数柯西列在 \(\mathbb Q\) 中不收敛。这说明有理数集关于极限运算不完备，必须引进了无理数才得到完备的 \(\mathbb R\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>不成立；\(\sqrt2\) 的有理近似列是 \(\mathbb Q\) 中的柯西列，但在 \(\mathbb Q\) 中无极限。</div></div>
+    <div class="note"><b>方法提炼</b><span>“完备”就是“柯西列必收敛”。实数集完备性是后续极限、连续、积分理论得以成立的地基。</span></div>
+  </div>
+</article><article class="problem" id="c7-p8" data-sec="7.1" data-search="用确界原理证明单调有界定理 设 \(\{a_n\}\) 单调递增且有上界。用确界原理证明 \(\{a_n\}\) 收敛，且 \(\lim\limits_{n\to\infty}a_n=\sup\{a_n\}\)。 确界原理证单调收敛 对应习题 7.1">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">确界原理证单调收敛</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1</span>
+  </div>
+  <h3>用确界原理证明单调有界定理</h3>
+  <div class="statement">设 \(\{a_n\}\) 单调递增且有上界。用确界原理证明 \(\{a_n\}\) 收敛，且 \(\lim\limits_{n\to\infty}a_n=\sup\{a_n\}\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(s=\sup\{a_n\}\)（确界原理保证存在）。按上确界定义：所有 \(a_n\le s\)，且对任意 \(\varepsilon&gt;0\) 存在 \(a_N&gt;s-\varepsilon\)；再由单调性，之后所有项都夹在 \(s-\varepsilon\) 与 \(s\) 之间。</div></div>
+    <div class="sol-body"><ol class="steps"><li>由 \(\{a_n\}\) 非空有上界，确界原理给出 \(s=\sup\{a_n\}\)。由上界定义，对一切 \(n\) 有 \(a_n\le s\)。</li><li>任给 \(\varepsilon&gt;0\)。因为 \(s-\varepsilon\) 不是上界，存在 \(N\) 使 \(a_N&gt;s-\varepsilon\)。</li><li>当 \(n&gt;N\) 时，由单调递增 \(a_n\ge a_N&gt;s-\varepsilon\)；又 \(a_n\le s&lt;s+\varepsilon\)，所以 \(|a_n-s|&lt;\varepsilon\)。</li><li>故 \(\lim\limits_{n\to\infty}a_n=s=\sup\{a_n\}\)。单调递减有下界的情形同理，极限为 \(\inf\{a_n\}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>单调增有上界时收敛于 \(\sup\{a_n\}\)；单调减有下界时收敛于 \(\inf\{a_n\}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>这里给出了确界原理 \(\Rightarrow\) 单调有界定理的直接证明；结合前面的所有等价性证明，就形成实数完备性的闭环。</span></div>
+  </div>
+</article><article class="problem" id="c7-p9" data-sec="7.1" data-search="用有限覆盖定理证明康托尔定理 设 \(f\) 在闭区间 \([a,b]\) 上连续。用有限覆盖定理证明：\(f\) 在 \([a,b]\) 上一致连续。 有限覆盖证一致连续 对应习题 7.1 · 第 11 题">
+  <div class="p-head">
+    <span class="p-index">09</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.1</span>
+      <span class="chip tag">有限覆盖证一致连续</span>
+      <span class="chip lv lv3">挑战</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.1 · 第 11 题</span>
+  </div>
+  <h3>用有限覆盖定理证明康托尔定理</h3>
+  <div class="statement">设 \(f\) 在闭区间 \([a,b]\) 上连续。用有限覆盖定理证明：\(f\) 在 \([a,b]\) 上一致连续。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>对任意 \(\varepsilon&gt;0\)，每点 \(x\) 有一个“局部 oscillation &lt; ε”的邻域 \(U(x,\delta_x)\)。取半径减半的开区间覆盖 \([a,b]\)，由有限覆盖得有限个；令 \(\delta\) 为这些半径的最小值，则距离小于 \(\delta\) 的两点落入同一个大邻域，函数值差 &lt; ε。</div></div>
+    <div class="sol-body"><ol class="steps"><li>任给 \(\varepsilon&gt;0\)。对每个 \(x\in[a,b]\)，由 \(f\) 在 \(x\) 连续，存在 \(\delta_x&gt;0\)，使当 \(t\in[a,b]\cap U(x,\delta_x)\) 时 \(|f(t)-f(x)|&lt;\frac\varepsilon2\)。</li><li>区间族 \(\left\{U\left(x,\frac{\delta_x}{2}\right):\ x\in[a,b]\right\}\) 覆盖 \([a,b]\)。由有限覆盖定理，存在有限个 \(x_1,\dots,x_m\)，使 \(\bigcup_{i=1}^m U\left(x_i,\frac{\delta_{x_i}}2\right)\supset[a,b]\)。</li><li>令 \(\delta=\min\limits_{1\le i\le m}\frac{\delta_{x_i}}2&gt;0\)。任取 \(x,y\in[a,b]\) 且 \(|x-y|&lt;\delta\)。存在 \(i\) 使 \(x\in U(x_i,\frac{\delta_{x_i}}2)\)。</li><li>于是 \(|y-x_i|\le|y-x|+|x-x_i|&lt;\delta+\frac{\delta_{x_i}}2\le\delta_{x_i}\)，所以 \(x,y\in U(x_i,\delta_{x_i})\)。</li><li>由 \(\delta_{x_i}\) 的取法，\(|f(x)-f(x_i)|&lt;\frac\varepsilon2\)，\(|f(y)-f(x_i)|&lt;\frac\varepsilon2\)，故\[
+|f(x)-f(y)|\le|f(x)-f(x_i)|+|f(y)-f(x_i)|&lt;\varepsilon.
+\]</li><li>\(\delta\) 只依赖 \(\varepsilon\)，故 \(f\) 在 \([a,b]\) 上一致连续。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(f\) 在 \([a,b]\) 上一致连续（康托尔定理）。</div></div>
+    <div class="note"><b>方法提炼</b><span>证明中“取半径的一半”很关键：这样 \(|x-y|&lt;\delta\) 时 \(y\) 仍留在同一个大邻域内。开区间上连续函数不一定一致连续（如 \(1/x\) 在 \((0,1)\)），闭区间是关键词。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-7-2"><span class="sd-num">§7.2</span><h2>上极限和下极限</h2><span class="sd-count">5 题</span></div><article class="problem" id="c7-p10" data-sec="7.2" data-search="求 \((-1)^n+1/n\) 的上、下极限 求数列 \(a_n=(-1)^n+\dfrac1n\) 的上极限与下极限。 上下极限计算 对应习题 7.2">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.2</span>
+      <span class="chip tag">上下极限计算</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.2</span>
+  </div>
+  <h3>求 \((-1)^n+1/n\) 的上、下极限</h3>
+  <div class="statement">求数列 \(a_n=(-1)^n+\dfrac1n\) 的上极限与下极限。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>偶子列与奇子列分别收敛到不同极限；所有子列的极限只能从这两个值中产生。</div></div>
+    <div class="sol-body"><ol class="steps"><li>偶数项：\(a_{2k}=1+\frac1{2k}\to1\)。奇数项：\(a_{2k-1}=-1+\frac1{2k-1}\to-1\)。</li><li>任何子列若含无穷多个偶数项，则有子子列趋于 \(1\)；若含无穷多个奇数项，则有子子列趋于 \(-1\)。故聚点集合为 \(\{-1,1\}\)。</li><li>因此 \(\limsup\limits_{n\to\infty}a_n=1\)，\(\liminf\limits_{n\to\infty}a_n=-1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\limsup a_n=1,\ \liminf a_n=-1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>上、下极限只由“尾部”决定；有限多项的改变不影响它们，这一点与普通极限相同。</span></div>
+  </div>
+</article><article class="problem" id="c7-p11" data-sec="7.2" data-search="三角函数数列的上、下极限 求数列 \(a_n=\sin\dfrac{n\pi}{2}\) 的上极限与下极限。 上下极限计算 对应习题 7.2">
+  <div class="p-head">
+    <span class="p-index">11</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.2</span>
+      <span class="chip tag">上下极限计算</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.2</span>
+  </div>
+  <h3>三角函数数列的上、下极限</h3>
+  <div class="statement">求数列 \(a_n=\sin\dfrac{n\pi}{2}\) 的上极限与下极限。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>按 \(n\bmod 4\) 分类：\(0,1,0,-1\) 循环出现，聚点为 \(\{-1,0,1\}\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(n=1,2,3,4\) 时 \(a_n\) 依次为 \(1,0,-1,0\)，此后以 \(4\) 为周期重复。</li><li>因此聚点集合为 \(\{-1,0,1\}\)（四个子列分别取常值 \(1,0,-1,0\)）。</li><li>\(\limsup\limits_{n\to\infty}a_n=1\)，\(\liminf\limits_{n\to\infty}a_n=-1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\limsup a_n=1,\ \liminf a_n=-1\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>周期数列的上下极限就是其一周期内的最大值与最小值（这里注意是“子列极限”的最大 / 最小，不是数列项的最值——但周期数列二者一致）。</span></div>
+  </div>
+</article><article class="problem" id="c7-p12" data-sec="7.2" data-search="证明收敛的充要条件是上、下极限相等 设 \(\{a_n\}\) 为有界数列。证明：\(\{a_n\}\) 收敛的充要条件是 \(\limsup\limits_{n\to\infty}a_n=\liminf\limits_{n\to\infty}a_n\)，且此时公共值就是极限。 上下极限与收敛 对应习题 7.2">
+  <div class="p-head">
+    <span class="p-index">12</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.2</span>
+      <span class="chip tag">上下极限与收敛</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.2</span>
+  </div>
+  <h3>证明收敛的充要条件是上、下极限相等</h3>
+  <div class="statement">设 \(\{a_n\}\) 为有界数列。证明：\(\{a_n\}\) 收敛的充要条件是 \(\limsup\limits_{n\to\infty}a_n=\liminf\limits_{n\to\infty}a_n\)，且此时公共值就是极限。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>若 \(a_n\to a\)，任何子列都趋于 \(a\)，故上下极限都等于 \(a\)。反之，若上下极限都等于 \(L\)，用 \(\varepsilon\) 说明除有限项外所有项都落在 \((L-\varepsilon,L+\varepsilon)\) 内。</div></div>
+    <div class="sol-body"><ol class="steps"><li><b>必要性：</b>设 \(a_n\to a\)。则 \(\{a_n\}\) 的任一子列都收敛于 \(a\)，所以聚点集合只有 \(\{a\}\)，故 \(\limsup a_n=\liminf a_n=a\)。</li><li><b>充分性：</b>设 \(\limsup a_n=\liminf a_n=L\)。任给 \(\varepsilon&gt;0\)。</li><li>若有无穷多个 \(n\) 使 \(a_n&gt;L+\varepsilon\)，则这些项构成有界子列，它有收敛子列，极限 \(\ge L+\varepsilon\)，这将成为大于 \(L\) 的聚点，与最大聚点等于 \(L\) 矛盾。故只有有限多个 \(n\) 使 \(a_n&gt;L+\varepsilon\)。</li><li>同理，只有有限多个 \(n\) 使 \(a_n&lt;L-\varepsilon\)。因此存在 \(N\)，当 \(n&gt;N\) 时 \(L-\varepsilon&lt;a_n&lt;L+\varepsilon\)，即 \(|a_n-L|&lt;\varepsilon\)。故 \(a_n\to L\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\{a_n\}\) 收敛 \(\iff\limsup a_n=\liminf a_n\)，此时极限等于该公共值。</div></div>
+    <div class="note"><b>方法提炼</b><span>这是判断有界数列敛散性的重要工具：不必猜极限，只要看最大、最小聚点是否重合。</span></div>
+  </div>
+</article><article class="problem" id="c7-p13" data-sec="7.2" data-search="证明 \(\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n\) 设 \(\{a_n\},\{b_n\}\) 为有界数列。证明：\[ \limsup_{n\to\infty}(a_n+b_n)\le\limsup_{n\to\infty}a_n+\limsup_{n\to\infty}b_n. \] 上下极限不等式 对应习题 7.2 · 第 3 题">
+  <div class="p-head">
+    <span class="p-index">13</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.2</span>
+      <span class="chip tag">上下极限不等式</span>
+      <span class="chip lv lv3">挑战</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.2 · 第 3 题</span>
+  </div>
+  <h3>证明 \(\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n\)</h3>
+  <div class="statement">设 \(\{a_n\},\{b_n\}\) 为有界数列。证明：\[
+\limsup_{n\to\infty}(a_n+b_n)\le\limsup_{n\to\infty}a_n+\limsup_{n\to\infty}b_n.
+\]</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(\{a_n+b_n\}\) 的一个子列使其趋于上极限，再取其中 \(\{a_{n_k}\}\) 的收敛子列；对应 \(\{b_{n_k}\}\) 也收敛。两个子列极限分别不超过各自上极限，相加即得。</div></div>
+    <div class="sol-body"><ol class="steps"><li>记 \(A=\limsup a_n,\ B=\limsup b_n,\ C=\limsup(a_n+b_n)\)。由聚点性质，存在子列 \(a_{n_k}+b_{n_k}\to C\)。</li><li>因为 \(\{a_{n_k}\}\) 有界，由致密性定理，它有收敛子子列 \(a_{n_{k_j}}\to\alpha\)；相应地，\(b_{n_{k_j}}\to C-\alpha\)（因为两极限之和为 \(C\)）。</li><li>任何子列极限都不超过上极限，故 \(\alpha\le A\)，且 \(C-\alpha\le B\)。</li><li>两式相加：\(C\le\alpha+B\le A+B\)，即 \(\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>不等式成立。</div></div>
+    <div class="note"><b>方法提炼</b><span>一般 \(\limsup(a_n+b_n)\) 可以不等于 \(\limsup a_n+\limsup b_n\)（如 \(a_n=(-1)^n,\ b_n=-(-1)^n\) 时左边 \(=0\)，右边 \(=2\)）。下极限对应有 \(\liminf(a_n+b_n)\ge\liminf a_n+\liminf b_n\)。</span></div>
+  </div>
+</article><article class="problem" id="c7-p14" data-sec="7.2" data-search="上极限是数列的最大聚点 设 \(\{a_n\}\) 为有界数列，\(E\) 为其全体聚点（子列极限）组成的集合。证明：\(\sup E=\limsup\limits_{n\to\infty}a_n\)，且该上确界本身属于 \(E\)（即上极限是最大聚点）。 上极限是最大聚点 对应习题 7.2">
+  <div class="p-head">
+    <span class="p-index">14</span>
+    <div class="p-meta">
+      <span class="chip sec">§7.2</span>
+      <span class="chip tag">上极限是最大聚点</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 7.2</span>
+  </div>
+  <h3>上极限是数列的最大聚点</h3>
+  <div class="statement">设 \(\{a_n\}\) 为有界数列，\(E\) 为其全体聚点（子列极限）组成的集合。证明：\(\sup E=\limsup\limits_{n\to\infty}a_n\)，且该上确界本身属于 \(E\)（即上极限是最大聚点）。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先由致密性定理知 \(E\neq\varnothing\)，且 \(E\) 有界，令 \(L=\sup E\)。证明 \(L\) 是聚点：对任意 \(k\)，存在聚点 \(l&gt;L-\frac1k\)，从而有无穷多项落在 \((L-\frac1k,L+\frac1k)\) 内，可依次选出子列趋于 \(L\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>由致密性定理，\(\{a_n\}\) 有收敛子列，故 \(E\neq\varnothing\)；又 \(\{a_n\}\) 有界，\(E\) 有界。令 \(L=\sup E\)。</li><li>任给 \(k\in\mathbb N_+\)。由上确界定义，存在 \(l_k\in E\) 使 \(l_k&gt;L-\frac1k\)。因 \(L\) 是 \(E\) 的上界，\(l_k\le L&lt;L+\frac1k\)。</li><li>\(l_k\) 是聚点，故有无穷多个 \(n\) 使 \(a_n\in(L-\frac1k,L+\frac1k)\)（否则可去掉有限项，剩余项与 \(l_k\) 保持正距离，不能有子列趋于 \(l_k\)）。</li><li>依次取 \(n_1&lt;n_2&lt;\cdots\)，使对每个 \(k\)，\(a_{n_k}\in(L-\frac1k,L+\frac1k)\)（从第 \(k\) 个区间中选一个比 \(n_{k-1}\) 大的下标）。则 \(|a_{n_k}-L|&lt;\frac1k\to0\)，故 \(a_{n_k}\to L\)，即 \(L\in E\)。</li><li>所以 \(L=\max E=\limsup a_n\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\limsup a_n=\sup E=\max E\)，是数列的最大聚点。</div></div>
+    <div class="note"><b>方法提炼</b><span>类似可证 \(\liminf a_n=\inf E=\min E\)。因此“上下极限”与“聚点的最大 / 最小”是同一件事的两种说法。</span></div>
+  </div>
+</article>
+    </section>
+
+    <nav class="pager" aria-label="章节切换">
+      <a href="chapter-6.html"><small>← 上一章</small><b>第6章 · 微分中值定理及其应用</b></a>
+      <a class="next" href="chapter-8.html"><small>下一章 →</small><b>第8章 · 不定积分</b></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">析</span><span><b>数学分析 · 题目精解</b>　华东师范大学《数学分析（第六版）》· 第 1–8 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 实数集与函数</a> · <a href="chapter-2.html">第2章 数列极限</a> · <a href="chapter-3.html">第3章 函数极限</a> · <a href="chapter-4.html">第4章 函数的连续性</a> · <a href="chapter-5.html">第5章 导数和微分</a> · <a href="chapter-6.html">第6章 微分中值定理及其应用</a> · <a href="chapter-7.html">第7章 实数的完备性</a> · <a href="chapter-8.html">第8章 不定积分</a></div>
+  </div>
+</footer>
+<button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="scrim"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
