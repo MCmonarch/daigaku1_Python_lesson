@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第4章 二次曲面的一般理论 · 解析几何题目精解</title>
+<meta name="description" content="本章把二次曲面从“标准形”推进到“一般方程”：先做坐标变换，再用转轴消去交叉项；用不变量直接判定类型；用中心与渐近方向理解曲面形状；用径面、切平面研究对称与相切；最后把方法落到平面二次曲线上。计算虽长">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var k='geo-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/mathjax.js"></script>
+</head>
+</head>
+<body data-subject="geo" id="top">
+<div class="progress-bar"><span id="readbar"></span></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="解析几何题目精解首页">
+    <span class="brand-mark">几</span>
+    <span class="brand-text"><b>解析几何 · 题目精解</b><small>GEOMETRY · 题解</small></span>
+  </a>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html" class="active">第4章</a></nav>
+  <div class="topbar-right">
+    <a class="cross-link" href="../数学分析_前八章_题目精解/index.html">切换至 数学分析 →</a>
+    <div class="theme-switch" role="group" aria-label="主题模式">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>跟随系统</span></button>
+    </div>
+    <button class="menu-btn" type="button" aria-label="打开本章目录" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本章目录">
+  <div class="side-title">本章目录</div>
+  <div class="side-progress" id="side-progress">
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 13</b></span></div>
+    <div class="side-track"><i id="side-progress-bar"></i></div>
+  </div>
+  <nav class="side-nav">
+    <a href="#top" data-sec-link="top"><span class="sn">00</span>章节导览</a>
+    <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
+    <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
+    <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
+    <a href="#sec-4-1" data-sec-link="4.1"><span class="sn">4.1</span>空间直角坐标变换</a><div class="side-probs"><a href="#c4-p1" title="先平移再绕轴旋转的坐标变换"><i>01</i><span class="spt">先平移再绕轴旋转的坐标变换</span></a></div><a href="#sec-4-2" data-sec-link="4.2"><span class="sn">4.2</span>利用转轴化简二次曲面方程</a><div class="side-probs"><a href="#c4-p2" title="旋转 \(45^\circ\) 化简 \(xy=1\)"><i>02</i><span class="spt">旋转 \(45^\circ\) 化简 \(xy=1\)</span></a><a href="#c4-p3" title="用正交变换把二次型化为标准形"><i>03</i><span class="spt">用正交变换把二次型化为标准形</span></a></div><a href="#sec-4-3" data-sec-link="4.3"><span class="sn">4.3</span>二次曲面的分类</a><div class="side-probs"><a href="#c4-p4" title="平移加转轴化简二次曲面并识别类型"><i>04</i><span class="spt">平移加转轴化简二次曲面并识别类型</span></a><a href="#c4-p5" title="含参数二次曲面的分类"><i>05</i><span class="spt">含参数二次曲面的分类</span></a></div><a href="#sec-4-4" data-sec-link="4.4"><span class="sn">4.4</span>二次曲面的不变量</a><div class="side-probs"><a href="#c4-p6" title="利用不变量判定二次曲面的类型"><i>06</i><span class="spt">利用不变量判定二次曲面的类型</span></a></div><a href="#sec-4-5" data-sec-link="4.5"><span class="sn">4.5</span>二次曲面的中心与渐近方向</a><div class="side-probs"><a href="#c4-p7" title="求二次曲面的中心、标准形与渐近锥面"><i>07</i><span class="spt">求二次曲面的中心、标准形与渐近锥面</span></a></div><a href="#sec-4-6" data-sec-link="4.6"><span class="sn">4.6</span>二次曲面的径面</a><div class="side-probs"><a href="#c4-p8" title="求共轭径面与主径面"><i>08</i><span class="spt">求共轭径面与主径面</span></a></div><a href="#sec-4-7" data-sec-link="4.7"><span class="sn">4.7</span>二次曲面的切线和切平面</a><div class="side-probs"><a href="#c4-p9" title="求椭球面的切平面与法线"><i>09</i><span class="spt">求椭球面的切平面与法线</span></a><a href="#c4-p10" title="求两曲面交线的切线方程与法平面"><i>10</i><span class="spt">求两曲面交线的切线方程与法平面</span></a><a href="#c4-p11" title="求与已知平面平行的切平面"><i>11</i><span class="spt">求与已知平面平行的切平面</span></a></div><a href="#sec-4-8" data-sec-link="4.8"><span class="sn">4.8</span>平面二次曲线</a><div class="side-probs"><a href="#c4-p12" title="转轴化简抛物线并求顶点与轴"><i>12</i><span class="spt">转轴化简抛物线并求顶点与轴</span></a><a href="#c4-p13" title="求二次曲线的中心、类型与渐近线"><i>13</i><span class="spt">求二次曲线的中心、类型与渐近线</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>向量代数</a><a href="chapter-2.html" class="ch-link"><span class="sn">CH02</span>空间的平面与直线</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>常见的曲面</a><a href="chapter-4.html" class="ch-link active"><span class="sn">CH04</span>二次曲面的一般理论</a>
+  </nav>
+  <div class="side-foot">解析几何 · 前4章题目精解<br>4 章 · 13 题 · 离线可用</div>
+</aside>
+  <main class="main">
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">解析几何</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第4章 二次曲面的一般理论</span></nav>
+
+    <section class="chapter-hero" id="hero">
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 04</span><span>GENERAL THEORY OF QUADRICS</span></div>
+      <h1>二次曲面的一般理论</h1>
+      <p class="ch-intro">本章把二次曲面从“标准形”推进到“一般方程”：先做坐标变换，再用转轴消去交叉项；用不变量直接判定类型；用中心与渐近方向理解曲面形状；用径面、切平面研究对称与相切；最后把方法落到平面二次曲线上。计算虽长，但主线始终是“矩阵 + 特征值 + 配方”。</p>
+      <div class="ch-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>8</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>13</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 3.5–4 小时</span>
+      </div>
+    </section>
+
+    <section class="toc-card" id="toc">
+      <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
+      <div class="toc-grid"><div class="toc-row">
+  <span class="tr-sec">4.1</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-1">空间直角坐标变换</a><div class="tr-links"><a href="#c4-p1">01</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.2</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-2">利用转轴化简二次曲面方程</a><div class="tr-links"><a href="#c4-p2">02</a><a href="#c4-p3">03</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.3</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-3">二次曲面的分类</a><div class="tr-links"><a href="#c4-p4">04</a><a href="#c4-p5">05</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.4</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-4">二次曲面的不变量</a><div class="tr-links"><a href="#c4-p6">06</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.5</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-5">二次曲面的中心与渐近方向</a><div class="tr-links"><a href="#c4-p7">07</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.6</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-6">二次曲面的径面</a><div class="tr-links"><a href="#c4-p8">08</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.7</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-7">二次曲面的切线和切平面</a><div class="tr-links"><a href="#c4-p9">09</a><a href="#c4-p10">10</a><a href="#c4-p11">11</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">4.8</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-4-8">平面二次曲线</a><div class="tr-links"><a href="#c4-p12">12</a><a href="#c4-p13">13</a></div></div>
+</div></div>
+    </section>
+
+    <section class="map-box" id="map">
+      <h2>本章知识地图</h2>
+      <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>坐标变换</b><p>平移只改一次项与常数项；正交变换把二次型矩阵变成 \(P^TP=EP\) 合同，特征值不变。</p></div><div class="map-item"><span class="mi-no">02</span><b>化简三步</b><p>① 解 \(A\vec x+\vec l=0\) 平移消一次项；② 求 \(A\) 的特征值 / 特征向量转轴消交叉项；③ 看标准形定类型。</p></div><div class="map-item"><span class="mi-no">03</span><b>中心与径面</b><p>\(A\) 可逆时曲面有唯一中心；方向 \(\vec v\) 的共轭径面为 \(\vec v^TA\vec x+\vec l\cdot\vec v=0\)（中心在原点时 \(\vec v^TA\vec x=0\)）。</p></div><div class="map-item"><span class="mi-no">04</span><b>切线 · 平面曲线</b><p>切平面用梯度：\(\nabla F(P)\cdot(X-P)=0\)；平面二次曲线用 \(B^2-4AC\) 与不变量分类。</p></div></div>
+    </section>
+
+    <div id="problems" style="scroll-margin-top:80px"></div>
+    <div class="tools" role="search">
+      <div class="tools-title"><b>13</b> 道题</div>
+      <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="4.1" aria-pressed="false">4.1</button><button class="sec-chip" type="button" data-sec-filter="4.2" aria-pressed="false">4.2</button><button class="sec-chip" type="button" data-sec-filter="4.3" aria-pressed="false">4.3</button><button class="sec-chip" type="button" data-sec-filter="4.4" aria-pressed="false">4.4</button><button class="sec-chip" type="button" data-sec-filter="4.5" aria-pressed="false">4.5</button><button class="sec-chip" type="button" data-sec-filter="4.6" aria-pressed="false">4.6</button><button class="sec-chip" type="button" data-sec-filter="4.7" aria-pressed="false">4.7</button><button class="sec-chip" type="button" data-sec-filter="4.8" aria-pressed="false">4.8</button></div>
+      <div class="tool-actions">
+        <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
+        <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
+      </div>
+    </div>
+    <div class="result-line">当前显示 <b id="result-num">13</b> / 13 题</div>
+    <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
+
+    <section aria-label="题目列表">
+      <div class="sec-divider" id="sec-4-1"><span class="sd-num">§4.1</span><h2>空间直角坐标变换</h2><span class="sd-count">1 题</span></div><article class="problem" id="c4-p1" data-sec="4.1" data-search="先平移再绕轴旋转的坐标变换 把原坐标系先平移，使新原点为 \(O&#x27;(1,-2,3)\)，再把坐标轴绕 \(z&#x27;\) 轴按正向旋转 \(45^\circ\)（新 \(x&#x27;\) 轴沿方向 \((1,1,0)\)）。求点 \(M(3,1,5)\) 在新坐标系中的坐标。 平移与旋转 对应习题 4.1">
+  <div class="p-head">
+    <span class="p-index">01</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.1</span>
+      <span class="chip tag">平移与旋转</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.1</span>
+  </div>
+  <h3>先平移再绕轴旋转的坐标变换</h3>
+  <div class="statement">把原坐标系先平移，使新原点为 \(O'(1,-2,3)\)，再把坐标轴绕 \(z'\) 轴按正向旋转 \(45^\circ\)（新 \(x'\) 轴沿方向 \((1,1,0)\)）。求点 \(M(3,1,5)\) 在新坐标系中的坐标。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>新坐标 = 先算相对于新原点的坐标 \((x',y',z')\)，再投影到旋转后的新坐标轴上。绕 \(z\) 轴旋转 \(45^\circ\) 时，新坐标基为 \(\vec e_1'=(\frac1{\sqrt2},\frac1{\sqrt2},0),\ \vec e_2'=(-\frac1{\sqrt2},\frac1{\sqrt2},0),\ \vec e_3'=(0,0,1)\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>相对于 \(O'\)：\(\overrightarrow{O'M}=(3-1,\ 1-(-2),\ 5-3)=(2,3,2)\)。</li><li>新横坐标 \(X=\overrightarrow{O'M}\cdot\vec e_1'=\frac{2+3}{\sqrt2}=\frac5{\sqrt2}=\frac{5\sqrt2}{2}\)。</li><li>新纵坐标 \(Y=\overrightarrow{O'M}\cdot\vec e_2'=\frac{-2+3}{\sqrt2}=\frac1{\sqrt2}=\frac{\sqrt2}{2}\)。</li><li>竖坐标不变：\(Z=2\)。</li><li>所以 \(M\) 在新坐标系中的坐标为 \(\left(\frac{5\sqrt2}{2},\frac{\sqrt2}{2},2\right)\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\left(\frac{5\sqrt2}{2},\frac{\sqrt2}{2},2\right)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>坐标变换的方向容易混：坐标是向量在新基上的投影（点乘新基）。绕 \(z\) 轴正向旋转 \(\theta\) 时，旧坐标与新坐标的关系为旧 \(x=X\cos\theta-Y\sin\theta\)、旧 \(y=X\sin\theta+Y\cos\theta\)。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-2"><span class="sd-num">§4.2</span><h2>利用转轴化简二次曲面方程</h2><span class="sd-count">2 题</span></div><article class="problem" id="c4-p2" data-sec="4.2" data-search="旋转 \(45^\circ\) 化简 \(xy=1\) 作坐标轴绕原点旋转 \(45^\circ\) 的变换，化简方程 \(xy=1\)，指出曲线的类型与半轴。 转轴消交叉项 对应习题 4.2">
+  <div class="p-head">
+    <span class="p-index">02</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.2</span>
+      <span class="chip tag">转轴消交叉项</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.2</span>
+  </div>
+  <h3>旋转 \(45^\circ\) 化简 \(xy=1\)</h3>
+  <div class="statement">作坐标轴绕原点旋转 \(45^\circ\) 的变换，化简方程 \(xy=1\)，指出曲线的类型与半轴。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取新坐标轴沿 \(y=x\) 与 \(y=-x\)，即旧坐标 \(x=\frac{X-Y}{\sqrt2},\ y=\frac{X+Y}{\sqrt2}\)。代入 \(xy=1\)，交叉项抵消。</div></div>
+    <div class="sol-body"><ol class="steps"><li>旋转公式：\[
+x=\frac{X-Y}{\sqrt2},\qquad y=\frac{X+Y}{\sqrt2}.
+\]</li><li>代入：\(xy=\frac{(X-Y)(X+Y)}2=\frac{X^2-Y^2}{2}=1\)。</li><li>整理得 \(\frac{X^2}{2}-\frac{Y^2}{2}=1\)，是等轴双曲线。</li><li>在 \(XOY\) 坐标系中，实半轴与虚半轴均为 \(\sqrt2\)，实轴沿新 \(X\) 轴（即旧坐标系中的直线 \(y=x\)）。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\frac{X^2}{2}-\frac{Y^2}{2}=1\)，等轴双曲线，实轴沿 \(y=x\) 方向，半轴 \(\sqrt2\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>对 \(xy\) 型交叉项，转 \(45^\circ\) 就能消去；哪一项为正，实轴就沿哪个新坐标轴。</span></div>
+  </div>
+</article><article class="problem" id="c4-p3" data-sec="4.2" data-search="用正交变换把二次型化为标准形 用正交变换把二次型\[ Q(x,y,z)=2x^2+2y^2+z^2+2xy \]化为标准形，并写出所用的正交矩阵。 特征值法 对应习题 4.2">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.2</span>
+      <span class="chip tag">特征值法</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.2</span>
+  </div>
+  <h3>用正交变换把二次型化为标准形</h3>
+  <div class="statement">用正交变换把二次型\[
+Q(x,y,z)=2x^2+2y^2+z^2+2xy
+\]化为标准形，并写出所用的正交矩阵。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>写出二次型矩阵 \(A\)，求特征值与特征向量；把特征向量单位化、正交化后拼成正交矩阵 \(P\)，作 \(x=PX\)，则 \(Q=\lambda_1X_1^2+\lambda_2X_2^2+\lambda_3X_3^2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>二次型矩阵 \(A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&1\end{pmatrix}\)。</li><li>特征多项式 \(|\lambda E-A|=\begin{vmatrix}\lambda-2&-1&0\\-1&\lambda-2&0\\0&0&\lambda-1\end{vmatrix}=(\lambda-1)[(\lambda-2)^2-1]=(\lambda-1)^2(\lambda-3)\)。故特征值 \(\lambda_1=3,\ \lambda_2=\lambda_3=1\)。</li><li>\(\lambda=3\)：解 \((3E-A)X=0\) 得 \(x=y,\ z=0\)，单位特征向量 \(\vec p_1=\frac1{\sqrt2}(1,1,0)^T\)。</li><li>\(\lambda=1\)：\(E-A=\begin{pmatrix}-1&-1&0\\-1&-1&0\\0&0&0\end{pmatrix}\)，方程 \((E-A)X=0\) 即 \(x+y=0\)，\(z\) 任意。取两个正交的单位特征向量 \(\vec p_2=\frac1{\sqrt2}(1,-1,0)^T\) 与 \(\vec p_3=(0,0,1)^T\)。</li><li>令 \(P=(\vec p_1,\vec p_2,\vec p_3)=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\\frac1{\sqrt2}&-\frac1{\sqrt2}&0\\0&0&1\end{pmatrix}\)，则 \(P^TP=E\)，且 \(P^TAP=\operatorname{diag}(3,1,1)\)。</li><li>作正交变换 \((x,y,z)^T=P(X,Y,Z)^T\)，得标准形 \(Q=3X^2+Y^2+Z^2\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>标准形 \(3X^2+Y^2+Z^2\)；正交矩阵 \(P=\begin{pmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\\frac1{\sqrt2}&-\frac1{\sqrt2}&0\\0&0&1\end{pmatrix}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>二次型矩阵的对角元是平方项系数，非对角元是交叉项系数的一半；正交变换后平方项的系数就是特征值。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-3"><span class="sd-num">§4.3</span><h2>二次曲面的分类</h2><span class="sd-count">2 题</span></div><article class="problem" id="c4-p4" data-sec="4.3" data-search="平移加转轴化简二次曲面并识别类型 化简二次曲面\[ \Sigma:2x^2+2y^2+z^2+2xy-2x-4y+1=0, \]指出它的类型与中心。 一般方程化简 对应习题 4.3">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.3</span>
+      <span class="chip tag">一般方程化简</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.3</span>
+  </div>
+  <h3>平移加转轴化简二次曲面并识别类型</h3>
+  <div class="statement">化简二次曲面\[
+\Sigma:2x^2+2y^2+z^2+2xy-2x-4y+1=0,
+\]指出它的类型与中心。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先求中心（解 \(A\vec x+\vec l=0\)）做平移消去一次项；再对剩下的二次型用上一题的正交变换消去 \(XY\) 项。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&1\end{pmatrix}\)，\(\vec l=(-1,-2,0)^T\)。解 \(A\vec x+\vec l=0\)：\(2x+y=1,\ x+2y=2,\ z=0\)，得 \(x=0,\ y=1,\ z=0\)。中心为 \(C(0,1,0)\)。</li><li>作平移 \(x=X,\ y=Y+1,\ z=Z\)。代入计算：二次项不变，一次项消去，方程化为\[
+2X^2+2Y^2+Z^2+2XY=1.
+\]</li><li>对二次型用正交变换 \(X=\frac{U+V}{\sqrt2},\ Y=\frac{U-V}{\sqrt2},\ Z=W\)。由 \(X^2+Y^2=U^2+V^2,\ 2XY=U^2-V^2\)，得\[
+2(X^2+Y^2)+2XY+Z^2=2(U^2+V^2)+(U^2-V^2)+W^2=3U^2+V^2+W^2.
+\]</li><li>于是标准方程为 \(3U^2+V^2+W^2=1\)，即 \(\frac{U^2}{1/3}+\frac{V^2}{1}+\frac{W^2}{1}=1\)。</li><li>这是椭球面，中心在原坐标系中的点为 \(C(0,1,0)\)，三个半轴分别为 \(\frac1{\sqrt3},1,1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>标准形 \(3U^2+V^2+W^2=1\)，椭球面，中心 \((0,1,0)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>有唯中心的曲面，先平移消一次项最省事；平移后再转轴时，转动中心已经是新原点，不会再次产生一次项。</span></div>
+  </div>
+</article><article class="problem" id="c4-p5" data-sec="4.3" data-search="含参数二次曲面的分类 按实数 \(k\) 的取值讨论曲面 \(\Sigma_k:x^2+y^2-z^2=k\) 的类型。 分类讨论 对应习题 4.3">
+  <div class="p-head">
+    <span class="p-index">05</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.3</span>
+      <span class="chip tag">分类讨论</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.3</span>
+  </div>
+  <h3>含参数二次曲面的分类</h3>
+  <div class="statement">按实数 \(k\) 的取值讨论曲面 \(\Sigma_k:x^2+y^2-z^2=k\) 的类型。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>看标准形右边常数 \(k\) 的符号：\(k&gt;0\) 时两正一负且右边为正；\(k=0\) 时为二次齐次方程；\(k&lt;0\) 时移项后为一正两负。</div></div>
+    <div class="sol-body"><ol class="steps"><li><b>\(k&gt;0\)：</b>\(\frac{x^2}{k}+\frac{y^2}{k}-\frac{z^2}{k}=1\)，两个正平方项、一个负平方项，是单叶双曲面，对称轴为 \(z\) 轴。</li><li><b>\(k=0\)：</b>\(x^2+y^2=z^2\)，即 \(x^2+y^2-z^2=0\)，是二次锥面，顶点在原点，轴为 \(z\) 轴。</li><li><b>\(k&lt;0\)：</b>令 \(m=-k&gt;0\)，方程为 \(x^2+y^2-z^2=-m\)，移项得 \(\frac{z^2}{m}-\frac{x^2}{m}-\frac{y^2}{m}=1\)，是一个正平方项、两个负平方项，是双叶双曲面，轴为 \(z\) 轴。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(k&gt;0\)：单叶双曲面；\(k=0\)：二次锥面；\(k&lt;0\)：双叶双曲面。</div></div>
+    <div class="note"><b>方法提炼</b><span>同一族方程 \(x^2+y^2-z^2=k\) 随 \(k\) 过零发生“单叶 → 锥面 → 双叶”的转变；锥面是两类双曲面的分界（渐近锥面）。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-4"><span class="sd-num">§4.4</span><h2>二次曲面的不变量</h2><span class="sd-count">1 题</span></div><article class="problem" id="c4-p6" data-sec="4.4" data-search="利用不变量判定二次曲面的类型 利用不变量判定曲面\[ x^2+y^2-2z^2+2x-4y+4z+3=0 \]的类型，并求其顶点（中心）。 不变量与分类 对应习题 4.4 · 第 3 题">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.4</span>
+      <span class="chip tag">不变量与分类</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.4 · 第 3 题</span>
+  </div>
+  <h3>利用不变量判定二次曲面的类型</h3>
+  <div class="statement">利用不变量判定曲面\[
+x^2+y^2-2z^2+2x-4y+4z+3=0
+\]的类型，并求其顶点（中心）。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>计算 \(I_1,I_2,I_3\) 与 \(I_4=\det\widetilde A\)；这里 \(I_1=0,\ I_2\neq0,\ I_3\neq0,\ I_4=0\)，对照分类表应为二次锥面。再用配方法验证并求顶点。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(A=\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix}\)，故 \(I_1=1+1-2=0\)，\(I_2=1\cdot1+1\cdot(-2)+1\cdot(-2)=-3\)，\(I_3=\det A=-2\)。</li><li>将一次项写成 \(2\vec l\cdot\vec x\)：\(\vec l=(1,-2,2)^T\)，\(a_{44}=3\)。增广矩阵\[
+\widetilde A=\begin{pmatrix}1&0&0&1\\0&1&0&-2\\0&0&-2&2\\1&-2&2&3\end{pmatrix}.
+\]
+按第一行展开或消元可得 \(I_4=\det\widetilde A=0\)。</li><li>分类：\(A\) 的特征值为 \(1,1,-2\)（两正一负），\(I_3\neq0\)，而 \(I_4=0\)，标准形可化为 \(X^2+Y^2-2Z^2=0\)，故为二次锥面。</li><li>配方验证：\((x+1)^2+(y-2)^2-2(z-1)^2=0\)，顶点为 \((-1,2,1)\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>二次锥面，顶点 \((-1,2,1)\)；标准形 \(X^2+Y^2-2Z^2=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>不变量 \(I_1,I_2,I_3\) 在正交变换下不变，\(I_4\) 在任意直角坐标变换下不变；\(I_4=0\) 且 \(I_3\neq0\) 是退化（锥面）的关键信号。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-5"><span class="sd-num">§4.5</span><h2>二次曲面的中心与渐近方向</h2><span class="sd-count">1 题</span></div><article class="problem" id="c4-p7" data-sec="4.5" data-search="求二次曲面的中心、标准形与渐近锥面 求曲面\[ \Sigma:x^2+2y^2-4z^2+2xy-2x+4y-8z+7=0 \]的中心，判断类型，并写出它的渐近锥面方程。 中心与渐近锥面 对应习题 4.5">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.5</span>
+      <span class="chip tag">中心与渐近锥面</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.5</span>
+  </div>
+  <h3>求二次曲面的中心、标准形与渐近锥面</h3>
+  <div class="statement">求曲面\[
+\Sigma:x^2+2y^2-4z^2+2xy-2x+4y-8z+7=0
+\]的中心，判断类型，并写出它的渐近锥面方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>解线性方程组 \(A\vec x+\vec l=0\) 得中心；平移后用标准形判断类型。若平移后的方程为 \(Q(X,Y,Z)+F(C)=0\)，则渐近锥面为 \(Q(X,Y,Z)=0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(A=\begin{pmatrix}1&1&0\\1&2&0\\0&0&-4\end{pmatrix}\)，\(\vec l=(-1,2,-4)^T\)。解 \(A\vec x=-\vec l=(1,-2,4)^T\)：\[
+\begin{cases}x+y=1,\\ x+2y=-2,\end{cases}\Rightarrow y=-3,\ x=4;\qquad -4z=4\Rightarrow z=-1.
+\]
+中心 \(C(4,-3,-1)\)。</li><li>作平移 \(x=X+4,\ y=Y-3,\ z=Z-1\)，一次项消去。计算新常数项，它等于 \(F(C)\)：二次部分在 \(C\) 处为 \(16+18-4-24=6\)，一次部分为 \(-8-12+8=-12\)，再加常数 \(7\)，得 \(F(C)=6-12+7=1\)。</li><li>故平移后方程为\[
+X^2+2Y^2-4Z^2+1=0,\qquad\text{即}\qquad 4Z^2-X^2-2Y^2=1.
+\]</li><li>有一个正平方项、两个负平方项（移项后），且常数不为零，这是双叶双曲面，轴为 \(Z\) 轴。</li><li>渐近锥面为二次齐次部分等于零：\(X^2+2Y^2-4Z^2=0\)；换回原坐标即\[
+(x-4)^2+2(y+3)^2-4(z+1)^2=0.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>中心 \(C(4,-3,-1)\)；标准形 \(4Z^2-X^2-2Y^2=1\)，双叶双曲面；渐近锥面 \((x-4)^2+2(y+3)^2-4(z+1)^2=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>中心方程组 \(A\vec x+\vec l=0\) 是“消一次项”的通用开关；渐近锥面只保留平移后的二次齐次部分。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-6"><span class="sd-num">§4.6</span><h2>二次曲面的径面</h2><span class="sd-count">1 题</span></div><article class="problem" id="c4-p8" data-sec="4.6" data-search="求共轭径面与主径面 已知二次曲面 \(\Sigma:2x^2+2y^2+z^2+2xy=1\)。求与方向 \(\vec v=(1,2,0)\) 共轭的径面，并判断它是否为主径面；再求 \(\Sigma\) 的主方向与主径面。 径面与主方向 对应习题 4.6">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.6</span>
+      <span class="chip tag">径面与主方向</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.6</span>
+  </div>
+  <h3>求共轭径面与主径面</h3>
+  <div class="statement">已知二次曲面 \(\Sigma:2x^2+2y^2+z^2+2xy=1\)。求与方向 \(\vec v=(1,2,0)\) 共轭的径面，并判断它是否为主径面；再求 \(\Sigma\) 的主方向与主径面。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>中心在原点时，方向 \(\vec v\) 的共轭径面为 \(\vec v^TA\vec x=0\)。主方向是 \(A\) 的特征向量；主径面是与主方向垂直（即共轭）的径面。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(A=\begin{pmatrix}2&1&0\\1&2&0\\0&0&1\end{pmatrix}\)。对 \(\vec v=(1,2,0)\)，\(\vec v^TA=(1,2,0)\begin{pmatrix}2&1&0\\1&2&0\\0&0&1\end{pmatrix}=(4,5,0)\)，故共轭径面为\[
+4x+5y=0.
+\]</li><li>它的法向量 \((4,5,0)\) 与 \(\vec v=(1,2,0)\) 不平行，所以该径面不垂直于 \(\vec v\)，不是主径面。</li><li>求主方向：特征多项式 \((\lambda-1)[(\lambda-2)^2-1]=(\lambda-1)^2(\lambda-3)\)。\(\lambda=3\) 的特征向量为 \((1,1,0)\)；\(\lambda=1\) 的特征子空间为 \(x+y=0\)，基可取 \((1,-1,0),\ (0,0,1)\)。</li><li>对 \(\vec v_1=(1,1,0)\)：\(A\vec v_1=3\vec v_1\)，主径面 \(3(x+y)=0\)，即 \(x+y=0\)（该平面垂直于 \(\vec v_1\)）。</li><li>对 \(\vec v_2=(1,-1,0)\)：主径面 \(x-y=0\)；对 \(\vec v_3=(0,0,1)\)：主径面 \(z=0\)。\(\lambda=1\) 为二重特征值，其任意方向组合也是主方向，对应径面为过直线 \(x=y,\ z=0\) 的任意平面。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(\vec v=(1,2,0)\) 的共轭径面为 \(4x+5y=0\)，不是主径面；主方向可取 \((1,1,0)\)、\((1,-1,0)\)、\((0,0,1)\)，对应主径面 \(x+y=0,\ x-y=0,\ z=0\)（以及 \(\lambda=1\) 特征子空间生成的更多主径面）。</div></div>
+    <div class="note"><b>方法提炼</b><span>主方向 \(\iff\) 特征向量；共轭径面 \(\vec v^TA\vec x=0\) 的法向量是 \(A\vec v\)，只有当 \(\vec v\) 是特征向量时法向量才与 \(\vec v\) 平行，径面才垂直于 \(\vec v\)。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-7"><span class="sd-num">§4.7</span><h2>二次曲面的切线和切平面</h2><span class="sd-count">3 题</span></div><article class="problem" id="c4-p9" data-sec="4.7" data-search="求椭球面的切平面与法线 求椭球面 \(\Sigma:x^2+2y^2+3z^2=6\) 在点 \(P(1,1,1)\) 处的切平面方程与法线方程。 切平面与法线 对应习题 4.7">
+  <div class="p-head">
+    <span class="p-index">09</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.7</span>
+      <span class="chip tag">切平面与法线</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.7</span>
+  </div>
+  <h3>求椭球面的切平面与法线</h3>
+  <div class="statement">求椭球面 \(\Sigma:x^2+2y^2+3z^2=6\) 在点 \(P(1,1,1)\) 处的切平面方程与法线方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>令 \(F=x^2+2y^2+3z^2-6\)，曲面在 \(P\) 处的法向量为梯度 \(\nabla F(P)\)；切平面为 \(\nabla F(P)\cdot(X-P)=0\)，法线沿着梯度方向。</div></div>
+    <div class="sol-body"><ol class="steps"><li>先验证 \(P\in\Sigma\)：\(1+2+3=6\)。</li><li>\(\nabla F=(2x,4y,6z)\)，在 \(P(1,1,1)\) 处为 \((2,4,6)\)，取简单法向量 \(\vec n=(1,2,3)\)。</li><li>切平面：\((x-1)+2(y-1)+3(z-1)=0\)，即 \(x+2y+3z=6\)。</li><li>法线：过 \(P\)、方向 \((1,2,3)\)，\(\frac{x-1}{1}=\frac{y-1}{2}=\frac{z-1}{3}\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>切平面 \(x+2y+3z=6\)；法线 \(\frac{x-1}{1}=\frac{y-1}{2}=\frac{z-1}{3}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>隐式曲面 \(F=0\) 的切平面就是“梯度 · 位移 = 0”；对二次曲面，代入点后常能约去公因子，得到简洁方程。</span></div>
+  </div>
+</article><article class="problem" id="c4-p10" data-sec="4.7" data-search="求两曲面交线的切线方程与法平面 求曲线 \(\Gamma:\begin{cases}x^2+y^2+z^2=6,\\ x+y+z=0\end{cases}\) 在点 \(P(1,-2,1)\) 处的切线方程与法平面方程。 曲线切线 对应习题 4.7">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.7</span>
+      <span class="chip tag">曲线切线</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.7</span>
+  </div>
+  <h3>求两曲面交线的切线方程与法平面</h3>
+  <div class="statement">求曲线 \(\Gamma:\begin{cases}x^2+y^2+z^2=6,\\ x+y+z=0\end{cases}\) 在点 \(P(1,-2,1)\) 处的切线方程与法平面方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>曲线是两个曲面的交线，其切向量同时垂直于两个曲面的法向量（梯度），故切向量 \(\vec T=\nabla F(P)\times\nabla G(P)\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>验证 \(P\) 在两条曲线上：\(1+4+1=6\)，\(1-2+1=0\)。</li><li>\(\nabla F=(2x,2y,2z)\)，\(\nabla F(P)=(2,-4,2)\)；\(\nabla G=(1,1,1)\)。</li><li>\[
+\vec T=(2,-4,2)\times(1,1,1)=\begin{vmatrix}\vec i&\vec j&\vec k\\2&-4&2\\1&1&1\end{vmatrix}=(-4-2,\ 2-2,\ 2+4)=(-6,0,6)\parallel(-1,0,1).
+\]</li><li>切线过 \(P\)，方向 \((-1,0,1)\)：\(\frac{x-1}{-1}=\frac{z-1}{1},\ y=-2\)，即 \(x+z=2,\ y=-2\)。</li><li>法平面过 \(P\)，法向量为 \((-1,0,1)\)：\(-(x-1)+(z-1)=0\)，即 \(x-z=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>切线 \(\begin{cases}x+z=2,\\ y=-2,\end{cases}\) 法平面 \(x-z=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>交线的切向量 = 两法向量叉积；法平面法向量 = 切向量，两者“互为法向”，不要写反。</span></div>
+  </div>
+</article><article class="problem" id="c4-p11" data-sec="4.7" data-search="求与已知平面平行的切平面 求曲面 \(z=x^2+y^2\) 的切平面中，与平面 \(2x+2y-z=0\) 平行的切平面。 平行切平面 对应习题 4.7">
+  <div class="p-head">
+    <span class="p-index">11</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.7</span>
+      <span class="chip tag">平行切平面</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.7</span>
+  </div>
+  <h3>求与已知平面平行的切平面</h3>
+  <div class="statement">求曲面 \(z=x^2+y^2\) 的切平面中，与平面 \(2x+2y-z=0\) 平行的切平面。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>设切点 \((a,b,a^2+b^2)\)，曲面在该点的法向量为 \((-2a,-2b,1)\)（来自 \(F=x^2+y^2-z\) 的梯度）。令它与已知平面法向量 \((2,2,-1)\) 平行，解出 \(a,b\)，再写切平面。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(F=x^2+y^2-z\)，\(\nabla F=(2x,2y,-1)\)，在切点 \((a,b,a^2+b^2)\) 处法向量为 \((2a,2b,-1)\)。</li><li>两平面平行 \(\iff\) 法向量平行：\((2a,2b,-1)=\lambda(2,2,-1)\)。由第三分量 \(-1=-\lambda\Rightarrow\lambda=1\)，故 \(a=b=1\)，切点 \(P(1,1,2)\)。</li><li>切平面：\(2(x-1)+2(y-1)-(z-2)=0\)，即 \(2x+2y-z-2=0\)。</li><li>它与 \(2x+2y-z=0\) 法向量相同、常数不同，确实平行且不重合。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>切点为 \((1,1,2)\)，切平面 \(2x+2y-z-2=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>“切平面平行于已知平面”就是“梯度平行于已知法向量”；解出切点后一定回到曲面方程求切点的竖坐标。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-4-8"><span class="sd-num">§4.8</span><h2>平面二次曲线</h2><span class="sd-count">2 题</span></div><article class="problem" id="c4-p12" data-sec="4.8" data-search="转轴化简抛物线并求顶点与轴 化简平面二次曲线\[ \Gamma:x^2+2xy+y^2+2x-2y+1=0, \]指出曲线类型、顶点坐标与对称轴。 平面二次曲线化简 对应习题 4.8">
+  <div class="p-head">
+    <span class="p-index">12</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.8</span>
+      <span class="chip tag">平面二次曲线化简</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.8</span>
+  </div>
+  <h3>转轴化简抛物线并求顶点与轴</h3>
+  <div class="statement">化简平面二次曲线\[
+\Gamma:x^2+2xy+y^2+2x-2y+1=0,
+\]指出曲线类型、顶点坐标与对称轴。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>二次项 \(x^2+2xy+y^2=(x+y)^2\) 的判别式 \(B^2-4AC=0\)，是抛物线型。作 \(45^\circ\) 转轴使 \(X\) 轴沿 \(y=x\) 方向，消去交叉项后再平移成标准形。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \(x=\frac{X-Y}{\sqrt2},\ y=\frac{X+Y}{\sqrt2}\)（新 \(X\) 轴沿方向 \((1,1)\)）。则 \(x+y=\sqrt2 X\)，故二次项 \(=(x+y)^2=2X^2\)。</li><li>一次项：\(2x-2y=2\cdot\frac{-2Y}{\sqrt2}=-2\sqrt2 Y\)。方程化为\[
+2X^2-2\sqrt2 Y+1=0\Rightarrow X^2=\sqrt2\left(Y-\frac1{2\sqrt2}\right)=\sqrt2\left(Y-\frac{\sqrt2}{4}\right).
+\]</li><li>这是开口沿 \(+Y\) 方向的抛物线，标准形 \(X^2=2pY'\) 中 \(2p=\sqrt2\Rightarrow p=\frac{\sqrt2}{2}\)。在新系中顶点 \((X,Y)=(0,\frac{\sqrt2}{4})\)。</li><li>换回原坐标：\(x=\frac{0-\sqrt2/4}{\sqrt2}=-\frac14,\ y=\frac{0+\sqrt2/4}{\sqrt2}=\frac14\)，顶点 \(V(-\frac14,\frac14)\)。对称轴为 \(X=0\)，即 \(x+y=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>抛物线；标准形 \(X^2=\sqrt2\left(Y-\frac{\sqrt2}{4}\right)\)；顶点 \(\left(-\frac14,\frac14\right)\)；对称轴 \(x+y=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(B^2-4AC=0\) 直接判定抛物线型；转轴角度由 \(\tan2\theta=\frac{B}{A-C}\) 给出，分母为零时取 \(45^\circ\)。平移只看一个方向，避免把顶点坐标代回错。</span></div>
+  </div>
+</article><article class="problem" id="c4-p13" data-sec="4.8" data-search="求二次曲线的中心、类型与渐近线 讨论平面二次曲线\[ \Gamma:x^2-3xy+2y^2+x-1=0 \]的类型，求其中心与渐近线方程。 中心与渐近线 对应习题 4.8">
+  <div class="p-head">
+    <span class="p-index">13</span>
+    <div class="p-meta">
+      <span class="chip sec">§4.8</span>
+      <span class="chip tag">中心与渐近线</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 4.8</span>
+  </div>
+  <h3>求二次曲线的中心、类型与渐近线</h3>
+  <div class="statement">讨论平面二次曲线\[
+\Gamma:x^2-3xy+2y^2+x-1=0
+\]的类型，求其中心与渐近线方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先算二次项判别式 \(B^2-4AC=9-8=1&gt;0\)，是双曲线型。解 \(\frac{\partial F}{\partial x}=\frac{\partial F}{\partial y}=0\) 得中心；平移后看常数项是否为零（非零则双曲线，零则退化两直线）。渐近线由平移后的二次齐次部分为零给出。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(A=1,\ B=-3,\ C=2\)，\(B^2-4AC=9-8=1&gt;0\)，双曲线型。</li><li>求中心：\[
+F_x=2x-3y+1=0,\qquad F_y=-3x+4y=0.
+\]
+由第二式得 \(x=\frac43y\)；代入第一式 \(2\cdot\frac43y-3y+1=0\Rightarrow -\frac13y+1=0\Rightarrow y=3,\ x=4\)。中心 \(C(4,3)\)。</li><li>计算 \(F(C)=16-36+18+4-1=1\neq0\)。作平移 \(x=X+4,\ y=Y+3\)，一次项消去，得\[
+X^2-3XY+2Y^2+1=0.
+\]</li><li>渐近线：令二次齐次部分为零，\((X-Y)(X-2Y)=0\)，即 \(X=Y\) 或 \(X=2Y\)。</li><li>换回原坐标：\(x-4=y-3\Rightarrow y=x-1\)；\(x-4=2(y-3)\Rightarrow x-2y+2=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>双曲线，中心 \((4,3)\)，渐近线 \(y=x-1\) 与 \(x-2y+2=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>中心二次曲线平移后形如 \(Q(X,Y)+F(C)=0\)；\(F(C)\neq0\) 且 \(Q\) 不定 \(\Rightarrow\) 双曲线，\(F(C)=0\Rightarrow\) 两条相交直线（退化）。渐近线只与 \(Q\) 有关。</span></div>
+  </div>
+</article>
+    </section>
+
+    <nav class="pager" aria-label="章节切换">
+      <a href="chapter-3.html"><small>← 上一章</small><b>第3章 · 常见的曲面</b></a>
+      <a class="next" href="index.html"><small>回到总览 →</small><b>章节导览</b></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">几</span><span><b>解析几何 · 题目精解</b>　李养成《空间解析几何（新版）》· 第 1–4 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 向量代数</a> · <a href="chapter-2.html">第2章 空间的平面与直线</a> · <a href="chapter-3.html">第3章 常见的曲面</a> · <a href="chapter-4.html">第4章 二次曲面的一般理论</a></div>
+  </div>
+</footer>
+<button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="scrim"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
