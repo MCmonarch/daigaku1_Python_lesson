@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>第2章 空间的平面与直线 · 解析几何题目精解</title>
+<meta name="description" content="平面与直线是空间中最基本的线性图形。本章围绕四个问题展开：怎样写出它们的方程；怎样判断平行、相交、异面与重合；怎样用平面束处理“过交线”的问题；怎样计算距离、夹角、投影与对称点。核心工具只有两个——法">
+<meta name="color-scheme" content="light dark">
+<script>
+(function(){try{var k='geo-theme-v1';var p=JSON.parse(localStorage.getItem(k)||'"system"');if(p!=='light'&&p!=='dark'&&p!=='system')p='system';var d=p==='system'?(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):p;document.documentElement.setAttribute('data-theme',d);document.documentElement.setAttribute('data-theme-pref',p);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="assets/style.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']], processEscapes: true },
+  svg: { fontCache: 'global' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script defer src="assets/mathjax.js"></script>
+</head>
+</head>
+<body data-subject="geo" id="top">
+<div class="progress-bar"><span id="readbar"></span></div>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="解析几何题目精解首页">
+    <span class="brand-mark">几</span>
+    <span class="brand-text"><b>解析几何 · 题目精解</b><small>GEOMETRY · 题解</small></span>
+  </a>
+  <nav class="top-chapters" aria-label="章节快速切换"><a href="index.html">章节导览</a><a href="chapter-1.html">第1章</a><a href="chapter-2.html" class="active">第2章</a><a href="chapter-3.html">第3章</a><a href="chapter-4.html">第4章</a></nav>
+  <div class="topbar-right">
+    <a class="cross-link" href="../数学分析_前八章_题目精解/index.html">切换至 数学分析 →</a>
+    <div class="theme-switch" role="group" aria-label="主题模式">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg><span>浅色</span></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.8A8.4 8.4 0 0 1 9.2 3.8a8.4 8.4 0 1 0 11 11z"/></svg><span>深色</span></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><span>跟随系统</span></button>
+    </div>
+    <button class="menu-btn" type="button" aria-label="打开本章目录" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="本章目录">
+  <div class="side-title">本章目录</div>
+  <div class="side-progress" id="side-progress">
+    <div class="sp-top"><span>已掌握</span><span><b id="side-progress-num">0 / 16</b></span></div>
+    <div class="side-track"><i id="side-progress-bar"></i></div>
+  </div>
+  <nav class="side-nav">
+    <a href="#top" data-sec-link="top"><span class="sn">00</span>章节导览</a>
+    <a href="#toc" data-sec-link="toc"><span class="sn">01</span>本章目录</a>
+    <a href="#map" data-sec-link="map"><span class="sn">02</span>知识地图</a>
+    <a href="#problems" data-sec-link="problems"><span class="sn">03</span>题目精解</a>
+    <a href="#sec-2-1" data-sec-link="2.1"><span class="sn">2.1</span>平面和直线的方程</a><div class="side-probs"><a href="#c2-p1" title="求过不共线三点的平面方程"><i>01</i><span class="spt">求过不共线三点的平面方程</span></a><a href="#c2-p2" title="把平面方程化为截距式与参数式"><i>02</i><span class="spt">把平面方程化为截距式与参数式</span></a><a href="#c2-p3" title="过两点且垂直于已知平面的平面"><i>03</i><span class="spt">过两点且垂直于已知平面的平面</span></a><a href="#c2-p4" title="由原点在平面上的正投影求平面"><i>04</i><span class="spt">由原点在平面上的正投影求平面</span></a><a href="#c2-p5" title="求过两点的直线方程"><i>05</i><span class="spt">求过两点的直线方程</span></a></div><a href="#sec-2-2" data-sec-link="2.2"><span class="sn">2.2</span>线性图形的位置关系</a><div class="side-probs"><a href="#c2-p6" title="把两平面交线的一般方程化为标准方程"><i>06</i><span class="spt">把两平面交线的一般方程化为标准方程</span></a><a href="#c2-p7" title="由平行条件确定参数"><i>07</i><span class="spt">由平行条件确定参数</span></a><a href="#c2-p8" title="判断直线与平面的位置关系并求距离"><i>08</i><span class="spt">判断直线与平面的位置关系并求距离</span></a></div><a href="#sec-2-3" data-sec-link="2.3"><span class="sn">2.3</span>平面束</a><div class="side-probs"><a href="#c2-p9" title="用平面束求过交线且满足条件的平面"><i>09</i><span class="spt">用平面束求过交线且满足条件的平面</span></a><a href="#c2-p10" title="在平面束中求两个互相垂直的平面"><i>10</i><span class="spt">在平面束中求两个互相垂直的平面</span></a></div><a href="#sec-2-4" data-sec-link="2.4"><span class="sn">2.4</span>线性图形的度量关系</a><div class="side-probs"><a href="#c2-p11" title="求异面直线的距离与公垂线方程"><i>11</i><span class="spt">求异面直线的距离与公垂线方程</span></a><a href="#c2-p12" title="求点到平面的离差与距离"><i>12</i><span class="spt">求点到平面的离差与距离</span></a><a href="#c2-p13" title="求点到两平面交线的距离"><i>13</i><span class="spt">求点到两平面交线的距离</span></a><a href="#c2-p14" title="求直线与平面的交点和夹角"><i>14</i><span class="spt">求直线与平面的交点和夹角</span></a><a href="#c2-p15" title="求点关于平面的射影与对称点"><i>15</i><span class="spt">求点关于平面的射影与对称点</span></a><a href="#c2-p16" title="求点关于直线的射影与对称点"><i>16</i><span class="spt">求点关于直线的射影与对称点</span></a></div>
+    <a href="chapter-1.html" class="ch-link"><span class="sn">CH01</span>向量代数</a><a href="chapter-2.html" class="ch-link active"><span class="sn">CH02</span>空间的平面与直线</a><a href="chapter-3.html" class="ch-link"><span class="sn">CH03</span>常见的曲面</a><a href="chapter-4.html" class="ch-link"><span class="sn">CH04</span>二次曲面的一般理论</a>
+  </nav>
+  <div class="side-foot">解析几何 · 前4章题目精解<br>4 章 · 16 题 · 离线可用</div>
+</aside>
+  <main class="main">
+    <nav class="crumbs" aria-label="面包屑"><a href="index.html">章节导览</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><a href="index.html#chapters">解析几何</a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg><span>第2章 空间的平面与直线</span></nav>
+
+    <section class="chapter-hero" id="hero">
+      <div class="ch-kicker"><span class="ch-badge">CHAPTER 02</span><span>PLANES AND LINES IN SPACE</span></div>
+      <h1>空间的平面与直线</h1>
+      <p class="ch-intro">平面与直线是空间中最基本的线性图形。本章围绕四个问题展开：怎样写出它们的方程；怎样判断平行、相交、异面与重合；怎样用平面束处理“过交线”的问题；怎样计算距离、夹角、投影与对称点。核心工具只有两个——法向量、方向向量，以及它们的叉积与点积。</p>
+      <div class="ch-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><b>4</b> 个节次</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg><b>16</b> 道精选题</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>思路 · 步骤 · 结论完整呈现</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>建议 3–3.5 小时</span>
+      </div>
+    </section>
+
+    <section class="toc-card" id="toc">
+      <div class="toc-head"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>本章目录</h2><span>点击题号可直达题目；左侧目录会随滚动高亮</span></div>
+      <div class="toc-grid"><div class="toc-row">
+  <span class="tr-sec">2.1</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-2-1">平面和直线的方程</a><div class="tr-links"><a href="#c2-p1">01</a><a href="#c2-p2">02</a><a href="#c2-p3">03</a><a href="#c2-p4">04</a><a href="#c2-p5">05</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">2.2</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-2-2">线性图形的位置关系</a><div class="tr-links"><a href="#c2-p6">06</a><a href="#c2-p7">07</a><a href="#c2-p8">08</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">2.3</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-2-3">平面束</a><div class="tr-links"><a href="#c2-p9">09</a><a href="#c2-p10">10</a></div></div>
+</div><div class="toc-row">
+  <span class="tr-sec">2.4</span>
+  <div class="tr-body"><a class="tr-title" href="#sec-2-4">线性图形的度量关系</a><div class="tr-links"><a href="#c2-p11">11</a><a href="#c2-p12">12</a><a href="#c2-p13">13</a><a href="#c2-p14">14</a><a href="#c2-p15">15</a><a href="#c2-p16">16</a></div></div>
+</div></div>
+    </section>
+
+    <section class="map-box" id="map">
+      <h2>本章知识地图</h2>
+      <p class="map-sub">先抓住这几条主线，再做后面的题，思路会顺很多。</p>
+      <div class="map-grid" style="--map-n:4"><div class="map-item"><span class="mi-no">01</span><b>平面</b><p>一般式 \(Ax+By+Cz+D=0\)，法向量 \(\vec n=(A,B,C)\)；过一点且垂直 \(\vec n\)。</p></div><div class="map-item"><span class="mi-no">02</span><b>直线</b><p>对称式 \(\frac{x-x_0}{X}=\frac{y-y_0}{Y}=\frac{z-z_0}{Z}\)，方向向量 \(\vec v=(X,Y,Z)\)；两平面交线的方向为 \(\vec n_1\times\vec n_2\)。</p></div><div class="map-item"><span class="mi-no">03</span><b>位置关系</b><p>垂直看内积、平行看成比例、异面看混合积 \((\overrightarrow{P_1P_2},\vec v_1,\vec v_2)\neq0\)。</p></div><div class="map-item"><span class="mi-no">04</span><b>度量</b><p>距离用投影与外积；夹角用内积；对称点用“投影—中点”两步。</p></div></div>
+    </section>
+
+    <div id="problems" style="scroll-margin-top:80px"></div>
+    <div class="tools" role="search">
+      <div class="tools-title"><b>16</b> 道题</div>
+      <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="search-input" type="search" placeholder="搜索题目、题型或公式…" aria-label="搜索题目" autocomplete="off"></div>
+      <div class="sec-chips" aria-label="按节筛选"><button class="sec-chip" type="button" data-sec-filter="all" aria-pressed="true">全部</button><button class="sec-chip" type="button" data-sec-filter="2.1" aria-pressed="false">2.1</button><button class="sec-chip" type="button" data-sec-filter="2.2" aria-pressed="false">2.2</button><button class="sec-chip" type="button" data-sec-filter="2.3" aria-pressed="false">2.3</button><button class="sec-chip" type="button" data-sec-filter="2.4" aria-pressed="false">2.4</button></div>
+      <div class="tool-actions">
+        <button class="tool-btn" id="collapse-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>全部收起</button>
+        <button class="tool-btn" id="expand-all" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>全部展开</button>
+      </div>
+    </div>
+    <div class="result-line">当前显示 <b id="result-num">16</b> / 16 题</div>
+    <div class="empty-state" id="empty-state">没有找到匹配的题目。试试换一个关键词，或把筛选切回“全部”。</div>
+
+    <section aria-label="题目列表">
+      <div class="sec-divider" id="sec-2-1"><span class="sd-num">§2.1</span><h2>平面和直线的方程</h2><span class="sd-count">5 题</span></div><article class="problem" id="c2-p1" data-sec="2.1" data-search="求过不共线三点的平面方程 求过三点 \(A(2,1,5),\ B(0,4,-1),\ C(3,4,-7)\) 的平面的参数方程与一般方程。 三点定平面 对应习题 2.1 · 第 1(2) 题">
+  <div class="p-head">
+    <span class="p-index">01</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.1</span>
+      <span class="chip tag">三点定平面</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.1 · 第 1(2) 题</span>
+  </div>
+  <h3>求过不共线三点的平面方程</h3>
+  <div class="statement">求过三点 \(A(2,1,5),\ B(0,4,-1),\ C(3,4,-7)\) 的平面的参数方程与一般方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>取 \(\overrightarrow{AB},\overrightarrow{AC}\) 为方位向量，参数方程为 \(A+s\overrightarrow{AB}+t\overrightarrow{AC}\)；法向量 \(\vec n=\overrightarrow{AB}\times\overrightarrow{AC}\)，再用点法式写一般方程。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\overrightarrow{AB}=(-2,3,-6)\)，\(\overrightarrow{AC}=(1,3,-12)\)，两者不共线。</li><li>参数方程：\[
+\begin{cases}x=2-2s+t,\\ y=1+3s+3t,\\ z=5-6s-12t,\end{cases}\qquad s,t\in\mathbb R.
+\]</li><li>法向量 \[
+\vec n=\overrightarrow{AB}\times\overrightarrow{AC}=\begin{vmatrix}\vec i&\vec j&\vec k\\-2&3&-6\\1&3&-12\end{vmatrix}=(-36+18,\ 6+24,\ -6-3)=(-18,-30,-9).
+\]</li><li>取与 \(\vec n\) 平行的简单向量 \(\vec n_0=(6,10,3)\)，用点 \(A\)：\(6(x-2)+10(y-1)+3(z-5)=0\)。</li><li>展开得 \(6x+10y+3z-37=0\)。代入 \(B,C\) 均满足，方程正确。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>参数方程如上；一般方程 \(6x+10y+3z-37=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>求平面方程，能算叉积就优先用叉积；最后一定代回三个点验算。</span></div>
+  </div>
+</article><article class="problem" id="c2-p2" data-sec="2.1" data-search="把平面方程化为截距式与参数式 把平面方程 \(x+2y-z+4=0\) 化为截距式与参数式。 截距式与参数式 对应习题 2.1 · 第 3 题">
+  <div class="p-head">
+    <span class="p-index">02</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.1</span>
+      <span class="chip tag">截距式与参数式</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.1 · 第 3 题</span>
+  </div>
+  <h3>把平面方程化为截距式与参数式</h3>
+  <div class="statement">把平面方程 \(x+2y-z+4=0\) 化为截距式与参数式。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>截距式：把常数项移到右边并除以它，写成 \(\frac xa+\frac yb+\frac zc=1\)。参数式：解出一个变量（如 \(x\)），把另外两个当作参数。</div></div>
+    <div class="sol-body"><ol class="steps"><li>移项得 \(x+2y-z=-4\)，两边除以 \(-4\)：\[
+\frac{x}{-4}+\frac{y}{-2}+\frac{z}{4}=1.
+\]</li><li>三个截距依次为 \(a=-4,\ b=-2,\ c=4\)。</li><li>令 \(y=s,\ z=t\)，则 \(x=-4-2s+t\)，参数方程为\[
+\begin{cases}x=-4-2s+t,\\ y=s,\\ z=t,\end{cases}\quad s,t\in\mathbb R,
+\]
+即 \((x,y,z)=(-4,0,0)+s(-2,1,0)+t(1,0,1)\)。</li><li>检验：代入原方程 \((-4-2s+t)+2s-t+4=0\) 恒成立。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>截距式 \(\frac{x}{-4}+\frac{y}{-2}+\frac{z}{4}=1\)；参数式 \((-4,0,0)+s(-2,1,0)+t(1,0,1)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>截距式要求三个截距都存在且非零；参数式中两个方向向量必须不共线且都平行于平面。</span></div>
+  </div>
+</article><article class="problem" id="c2-p3" data-sec="2.1" data-search="过两点且垂直于已知平面的平面 求过点 \(P(3,-5,1)\) 与 \(Q(4,1,2)\)，且垂直于平面 \(\pi_1:2x-y+3z-1=0\) 的平面方程。 点法式 对应习题 2.1 · 第 6 题（改编）">
+  <div class="p-head">
+    <span class="p-index">03</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.1</span>
+      <span class="chip tag">点法式</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.1 · 第 6 题（改编）</span>
+  </div>
+  <h3>过两点且垂直于已知平面的平面</h3>
+  <div class="statement">求过点 \(P(3,-5,1)\) 与 \(Q(4,1,2)\)，且垂直于平面 \(\pi_1:2x-y+3z-1=0\) 的平面方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>所求平面的法向量 \(\vec n\) 同时垂直于 \(\overrightarrow{PQ}\) 和 \(\pi_1\) 的法向量 \(\vec n_1\)，故 \(\vec n=\overrightarrow{PQ}\times\vec n_1\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\overrightarrow{PQ}=(1,6,1)\)，\(\vec n_1=(2,-1,3)\)。</li><li>\[
+\vec n=\overrightarrow{PQ}\times\vec n_1=\begin{vmatrix}\vec i&\vec j&\vec k\\1&6&1\\2&-1&3\end{vmatrix}=(18+1,\ 2-3,\ -1-12)=(19,-1,-13).
+\]</li><li>用点 \(P\)：\(19(x-3)-(y+5)-13(z-1)=0\)，展开得 \(19x-y-13z-49=0\)。</li><li>验证：\(Q\) 满足 \(76-1-26-49=0\)；\(\vec n\cdot\vec n_1=38+1-39=0\)，确实垂直于 \(\pi_1\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(19x-y-13z-49=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>“过一条线 + 垂直一个面”本质是找同时垂直于两个方向（或法向）的法向量，叉积一步到位。</span></div>
+  </div>
+</article><article class="problem" id="c2-p4" data-sec="2.1" data-search="由原点在平面上的正投影求平面 已知原点 \(O\) 在所求平面上的正投影为 \(P(2,9,6)\)，求该平面的一般方程。 投影与点法式 对应习题 2.1 · 第 6(2) 题">
+  <div class="p-head">
+    <span class="p-index">04</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.1</span>
+      <span class="chip tag">投影与点法式</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.1 · 第 6(2) 题</span>
+  </div>
+  <h3>由原点在平面上的正投影求平面</h3>
+  <div class="statement">已知原点 \(O\) 在所求平面上的正投影为 \(P(2,9,6)\)，求该平面的一般方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>正投影意味着 \(OP\perp\) 平面，所以 \(\overrightarrow{OP}\) 就是平面的一个法向量，且平面过 \(P\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>法向量可取 \(\vec n=\overrightarrow{OP}=(2,9,6)\)。</li><li>平面过 \(P(2,9,6)\)：\(2(x-2)+9(y-9)+6(z-6)=0\)。</li><li>展开：\(2x+9y+6z-(4+81+36)=0\)，即 \(2x+9y+6z-121=0\)。</li><li>检验原点到平面的距离：\(\frac{|0-121|}{\sqrt{4+81+36}}=\frac{121}{11}=11\)，而 \(|OP|=\sqrt{4+81+36}=11\)，一致。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(2x+9y+6z-121=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>“原点到平面的垂足为 \(P\)” \(\iff\) 平面的法向量就是 \(\overrightarrow{OP}\)，常数项由过 \(P\) 确定。</span></div>
+  </div>
+</article><article class="problem" id="c2-p5" data-sec="2.1" data-search="求过两点的直线方程 求过点 \(A(-3,0,1)\) 和 \(B(2,-5,1)\) 的直线方程（一般式、对称式与参数式）。 直线的对称式 对应习题 2.1 · 第 4(1) 题">
+  <div class="p-head">
+    <span class="p-index">05</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.1</span>
+      <span class="chip tag">直线的对称式</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.1 · 第 4(1) 题</span>
+  </div>
+  <h3>求过两点的直线方程</h3>
+  <div class="statement">求过点 \(A(-3,0,1)\) 和 \(B(2,-5,1)\) 的直线方程（一般式、对称式与参数式）。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>方向向量取 \(\overrightarrow{AB}\)，再选一点写点向式。注意 \(z\) 分量为 \(0\)，对称式要单独写成 \(z=1\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\overrightarrow{AB}=(5,-5,0)\)，取简单方向向量 \(\vec v=(1,-1,0)\)。</li><li>对称式：\(\frac{x+3}{1}=\frac{y}{-1},\ z=1\)。</li><li>参数式：\(\begin{cases}x=-3+t,\\ y=-t,\\ z=1,\end{cases}\ t\in\mathbb R\)。它也可看作两个平面的交线：\(x+y+3=0\) 与 \(z-1=0\)。</li><li>检验：\(t=0\) 得 \(A\)；\(t=5\) 得 \((2,-5,1)=B\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>对称式 \(\frac{x+3}{1}=\frac{y}{-1},\ z=1\)；参数式 \((-3+t,-t,1)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>方向向量某个分量为 \(0\) 时，对称式不能机械写成 \(\frac{z-1}{0}\)，应单独写 \(z=1\)。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-2-2"><span class="sd-num">§2.2</span><h2>线性图形的位置关系</h2><span class="sd-count">3 题</span></div><article class="problem" id="c2-p6" data-sec="2.2" data-search="把两平面交线的一般方程化为标准方程 将直线的一般方程\[ l:\begin{cases}x+y+z-3=0,\\ 3x-3y+5z-5=0\end{cases} \]化为对称式（标准方程）与参数式。 两平面交线 对应习题 2.2 · 第 3(1) 题">
+  <div class="p-head">
+    <span class="p-index">06</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.2</span>
+      <span class="chip tag">两平面交线</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.2 · 第 3(1) 题</span>
+  </div>
+  <h3>把两平面交线的一般方程化为标准方程</h3>
+  <div class="statement">将直线的一般方程\[
+l:\begin{cases}x+y+z-3=0,\\ 3x-3y+5z-5=0\end{cases}
+\]化为对称式（标准方程）与参数式。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>交线的方向向量为两平面法向量的外积 \(\vec v=\vec n_1\times\vec n_2\)；再在直线上找一点（令某个坐标为简单值解方程组）。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\vec n_1=(1,1,1),\ \vec n_2=(3,-3,5)\)，\[
+\vec v=\vec n_1\times\vec n_2=\begin{vmatrix}\vec i&\vec j&\vec k\\1&1&1\\3&-3&5\end{vmatrix}=(5+3,\ 3-5,\ -3-3)=(8,-2,-6).
+\]</li><li>取与之平行的简单方向 \(\vec v_0=(4,-1,-3)\)。</li><li>令 \(z=1\)，则 \(x+y=2,\ 3x-3y=0\)，解得 \(x=y=1\)，得直线上一点 \(P(1,1,1)\)。</li><li>对称式：\(\frac{x-1}{4}=\frac{y-1}{-1}=\frac{z-1}{-3}\)；参数式：\((x,y,z)=(1+4t,1-t,1-3t)\)。</li><li>检验：代入第二个平面 \(3(1+4t)-3(1-t)+5(1-3t)-5=3+12t-3+3t+5-15t-5=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>对称式 \(\frac{x-1}{4}=\frac{y-1}{-1}=\frac{z-1}{-3}\)；参数式 \((1+4t,1-t,1-3t)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>交线方向 = 两法向量叉积；找点时令一个坐标为 \(0\) 或 \(1\)，避免解出分数。</span></div>
+  </div>
+</article><article class="problem" id="c2-p7" data-sec="2.2" data-search="由平行条件确定参数 确定 \(l,m\) 的值，使平面 \(\pi_1:2x+my+3z-5=0\) 与 \(\pi_2:lx-6y-6z+2=0\) 平行。 平面平行条件 对应习题 2.2 · 第 2(1) 题">
+  <div class="p-head">
+    <span class="p-index">07</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.2</span>
+      <span class="chip tag">平面平行条件</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.2 · 第 2(1) 题</span>
+  </div>
+  <h3>由平行条件确定参数</h3>
+  <div class="statement">确定 \(l,m\) 的值，使平面 \(\pi_1:2x+my+3z-5=0\) 与 \(\pi_2:lx-6y-6z+2=0\) 平行。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>两平面平行 \(\iff\) 法向量成比例 \(\vec n_1=k\vec n_2\)。先由 \(z\) 分量定出 \(k\)，再求其余参数，并检验两平面不重合。</div></div>
+    <div class="sol-body"><ol class="steps"><li>令 \((2,m,3)=k(l,-6,-6)\)。由 \(3=-6k\) 得 \(k=-\frac12\)。</li><li>\(2=kl\Rightarrow l=2/k=-4\)；\(m=k(-6)=3\)。</li><li>检验是否重合：若重合，常数项也应满足 \((-5)=k\cdot2=-1\)，但 \(-5\neq-1\)，所以两平面平行但不重合。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(l=-4,\ m=3\)，此时两平面平行且不重合。</div></div>
+    <div class="note"><b>方法提炼</b><span>法向量成比例只说明“平行或重合”，必须再检查常数项是否同比例，才能区分平行与重合。</span></div>
+  </div>
+</article><article class="problem" id="c2-p8" data-sec="2.2" data-search="判断直线与平面的位置关系并求距离 判断直线 \(l:\dfrac{x-1}{2}=\dfrac{y+1}{1}=\dfrac{z-2}{-1}\) 与平面 \(\pi:2x-y+3z-6=0\) 的位置关系；若平行，求 \(l\) 到 \(\pi\) 的距离。 线面位置关系 对应习题 2.2 · 第 4 题（改编）">
+  <div class="p-head">
+    <span class="p-index">08</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.2</span>
+      <span class="chip tag">线面位置关系</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.2 · 第 4 题（改编）</span>
+  </div>
+  <h3>判断直线与平面的位置关系并求距离</h3>
+  <div class="statement">判断直线 \(l:\dfrac{x-1}{2}=\dfrac{y+1}{1}=\dfrac{z-2}{-1}\) 与平面 \(\pi:2x-y+3z-6=0\) 的位置关系；若平行，求 \(l\) 到 \(\pi\) 的距离。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>看方向向量 \(\vec v\) 与法向量 \(\vec n\) 的内积：若 \(\vec v\cdot\vec n=0\)，直线平行于平面或在平面内；再取直线上一点代入平面方程，判断是否有 \(Ax_0+By_0+Cz_0+D=0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\vec v=(2,1,-1)\)，\(\vec n=(2,-1,3)\)，\(\vec v\cdot\vec n=4-1-3=0\)，故 \(l\parallel\pi\) 或 \(l\subset\pi\)。</li><li>取直线上点 \(P_0(1,-1,2)\)，代入平面：\(2(1)-(-1)+3(2)-6=2+1+6-6=3\neq0\)，所以 \(P_0\notin\pi\)，直线与平面平行但不在平面内。</li><li>平行时，直线上任一点到平面的距离都相等：\[
+d=\frac{|2\cdot1-(-1)+3\cdot2-6|}{\sqrt{2^2+(-1)^2+3^2}}=\frac3{\sqrt{14}}=\frac{3\sqrt{14}}{14}.
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>\(l\parallel\pi\) 且 \(l\not\subset\pi\)；距离 \(d=\dfrac{3\sqrt{14}}{14}\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>\(\vec v\cdot\vec n=0\) 只说明“不穿过平面”；要区分“平行”与“在平面内”，必须代点检验。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-2-3"><span class="sd-num">§2.3</span><h2>平面束</h2><span class="sd-count">2 题</span></div><article class="problem" id="c2-p9" data-sec="2.3" data-search="用平面束求过交线且满足条件的平面 求经过两平面 \(\pi_1:x+y-z+1=0\) 与 \(\pi_2:2x-y+z-2=0\) 的交线，且满足下列条件之一的平面方程： (1) 经过原点；(2) 平行于 \(x\) 轴。 平面束 对应习题 2.3 · 第 1 题">
+  <div class="p-head">
+    <span class="p-index">09</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.3</span>
+      <span class="chip tag">平面束</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.3 · 第 1 题</span>
+  </div>
+  <h3>用平面束求过交线且满足条件的平面</h3>
+  <div class="statement">求经过两平面 \(\pi_1:x+y-z+1=0\) 与 \(\pi_2:2x-y+z-2=0\) 的交线，且满足下列条件之一的平面方程：<br>(1) 经过原点；(2) 平行于 \(x\) 轴。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>过交线的平面束设为 \(\pi_1+\lambda\pi_2=0\)（不含 \(\pi_2\) 自身时可另行检验）。整理出法向量，再把“过原点”或“平行于 \(x\) 轴”翻译成对系数的条件。</div></div>
+    <div class="sol-body"><ol class="steps"><li>平面束：\((x+y-z+1)+\lambda(2x-y+z-2)=0\)，即\[
+(1+2\lambda)x+(1-\lambda)y+(-1+\lambda)z+(1-2\lambda)=0.
+\]</li><li><b>(1) 过原点：</b>常数项为零，\(1-2\lambda=0\Rightarrow\lambda=\frac12\)。代入并乘 \(2\)：\(4x+y-z=0\)。</li><li><b>(2) 平行于 \(x\) 轴：</b>法向量与 \(x\) 轴方向 \((1,0,0)\) 垂直，故 \(x\) 的系数 \(1+2\lambda=0\Rightarrow\lambda=-\frac12\)。</li><li>代入得 \(0\cdot x+\frac32y-\frac32z+2=0\)，乘 \(2\) 得 \(3y-3z+4=0\)。</li><li>检验：\(\pi_2\) 本身不含在束内（其法向为 \((2,-1,1)\)，与上述两平面的法向都不成比例），且 \(3y-3z+4=0\) 确实平行于 \(x\) 轴（缺少 \(x\) 项）。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>(1) \(4x+y-z=0\)；(2) \(3y-3z+4=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>平面束把“过一条交线”这个几何条件打包成一个参数 \(\lambda\)；平行于某坐标轴 \(\iff\) 法向量该坐标分量为 \(0\)。</span></div>
+  </div>
+</article><article class="problem" id="c2-p10" data-sec="2.3" data-search="在平面束中求两个互相垂直的平面 已知平面束由 \(\pi_1:2x+y-3z+2=0\) 与 \(\pi_2:5x+5y-4z+3=0\) 确定。求该平面束内两个互相垂直的平面，其中第一个经过点 \(P(4,-3,1)\)。 平面束与垂直 对应习题 2.3 · 第 6 题">
+  <div class="p-head">
+    <span class="p-index">10</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.3</span>
+      <span class="chip tag">平面束与垂直</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.3 · 第 6 题</span>
+  </div>
+  <h3>在平面束中求两个互相垂直的平面</h3>
+  <div class="statement">已知平面束由 \(\pi_1:2x+y-3z+2=0\) 与 \(\pi_2:5x+5y-4z+3=0\) 确定。求该平面束内两个互相垂直的平面，其中第一个经过点 \(P(4,-3,1)\)。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>把平面束写成 \(\pi_1+\lambda\pi_2=0\)。先代入 \(P\) 求出经过 \(P\) 的平面 \(\pi_A\)；再设束内一般平面，令其法向量与 \(\pi_A\) 的法向量内积为零，解出另一个参数。</div></div>
+    <div class="sol-body"><ol class="steps"><li>平面束：\((2+5\lambda)x+(1+5\lambda)y+(-3-4\lambda)z+(2+3\lambda)=0\)。</li><li>代入 \(P(4,-3,1)\)：\(4(2+5\lambda)-3(1+5\lambda)+(-3-4\lambda)+(2+3\lambda)=4+4\lambda=0\Rightarrow\lambda=-1\)。</li><li>第一个平面：\((-3)x+(-4)y+1\cdot z+(-1)=0\)，即 \(3x+4y-z+1=0\)，法向量 \(\vec n_A=(3,4,-1)\)。</li><li>设第二个平面对应参数 \(\mu\)，法向量 \(\vec n(\mu)=(2+5\mu,1+5\mu,-3-4\mu)\)。令 \(\vec n(\mu)\cdot\vec n_A=0\)：\[
+3(2+5\mu)+4(1+5\mu)-(-3-4\mu)=0\Rightarrow 13+39\mu=0\Rightarrow\mu=-\frac13.
+\]</li><li>代入并乘 \(3\)：\((1)x+(-2)y+(-5)z+3=0\)，即 \(x-2y-5z+3=0\)。检验：\(\vec n_A\cdot(1,-2,-5)=3-8+5=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>经过 \(P\) 的平面为 \(3x+4y-z+1=0\)；与它垂直的束内平面为 \(x-2y-5z+3=0\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>平面束中“过定点”与“垂直某平面”都是关于参数 \(\lambda\) 的一次方程；求出参数后代回束方程即可，不要漏乘分母。</span></div>
+  </div>
+</article><div class="sec-divider" id="sec-2-4"><span class="sd-num">§2.4</span><h2>线性图形的度量关系</h2><span class="sd-count">6 题</span></div><article class="problem" id="c2-p11" data-sec="2.4" data-search="求异面直线的距离与公垂线方程 已知两条直线\[ l_1:\frac{x-1}{1}=\frac{y}{1}=\frac{z}{1},\qquad l_2:\frac{x-2}{1}=\frac{y-1}{2}=\frac{z+1}{1}. \]证明 \(l_1,l_2\) 异面，并求它们的距离及公垂线方程。 异面直线距离 对应习题 2.4 · 第 10 题（改编）">
+  <div class="p-head">
+    <span class="p-index">11</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.4</span>
+      <span class="chip tag">异面直线距离</span>
+      <span class="chip lv lv3">挑战</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.4 · 第 10 题（改编）</span>
+  </div>
+  <h3>求异面直线的距离与公垂线方程</h3>
+  <div class="statement">已知两条直线\[
+l_1:\frac{x-1}{1}=\frac{y}{1}=\frac{z}{1},\qquad l_2:\frac{x-2}{1}=\frac{y-1}{2}=\frac{z+1}{1}.
+\]证明 \(l_1,l_2\) 异面，并求它们的距离及公垂线方程。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先算混合积 \((\overrightarrow{P_1P_2},\vec v_1,\vec v_2)\) 判断异面；距离公式 \(d=\dfrac{|(\overrightarrow{P_1P_2},\vec v_1,\vec v_2)|}{|\vec v_1\times\vec v_2|}\)。公垂线用待定垂足：分别设 \(F_1=P_1+s\vec v_1,\ F_2=P_2+t\vec v_2\)，令 \(\overrightarrow{F_1F_2}\perp\vec v_1,\vec v_2\) 解出 \(s,t\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(P_1=(1,0,0),\ \vec v_1=(1,1,1)\)；\(P_2=(2,1,-1),\ \vec v_2=(1,2,1)\)。\(\overrightarrow{P_1P_2}=(1,1,-1)\)。</li><li>\[
+\vec v_1\times\vec v_2=\begin{vmatrix}\vec i&\vec j&\vec k\\1&1&1\\1&2&1\end{vmatrix}=(1-2,\ 1-1,\ 2-1)=(-1,0,1).
+\]</li><li>混合积 \((1,1,-1)\cdot(-1,0,1)=-1-1=-2\neq0\)，故两直线异面。距离\[
+d=\frac{|{-2}|}{\sqrt{1+0+1}}=\frac2{\sqrt2}=\sqrt2.
+\]</li><li>设垂足 \(F_1=P_1+s\vec v_1=(1+s,s,s)\)，\(F_2=P_2+t\vec v_2=(2+t,1+2t,-1+t)\)。则 \(\overrightarrow{F_1F_2}=(1+t-s,\ 1+2t-s,\ -1+t-s)\)。</li><li>令其与 \(\vec v_1,\vec v_2\) 都垂直：\[
+\begin{cases}(1+t-s)+(1+2t-s)+(-1+t-s)=0,\\ (1+t-s)+2(1+2t-s)+(-1+t-s)=0,\end{cases}
+\Rightarrow
+\begin{cases}1+4t-3s=0,\\ 2+6t-4s=0.\end{cases}
+\]
+解得 \(t=-1,\ s=-1\)。</li><li>于是 \(F_1=(0,-1,-1)\)，\(F_2=(1,-1,-2)\)，\(\overrightarrow{F_1F_2}=(1,0,-1)\)。公垂线过 \(F_1\)，方向 \((1,0,-1)\)：\[
+\frac{x}{1}=\frac{z+1}{-1},\quad y=-1,
+\]</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>两直线异面；距离 \(d=\sqrt2\)；公垂线为 \(y=-1,\ x+z+1=0\)（参数式 \((s,-1,-1-s)\)）。</div></div>
+    <div class="note"><b>方法提炼</b><span>异面直线距离 = 连接向量在公垂方向上的投影长度；求公垂线时“待定两垂足 + 两个垂直条件”是最稳的做法。</span></div>
+  </div>
+</article><article class="problem" id="c2-p12" data-sec="2.4" data-search="求点到平面的离差与距离 求点 \(M(-2,4,3)\) 到平面 \(\pi:2x-y+2z+3=0\) 的离差与距离。 点到平面距离 对应习题 2.4 · 第 2 题">
+  <div class="p-head">
+    <span class="p-index">12</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.4</span>
+      <span class="chip tag">点到平面距离</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.4 · 第 2 题</span>
+  </div>
+  <h3>求点到平面的离差与距离</h3>
+  <div class="statement">求点 \(M(-2,4,3)\) 到平面 \(\pi:2x-y+2z+3=0\) 的离差与距离。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先把平面方程法式化：系数除以 \(|\vec n|=\sqrt{A^2+B^2+C^2}=3\)。离差 \(\delta(M)=\dfrac{Ax_0+By_0+Cz_0+D}{\pm|\vec n|}\)，符号取法使法向量指向正侧；距离 \(d=|\delta(M)|\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\vec n=(2,-1,2)\)，\(|\vec n|=\sqrt{4+1+4}=3\)。取单位法向量 \(\vec n^\circ=\left(\frac23,-\frac13,\frac23\right)\)，则法式方程为 \(\frac23x-\frac13y+\frac23z+1=0\)。</li><li>代入 \(M\)：\(\delta(M)=\frac23(-2)-\frac13(4)+\frac23(3)+1=-\frac43-\frac43+2+1=\frac13\)。</li><li>距离 \(d=|\delta(M)|=\frac13\)。\(\delta&gt;0\) 表示 \(M\) 位于单位法向量所指向的一侧。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>离差 \(\delta=\frac13\)，距离 \(d=\frac13\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>离差带符号、距离不带符号；法式方程中常数项符号决定正侧的约定，考试中写清所用单位法向量方向即可。</span></div>
+  </div>
+</article><article class="problem" id="c2-p13" data-sec="2.4" data-search="求点到两平面交线的距离 求点 \(P(2,3,-1)\) 到直线\[ l:\begin{cases}2x-2y+z+3=0,\\ 3x-2y+2z+17=0\end{cases} \]的距离。 点到直线距离 对应习题 2.4 · 第 1 题">
+  <div class="p-head">
+    <span class="p-index">13</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.4</span>
+      <span class="chip tag">点到直线距离</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.4 · 第 1 题</span>
+  </div>
+  <h3>求点到两平面交线的距离</h3>
+  <div class="statement">求点 \(P(2,3,-1)\) 到直线\[
+l:\begin{cases}2x-2y+z+3=0,\\ 3x-2y+2z+17=0\end{cases}
+\]的距离。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>先求直线方向 \(\vec v=\vec n_1\times\vec n_2\) 和直线上一点 \(A\)，再用公式 \(d=\dfrac{|\overrightarrow{AP}\times\vec v|}{|\vec v|}\)。等价地，用勾股定理：\(d^2=|\overrightarrow{AP}|^2-\left(\frac{\overrightarrow{AP}\cdot\vec v}{|\vec v|}\right)^2\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\vec n_1=(2,-2,1),\ \vec n_2=(3,-2,2)\)，\[
+\vec v=\vec n_1\times\vec n_2=\begin{vmatrix}\vec i&\vec j&\vec k\\2&-2&1\\3&-2&2\end{vmatrix}=(-4+2,\ 3-4,\ -4+6)=(-2,-1,2).
+\]</li><li>找直线上一点：两方程相减得 \(x+z=-14\)。令 \(x=1\)，则 \(z=-15\)，代入第一式 \(2-2y-15+3=0\Rightarrow y=-5\)。取 \(A=(1,-5,-15)\)。</li><li>\(\overrightarrow{AP}=(1,8,14)\)，\(|\vec v|=\sqrt{4+1+4}=3\)。\(\overrightarrow{AP}\cdot\vec v=-2-8+28=18\)。</li><li>投影长度（有向）\(\frac{\overrightarrow{AP}\cdot\vec v}{|\vec v|}=\frac{18}{3}=6\)；\(|\overrightarrow{AP}|^2=1+64+196=261\)。</li><li>\[
+d=\sqrt{|\overrightarrow{AP}|^2-\left(\frac{\overrightarrow{AP}\cdot\vec v}{|\vec v|}\right)^2}=\sqrt{261-36}=\sqrt{225}=15.
+\]</li><li>（用外积验算：\(\overrightarrow{AP}\times\vec v=(30,-30,15)\)，模 \(45\)，除以 \(|\vec v|=3\) 也得 \(15\)。）</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>距离 \(d=15\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>点到直线距离的两种算法：外积公式（适合有向量坐标）与勾股投影法（可避免大叉积），结果应一致。</span></div>
+  </div>
+</article><article class="problem" id="c2-p14" data-sec="2.4" data-search="求直线与平面的交点和夹角 求直线 \(l:\dfrac{x-2}{1}=\dfrac{y+1}{-1}=\dfrac{z-3}{2}\) 与平面 \(\pi:2x-y-z+1=0\) 的交点及直线与平面的夹角。 线面交点与夹角 对应习题 2.4 · 第 12 题（改编）">
+  <div class="p-head">
+    <span class="p-index">14</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.4</span>
+      <span class="chip tag">线面交点与夹角</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.4 · 第 12 题（改编）</span>
+  </div>
+  <h3>求直线与平面的交点和夹角</h3>
+  <div class="statement">求直线 \(l:\dfrac{x-2}{1}=\dfrac{y+1}{-1}=\dfrac{z-3}{2}\) 与平面 \(\pi:2x-y-z+1=0\) 的交点及直线与平面的夹角。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>把直线写成参数式代入平面方程求参数 \(t\)，即得交点。线面角 \(\theta\) 满足 \(\sin\theta=\dfrac{|\vec v\cdot\vec n|}{|\vec v||\vec n|}\)（注意是正弦，不是余弦）。</div></div>
+    <div class="sol-body"><ol class="steps"><li>直线参数式：\(x=2+t,\ y=-1-t,\ z=3+2t\)。代入平面：\(2(2+t)-(-1-t)-(3+2t)+1=0\)，整理得 \(3+t=0\Rightarrow t=-3\)。</li><li>交点 \(Q=(2-3,\ -1+3,\ 3-6)=(-1,2,-3)\)。</li><li>\(\vec v=(1,-1,2),\ \vec n=(2,-1,-1)\)，\(\vec v\cdot\vec n=2+1-2=1\)，\(|\vec v|=\sqrt6,\ |\vec n|=\sqrt6\)。</li><li>\(\sin\theta=\frac{1}{6}\)，故 \(\theta=\arcsin\frac16\)。</li><li>检验交点在平面上：\(2(-1)-2-(-3)+1=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>交点 \(Q(-1,2,-3)\)；夹角 \(\theta=\arcsin\dfrac16\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>线面角用 \(\sin\)，线线角 / 面面角用 \(\cos\)；若算出的“线面余弦”很大，先检查是否用错了公式。</span></div>
+  </div>
+</article><article class="problem" id="c2-p15" data-sec="2.4" data-search="求点关于平面的射影与对称点 求点 \(P_0(1,2,-3)\) 在平面 \(\pi:6x-y+3z-41=0\) 上的射影，以及 \(P_0\) 关于该平面的对称点。 对称点 对应习题 2.4 · 第 15 题">
+  <div class="p-head">
+    <span class="p-index">15</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.4</span>
+      <span class="chip tag">对称点</span>
+      <span class="chip lv lv1">基础</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.4 · 第 15 题</span>
+  </div>
+  <h3>求点关于平面的射影与对称点</h3>
+  <div class="statement">求点 \(P_0(1,2,-3)\) 在平面 \(\pi:6x-y+3z-41=0\) 上的射影，以及 \(P_0\) 关于该平面的对称点。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>设 \(f(P)=6x-y+3z-41\)。过 \(P_0\) 作平面的垂线 \(P_0+\lambda\vec n\)，代入平面求 \(\lambda\)，垂足即射影；对称点是 \(P_0\) 与射影的中点关于射影的对称，即 \(P''=2P'-P_0\)。</div></div>
+    <div class="sol-body"><ol class="steps"><li>\(\vec n=(6,-1,3)\)，\(|\vec n|^2=36+1+9=46\)。\(f(P_0)=6(1)-2+3(-3)-41=-46\)。</li><li>垂足参数 \(\lambda=-\dfrac{f(P_0)}{|\vec n|^2}=-\dfrac{-46}{46}=1\)。</li><li>射影 \(P'=P_0+\lambda\vec n=(1,2,-3)+(6,-1,3)=(7,1,0)\)。检验：\(6(7)-1+0-41=0\)。</li><li>对称点 \(P''=2P'-P_0=(14,2,0)-(1,2,-3)=(13,0,3)\)。</li><li>检验中点 \(\frac{P_0+P''}{2}=(7,1,0)=P'\)，且 \(\overrightarrow{P_0P''}=(12,-2,6)=2\vec n\perp\pi\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>射影 \(P'(7,1,0)\)，对称点 \(P''(13,0,3)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>点关于平面的对称：先投影（垂足），再“中点公式”；公式 \(P'=P_0-\frac{f(P_0)}{|\vec n|^2}\vec n\) 要记牢。</span></div>
+  </div>
+</article><article class="problem" id="c2-p16" data-sec="2.4" data-search="求点关于直线的射影与对称点 求点 \(P_0(2,0,-1)\) 在直线 \(l:\dfrac{x-1}{1}=\dfrac{y+1}{1}=\dfrac{z-2}{1}\) 上的射影，以及 \(P_0\) 关于直线 \(l\) 的对称点。 对称点 对应习题 2.4 · 第 16 题（改编）">
+  <div class="p-head">
+    <span class="p-index">16</span>
+    <div class="p-meta">
+      <span class="chip sec">§2.4</span>
+      <span class="chip tag">对称点</span>
+      <span class="chip lv lv2">提高</span>
+    </div>
+    <button class="master-btn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>标记掌握</span></button>
+    <span class="chip src">对应习题 2.4 · 第 16 题（改编）</span>
+  </div>
+  <h3>求点关于直线的射影与对称点</h3>
+  <div class="statement">求点 \(P_0(2,0,-1)\) 在直线 \(l:\dfrac{x-1}{1}=\dfrac{y+1}{1}=\dfrac{z-2}{1}\) 上的射影，以及 \(P_0\) 关于直线 \(l\) 的对称点。</div>
+  <button class="sol-toggle" type="button" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>详细解析</span></button>
+  <div class="solution">
+    <div class="idea"><span class="ib">思路</span><div>把直线写成参数式 \(Q(t)=(1+t,-1+t,2+t)\)，射影对应的参数满足 \(\overrightarrow{P_0Q}\perp\vec v\)，即 \(\overrightarrow{P_0Q}\cdot\vec v=0\)。求出垂足后再用中点公式得对称点。</div></div>
+    <div class="sol-body"><ol class="steps"><li>直线上点 \(Q(t)=(1+t,-1+t,2+t)\)，方向 \(\vec v=(1,1,1)\)。</li><li>\(\overrightarrow{P_0Q}=(-1+t,\ -1+t,\ 3+t)\)。垂直条件：\((-1+t)+(-1+t)+(3+t)=0\Rightarrow 1+3t=0\Rightarrow t=-\frac13\)。</li><li>射影 \(F=\left(1-\frac13,\ -1-\frac13,\ 2-\frac13\right)=\left(\frac23,-\frac43,\frac53\right)\)。</li><li>对称点 \(P''=2F-P_0=\left(\frac43-2,\ -\frac83,\ \frac{10}{3}+1\right)=\left(-\frac23,-\frac83,\frac{13}{3}\right)\)。</li><li>检验：\(\overrightarrow{P_0P''}=\left(-\frac83,-\frac83,\frac{16}{3}\right)\) 与 \(P_0F=\left(-\frac43,-\frac43,\frac83\right)\) 平行且 \(F\) 是中点；\(P_0F\cdot\vec v=0\)。</li></ol></div>
+    <div class="answer"><span class="ab">结论</span><div>射影 \(F\left(\frac23,-\frac43,\frac53\right)\)，对称点 \(P''\left(-\frac23,-\frac83,\frac{13}{3}\right)\)。</div></div>
+    <div class="note"><b>方法提炼</b><span>点关于直线对称没有像平面那样的一步公式；标准流程是“参数化直线 → 垂直条件求垂足 → 中点公式”。</span></div>
+  </div>
+</article>
+    </section>
+
+    <nav class="pager" aria-label="章节切换">
+      <a href="chapter-1.html"><small>← 上一章</small><b>第1章 · 向量代数</b></a>
+      <a class="next" href="chapter-3.html"><small>下一章 →</small><b>第3章 · 常见的曲面</b></a>
+    </nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand"><span class="brand-mark" style="width:28px;height:28px;font-size:13px;border-radius:8px">几</span><span><b>解析几何 · 题目精解</b>　李养成《空间解析几何（新版）》· 第 1–4 章</span></div>
+    <div class="footer-links"><a href="chapter-1.html">第1章 向量代数</a> · <a href="chapter-2.html">第2章 空间的平面与直线</a> · <a href="chapter-3.html">第3章 常见的曲面</a> · <a href="chapter-4.html">第4章 二次曲面的一般理论</a></div>
+  </div>
+</footer>
+<button class="backtop" type="button" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<div class="scrim"></div>
+<script src="assets/app.js"></script>
+</body>
+</html>
