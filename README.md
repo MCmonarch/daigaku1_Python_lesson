@@ -1,3 +1,3 @@
 # daigaku1_Python_lesson
 大一的python课的期末备考资源
-现在不止python了
+\n现在不止python了
