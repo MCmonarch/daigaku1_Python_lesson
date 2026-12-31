@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe6">
+  <title>第 8 章 不定积分 · 数学分析（第六版·上册）课后习题全解</title>
+  <meta name="description" content="《数学分析（第六版·上册）》第 8 章 不定积分 课后习题，共 22 题，附可折叠的答案与分步详解。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){
+  try{
+    var s=localStorage.getItem('ma-theme-choice');
+    var c=(s==='light'||s==='dark'||s==='system')?s:'system';
+    var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeChoice=c;
+    document.documentElement.dataset.theme=d?'dark':'light';
+  }catch(e){}
+})();</script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-chapter">
+<a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回数学分析习题全解首页">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-text"><strong>数学分析</strong><small>第六版 · 上册 · 习题全解</small></span>
+      </a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        返回目录
+      </a>
+      <div class="topbar-spacer"></div>
+      <form class="topbar-search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="chapter-search" type="search" placeholder="搜索本章习题…" aria-label="搜索本章习题" autocomplete="off" spellcheck="false">
+      </form>
+    <div class="theme-switch" role="group" aria-label="配色主题">
+      <button type="button" data-theme-choice="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="theme-label">系统</span>
+      </button>
+      <button type="button" data-theme-choice="light" aria-pressed="false" title="浅色模式" aria-label="浅色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <span class="theme-label">浅色</span>
+      </button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" title="深色模式" aria-label="深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.2A8.7 8.7 0 0 1 8.8 3.7a8.7 8.7 0 1 0 11.5 11.5Z"/></svg>
+        <span class="theme-label">深色</span>
+      </button>
+    </div>
+    </div>
+  </header>
+  <div class="chapter-layout" id="top">
+    <aside class="toc" aria-label="本章目录">
+      <p class="toc-kicker">Chapter navigation</p>
+      <a class="toc-chapter" href="index.html">
+        <small>CHAPTER 08</small>
+        <strong>不定积分</strong>
+        <span>22 题 · 4 个练习组</span>
+      </a>
+      <nav class="toc-list" aria-label="练习组">
+        <a class="toc-link" href="#sec-8.1"><span class="toc-n">§1</span><span class="toc-name">不定积分概念与基本积分公式</span><span class="toc-count">8</span></a>
+        <a class="toc-link" href="#sec-8.2"><span class="toc-n">§2</span><span class="toc-name">换元积分法与分部积分法</span><span class="toc-count">7</span></a>
+        <a class="toc-link" href="#sec-8.3"><span class="toc-n">§3</span><span class="toc-name">有理函数和可化为有理函数的不定积分</span><span class="toc-count">2</span></a>
+        <div class="toc-divider"></div>
+        <a class="toc-link toc-review" href="#sec-8.rev"><span class="toc-n">总</span><span class="toc-name">总练习题</span><span class="toc-count">5</span></a>
+      </nav>
+      <p class="toc-note">点击题号后的 # 可复制本题链接；直接打开带题号的网址，会自动展开该题并定位。</p>
+    </aside>
+
+    <main class="chapter-main" id="main-content">
+      <header class="chapter-hero" data-chapter="08">
+        <p class="eyebrow">Chapter 08 · 第八章 不定积分</p>
+        <h1>不定积分</h1>
+        <p class="chapter-lead">原函数与不定积分，换元、分部、有理函数与三角、根式积分的基本方法。</p>
+        <div class="chapter-meta">
+          <span class="chip accent"><b>22</b> 道习题</span>
+          <span class="chip"><b>4</b> 个练习组</span>
+          <span class="chip">答案与详解 <b>可折叠</b></span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p class="toolbar-note">点击每题下方的「答案与详解」展开。上面输入关键词可只保留相关题目。</p>
+        <div class="toolbar-actions">
+          <button class="btn" type="button" data-expand-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            展开本章全部
+          </button>
+          <button class="btn" type="button" data-collapse-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+            全部收起
+          </button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" hidden></p>
+      <div class="filter-empty" id="filter-empty" hidden>没有找到匹配的题目。试试更短的关键词，或清空搜索框。</div>
+
+      <section class="chapter-group" id="sec-8.1" aria-labelledby="heading-8.1">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§1</span>
+            <h2 id="heading-8.1">不定积分概念与基本积分公式</h2>
+          </div>
+          <span class="group-count">8 题</span>
+        </div>
+        <article class="prob" id="q-8.1-1" data-search="验证下列等式,并与(3)、(4)两式相比照: (1) f&#x27;(x) , d x = f(x) + c ; (2) d f(x) = f(x) + c . 不定积分 基本积分表 解答 8.1 1 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-1</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-8.1-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">验证下列等式,并与(3)、(4)两式相比照:
+
+(1) $\int f&#x27;(x) \, \mathrm{d}x = f(x) + C$ ; (2) $\int \mathrm{d}f(x) = f(x) + C$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>按定义，$F(x)$ 是 $f(x)$ 在区间 $I$ 上的原函数，指 $F&#x27;(x)=f(x)\ (x\in I)$，此时记 $\int f(x)\mathrm dx=F(x)+C$。
+(1) 取 $F=f$ 本身。因 $f$ 可导，且 $(f(x))&#x27;=f&#x27;(x)$，故 $f$ 是 $f&#x27;$ 的一个原函数，所以
+$$\int f&#x27;(x)\,\mathrm dx=f(x)+C.$$
+(2) 由微分的定义 $\mathrm df(x)=f&#x27;(x)\mathrm dx$，故
+$$\int \mathrm df(x)=\int f&#x27;(x)\mathrm dx=f(x)+C.$$
+两式的实质相同：先求导（或求微分）再求不定积分，原函数被还原，只差一个任意常数；即求导与求积分互为逆运算。这说明不定积分是微分的逆运算，而基本积分表正是把求导公式逐条反过来写成的（如 $\left(\dfrac{x^{\alpha+1}}{\alpha+1}\right)&#x27;=x^{\alpha}$ 给出 $\int x^{\alpha}\mathrm dx$）。反过来，对 $\int f(x)\mathrm dx=F(x)+C$ 两边求导，也必须回到 $f(x)$，这也是检验积分结果是否正确的方法。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-2" data-search="求一曲线 y = f(x) ，使得在曲线上每一点 (x, y) 处的切线斜率为 2x ，且通过点(2,5). 不定积分 基本积分表 计算 8.1 2 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.1-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求一曲线 $y = f(x)$ ，使得在曲线上每一点 $(x, y)$ 处的切线斜率为 $2x$ ，且通过点(2,5).</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$y=x^2+1$</div>
+              <div class="solution-box"><span class="info-label">详解</span>由导数的几何意义，曲线 $y=f(x)$ 在点 $(x,y)$ 处的切线斜率为 $f&#x27;(x)$，故题设即
+$$f&#x27;(x)=2x,$$
+于是 $f$ 是 $2x$ 的原函数：
+$$f(x)=\int 2x\,\mathrm dx=x^2+C.$$
+又曲线过点 $(2,5)$，代入得 $5=2^2+C$，即 $C=1$。故所求曲线为
+$$y=x^2+1.$$
+（积分常数由过定点这一条件唯一确定，这也说明「已知斜率函数求曲线」需要且只需再给一个初始条件。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-3" data-search="验证 y = x^2 2 sgn x 是 |x| 在 (- , + ) 上的一个原函数. 不定积分 基本积分表 解答 8.1 3 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-3</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-8.1-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">验证 $y = \frac{x^2}{2} \operatorname{sgn} x$ 是 $|x|$ 在 $(- \infty, +\infty)$ 上的一个原函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析：$F(x)=\dfrac{x^{2}}{2}\operatorname{sgn}x$ 在 $\mathbb R$ 上可导且 $F&#x27;(x)=|x|$，故它是 $|x|$ 的一个原函数</div>
+              <div class="solution-box"><span class="info-label">详解</span>记 $F(x)=\dfrac{x^{2}}{2}\operatorname{sgn}x$。
+当 $x&gt;0$ 时 $\operatorname{sgn}x=1$，$F(x)=\dfrac{x^{2}}{2}$，故 $F&#x27;(x)=x=|x|$；
+当 $x&lt;0$ 时 $\operatorname{sgn}x=-1$，$F(x)=-\dfrac{x^{2}}{2}$，故 $F&#x27;(x)=-x=|x|$。
+在 $x=0$ 处按导数定义计算：
+$$\frac{F(h)-F(0)}{h}=\frac{h^{2}\operatorname{sgn}h}{2h}=\frac{h}{2}\operatorname{sgn}h\longrightarrow0\quad(h\to0),$$
+故 $F&#x27;(0)=0=|0|$。
+综上，$F$ 在 $(-\infty,+\infty)$ 上处处可导且 $F&#x27;(x)=|x|$，所以 $F$ 是 $|x|$ 在 $(-\infty,+\infty)$ 上的一个原函数。
+值得注意的是：$|x|$ 在 $x=0$ 处不可导，却仍有原函数；原函数的存在性只要求 $f$ 本身有定义（如 $f$ 连续即可），并不要求 $f$ 可导。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-4" data-search="据理说明为什么每一个含有第一类间断点的函数都没有原函数. 不定积分 基本积分表 解答 8.1 4 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-4</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-8.1-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">据理说明为什么每一个含有第一类间断点的函数都没有原函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析：导数必具有介值性且 $F&#x27;(x_0)$ 等于差商的极限，而第一类间断点处两侧差商极限不相等（或与函数值不符），故不可能有原函数</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $f$ 在含 $x_0$ 的某区间上有原函数 $F$，即 $F&#x27;=f$。对 $h\ne0$，由拉格朗日中值定理，在 $x_0$ 与 $x_0+h$ 之间存在 $\xi_h$，使
+$$\frac{F(x_0+h)-F(x_0)}{h}=F&#x27;(\xi_h)=f(\xi_h).$$
+因 $F$ 可导，$F&#x27;(x_0)=\lim\limits_{h\to0}\dfrac{F(x_0+h)-F(x_0)}{h}$ 存在。
+(1) 若 $x_0$ 是可去间断点，即 $f(x_0-)=f(x_0+)=A$ 而 $f(x_0)\ne A$：令 $h\to0^{+}$，则 $\xi_h\to x_0^{+}$，$f(\xi_h)\to A$，故 $F&#x27;(x_0)=A$；但 $F&#x27;(x_0)=f(x_0)\ne A$，矛盾。
+(2) 若 $x_0$ 是跳跃间断点，即 $f(x_0-)=A\ne B=f(x_0+)$：同法令 $h\to0^{+}$ 得 $F&#x27;(x_0)=B$，令 $h\to0^{-}$ 得 $F&#x27;(x_0)=A$，与 $A\ne B$ 矛盾。
+所以含第一类间断点的函数在含该点的区间上不可能有原函数。
+等价的解释是达布（Darboux）定理：区间上的导函数必具有介值性（把区间映成区间），而跳跃间断使 $f$ 在 $x_0$ 附近「跳过」了 $(A,B)$ 中的值，与介值性冲突；可去间断则使 $F&#x27;$ 在 $x_0$ 的值与两侧极限不符。注意：第二类间断点不受此限制，见下一题。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-5" data-search="求下列不定积分： (1) (1 - x + x^3 - 1 [3] x^2 ) d x; (2) (x - 1 x )^2 d x; (3) d x 2gx ( g 为正常数); (4) (2^x + 3^x)^2 d x; (5) 3 4 - 4x^2 d x; (6) x^2 3(1 + x^2) d x; (7) ^2 x d x; (8) ^2 x d x; (9) 2x x - x d x; (10) 2x ^2 x ^2 x d x; (11) 10^ t 3^ 2t d t ; (12) x x x d x; (13) ( 1 + x 1 - x + 1 - x 1 + x ) d x; (14) ( x + x)^2 d x; (15) x 2x , d x ; (16) ( e ^x - e ^ -x )^3 d x; (17) 2^ x + 1 - 5^ x - 1 10^x d x; (18) x^4 + x^ -4 + 2 x^3 d x. 不定积分 基本积分表 计算 8.1 5 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.1-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+
+(1) $\int \left(1 - x + x^3 - \frac{1}{\sqrt[3]{x^2}}\right) \mathrm{d}x;$ 
+
+(2) $\int \left(x - \frac{1}{\sqrt{x}}\right)^2 \mathrm{d}x;$ 
+
+(3) $\int \frac{\mathrm{d}x}{\sqrt{2gx}}$ ( $g$ 为正常数);
+
+(4) $\int (2^x + 3^x)^2\mathrm{d}x;$ 
+
+(5) $\int \frac{3}{\sqrt{4 - 4x^2}}\mathrm{d}x;$ 
+
+(6) $\int \frac{x^2}{3(1 + x^2)}\mathrm{d}x;$ 
+
+(7) $\int \tan^2 x\mathrm{d}x;$ 
+
+(8) $\int \sin^2 x\mathrm{d}x;$ 
+
+(9) $\int \frac{\cos 2x}{\cos x - \sin x} \mathrm{d}x;$ 
+
+(10) $\int \frac{\cos 2x}{\cos^2 x \cdot \sin^2 x} \mathrm{d}x;$ 
+
+(11) $\int 10^{t} \cdot 3^{2t} \mathrm{d}t$ ; 
+
+(12) $\int \sqrt{x\sqrt{x\sqrt{x}}}\mathrm{d}x;$ 
+
+(13) $\int \left(\sqrt{\frac{1 + x}{1 - x}} + \sqrt{\frac{1 - x}{1 + x}}\right) \mathrm{d}x;$ 
+
+(14) $\int (\cos x + \sin x)^2\mathrm{d}x;$ 
+
+(15) $\int \cos x \cdot \cos 2x \, \mathrm{d}x$ ; 
+
+(16) $\int (\mathrm{e}^x -\mathrm{e}^{-x})^3\mathrm{d}x;$ 
+
+(17) $\int \frac{2^{x + 1} - 5^{x - 1}}{10^x}\mathrm{d}x;$ 
+
+(18) $\int \frac{\sqrt{x^4 + x^{-4} + 2}}{x^3}\mathrm{d}x.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $x-\dfrac{x^{2}}{2}+\dfrac{x^{4}}{4}-3\sqrt[3]{x}+C$；(2) $\dfrac{x^{3}}{3}-\dfrac{4}{3}x^{3/2}+\ln|x|+C$；(3) $\sqrt{\dfrac{2x}{g}}+C$；(4) $\dfrac{4^{x}}{\ln4}+\dfrac{2\cdot6^{x}}{\ln6}+\dfrac{9^{x}}{\ln9}+C$；(5) $\dfrac{3}{2}\arcsin x+C$；(6) $\dfrac{1}{3}\left(x-\arctan x\right)+C$；(7) $\tan x-x+C$；(8) $\dfrac{x}{2}-\dfrac{\sin2x}{4}+C$；(9) $\sin x-\cos x+C$；(10) $-\cot x-\tan x+C$；(11) $\dfrac{90^{t}}{\ln90}+C$；(12) $\dfrac{8}{15}x^{15/8}+C$；(13) $2\arcsin x+C$；(14) $x-\dfrac{\cos2x}{2}+C$；(15) $\dfrac{\sin3x}{6}+\dfrac{\sin x}{2}+C$；(16) $\dfrac{e^{3x}}{3}-3e^{x}-3e^{-x}+\dfrac{e^{-3x}}{3}+C$；(17) $-\dfrac{2\cdot5^{-x}}{\ln5}+\dfrac{2^{-x}}{5\ln2}+C$；(18) $\ln|x|-\dfrac{1}{4x^{4}}+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>基本思路：先将被积函数恒等变形（展开、约分、降幂、积化和差、化根式为分数指数），化成积分表中的幂函数、指数函数、三角函数，再用线性性质逐项积分；即
+$$\int\left(\alpha f+\beta g\right)\mathrm dx=\alpha\int f\,\mathrm dx+\beta\int g\,\mathrm dx.$$
+(1) 拆成四项，其中 $-\dfrac{1}{\sqrt[3]{x^{2}}}=-x^{-2/3}$：
+$$\int\left(1-x+x^{3}-x^{-2/3}\right)\mathrm dx=x-\frac{x^{2}}{2}+\frac{x^{4}}{4}-3x^{1/3}+C.$$
+(2) 先展开：$\left(x-x^{-1/2}\right)^{2}=x^{2}-2x^{1/2}+x^{-1}$，故
+$$\int\left(x-\frac{1}{\sqrt{x}}\right)^{2}\mathrm dx=\frac{x^{3}}{3}-\frac{4}{3}x^{3/2}+\ln|x|+C.$$
+(3) $\dfrac{1}{\sqrt{2gx}}=\dfrac{1}{\sqrt{2g}}x^{-1/2}$，故原式 $=\dfrac{1}{\sqrt{2g}}\cdot2\sqrt{x}+C=\sqrt{\dfrac{2x}{g}}+C$。
+(4) 展开 $(2^{x}+3^{x})^{2}=4^{x}+2\cdot6^{x}+9^{x}$，用 $\int a^{x}\mathrm dx=\dfrac{a^{x}}{\ln a}$。
+(5) $\dfrac{3}{\sqrt{4-4x^{2}}}=\dfrac{3}{2}\cdot\dfrac{1}{\sqrt{1-x^{2}}}$，故原式 $=\dfrac{3}{2}\arcsin x+C$。
+(6) 拆项：$\dfrac{x^{2}}{3(1+x^{2})}=\dfrac{1}{3}\left(1-\dfrac{1}{1+x^{2}}\right)$，故原式 $=\dfrac{1}{3}(x-\arctan x)+C$。
+(7) 用 $\tan^{2}x=\sec^{2}x-1$，得 $\tan x-x+C$。
+(8) 降幂 $\sin^{2}x=\dfrac{1-\cos2x}{2}$，得 $\dfrac{x}{2}-\dfrac{\sin2x}{4}+C$。
+(9) 因 $\cos2x=(\cos x-\sin x)(\cos x+\sin x)$，约去 $\cos x-\sin x$ 得
+$$\int(\cos x+\sin x)\mathrm dx=\sin x-\cos x+C.$$
+(10) $\cos2x=\cos^{2}x-\sin^{2}x$，拆成 $\csc^{2}x-\sec^{2}x$，得 $-\cot x-\tan x+C$。
+(11) $10^{t}\cdot3^{2t}=10^{t}\cdot9^{t}=90^{t}$，故原式 $=\dfrac{90^{t}}{\ln90}+C$。
+(12) 由内向外化简：$x\sqrt{x\sqrt{x}}=x\cdot x^{3/4}=x^{7/4}$，再开方得 $x^{7/8}$，故原式 $=\dfrac{8}{15}x^{15/8}+C$。
+(13) 两个根式通分：$\sqrt{\dfrac{1+x}{1-x}}+\sqrt{\dfrac{1-x}{1+x}}=\dfrac{(1+x)+(1-x)}{\sqrt{1-x^{2}}}=\dfrac{2}{\sqrt{1-x^{2}}}$，故原式 $=2\arcsin x+C$。
+(14) 展开：$1+\sin2x$，得 $x-\dfrac{\cos2x}{2}+C$。
+(15) 积化和差 $\cos x\cos2x=\dfrac{1}{2}(\cos3x+\cos x)$，得 $\dfrac{\sin3x}{6}+\dfrac{\sin x}{2}+C$。
+(16) 展开立方：$(e^{x}-e^{-x})^{3}=e^{3x}-3e^{x}+3e^{-x}-e^{-3x}$，逐项积分即得。
+(17) 拆开：$\dfrac{2^{x+1}-5^{x-1}}{10^{x}}=2\cdot5^{-x}-\dfrac{1}{5}\cdot2^{-x}$，再用 $\int a^{x}\mathrm dx=\dfrac{a^{x}}{\ln a}$，得 $-\dfrac{2\cdot5^{-x}}{\ln5}+\dfrac{2^{-x}}{5\ln2}+C$。
+(18) 关键配方：$x^{4}+x^{-4}+2=(x^{2}+x^{-2})^{2}$，故 $\sqrt{x^{4}+x^{-4}+2}=x^{2}+x^{-2}$，除以 $x^{3}$ 得 $x^{-1}+x^{-5}$，积分得 $\ln|x|-\dfrac{1}{4x^{4}}+C$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-6" data-search="求下列不定积分： (1) e^ -|x| dx; (2) | x|dx. 不定积分 基本积分表 计算 8.1 6 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.1-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int e^{-|x|}dx;$ (2) $\int|\sin x|dx.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\operatorname{sgn}x\,\left(1-e^{-|x|}\right)+C$；(2) 当 $2k\pi\le x\le(2k+1)\pi$ 时 $4k+1-\cos x+C$，当 $(2k+1)\pi\le x\le(2k+2)\pi$ 时 $4k+3+\cos x+C$，其中 $k\in\mathbb Z$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 按 $x\ge0$ 与 $x&lt;0$ 分段求原函数，再用连续性把两段拼起来。当 $x&gt;0$ 时
+$$F(x)=\int e^{-x}\mathrm dx=-e^{-x}+C_{1};$$
+当 $x&lt;0$ 时
+$$F(x)=\int e^{x}\mathrm dx=e^{x}+C_{2}.$$
+原函数必须在 $x=0$ 处连续：$F(0^{+})=-1+C_{1}$，$F(0^{-})=1+C_{2}$，令二者相等并取 $F(0)=0$，得
+$$F(x)=\begin{cases}1-e^{-x},&amp;x\ge0,\\ e^{x}-1,&amp;x&lt;0,\end{cases}$$
+即 $F(x)=\operatorname{sgn}x\,\left(1-e^{-|x|}\right)$。故
+$$\int e^{-|x|}\mathrm dx=\operatorname{sgn}x\,\left(1-e^{-|x|}\right)+C.$$
+（在 $x\ne0$ 处直接验证：$\left(\operatorname{sgn}x\,(1-e^{-|x|})\right)&#x27;=\operatorname{sgn}x\cdot e^{-|x|}\operatorname{sgn}x=e^{-|x|}$。注意这里不能写成 $-e^{-|x|}\operatorname{sgn}x$：那样在 $x=0$ 处不连续，而原函数必须连续。）
+(2) $|\sin x|$ 以 $\pi$ 为周期，在每个半周期上去掉绝对值后是初等函数，再在分点 $x=k\pi$ 处拼接使其连续。在 $[0,\pi]$ 上 $\sin x\ge0$：
+$$F(x)=\int_{0}^{x}\sin t\,\mathrm dt=1-\cos x.$$
+在 $[\pi,2\pi]$ 上 $\sin x\le0$，$|\sin x|=-\sin x$，且 $F(\pi)=2$，
+$$F(x)=2+\int_{\pi}^{x}(-\sin t)\,\mathrm dt=2+\cos x+1=3+\cos x.$$
+一般地，对 $k\in\mathbb Z$，当 $x\in[2k\pi,(2k+1)\pi]$ 时
+$$F(x)=4k+1-\cos x;$$
+当 $x\in[(2k+1)\pi,(2k+2)\pi]$ 时
+$$F(x)=4k+3+\cos x.$$
+在 $x=(2k+1)\pi$ 处两式都取值 $4k+2$，在 $x=2(k+1)\pi$ 处两式都取值 $4k+4$，故拼接后 $F$ 连续，且在每段内 $F&#x27;=|\sin x|$；在分点处左、右导数都等于 $|\sin x|$ 在该点的值 $0$，故 $F$ 处处可导且 $F&#x27;=|\sin x|$。所以
+$$\int|\sin x|\mathrm dx=F(x)+C.$$
+这也说明：被积函数只在有限个点不可导（或本身不连续）并不妨碍原函数存在，关键是把各段原函数按连续性拼成一条曲线。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-7" data-search="设 f&#x27;( x) = x^2 ，求 f(x) . 不定积分 基本积分表 计算 8.1 7 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-7</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.1-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f&#x27;(\arctan x) = x^2$ ，求 $f(x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f(x)=\tan x-x+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>已知的是 $f&#x27;$ 在 $\arctan x$ 处的值，宜先作变量替换把自变量换成普通字母。令 $t=\arctan x$，则 $x=\tan t$，$t\in\left(-\dfrac{\pi}{2},\dfrac{\pi}{2}\right)$，题设变为
+$$f&#x27;(t)=\tan^{2}t.$$
+于是
+$$f(t)=\int\tan^{2}t\,\mathrm dt=\int(\sec^{2}t-1)\mathrm dt=\tan t-t+C.$$
+把字母 $t$ 换回 $x$，得
+$$f(x)=\tan x-x+C.$$
+检验：$f&#x27;(x)=\sec^{2}x-1=\tan^{2}x$，而 $\tan(\arctan x)=x$，故 $f&#x27;(\arctan x)=x^{2}$，与题设一致。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.1-8" data-search="举例说明含有第二类间断点的函数可能有原函数,也可能没有原函数. 不定积分 基本积分表 解答 8.1 8 §1 不定积分概念与基本积分公式">
+          <div class="prob-head">
+            <span class="prob-num">8.1-8</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-8.1-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">举例说明含有第二类间断点的函数可能有原函数,也可能没有原函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。有原函数之例：$f(x)=2x\sin\dfrac{1}{x^{2}}-\dfrac{2}{x}\cos\dfrac{1}{x^{2}}\ (x\ne0)$，$f(0)=0$，其原函数为 $F(x)=x^{2}\sin\dfrac{1}{x^{2}}\ (x\ne0)$，$F(0)=0$；无原函数之例：$f(x)=\dfrac{1}{x}\ (x\ne0)$，$f(0)=0$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 有原函数的例子。取
+$$F(x)=\begin{cases}x^{2}\sin\dfrac{1}{x^{2}},&amp;x\ne0,\\ 0,&amp;x=0,\end{cases}$$
+则 $F$ 在 $\mathbb R$ 上可导，且
+$$F&#x27;(x)=2x\sin\frac{1}{x^{2}}-\frac{2}{x}\cos\frac{1}{x^{2}}\quad(x\ne0),\qquad F&#x27;(0)=\lim_{h\to0}\frac{h^{2}\sin\frac{1}{h^{2}}}{h}=0.$$
+令 $f=F&#x27;$，即 $f(x)=2x\sin\dfrac{1}{x^{2}}-\dfrac{2}{x}\cos\dfrac{1}{x^{2}}\ (x\ne0)$，$f(0)=0$。当 $x\to0$ 时 $\dfrac{2}{x}\cos\dfrac{1}{x^{2}}$ 无界，故 $f$ 在 $x=0$ 处是第二类（振荡型）间断点；但 $f$ 有原函数 $F$。
+(2) 无原函数的例子。取
+$$f(x)=\begin{cases}\dfrac{1}{x},&amp;x\ne0,\\ 0,&amp;x=0,\end{cases}$$
+它在 $x=0$ 处也是第二类（无穷型）间断点。若 $f$ 在 $(-1,1)$ 上有原函数 $F$，则 $F&#x27;=f$，由达布定理 $F&#x27;$ 在 $(-1,1)$ 上的值域应是区间；但当 $x$ 取遍 $(-1,0)\cup(0,1)$ 时 $f(x)$ 取遍 $(-\infty,-1)\cup(1,+\infty)$，再并上 $f(0)=0$，值域为 $(-\infty,-1)\cup\{0\}\cup(1,+\infty)$，不是区间，矛盾。故 $f$ 在含 $0$ 的区间上没有原函数（在 $(0,+\infty)$ 上它的原函数是 $\ln x+C$，但该原函数无法连续地延拓到 $x=0$）。
+两例表明：第二类间断点与第一类不同，它既不保证有原函数，也不排除有原函数，需具体分析。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-8.2" aria-labelledby="heading-8.2">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§2</span>
+            <h2 id="heading-8.2">换元积分法与分部积分法</h2>
+          </div>
+          <span class="group-count">7 题</span>
+        </div>
+        <article class="prob" id="q-8.2-1" data-search="应用换元积分法求下列不定积分： (1) (3x + 4) d x; (2) x e ^ 2x^2 d x; (3) d x 2x + 1 ; (4) (1 + x)^n d x; (5) ( 1 3 - x^2 + 1 1 - 3x^2 ) d x; (6) 2^ 2x + 3 d x; (7) 8 - 3x , d x ; (8) d x [3] 7 - 5x ; (9) x x^2 d x; (10) d x ^2 (2x + 4 ) ; (11) d x 1 + x ; (12) d x 1 + x ; (13) x d x; (14) x 1 - x^2 d x; (15) x 4 + x^4 d x ; (16) d x x x ; (17) x^4 (1 - x^5)^3 d x ; (18) x^3 x^8 - 2 , d x ; (19) d x x(1 + x) ; (20) x d x; (21) ^5 x d x; (22) d x x x ; (23) d x e ^x + e ^ -x ; (24) 2x - 3 x^2 - 3x + 8 d x; (25) x^2 + 2 (x + 1)^3 d x ; (26) d x x^2 + a^2 (a &gt; 0) ; (27) d x (x^2 + a^2 )^ 3 2 (a &gt; 0) ; (28) x^5 1 - x^2 d x; (29) x 1 - [3] x d x; (30) x + 1 - 1 x + 1 + 1 d x; (31) x(1 - 2x)^ 99 d x; (32) d x x(1 + x^n) ( n 为自然数); (33) x^ 2n - 1 x^n + 1 d x; (34) d x x x x ; (35) 2x x 4x d x; (36) d x x^4 x^2 - 1 . 换元积分 分部积分 计算 8.2 1 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.2-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">应用换元积分法求下列不定积分：
+
+(1) $\int \cos (3x + 4)\mathrm{d}x;$ (2) $\int x\mathrm{e}^{2x^2}\mathrm{d}x;$ 
+
+(3) $\int \frac{\mathrm{d}x}{2x + 1};$ (4) $\int (1 + x)^n\mathrm{d}x;$ 
+
+(5) $\int \left(\frac{1}{\sqrt{3 - x^2}} + \frac{1}{\sqrt{1 - 3x^2}}\right) \mathrm{d}x;$ 
+
+(6) $\int 2^{2x + 3}\mathrm{d}x;$ 
+
+(7) $\int \sqrt{8 - 3x} \, \mathrm{d}x$ ; 
+
+(8) $\int \frac{\mathrm{d}x}{\sqrt[3]{7 - 5x}};$ 
+
+(9) $\int x\sin x^2\mathrm{d}x;$ 
+
+(10) $\int \frac{\mathrm{d}x}{\sin^2\left(2x + \frac{\pi}{4}\right)};$ 
+
+(11) $\int \frac{\mathrm{d}x}{1 + \cos x}$ ; 
+
+(12) $\int \frac{\mathrm{d}x}{1 + \sin x}$ ; 
+
+(13) $\int \csc x\mathrm{d}x;$ 
+
+(14) $\int \frac{x}{\sqrt{1 - x^2}}\mathrm{d}x;$ 
+
+(15) $\int \frac{x}{4 + x^4} \mathrm{d}x$ ; 
+
+(16) $\int \frac{\mathrm{d}x}{x\ln x};$ 
+
+(17) $\int \frac{x^4}{(1 - x^5)^3} \mathrm{d}x$ ; 
+
+(18) $\int \frac{x^3}{x^8 - 2} \, \mathrm{d}x$ ; 
+
+(19) $\int \frac{\mathrm{d}x}{x(1 + x)};$ 
+
+(20) $\int \cot x\mathrm{d}x;$ 
+
+(21) $\int \cos^5 x\mathrm{d}x;$ 
+
+(22) $\int \frac{\mathrm{d}x}{\sin x\cos x};$ 
+
+(23) $\int \frac{\mathrm{d}x}{\mathrm{e}^x + \mathrm{e}^{-x}};$ 
+
+(24) $\int \frac{2x - 3}{x^2 - 3x + 8}\mathrm{d}x;$ 
+
+(25) $\int \frac{x^2 + 2}{(x + 1)^3} \mathrm{d}x$ ; 
+
+(26) $\int \frac{\mathrm{d}x}{\sqrt{x^2 + a^2}} (a &gt; 0)$ ; 
+
+(27) $\int \frac{\mathrm{d}x}{\left(x^2 + a^2\right)^{\frac{3}{2}}} (a &gt; 0)$ ; 
+
+(28) $\int \frac{x^5}{\sqrt{1 - x^2}}\mathrm{d}x;$ 
+
+(29) $\int \frac{\sqrt{x}}{1 - \sqrt[3]{x}}\mathrm{d}x;$ 
+
+(30) $\int \frac{\sqrt{x + 1} - 1}{\sqrt{x + 1} + 1}\mathrm{d}x;$ 
+
+(31) $\int x(1 - 2x)^{99}\mathrm{d}x;$ 
+
+(32) $\int \frac{\mathrm{d}x}{x(1 + x^n)}$ ( $n$ 为自然数);
+
+(33) $\int \frac{x^{2n - 1}}{x^n + 1}\mathrm{d}x;$ 
+
+(34) $\int \frac{\mathrm{d}x}{x\ln x\ln\ln x}$ ; 
+
+(35) $\int \frac{\ln 2x}{x\ln 4x}\mathrm{d}x;$ 
+
+(36) $\int \frac{\mathrm{d}x}{x^4\sqrt{x^2 - 1}}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac{1}{3}\sin(3x+4)+C$；(2) $\dfrac{1}{4}e^{2x^{2}}+C$；(3) $\dfrac{1}{2}\ln|2x+1|+C$；(4) $\dfrac{(1+x)^{n+1}}{n+1}+C\ (n\ne-1)$；(5) $\arcsin\dfrac{x}{\sqrt{3}}+\dfrac{1}{\sqrt{3}}\arcsin(\sqrt{3}x)+C$；(6) $\dfrac{4^{x+1}}{\ln2}+C$；(7) $-\dfrac{2}{9}(8-3x)^{3/2}+C$；(8) $-\dfrac{3}{10}(7-5x)^{2/3}+C$；(9) $-\dfrac{1}{2}\cos x^{2}+C$；(10) $-\dfrac{1}{2}\cot\left(2x+\dfrac{\pi}{4}\right)+C$；(11) $\tan\dfrac{x}{2}+C$；(12) $\tan x-\sec x+C$；(13) $\ln\left|\tan\dfrac{x}{2}\right|+C$；(14) $-\sqrt{1-x^{2}}+C$；(15) $\dfrac{1}{4}\arctan\dfrac{x^{2}}{2}+C$；(16) $\ln|\ln x|+C$；(17) $\dfrac{1}{10(1-x^{5})^{2}}+C$；(18) $\dfrac{1}{8\sqrt{2}}\ln\left|\dfrac{x^{4}-\sqrt{2}}{x^{4}+\sqrt{2}}\right|+C$；(19) $\ln\left|\dfrac{x}{1+x}\right|+C$；(20) $\ln|\sin x|+C$；(21) $\sin x-\dfrac{2}{3}\sin^{3}x+\dfrac{1}{5}\sin^{5}x+C$；(22) $\ln|\tan x|+C$；(23) $\arctan e^{x}+C$；(24) $\ln(x^{2}-3x+8)+C$；(25) $\ln|x+1|+\dfrac{2}{x+1}-\dfrac{3}{2(x+1)^{2}}+C$；(26) $\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C$；(27) $\dfrac{x}{a^{2}\sqrt{x^{2}+a^{2}}}+C$；(28) $-\sqrt{1-x^{2}}+\dfrac{2}{3}(1-x^{2})^{3/2}-\dfrac{1}{5}(1-x^{2})^{5/2}+C$；(29) $3\ln\left|\dfrac{1+x^{1/6}}{1-x^{1/6}}\right|-6x^{1/6}-2x^{1/2}-\dfrac{6}{5}x^{5/6}-\dfrac{6}{7}x^{7/6}+C$；(30) $x-4\sqrt{x+1}+4\ln\left(\sqrt{x+1}+1\right)+C$；(31) $\dfrac{(1-2x)^{101}}{404}-\dfrac{(1-2x)^{100}}{400}+C$；(32) $\ln|x|-\dfrac{1}{n}\ln|1+x^{n}|+C$；(33) $\dfrac{x^{n}}{n}-\dfrac{1}{n}\ln|1+x^{n}|+C$；(34) $\ln|\ln\ln x|+C$；(35) $\ln(4x)-\ln2\cdot\ln|\ln(4x)|+C$；(36) $\dfrac{\sqrt{x^{2}-1}}{x}-\dfrac{(x^{2}-1)^{3/2}}{3x^{3}}+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>总思路：第一类换元（凑微分）$\int g(\varphi(x))\varphi&#x27;(x)\mathrm dx=\int g(u)\mathrm du$，$u=\varphi(x)$；被积函数含 $\sqrt[n]{ax+b}$ 或 $\sqrt{x}$ 与 $\sqrt[3]{x}$ 并存时，作第二类换元把根式一次消去；含分式时先拆项或部分分式。
+(1) 令 $u=3x+4$，$\mathrm dx=\dfrac{1}{3}\mathrm du$：$\dfrac{1}{3}\int\cos u\,\mathrm du=\dfrac{1}{3}\sin(3x+4)+C$。
+(2) 令 $u=2x^{2}$，$x\mathrm dx=\dfrac{1}{4}\mathrm du$：$\dfrac{1}{4}\int e^{u}\mathrm du=\dfrac{1}{4}e^{2x^{2}}+C$。
+(3) 令 $u=2x+1$，$\mathrm dx=\dfrac{1}{2}\mathrm du$：$\dfrac{1}{2}\ln|2x+1|+C$。
+(4) 令 $u=1+x$，$\mathrm dx=\mathrm du$：$\dfrac{(1+x)^{n+1}}{n+1}+C\ (n\ne-1)$；若 $n=-1$ 则为 $\ln|1+x|+C$。
+(5) 拆成两个积分：$\dfrac{1}{\sqrt{3-x^{2}}}=\dfrac{1}{\sqrt{3}}\cdot\dfrac{1}{\sqrt{1-(x/\sqrt{3})^{2}}}$，令 $u=\dfrac{x}{\sqrt{3}}$ 得 $\arcsin\dfrac{x}{\sqrt{3}}$；$\dfrac{1}{\sqrt{1-3x^{2}}}$ 令 $u=\sqrt{3}x$ 得 $\dfrac{1}{\sqrt{3}}\arcsin(\sqrt{3}x)$。
+(6) 先化底：$2^{2x+3}=8\cdot4^{x}$，故原式 $=8\cdot\dfrac{4^{x}}{\ln4}+C=\dfrac{4^{x+1}}{\ln2}+C$。
+(7) 令 $u=8-3x$，$\mathrm dx=-\dfrac{1}{3}\mathrm du$：$-\dfrac{1}{3}\cdot\dfrac{2}{3}u^{3/2}+C=-\dfrac{2}{9}(8-3x)^{3/2}+C$。
+(8) 令 $u=7-5x$，$\mathrm dx=-\dfrac{1}{5}\mathrm du$：$-\dfrac{1}{5}\cdot\dfrac{3}{2}u^{2/3}+C=-\dfrac{3}{10}(7-5x)^{2/3}+C$。
+(9) 令 $u=x^{2}$，$x\mathrm dx=\dfrac{1}{2}\mathrm du$：$\dfrac{1}{2}\int\sin u\,\mathrm du=-\dfrac{1}{2}\cos x^{2}+C$。
+(10) 令 $u=2x+\dfrac{\pi}{4}$，$\mathrm dx=\dfrac{1}{2}\mathrm du$：$\dfrac{1}{2}\int\csc^{2}u\,\mathrm du=-\dfrac{1}{2}\cot\left(2x+\dfrac{\pi}{4}\right)+C$。
+(11) 用 $1+\cos x=2\cos^{2}\dfrac{x}{2}$，则 $\dfrac{1}{1+\cos x}=\dfrac{1}{2}\sec^{2}\dfrac{x}{2}$，故原式 $=\tan\dfrac{x}{2}+C$。
+(12) 分子分母同乘 $1-\sin x$：$\dfrac{1-\sin x}{\cos^{2}x}=\sec^{2}x-\sec x\tan x$，故原式 $=\tan x-\sec x+C$。
+(13) 用 $\csc x=\dfrac{\csc x(\csc x-\cot x)}{\csc x-\cot x}$，而 $(\csc x-\cot x)&#x27;=\csc x(\csc x-\cot x)$，故
+$$\int\csc x\,\mathrm dx=\ln|\csc x-\cot x|+C=\ln\left|\tan\frac{x}{2}\right|+C.$$
+(14) 令 $u=1-x^{2}$，$x\mathrm dx=-\dfrac{1}{2}\mathrm du$：$-\dfrac{1}{2}\int u^{-1/2}\mathrm du=-\sqrt{1-x^{2}}+C$。
+(15) 令 $u=x^{2}$，则 $x\mathrm dx=\dfrac{1}{2}\mathrm du$：$\dfrac{1}{2}\int\dfrac{\mathrm du}{4+u^{2}}=\dfrac{1}{4}\arctan\dfrac{x^{2}}{2}+C$。
+(16) 令 $u=\ln x$，$\dfrac{\mathrm dx}{x}=\mathrm du$：$\ln|\ln x|+C$。
+(17) 令 $u=1-x^{5}$，$x^{4}\mathrm dx=-\dfrac{1}{5}\mathrm du$：$-\dfrac{1}{5}\int u^{-3}\mathrm du=\dfrac{1}{10}(1-x^{5})^{-2}+C$。
+(18) 令 $u=x^{4}$，$x^{3}\mathrm dx=\dfrac{1}{4}\mathrm du$：$\dfrac{1}{4}\int\dfrac{\mathrm du}{u^{2}-2}=\dfrac{1}{4}\cdot\dfrac{1}{2\sqrt{2}}\ln\left|\dfrac{u-\sqrt{2}}{u+\sqrt{2}}\right|+C$。
+(19) 部分分式：$\dfrac{1}{x(1+x)}=\dfrac{1}{x}-\dfrac{1}{1+x}$，故原式 $=\ln|x|-\ln|1+x|+C$。
+(20) $\cot x=\dfrac{\cos x}{\sin x}$，令 $u=\sin x$：$\ln|\sin x|+C$。
+(21) $\cos^{5}x=(1-\sin^{2}x)^{2}\cos x$，令 $u=\sin x$：$\int(1-2u^{2}+u^{4})\mathrm du=u-\dfrac{2}{3}u^{3}+\dfrac{1}{5}u^{5}+C$。
+(22) 因 $\dfrac{1}{\sin x\cos x}=\tan x+\cot x$（分子用 $\sin^{2}x+\cos^{2}x=1$），故原式 $=-\ln|\cos x|+\ln|\sin x|+C=\ln|\tan x|+C$。
+(23) 分子分母同乘 $e^{x}$：$\dfrac{e^{x}\mathrm dx}{e^{2x}+1}$，令 $u=e^{x}$：$\arctan e^{x}+C$。
+(24) 注意 $(x^{2}-3x+8)&#x27;=2x-3$，分子恰为分母的导数，故原式 $=\ln(x^{2}-3x+8)+C$。
+(25) 令 $u=x+1$，则 $x=u-1$，$x^{2}+2=u^{2}-2u+3$，于是
+$$\int\frac{u^{2}-2u+3}{u^{3}}\mathrm du=\int\left(\frac{1}{u}-\frac{2}{u^{2}}+\frac{3}{u^{3}}\right)\mathrm du=\ln|u|+\frac{2}{u}-\frac{3}{2u^{2}}+C.$$
+(26) 令 $x=a\tan t$，$\mathrm dx=a\sec^{2}t\,\mathrm dt$，$\sqrt{x^{2}+a^{2}}=a\sec t$，得 $\int\sec t\,\mathrm dt=\ln|\sec t+\tan t|+C$，回代即
+$$\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C.$$
+(27) 同上令 $x=a\tan t$：$\int\dfrac{a\sec^{2}t}{a^{3}\sec^{3}t}\mathrm dt=\dfrac{1}{a^{2}}\int\cos t\,\mathrm dt=\dfrac{\sin t}{a^{2}}+C$，而 $\sin t=\dfrac{x}{\sqrt{x^{2}+a^{2}}}$。
+(28) 令 $u=1-x^{2}$，则 $x^{5}\mathrm dx=x^{4}\cdot x\mathrm dx=(1-u)^{2}\left(-\dfrac{1}{2}\mathrm du\right)$：
+$$-\frac{1}{2}\int\left(u^{-1/2}-2u^{1/2}+u^{3/2}\right)\mathrm du=-\sqrt{u}+\frac{2}{3}u^{3/2}-\frac{1}{5}u^{5/2}+C.$$
+(29) 令 $x=t^{6}$（$t=x^{1/6}$），$\mathrm dx=6t^{5}\mathrm dt$，$\sqrt{x}=t^{3}$，$\sqrt[3]{x}=t^{2}$，故
+$$\int\frac{t^{3}}{1-t^{2}}\cdot6t^{5}\mathrm dt=6\int\frac{t^{8}}{1-t^{2}}\mathrm dt
+=6\int\left[\frac{1}{1-t^{2}}-\left(1+t^{2}+t^{4}+t^{6}\right)\right]\mathrm dt,$$
+其中用了 $t^{8}=1-(1-t^{2})(1+t^{2}+t^{4}+t^{6})$。于是
+$$=3\ln\left|\frac{1+t}{1-t}\right|-6t-2t^{3}-\frac{6}{5}t^{5}-\frac{6}{7}t^{7}+C,\quad t=x^{1/6}.$$
+(30) 令 $t=\sqrt{x+1}$，$x=t^{2}-1$，$\mathrm dx=2t\,\mathrm dt$：
+$$\int\frac{t-1}{t+1}\cdot2t\,\mathrm dt=2\int\left(t-2+\frac{2}{t+1}\right)\mathrm dt=t^{2}-4t+4\ln(t+1)+C,$$
+回代 $t=\sqrt{x+1}$ 并结合 $t^{2}=x+1$ 整理得 $x-4\sqrt{x+1}+4\ln\left(\sqrt{x+1}+1\right)+C$。
+(31) 令 $u=1-2x$，$x=\dfrac{1-u}{2}$，$\mathrm dx=-\dfrac{1}{2}\mathrm du$：
+$$-\frac{1}{4}\int\left(u^{99}-u^{100}\right)\mathrm du=-\frac{u^{100}}{400}+\frac{u^{101}}{404}+C.$$
+(32) 拆项：$\dfrac{1}{x(1+x^{n})}=\dfrac{1}{x}-\dfrac{x^{n-1}}{1+x^{n}}$，第二项凑 $\mathrm d(1+x^{n})=nx^{n-1}\mathrm dx$，故原式 $=\ln|x|-\dfrac{1}{n}\ln|1+x^{n}|+C$。
+(33) 令 $u=x^{n}+1$，则 $x^{n}=u-1$，$x^{2n-1}\mathrm dx=x^{n}\cdot x^{n-1}\mathrm dx=(u-1)\dfrac{\mathrm du}{n}$：
+$$\frac{1}{n}\int\frac{u-1}{u}\mathrm du=\frac{1}{n}\left(u-\ln|u|\right)+C=\frac{x^{n}}{n}-\frac{1}{n}\ln|1+x^{n}|+C.$$
+(34) 令 $u=\ln\ln x$，$\mathrm du=\dfrac{\mathrm dx}{x\ln x}$：$\int\dfrac{\mathrm du}{u}=\ln|\ln\ln x|+C$。
+(35) 令 $u=\ln(4x)$，则 $\ln(2x)=\ln(4x)-\ln2=u-\ln2$，$\mathrm du=\dfrac{\mathrm dx}{x}$：
+$$\int\frac{u-\ln2}{u}\mathrm du=u-\ln2\cdot\ln|u|+C=\ln(4x)-\ln2\cdot\ln|\ln(4x)|+C.$$
+(36) 令 $x=\sec t$（$x&gt;1$），$\mathrm dx=\sec t\tan t\,\mathrm dt$，$\sqrt{x^{2}-1}=\tan t$：
+$$\int\frac{\sec t\tan t}{\sec^{4}t\tan t}\mathrm dt=\int\cos^{3}t\,\mathrm dt=\sin t-\frac{1}{3}\sin^{3}t+C,$$
+其中 $\sin t=\dfrac{\sqrt{x^{2}-1}}{x}$，回代得 $\dfrac{\sqrt{x^{2}-1}}{x}-\dfrac{(x^{2}-1)^{3/2}}{3x^{3}}+C$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.2-2" data-search="应用分部积分法求下列不定积分： (1) x d x; (2) x d x; (3) x^ 2 x d x; (4) x x^3 d x; (5) ( x)^2 d x; (6) x x d x; (7) ( ( x) + 1 x ) d x ; (8) ( x)^2 d x; (9) ^3 x d x; (10) x^2 a^2 , d x (a &gt; 0) . 换元积分 分部积分 计算 8.2 2 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.2-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">应用分部积分法求下列不定积分：
+
+(1) $\int \arcsin x\mathrm{d}x;$ (2) $\int \ln x\mathrm{d}x;$ 
+
+(3) $\int x^{2}\cos x\mathrm{d}x;$ (4) $\int \frac{\ln x}{x^3}\mathrm{d}x;$ 
+
+(5) $\int (\ln x)^2\mathrm{d}x;$ 
+
+(6) $\int x\arctan x\mathrm{d}x;$ 
+
+(7) $\int \left( \ln (\ln x) + \frac{1}{\ln x} \right) \mathrm{d}x$ ; 
+
+(8) $\int (\arcsin x)^2\mathrm{d}x;$ 
+
+(9) $\int \sec^3 x\mathrm{d}x;$ 
+
+(10) $\int \sqrt{x^2 \pm a^2} \, \mathrm{d}x (a &gt; 0)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $x\arcsin x+\sqrt{1-x^{2}}+C$；(2) $x\ln x-x+C$；(3) $x^{2}\sin x+2x\cos x-2\sin x+C$；(4) $-\dfrac{\ln x}{2x^{2}}-\dfrac{1}{4x^{2}}+C$；(5) $x(\ln x)^{2}-2x\ln x+2x+C$；(6) $\dfrac{x^{2}+1}{2}\arctan x-\dfrac{x}{2}+C$；(7) $x\ln(\ln x)+C$；(8) $x(\arcsin x)^{2}+2\sqrt{1-x^{2}}\arcsin x-2x+C$；(9) $\dfrac{1}{2}\left(\sec x\tan x+\ln|\sec x+\tan x|\right)+C$；(10) $\dfrac{x}{2}\sqrt{x^{2}+a^{2}}+\dfrac{a^{2}}{2}\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C$，$\dfrac{x}{2}\sqrt{x^{2}-a^{2}}-\dfrac{a^{2}}{2}\ln\left|x+\sqrt{x^{2}-a^{2}}\right|+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>分部积分公式：$\int u\,\mathrm dv=uv-\int v\,\mathrm du$。选 $u$ 的次序可按「反、对、幂、指、三」：反三角、对数函数取作 $u$，其余取作 $\mathrm dv$；出现 $\sec^{3}$ 这类「循环型」时移项解出。
+(1) 取 $u=\arcsin x$，$\mathrm dv=\mathrm dx$，则 $v=x$：
+$$\int\arcsin x\,\mathrm dx=x\arcsin x-\int\frac{x}{\sqrt{1-x^{2}}}\mathrm dx=x\arcsin x+\sqrt{1-x^{2}}+C.$$
+(2) 取 $u=\ln x$，$\mathrm dv=\mathrm dx$：$x\ln x-\int x\cdot\dfrac{1}{x}\mathrm dx=x\ln x-x+C$。
+(3) 两次分部：取 $u=x^{2}$，$\mathrm dv=\cos x\,\mathrm dx$，
+$$\int x^{2}\cos x\,\mathrm dx=x^{2}\sin x-2\int x\sin x\,\mathrm dx;$$
+再取 $u=x$，$\mathrm dv=\sin x\,\mathrm dx$，$\int x\sin x\,\mathrm dx=-x\cos x+\sin x$，故结果如上。
+(4) 取 $u=\ln x$，$\mathrm dv=x^{-3}\mathrm dx$，$v=-\dfrac{1}{2x^{2}}$：
+$$-\frac{\ln x}{2x^{2}}+\frac{1}{2}\int\frac{1}{x^{3}}\mathrm dx=-\frac{\ln x}{2x^{2}}-\frac{1}{4x^{2}}+C.$$
+(5) 取 $u=(\ln x)^{2}$，$\mathrm dv=\mathrm dx$，得 $x(\ln x)^{2}-2\int\ln x\,\mathrm dx$，再用(2)的结果。
+(6) 取 $u=\arctan x$，$\mathrm dv=x\mathrm dx$：
+$$\frac{x^{2}}{2}\arctan x-\frac{1}{2}\int\frac{x^{2}}{1+x^{2}}\mathrm dx=\frac{x^{2}}{2}\arctan x-\frac{1}{2}\left(x-\arctan x\right)+C.$$
+(7) 不必分部到底，直接观察：$\left(x\ln\ln x\right)&#x27;=\ln\ln x+\dfrac{1}{\ln x}$，故原式 $=x\ln(\ln x)+C$。
+(8) 取 $u=(\arcsin x)^{2}$，$\mathrm dv=\mathrm dx$：
+$$x(\arcsin x)^{2}-2\int\frac{x\arcsin x}{\sqrt{1-x^{2}}}\mathrm dx;$$
+对后一积分令 $w=\arcsin x$，得 $-2\sqrt{1-x^{2}}\arcsin x+2x$，故结果如上。
+(9) 取 $u=\sec x$，$\mathrm dv=\sec^{2}x\,\mathrm dx$，$v=\tan x$，记 $I=\int\sec^{3}x\,\mathrm dx$：
+$$I=\sec x\tan x-\int\sec x\tan^{2}x\,\mathrm dx=\sec x\tan x-I+\int\sec x\,\mathrm dx,$$
+移项得 $2I=\sec x\tan x+\ln|\sec x+\tan x|$，即 $I=\dfrac{1}{2}\left(\sec x\tan x+\ln|\sec x+\tan x|\right)+C$。
+(10) 取 $u=\sqrt{x^{2}\pm a^{2}}$，$\mathrm dv=\mathrm dx$，记 $I=\int\sqrt{x^{2}\pm a^{2}}\,\mathrm dx$：
+$$I=x\sqrt{x^{2}\pm a^{2}}-\int\frac{x^{2}}{\sqrt{x^{2}\pm a^{2}}}\mathrm dx
+=x\sqrt{x^{2}\pm a^{2}}-\int\frac{(x^{2}\pm a^{2})\mp a^{2}}{\sqrt{x^{2}\pm a^{2}}}\mathrm dx,$$
+即 $I=x\sqrt{x^{2}\pm a^{2}}-I\pm a^{2}\int\dfrac{\mathrm dx}{\sqrt{x^{2}\pm a^{2}}}$，移项并把 $\int\dfrac{\mathrm dx}{\sqrt{x^{2}+a^{2}}}=\ln(x+\sqrt{x^{2}+a^{2}})$、$\int\dfrac{\mathrm dx}{\sqrt{x^{2}-a^{2}}}=\ln|x+\sqrt{x^{2}-a^{2}}|$ 代入，得
+$$\int\sqrt{x^{2}+a^{2}}\,\mathrm dx=\frac{x}{2}\sqrt{x^{2}+a^{2}}+\frac{a^{2}}{2}\ln\left(x+\sqrt{x^{2}+a^{2}}\right)+C,$$
+$$\int\sqrt{x^{2}-a^{2}}\,\mathrm dx=\frac{x}{2}\sqrt{x^{2}-a^{2}}-\frac{a^{2}}{2}\ln\left|x+\sqrt{x^{2}-a^{2}}\right|+C.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.2-3" data-search="求下列不定积分： (1) (f(x))^ f&#x27;(x) d x ( -1) ; (2) f&#x27;(x) 1+(f(x))^ 2 d x; (3) f&#x27;(x) f(x) d x; (4) e ^ f(x) f&#x27;(x) d x. 换元积分 分部积分 计算 8.2 3 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.2-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int(f(x))^{\alpha}f&#x27;(x)\mathrm{d}x\quad(\alpha\neq-1)$ ; (2) $\int\frac{f&#x27;(x)}{1+(f(x))^{2}}\mathrm{d}x;$ (3) $\int\frac{f&#x27;(x)}{f(x)}\mathrm{d}x;$ (4) $\int\mathrm{e}^{f(x)}f&#x27;(x)\mathrm{d}x.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac{(f(x))^{\alpha+1}}{\alpha+1}+C\ (\alpha\ne-1)$；(2) $\arctan f(x)+C$；(3) $\ln|f(x)|+C$；(4) $e^{f(x)}+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>四小题都是 $\int g(f(x))f&#x27;(x)\mathrm dx$ 型，令 $u=f(x)$，则 $\mathrm du=f&#x27;(x)\mathrm dx$，原式化为 $\int g(u)\,\mathrm du$，积完回代即可。
+(1) $\alpha\ne-1$ 时
+$$\int(f(x))^{\alpha}f&#x27;(x)\,\mathrm dx=\int u^{\alpha}\mathrm du=\frac{u^{\alpha+1}}{\alpha+1}+C=\frac{(f(x))^{\alpha+1}}{\alpha+1}+C.$$
+(2) $\int\dfrac{f&#x27;(x)}{1+(f(x))^{2}}\mathrm dx=\int\dfrac{\mathrm du}{1+u^{2}}=\arctan u+C=\arctan f(x)+C$。
+(3) $\int\dfrac{f&#x27;(x)}{f(x)}\mathrm dx=\int\dfrac{\mathrm du}{u}=\ln|u|+C=\ln|f(x)|+C$（需 $f(x)\ne0$）。
+(4) $\int e^{f(x)}f&#x27;(x)\mathrm dx=\int e^{u}\mathrm du=e^{u}+C=e^{f(x)}+C$。
+这四式正是第一类换元法的原型：只要能把被积式凑成 $g(f(x))\,\mathrm df(x)$ 的形式，就可直接套用。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.2-4" data-search="证明： (1) 若 i_ n = ^ n x ,dx,n=2,3, ，则 i _ n = 1 n - 1 ^ n - 1 x - i _ n - 2 . (2) 若 i(m,n)= ^ m x ^ n x ,dx ，则当 m+n 0 时， i(m,n)= ^ m-1 x ^ n+1 x m+n + m-1 m+n i(m-2,n) =- ^ m+1 x ^ n-1 x m+n + n-1 m+n i(m,n-2), n,m=2,3, . ^ 3 x d x ^ 4 x d x (3) ^2 x ^4 x d x. 换元积分 分部积分 证明 8.2 4 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-8.2-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：
+
+(1) 若 $I_{n}=\int\tan^{n}x\,dx,n=2,3,\cdots$ ，则
+
+$$
+I _ {n} = \frac {1}{n - 1} \tan^ {n - 1} x - I _ {n - 2}.
+$$
+
+(2) 若 $I(m,n)=\int\cos^{m}x\sin^{n}x\,dx$ ，则当 $m+n\neq0$ 时， $I(m,n)=\frac{\cos^{m-1}x\sin^{n+1}x}{m+n}+\frac{m-1}{m+n}I(m-2,n)$ $=-\frac{\cos^{m+1}x\sin^{n-1}x}{m+n}+\frac{n-1}{m+n}I(m,n-2),\quad n,m=2,3,\cdots.$ 
+
+$$
+\int \tan^ {3} x \mathrm{d} x
+$$
+
+$$
+\int \tan^ {4} x \mathrm{d} x
+$$
+
+(3) $\int \cos^2 x\sin^4 x\mathrm{d}x.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1)(2) 见解析（递推公式已证）；由(1)得 $\int\tan^{3}x\,\mathrm dx=\dfrac{1}{2}\tan^{2}x+\ln|\cos x|+C$，$\int\tan^{4}x\,\mathrm dx=\dfrac{1}{3}\tan^{3}x-\tan x+x+C$；由(2)得 $\int\cos^{2}x\sin^{4}x\,\mathrm dx=\dfrac{x}{16}-\dfrac{\sin4x}{64}-\dfrac{\sin^{3}2x}{48}+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 用 $\tan^{2}x=\sec^{2}x-1$ 把 $n$ 次降为 $n-2$ 次：
+$$I_{n}=\int\tan^{n}x\,\mathrm dx=\int\tan^{n-2}x\left(\sec^{2}x-1\right)\mathrm dx
+=\int\tan^{n-2}x\,\mathrm d(\tan x)-I_{n-2},$$
+而 $\int\tan^{n-2}x\,\mathrm d(\tan x)=\dfrac{1}{n-1}\tan^{n-1}x$，故
+$$I_{n}=\frac{1}{n-1}\tan^{n-1}x-I_{n-2}.$$
+(2) 记 $I(m,n)=\int\cos^{m}x\sin^{n}x\,\mathrm dx$。计算两个导数：
+$$\left(\cos^{m-1}x\sin^{n+1}x\right)&#x27;=-(m-1)\cos^{m-2}x\sin^{n+2}x+(n+1)\cos^{m}x\sin^{n}x
+=-(m-1)\cos^{m-2}x\sin^{n}x+(m+n)\cos^{m}x\sin^{n}x,$$
+其中用了 $\sin^{2}x=1-\cos^{2}x$。两边积分得
+$$(m+n)I(m,n)=\cos^{m-1}x\sin^{n+1}x+(m-1)I(m-2,n).$$
+同理
+$$\left(\cos^{m+1}x\sin^{n-1}x\right)&#x27;=-(m+1)\cos^{m}x\sin^{n}x+(n-1)\cos^{m}x\sin^{n-2}x,$$
+积分得
+$$(m+n)I(m,n)=-\cos^{m+1}x\sin^{n-1}x+(n-1)I(m,n-2).$$
+两式即所求递推公式（$m+n\ne0$）。
+(3) 计算三个积分。由(1)：
+$$\int\tan^{3}x\,\mathrm dx=I_{3}=\frac{1}{2}\tan^{2}x-I_{1},\qquad I_{1}=\int\tan x\,\mathrm dx=-\ln|\cos x|,$$
+故 $\int\tan^{3}x\,\mathrm dx=\dfrac{1}{2}\tan^{2}x+\ln|\cos x|+C$。
+$$\int\tan^{4}x\,\mathrm dx=I_{4}=\frac{1}{3}\tan^{3}x-I_{2},\qquad I_{2}=\int\tan^{2}x\,\mathrm dx=\tan x-x,$$
+故 $\int\tan^{4}x\,\mathrm dx=\dfrac{1}{3}\tan^{3}x-\tan x+x+C$。
+对 $\int\cos^{2}x\sin^{4}x\,\mathrm dx$，由(2)取 $m=2,n=4$：
+$$I(2,4)=\frac{\cos x\sin^{5}x}{6}+\frac{1}{6}I(0,4),$$
+而
+$$I(0,4)=\int\sin^{4}x\,\mathrm dx=\int\frac{3-4\cos2x+\cos4x}{8}\mathrm dx=\frac{3x}{8}-\frac{\sin2x}{4}+\frac{\sin4x}{32},$$
+于是
+$$I(2,4)=\frac{\cos x\sin^{5}x}{6}+\frac{x}{16}-\frac{\sin2x}{24}+\frac{\sin4x}{192}+C.$$
+利用 $\cos x\sin^{5}x=\dfrac{1}{2}\sin^{4}x\sin2x$ 可将其化简（或直接用倍角公式 $\cos^{2}x\sin^{4}x=\dfrac{1}{8}\left(1-\cos2x-\cos^{2}2x+\cos^{3}2x\right)$ 逐项积分），得常用形式
+$$\int\cos^{2}x\sin^{4}x\,\mathrm dx=\frac{x}{16}-\frac{\sin4x}{64}-\frac{\sin^{3}2x}{48}+C.$$
+两种写法只差常数，可用求导回验。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.2-6" data-search="导出下列不定积分对于正整数 n 的递推公式：(1) i_ n = x^ n e ^ kx d x(k 0) (2) i_ n = ( x)^ n d x; (3) i_ n = ( x)^ n d x; (4) i_ n = e ^ ax ^ n x d x. 换元积分 分部积分 解答 8.2 6 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-6</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-8.2-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">导出下列不定积分对于正整数 $n$ 的递推公式：(1) $I_{n} = \int x^{n}\mathrm{e}^{kx}\mathrm{d}x(k\neq 0)$ (2) $I_{n} = \int (\ln x)^{n}\mathrm{d}x;$ (3) $I_{n} = \int (\arcsin x)^{n}\mathrm{d}x;$ (4) $I_{n} = \int \mathrm{e}^{ax}\sin^{n}x\mathrm{d}x.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $I_{n}=\dfrac{x^{n}e^{kx}}{k}-\dfrac{n}{k}I_{n-1}$；(2) $I_{n}=x(\ln x)^{n}-nI_{n-1}$；(3) $I_{n}=x(\arcsin x)^{n}+n\sqrt{1-x^{2}}(\arcsin x)^{n-1}-n(n-1)I_{n-2}$；(4) $I_{n}=\dfrac{n(n-1)I_{n-2}+e^{ax}\sin^{n-1}x\left(a\sin x-n\cos x\right)}{a^{2}+n^{2}}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>各小题都用一次分部积分，把 $n$ 次降为 $n-1$ 次（或 $n-2$ 次）；关键是选好 $u$ 与 $\mathrm dv$。
+(1) 取 $u=x^{n}$，$\mathrm dv=e^{kx}\mathrm dx$，$v=\dfrac{1}{k}e^{kx}$：
+$$I_{n}=\frac{x^{n}e^{kx}}{k}-\frac{n}{k}\int x^{n-1}e^{kx}\mathrm dx=\frac{x^{n}e^{kx}}{k}-\frac{n}{k}I_{n-1}.$$
+(2) 取 $u=(\ln x)^{n}$，$\mathrm dv=\mathrm dx$，$v=x$：
+$$I_{n}=x(\ln x)^{n}-n\int(\ln x)^{n-1}\mathrm dx=x(\ln x)^{n}-nI_{n-1}.$$
+(3) 取 $u=(\arcsin x)^{n}$，$\mathrm dv=\mathrm dx$，$v=x$：
+$$I_{n}=x(\arcsin x)^{n}-n\int\frac{x(\arcsin x)^{n-1}}{\sqrt{1-x^{2}}}\mathrm dx.$$
+对后一积分注意 $\mathrm d\left(-\sqrt{1-x^{2}}\right)=\dfrac{x}{\sqrt{1-x^{2}}}\mathrm dx$，故
+$$\int\frac{x(\arcsin x)^{n-1}}{\sqrt{1-x^{2}}}\mathrm dx=-\sqrt{1-x^{2}}(\arcsin x)^{n-1}+(n-1)\int(\arcsin x)^{n-2}\mathrm dx,$$
+代入得
+$$I_{n}=x(\arcsin x)^{n}+n\sqrt{1-x^{2}}(\arcsin x)^{n-1}-n(n-1)I_{n-2}.$$
+(4) 取 $u=\sin^{n}x$，$\mathrm dv=e^{ax}\mathrm dx$，$v=\dfrac{1}{a}e^{ax}$：
+$$I_{n}=\frac{1}{a}e^{ax}\sin^{n}x-\frac{n}{a}\int e^{ax}\sin^{n-1}x\cos x\,\mathrm dx.$$
+为消去右端的积分，再考察恒等式
+$$\left(e^{ax}\sin^{n-1}x\cos x\right)&#x27;=a e^{ax}\sin^{n-1}x\cos x+(n-1)e^{ax}\sin^{n-2}x\cos^{2}x-e^{ax}\sin^{n}x,$$
+并用 $\cos^{2}x=1-\sin^{2}x$ 化为
+$$=e^{ax}\left[a\sin^{n-1}x\cos x+(n-1)\sin^{n-2}x-n\sin^{n}x\right].$$
+两边积分，并把 $\int e^{ax}\sin^{n-1}x\cos x\,\mathrm dx$ 用 $I_{n}$ 表出（由第一次分部积分得 $\int e^{ax}\sin^{n-1}x\cos x\,\mathrm dx=\dfrac{1}{n}\left(e^{ax}\sin^{n}x-aI_{n}\right)$），联立消去该积分，即得
+$$I_{n}=\frac{n(n-1)I_{n-2}+e^{ax}\sin^{n-1}x\left(a\sin x-n\cos x\right)}{a^{2}+n^{2}}.$$
+验证：$n=1$ 时化为 $\int e^{ax}\sin x\,\mathrm dx=\dfrac{e^{ax}(a\sin x-\cos x)}{a^{2}+1}$，与基本公式一致。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.2-7" data-search="利用上题所得递推公式计算： (1) x^ 3 e^ 2x dx; (2) ( x)^ 3 dx; (3) ( x)^ 3 d x; (4) e^ x ^ 3 x d x. 换元积分 分部积分 计算 8.2 7 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-7</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.2-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">利用上题所得递推公式计算：
+(1) $\int x^{3}e^{2x}dx;$ (2) $\int(\ln x)^{3}dx;$ (3) $\int(\arcsin x)^{3}\mathrm{d}x;$ (4) $\int e^{x}\sin^{3}x\mathrm{d}x.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac{e^{2x}}{2}\left(x^{3}-\dfrac{3}{2}x^{2}+\dfrac{3}{2}x-\dfrac{3}{4}\right)+C$；(2) $x\left[(\ln x)^{3}-3(\ln x)^{2}+6\ln x-6\right]+C$；(3) $x(\arcsin x)^{3}+3\sqrt{1-x^{2}}(\arcsin x)^{2}-6x\arcsin x-6\sqrt{1-x^{2}}+C$；(4) $\dfrac{e^{x}}{10}\left(\sin^{3}x-3\sin^{2}x\cos x+3\sin x-3\cos x\right)+C$</div>
+              <div class="solution-box"><span class="info-label">详解</span>直接套用上一题的递推公式，从 $n=0$（或 $1$）逐步算到 $n=3$。
+(1) $I_{n}=\dfrac{x^{n}e^{2x}}{2}-\dfrac{n}{2}I_{n-1}$，$I_{0}=\dfrac{1}{2}e^{2x}$。依次：
+$$I_{1}=\frac{xe^{2x}}{2}-\frac{1}{2}I_{0}=e^{2x}\left(\frac{x}{2}-\frac{1}{4}\right),$$
+$$I_{2}=\frac{x^{2}e^{2x}}{2}-I_{1}=e^{2x}\left(\frac{x^{2}}{2}-\frac{x}{2}+\frac{1}{4}\right),$$
+$$I_{3}=\frac{x^{3}e^{2x}}{2}-\frac{3}{2}I_{2}=e^{2x}\left(\frac{x^{3}}{2}-\frac{3x^{2}}{4}+\frac{3x}{4}-\frac{3}{8}\right)+C.$$
+(2) $I_{n}=x(\ln x)^{n}-nI_{n-1}$，$I_{0}=x$：
+$$I_{1}=x\ln x-x,\quad I_{2}=x(\ln x)^{2}-2x\ln x+2x,$$
+$$I_{3}=x(\ln x)^{3}-3x(\ln x)^{2}+6x\ln x-6x+C.$$
+(3) $I_{n}=x(\arcsin x)^{n}+n\sqrt{1-x^{2}}(\arcsin x)^{n-1}-n(n-1)I_{n-2}$，$I_{0}=x$，$I_{1}=x\arcsin x+\sqrt{1-x^{2}}$：
+$$I_{2}=x(\arcsin x)^{2}+2\sqrt{1-x^{2}}\arcsin x-2x,$$
+$$I_{3}=x(\arcsin x)^{3}+3\sqrt{1-x^{2}}(\arcsin x)^{2}-6I_{1}
+=x(\arcsin x)^{3}+3\sqrt{1-x^{2}}(\arcsin x)^{2}-6x\arcsin x-6\sqrt{1-x^{2}}+C.$$
+(4) 由 $I_{n}=\dfrac{n(n-1)I_{n-2}+e^{ax}\sin^{n-1}x\left(a\sin x-n\cos x\right)}{a^{2}+n^{2}}$，取 $a=1$，$n=3$：
+$$I_{3}=\frac{6I_{1}+e^{x}\sin^{2}x\left(\sin x-3\cos x\right)}{10},\qquad I_{1}=\int e^{x}\sin x\,\mathrm dx=\frac{e^{x}\left(\sin x-\cos x\right)}{2},$$
+故
+$$I_{3}=\frac{e^{x}}{10}\left[3\left(\sin x-\cos x\right)+\sin^{3}x-3\sin^{2}x\cos x\right]+C
+=\frac{e^{x}}{10}\left(\sin^{3}x-3\sin^{2}x\cos x+3\sin x-3\cos x\right)+C.$$
+回验方法：对右端求导，利用 $\left(e^{x}\sin^{3}x\right)&#x27;=e^{x}\left(\sin^{3}x+3\sin^{2}x\cos x\right)$ 可化简为 $e^{x}\sin^{3}x$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.2-5" data-search="利用上题的递推公式计算： (1) ^ 3 x , d x ； (2) ^ 4 x , d x ； (3) ^ 2 x ^ 4 x , d x 。 先用上题 i_n= 1 n-1 ^ n-1 x-i_ n-2 ；第三题用倍角公式降幂。 不定积分 递推公式 三角积分 计算 8.2 5 §2 换元积分法与分部积分法">
+          <div class="prob-head">
+            <span class="prob-num">8.2-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.2-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">利用上题的递推公式计算：
+(1) $\int \tan^{3}x\,\mathrm{d}x$；
+(2) $\int \tan^{4}x\,\mathrm{d}x$；
+(3) $\int \cos^{2}x\sin^{4}x\,\mathrm{d}x$。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac12\tan^2x+\ln|\cos x|+C$；(2) $\frac13\tan^3x-\tan x+x+C$；(3) $\frac{x}{8}-\frac{\sin4x}{32}-\frac{\sin^3 2x}{24}+C$。</div>
+              <div class="hint-box"><span class="info-label">提示</span>先用上题 $I_n=\frac1{n-1}\tan^{n-1}x-I_{n-2}$；第三题用倍角公式降幂。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $\tan^3x=\tan x(\sec^2x-1)$，积分得 $\frac12\tan^2x+\ln|\cos x|+C$。
+(2) $\tan^4x=\tan^2x(\sec^2x-1)$，化为 $\frac13\tan^3x-\tan x+x+C$。
+(3) 用 $\cos^2x\sin^4x=\frac14(1+\cos2x)(1-\cos2x)^2$ 展开，逐项积分，得 $\frac{x}{8}-\frac{\sin4x}{32}-\frac{\sin^3 2x}{24}+C$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-8.3" aria-labelledby="heading-8.3">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§3</span>
+            <h2 id="heading-8.3">有理函数和可化为有理函数的不定积分</h2>
+          </div>
+          <span class="group-count">2 题</span>
+        </div>
+        <article class="prob" id="q-8.3-1" data-search="求下列不定积分： (1) x^ 3 x-1 , d x ； (2) x-2 x^ 2 -7x+12 , d x ； (3) d x 1+x^ 3 ； (4) d x 1+x^ 4 ； (5) d x (x-1)(x^ 2 +1)^ 2 ； (6) x-2 (2x^ 2 +2x+1)^ 2 , d x 。 先作多项式除法或部分分式分解；(3)(4) 需在实数范围内把分母分解为一次与二次因式之积。 不定积分 有理函数 部分分式 待定系数 计算 8.3 1 §3 有理函数和可化为有理函数的不定积分">
+          <div class="prob-head">
+            <span class="prob-num">8.3-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.3-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int \frac{x^{3}}{x-1}\,\mathrm{d}x$；
+(2) $\int \frac{x-2}{x^{2}-7x+12}\,\mathrm{d}x$；
+(3) $\int \frac{\mathrm{d}x}{1+x^{3}}$；
+(4) $\int \frac{\mathrm{d}x}{1+x^{4}}$；
+(5) $\int \frac{\mathrm{d}x}{(x-1)(x^{2}+1)^{2}}$；
+(6) $\int \frac{x-2}{(2x^{2}+2x+1)^{2}}\,\mathrm{d}x$。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac{x^{3}}{3}+\frac{x^{2}}{2}+x+\ln|x-1|+C$；(2) $2\ln|x-4|-\ln|x-3|+C$；(3) $\frac{1}{3}\ln|x+1|-\frac{1}{6}\ln(x^{2}-x+1)+\frac{\sqrt{3}}{3}\arctan\frac{2x-1}{\sqrt{3}}+C$；(4) $\frac{1}{4\sqrt{2}}\ln\frac{x^{2}+\sqrt{2}x+1}{x^{2}-\sqrt{2}x+1}+\frac{1}{2\sqrt{2}}\left[\arctan(\sqrt{2}x+1)+\arctan(\sqrt{2}x-1)\right]+C$；(5) $\frac{1}{4}\ln|x-1|-\frac{1}{8}\ln(x^{2}+1)-\frac{1}{2}\arctan x+\frac{1-x}{4(x^{2}+1)}+C$；(6) $-\frac{5x+3}{2(2x^{2}+2x+1)}-\frac{5}{2}\arctan(2x+1)+C$</div>
+              <div class="hint-box"><span class="info-label">提示</span>先作多项式除法或部分分式分解；(3)(4) 需在实数范围内把分母分解为一次与二次因式之积。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 假分式先做多项式除法：$\frac{x^{3}}{x-1}=x^{2}+x+1+\frac{1}{x-1}$，再逐项积分，得 $\frac{x^{3}}{3}+\frac{x^{2}}{2}+x+\ln|x-1|+C$。
+(2) 分母分解为 $(x-3)(x-4)$，设 $\frac{x-2}{(x-3)(x-4)}=\frac{A}{x-3}+\frac{B}{x-4}$，由 $A(x-4)+B(x-3)=x-2$ 比较系数得 $A=-1,\ B=2$，故原式 $=2\ln|x-4|-\ln|x-3|+C$。
+(3) $1+x^{3}=(x+1)(x^{2}-x+1)$。设 $\frac{1}{1+x^{3}}=\frac{A}{x+1}+\frac{Bx+C}{x^{2}-x+1}$，代入 $x=-1$ 得 $A=\frac{1}{3}$，比较系数得 $B=C=-\frac{1}{3}$。第二项写成 $\frac{1}{3}\left[-\frac{1}{2}\cdot\frac{2x-1}{x^{2}-x+1}+\frac{3}{2}\cdot\frac{1}{\left(x-\frac{1}{2}\right)^{2}+\frac{3}{4}}\right]$，于是原式 $=\frac{1}{3}\ln|x+1|-\frac{1}{6}\ln(x^{2}-x+1)+\frac{1}{\sqrt{3}}\arctan\frac{2x-1}{\sqrt{3}}+C$。
+(4) $1+x^{4}=(x^{2}+\sqrt{2}x+1)(x^{2}-\sqrt{2}x+1)$，由共轭对称性设 $\frac{1}{1+x^{4}}=\frac{\frac{x}{2\sqrt{2}}+\frac{1}{2}}{x^{2}+\sqrt{2}x+1}+\frac{-\frac{x}{2\sqrt{2}}+\frac{1}{2}}{x^{2}-\sqrt{2}x+1}$（通分后可直接验证）。第一项分子 $\frac{x}{2\sqrt{2}}+\frac{1}{2}=\frac{1}{4\sqrt{2}}\left(2x+\sqrt{2}\right)+\frac{1}{4}$，其积分为 $\frac{1}{4\sqrt{2}}\ln\left(x^{2}+\sqrt{2}x+1\right)+\frac{\sqrt{2}}{4}\arctan\left(\sqrt{2}x+1\right)$；第二项分子 $-\frac{x}{2\sqrt{2}}+\frac{1}{2}=-\frac{1}{4\sqrt{2}}\left(2x-\sqrt{2}\right)+\frac{1}{4}$，其积分为 $-\frac{1}{4\sqrt{2}}\ln\left(x^{2}-\sqrt{2}x+1\right)+\frac{\sqrt{2}}{4}\arctan\left(\sqrt{2}x-1\right)$。两式相加，并用 $\frac{\sqrt{2}}{4}=\frac{1}{2\sqrt{2}}$，即得。
+(5) 三重部分分式：设 $\frac{1}{(x-1)(x^{2}+1)^{2}}=\frac{A}{x-1}+\frac{Bx+C}{x^{2}+1}+\frac{Dx+E}{(x^{2}+1)^{2}}$，用 $x=1$ 及比较系数得 $A=\frac{1}{4},\ B=C=-\frac{1}{4},\ D=E=-\frac{1}{2}$。再用 $\int\frac{x\,dx}{x^{2}+1}=\frac{1}{2}\ln(x^{2}+1)$、$\int\frac{dx}{x^{2}+1}=\arctan x$、$\int\frac{dx}{(x^{2}+1)^{2}}=\frac{1}{2}\left(\frac{x}{x^{2}+1}+\arctan x\right)$，合并对数与反正切项，得 $\frac{1}{4}\ln|x-1|-\frac{1}{8}\ln(x^{2}+1)-\frac{1}{2}\arctan x+\frac{1-x}{4(x^{2}+1)}+C$。
+(6) 配方 $2x^{2}+2x+1=\frac{(2x+1)^{2}+1}{2}$，令 $t=2x+1$，则 $x-2=\frac{t-5}{2}$、$dx=\frac{dt}{2}$，被积式化为 $\int\frac{t-5}{(t^{2}+1)^{2}}dt$。拆成 $\int\frac{t\,dt}{(t^{2}+1)^{2}}=-\frac{1}{2(t^{2}+1)}$ 与 $-5\int\frac{dt}{(t^{2}+1)^{2}}=-\frac{5}{2}\left(\frac{t}{t^{2}+1}+\arctan t\right)$，回代 $t=2x+1$，注意 $(2x+1)^{2}+1=2(2x^{2}+2x+1)$，得 $-\frac{5x+3}{2(2x^{2}+2x+1)}-\frac{5}{2}\arctan(2x+1)+C$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.3-2" data-search="求下列不定积分： (1) d x 5-3 x ； (2) d x 2+ ^ 2 x ； (3) d x 1+ x ； (4) x^ 2 1+x-x^ 2 , d x ； (5) d x x^ 2 +x ； (6) 1 x^ 2 1-x 1+x , d x 。 三角有理式可用万能代换 t= x 2 ；含 1+x-x^ 2 的先配方再作三角代换。 不定积分 三角有理式 万能代换 无理函数 计算 8.3 2 §3 有理函数和可化为有理函数的不定积分">
+          <div class="prob-head">
+            <span class="prob-num">8.3-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.3-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int \frac{\mathrm{d}x}{5-3\cos x}$；
+(2) $\int \frac{\mathrm{d}x}{2+\sin^{2}x}$；
+(3) $\int \frac{\mathrm{d}x}{1+\tan x}$；
+(4) $\int \frac{x^{2}}{\sqrt{1+x-x^{2}}}\,\mathrm{d}x$；
+(5) $\int \frac{\mathrm{d}x}{\sqrt{x^{2}+x}}$；
+(6) $\int \frac{1}{x^{2}}\sqrt{\frac{1-x}{1+x}}\,\mathrm{d}x$。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac{1}{2}\arctan\left(2\tan\frac{x}{2}\right)+C$；(2) $\frac{1}{\sqrt{6}}\arctan\left(\sqrt{\frac{3}{2}}\tan x\right)+C$；(3) $\frac{1}{2}\left[x+\ln|\sin x+\cos x|\right]+C$；(4) $\frac{7}{8}\arcsin\frac{2x-1}{\sqrt{5}}-\frac{2x+3}{4}\sqrt{1+x-x^{2}}+C$；(5) $\ln\left|x+\frac{1}{2}+\sqrt{x^{2}+x}\right|+C$；(6) $-\frac{\sqrt{1-x^{2}}}{x}+\ln\left|\frac{\sqrt{1+x}+\sqrt{1-x}}{\sqrt{1+x}-\sqrt{1-x}}\right|+C$</div>
+              <div class="hint-box"><span class="info-label">提示</span>三角有理式可用万能代换 $t=\tan\frac{x}{2}$；含 $\sqrt{1+x-x^{2}}$ 的先配方再作三角代换。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 万能代换 $t=\tan\frac{x}{2}$：$\cos x=\frac{1-t^{2}}{1+t^{2}}$，$dx=\frac{2\,dt}{1+t^{2}}$，而 $5-3\cos x=5-\frac{3(1-t^{2})}{1+t^{2}}=\frac{2(1+4t^{2})}{1+t^{2}}$。于是原式 $=\int\frac{dt}{1+4t^{2}}=\frac{1}{2}\arctan 2t+C=\frac{1}{2}\arctan\left(2\tan\frac{x}{2}\right)+C$。
+(2) 分子分母同除 $\cos^{2}x$：$\frac{1}{2+\sin^{2}x}=\frac{\sec^{2}x}{2+3\tan^{2}x}$。令 $t=\tan x$，得 $\int\frac{dt}{2+3t^{2}}=\frac{1}{2}\cdot\sqrt{\frac{2}{3}}\arctan\left(\sqrt{\frac{3}{2}}t\right)+C=\frac{1}{\sqrt{6}}\arctan\left(\sqrt{\frac{3}{2}}\tan x\right)+C$。
+(3) $\frac{1}{1+\tan x}=\frac{\cos x}{\cos x+\sin x}=\frac{1}{2}\cdot\frac{(\cos x+\sin x)+(\cos x-\sin x)}{\cos x+\sin x}=\frac{1}{2}\left[1+\frac{(\ln|\cos x+\sin x|)&#x27;}{1}\right]$，故原式 $=\frac{1}{2}\left[x+\ln|\sin x+\cos x|\right]+C$。
+(4) 配方 $1+x-x^{2}=\frac{5}{4}-\left(x-\frac{1}{2}\right)^{2}$，令 $u=x-\frac{1}{2}$（$a=\frac{\sqrt{5}}{2}$），则 $x^{2}=u^{2}+u+\frac{1}{4}$，原式 $=\int\frac{u^{2}}{\sqrt{a^{2}-u^{2}}}du+\int\frac{u}{\sqrt{a^{2}-u^{2}}}du+\frac{1}{4}\int\frac{du}{\sqrt{a^{2}-u^{2}}}$。用 $\int\frac{u^{2}du}{\sqrt{a^{2}-u^{2}}}=\frac{a^{2}}{2}\arcsin\frac{u}{a}-\frac{u}{2}\sqrt{a^{2}-u^{2}}$、$\int\frac{u\,du}{\sqrt{a^{2}-u^{2}}}=-\sqrt{a^{2}-u^{2}}$，合并（$\frac{a^{2}}{2}=\frac{5}{8}$）得 $\frac{7}{8}\arcsin\frac{u}{a}-\left(\frac{u}{2}+1\right)\sqrt{a^{2}-u^{2}}+C$，回代即得。
+(5) 配方 $x^{2}+x=\left(x+\frac{1}{2}\right)^{2}-\frac{1}{4}$，用公式 $\int\frac{dt}{\sqrt{t^{2}-a^{2}}}=\ln\left|t+\sqrt{t^{2}-a^{2}}\right|$，取 $t=x+\frac{1}{2}$ 得 $\ln\left|x+\frac{1}{2}+\sqrt{x^{2}+x}\right|+C$。
+(6) 令 $t=\sqrt{\frac{1-x}{1+x}}$，则 $x=\frac{1-t^{2}}{1+t^{2}}$，$dx=-\frac{4t}{(1+t^{2})^{2}}dt$，$\frac{1}{x^{2}}=\frac{(1+t^{2})^{2}}{(1-t^{2})^{2}}$。被积式化为 $-4\int\frac{t^{2}}{(1-t^{2})^{2}}dt=-4\int\left[\frac{1}{(1-t^{2})^{2}}-\frac{1}{1-t^{2}}\right]dt$，而 $\int\frac{dt}{(1-t^{2})^{2}}=\frac{t}{2(1-t^{2})}+\frac{1}{4}\ln\left|\frac{1+t}{1-t}\right|$，$\int\frac{dt}{1-t^{2}}=\frac{1}{2}\ln\left|\frac{1+t}{1-t}\right|$，合并得 $-\frac{2t}{1-t^{2}}+\ln\left|\frac{1+t}{1-t}\right|$。由 $1-t^{2}=\frac{2x}{1+x}$、$t(1+x)=\sqrt{1-x^{2}}$ 得 $\frac{2t}{1-t^{2}}=\frac{\sqrt{1-x^{2}}}{x}$，且 $\frac{1+t}{1-t}=\frac{\sqrt{1+x}+\sqrt{1-x}}{\sqrt{1+x}-\sqrt{1-x}}$，即得结果。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group is-review" id="sec-8.rev" aria-labelledby="heading-8.rev">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">章末</span>
+            <h2 id="heading-8.rev">总练习题</h2>
+          </div>
+          <span class="group-count">5 题</span>
+        </div>
+        <article class="prob" id="q-8.rev-1" data-search="求下列不定积分： (1) x -2 [3] x -1 [4] x , d x ； (2) x x , d x ； (3) d x 1+ x ； (4) e^ x 2x , d x ； (5) e^ x , d x ； (6) d x x x^ 2 -1 ； (7) 1- x 1+ x , d x ； (8) x^ 2 -x (x-2)^ 3 , d x ； (9) d x ^ 4 x ； (10) ^ 4 x , d x ； (11) x-5 x^ 3 -3x^ 2 +4 , d x ； (12) (1+ x ) , d x ； (13) x^ 7 x^ 4 +2 , d x ； (14) x 1+ x+ ^ 2 x , d x ； (15) x^ 2 (1-x)^ 100 , d x ； (16) x x^ 2 , d x ； (17) x 1+x 1-x , d x ； (18) d x x ^ 3 x ； (19) e^ x ( 1-x 1+x^ 2 )^ 2 d x ； (20) i_ n = v^ n u , d x ，其中 u=a_ 1 +b_ 1 x, v=a_ 2 +b_ 2 x ，求递推形式解。 综合运用凑微分、第二换元法与分部积分；(18) 令 t= x ，(19) 注意 ( x 1+x^ 2 )&#x27; 。 不定积分 换元积分 分部积分 综合题 计算 8.rev 1 第八章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">8.rev-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.rev-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int \frac{\sqrt{x}-2\sqrt[3]{x}-1}{\sqrt[4]{x}}\,\mathrm{d}x$；
+(2) $\int x\arcsin x\,\mathrm{d}x$；
+(3) $\int \frac{\mathrm{d}x}{1+\sqrt{x}}$；
+(4) $\int e^{\sin x}\sin 2x\,\mathrm{d}x$；
+(5) $\int e^{\sqrt{x}}\,\mathrm{d}x$；
+(6) $\int \frac{\mathrm{d}x}{x\sqrt{x^{2}-1}}$；
+(7) $\int \frac{1-\tan x}{1+\tan x}\,\mathrm{d}x$；
+(8) $\int \frac{x^{2}-x}{(x-2)^{3}}\,\mathrm{d}x$；
+(9) $\int \frac{\mathrm{d}x}{\cos^{4}x}$；
+(10) $\int \sin^{4}x\,\mathrm{d}x$；
+(11) $\int \frac{x-5}{x^{3}-3x^{2}+4}\,\mathrm{d}x$；
+(12) $\int \arctan(1+\sqrt{x})\,\mathrm{d}x$；
+(13) $\int \frac{x^{7}}{x^{4}+2}\,\mathrm{d}x$；
+(14) $\int \frac{\tan x}{1+\tan x+\tan^{2}x}\,\mathrm{d}x$；
+(15) $\int \frac{x^{2}}{(1-x)^{100}}\,\mathrm{d}x$；
+(16) $\int \frac{\arcsin x}{x^{2}}\,\mathrm{d}x$；
+(17) $\int x\ln\frac{1+x}{1-x}\,\mathrm{d}x$；
+(18) $\int \frac{\mathrm{d}x}{\sqrt{\sin x\cos^{3}x}}$；
+(19) $\int e^{x}\left(\frac{1-x}{1+x^{2}}\right)^{2}\mathrm{d}x$；
+(20) $I_{n}=\int \frac{v^{n}}{\sqrt{u}}\,\mathrm{d}x$，其中 $u=a_{1}+b_{1}x,\ v=a_{2}+b_{2}x$，求递推形式解。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac{4}{5}x^{5/4}-\frac{24}{13}x^{13/12}-\frac{4}{3}x^{3/4}+C$；(2) $\frac{2x^{2}-1}{4}\arcsin x+\frac{x}{4}\sqrt{1-x^{2}}+C$；(3) $2\sqrt{x}-2\ln(1+\sqrt{x})+C$；(4) $2e^{\sin x}(\sin x-1)+C$；(5) $2e^{\sqrt{x}}(\sqrt{x}-1)+C$；(6) $\arccos\frac{1}{x}+C\ (x&gt;1)$；(7) $\ln|\sin x+\cos x|+C$；(8) $\ln|x-2|-\frac{3}{x-2}-\frac{1}{(x-2)^{2}}+C$；(9) $\tan x+\frac{1}{3}\tan^{3}x+C$；(10) $\frac{3x}{8}-\frac{1}{4}\sin 2x+\frac{1}{32}\sin 4x+C$；(11) $\frac{2}{3}\ln\left|\frac{x-2}{x+1}\right|+\frac{1}{x-2}+C$；(12) $x\arctan(1+\sqrt{x})-(1+\sqrt{x})+\ln(x+2\sqrt{x}+2)+C$；(13) $\frac{x^{4}}{4}-\frac{1}{2}\ln(x^{4}+2)+C$；(14) $x-\frac{2}{\sqrt{3}}\arctan\frac{2\tan x+1}{\sqrt{3}}+C$；(15) $\frac{1}{99(1-x)^{99}}-\frac{1}{49(1-x)^{98}}+\frac{1}{97(1-x)^{97}}+C$；(16) $-\frac{\arcsin x}{x}+\ln\left|\frac{1-\sqrt{1-x^{2}}}{x}\right|+C$；(17) $\frac{x^{2}-1}{2}\ln\frac{1+x}{1-x}+x+C$；(18) $2\sqrt{\tan x}+C$；(19) $\frac{e^{x}}{1+x^{2}}+C$；(20) $I_{n}=\frac{2v^{n}\sqrt{u}}{(2n+1)b_{1}}+\frac{2n(a_{2}b_{1}-a_{1}b_{2})}{(2n+1)b_{1}}I_{n-1}$，$I_{0}=\frac{2\sqrt{u}}{b_{1}}+C$</div>
+              <div class="hint-box"><span class="info-label">提示</span>综合运用凑微分、第二换元法与分部积分；(18) 令 $t=\tan x$，(19) 注意 $\left(\frac{x}{1+x^{2}}\right)&#x27;$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 三个根式的指数 $2,3,4$ 的最小公倍数为 $12$，令 $x=t^{12}$，$dx=12t^{11}dt$，则 $\sqrt{x}=t^{6}$、$\sqrt[3]{x}=t^{4}$、$\sqrt[4]{x}=t^{3}$，被积式 $=12\left(t^{14}-2t^{12}-t^{8}\right)dt$，逐项积分后回代 $t=x^{1/12}$，得 $\frac{4}{5}x^{5/4}-\frac{24}{13}x^{13/12}-\frac{4}{3}x^{3/4}+C$。
+(2) 分部积分：$u=\arcsin x$，$dv=x\,dx$，$v=\frac{x^{2}}{2}$，得 $\frac{x^{2}}{2}\arcsin x-\frac{1}{2}\int\frac{x^{2}dx}{\sqrt{1-x^{2}}}$；再用 $\int\frac{x^{2}dx}{\sqrt{1-x^{2}}}=\frac{1}{2}\left(\arcsin x-x\sqrt{1-x^{2}}\right)$，得 $\frac{2x^{2}-1}{4}\arcsin x+\frac{x}{4}\sqrt{1-x^{2}}+C$。
+(3) 令 $t=\sqrt{x}$，$dx=2t\,dt$，被积式 $=\frac{2t}{1+t}=2-\frac{2}{1+t}$，积分得 $2\sqrt{x}-2\ln(1+\sqrt{x})+C$。
+(4) $\sin 2x=2\sin x\cos x$，令 $u=\sin x$，$du=\cos x\,dx$，得 $2\int u e^{u}du=2e^{u}(u-1)+C$，回代即得。
+(5) 令 $t=\sqrt{x}$，$dx=2t\,dt$，得 $2\int te^{t}dt=2e^{t}(t-1)+C$，回代即得。
+(6) 令 $x=\sec t$，$dx=\sec t\tan t\,dt$，$\sqrt{x^{2}-1}=\tan t$，被积式 $=dt=t+C=\arccos\frac{1}{x}+C$（$x&gt;1$）。
+(7) 化弦：$\frac{1-\tan x}{1+\tan x}=\frac{\cos x-\sin x}{\cos x+\sin x}$，而 $\left(\ln|\cos x+\sin x|\right)&#x27;=\frac{\cos x-\sin x}{\cos x+\sin x}$，故原式 $=\ln|\sin x+\cos x|+C$。
+(8) 令 $t=x-2$，$x=t+2$，$x^{2}-x=t^{2}+3t+2$，被积式 $=\frac{1}{t}+\frac{3}{t^{2}}+\frac{2}{t^{3}}$，积分并回代得 $\ln|x-2|-\frac{3}{x-2}-\frac{1}{(x-2)^{2}}+C$。
+(9) $\int\frac{dx}{\cos^{4}x}=\int\sec^{4}x\,dx=\int\left(1+\tan^{2}x\right)d(\tan x)=\tan x+\frac{1}{3}\tan^{3}x+C$。
+(10) 降幂 $\sin^{4}x=\left(\frac{1-\cos 2x}{2}\right)^{2}=\frac{3-4\cos 2x+\cos 4x}{8}$，逐项积分得 $\frac{3x}{8}-\frac{1}{4}\sin 2x+\frac{1}{32}\sin 4x+C$。
+(11) 分母分解 $x^{3}-3x^{2}+4=(x-2)^{2}(x+1)$（$x=2$ 是二重根）。设 $\frac{x-5}{(x-2)^{2}(x+1)}=\frac{A}{x+1}+\frac{B}{x-2}+\frac{C}{(x-2)^{2}}$，由 $x-5=A(x-2)^{2}+B(x-2)(x+1)+C(x+1)$ 得 $A=-\frac{2}{3},\ B=\frac{2}{3},\ C=-1$，积得 $-\frac{2}{3}\ln|x+1|+\frac{2}{3}\ln|x-2|+\frac{1}{x-2}+C$。
+(12) 令 $t=1+\sqrt{x}$，$x=(t-1)^{2}$，$dx=2(t-1)dt$，原式 $=2\int(t-1)\arctan t\,dt$。取 $u=\arctan t$，$dv=(t-1)dt$，$v=\frac{t^{2}}{2}-t$，并用 $\frac{t^{2}/2-t}{1+t^{2}}=\frac{1}{2}-\frac{1}{2(1+t^{2})}-\frac{t}{1+t^{2}}$，得 $2\left[\left(\frac{t^{2}}{2}-t\right)\arctan t-\frac{t}{2}+\frac{1}{2}\arctan t+\frac{1}{2}\ln(1+t^{2})\right]+C=(t-1)^{2}\arctan t-t+\ln(1+t^{2})+C$，回代即得。
+(13) 带余除法：$x^{7}=x^{3}\left(x^{4}+2\right)-2x^{3}$，故被积式 $=x^{3}-\frac{2x^{3}}{x^{4}+2}$，而 $2x^{3}=\frac{1}{2}\left(x^{4}+2\right)&#x27;$，积得 $\frac{x^{4}}{4}-\frac{1}{2}\ln(x^{4}+2)+C$。
+(14) 分子分母同乘 $\cos^{2}x$：$\frac{\tan x}{1+\tan x+\tan^{2}x}=\frac{\sin x\cos x}{\cos^{2}x+\sin x\cos x+\sin^{2}x}=\frac{\sin x\cos x}{1+\sin x\cos x}=1-\frac{1}{1+\sin x\cos x}$。而 $\int\frac{dx}{1+\sin x\cos x}=\int\frac{\sec^{2}x\,dx}{1+\tan^{2}x+\tan x}$，令 $t=\tan x$ 得 $\int\frac{dt}{t^{2}+t+1}=\frac{2}{\sqrt{3}}\arctan\frac{2t+1}{\sqrt{3}}$，故原式 $=x-\frac{2}{\sqrt{3}}\arctan\frac{2\tan x+1}{\sqrt{3}}+C$。
+(15) 令 $t=1-x$，$x=1-t$，$x^{2}=1-2t+t^{2}$，$dx=-dt$，得 $-\int\left(t^{-100}-2t^{-99}+t^{-98}\right)dt=\frac{t^{-99}}{99}-\frac{t^{-98}}{49}+\frac{t^{-97}}{97}+C$，回代即得。
+(16) 分部：$u=\arcsin x$，$dv=\frac{dx}{x^{2}}$，$v=-\frac{1}{x}$，得 $-\frac{\arcsin x}{x}+\int\frac{dx}{x\sqrt{1-x^{2}}}$。后者令 $x=\sin\theta$ 得 $\int\frac{d\theta}{\sin\theta}=\ln\left|\tan\frac{\theta}{2}\right|=\ln\left|\frac{1-\sqrt{1-x^{2}}}{x}\right|$，故结果为 $-\frac{\arcsin x}{x}+\ln\left|\frac{1-\sqrt{1-x^{2}}}{x}\right|+C$。
+(17) 分部：$u=\ln\frac{1+x}{1-x}$，$u&#x27;=\frac{2}{1-x^{2}}$，$dv=x\,dx$，$v=\frac{x^{2}}{2}$，得 $\frac{x^{2}}{2}\ln\frac{1+x}{1-x}-\int\frac{x^{2}}{1-x^{2}}dx$。而 $\int\frac{x^{2}dx}{1-x^{2}}=\int\left(-1+\frac{1}{1-x^{2}}\right)dx=-x+\frac{1}{2}\ln\left|\frac{1+x}{1-x}\right|$，合并得 $\frac{x^{2}-1}{2}\ln\frac{1+x}{1-x}+x+C$。
+(18) 令 $t=\tan x$，则 $\sin x=\frac{t}{\sqrt{1+t^{2}}}$，$\cos^{3}x=\frac{1}{(1+t^{2})^{3/2}}$，故 $\sqrt{\sin x\cos^{3}x}=\frac{\sqrt{t}}{1+t^{2}}$，又 $dx=\frac{dt}{1+t^{2}}$，于是被积式 $=\frac{dt}{\sqrt{t}}$，积得 $2\sqrt{t}+C=2\sqrt{\tan x}+C$。
+(19) 凑成 $e^{x}\left[F+F&#x27;\right]$ 型。取 $F=\frac{1}{1+x^{2}}$，则 $F+F&#x27;=\frac{1}{1+x^{2}}-\frac{2x}{(1+x^{2})^{2}}=\frac{1-2x+x^{2}}{(1+x^{2})^{2}}=\left(\frac{1-x}{1+x^{2}}\right)^{2}$，恰为 $e^{x}$ 后的因式，故原式 $=e^{x}F+C=\frac{e^{x}}{1+x^{2}}+C$。
+(20) 记 $\Delta=a_{2}b_{1}-a_{1}b_{2}$（常数）。由 $u=a_{1}+b_{1}x$、$v=a_{2}+b_{2}x$ 得恒等式 $b_{1}v-b_{2}u=\Delta$，即 $b_{2}u=b_{1}v-\Delta$，用它把含 $u$ 的项换成 $v$。对 $v^{n-1}\sqrt{u}$ 求导：$\frac{d}{dx}\left(v^{n-1}\sqrt{u}\right)=(n-1)b_{2}v^{n-2}\sqrt{u}+\frac{b_{1}v^{n-1}}{2\sqrt{u}}=\frac{v^{n-2}\left[2(n-1)b_{2}u+b_{1}v\right]}{2\sqrt{u}}=\frac{v^{n-2}\left[(2n-1)b_{1}v-2(n-1)\Delta\right]}{2\sqrt{u}}$。两边积分得 $\frac{(2n-1)b_{1}}{2}I_{n-1}-(n-1)\Delta I_{n-2}=v^{n-1}\sqrt{u}$。把 $n$ 换成 $n+1$，整理即得 $I_{n}=\frac{2v^{n}\sqrt{u}}{(2n+1)b_{1}}+\frac{2n\Delta}{(2n+1)b_{1}}I_{n-1}$，初值 $I_{0}=\int\frac{dx}{\sqrt{u}}=\frac{2\sqrt{u}}{b_{1}}+C$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.rev-2" data-search="求下列不定积分： (1) d x x^ 4 +x^ 2 +1 ； (2) x^ 9 (x^ 10 +2x^ 5 +2)^ 2 , d x ； (3) x^ 3n-1 (x^ 2n +1)^ 2 , d x ； (4) ^ 3 x x+ x , d x 。 (2)(3) 作 t=x^ 5 、 t=x^ n 型代换，把被积式化为有理函数。 不定积分 换元积分 有理函数 计算 8.rev 2 第八章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">8.rev-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.rev-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int \frac{\mathrm{d}x}{x^{4}+x^{2}+1}$；
+(2) $\int \frac{x^{9}}{(x^{10}+2x^{5}+2)^{2}}\,\mathrm{d}x$；
+(3) $\int \frac{x^{3n-1}}{(x^{2n}+1)^{2}}\,\mathrm{d}x$；
+(4) $\int \frac{\cos^{3}x}{\cos x+\sin x}\,\mathrm{d}x$。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac{1}{4}\ln\frac{x^{2}+x+1}{x^{2}-x+1}+\frac{1}{2\sqrt{3}}\left[\arctan\frac{2x+1}{\sqrt{3}}+\arctan\frac{2x-1}{\sqrt{3}}\right]+C$；(2) $-\frac{x^{5}+2}{10(x^{10}+2x^{5}+2)}-\frac{1}{10}\arctan(x^{5}+1)+C$；(3) $\frac{1}{2n}\arctan(x^{n})-\frac{x^{n}}{2n(x^{2n}+1)}+C$；(4) $\frac{x}{2}+\frac{1}{8}(\sin 2x+\cos 2x)+\frac{1}{4}\ln|\sin x+\cos x|+C$</div>
+              <div class="hint-box"><span class="info-label">提示</span>(2)(3) 作 $t=x^{5}$、$t=x^{n}$ 型代换，把被积式化为有理函数。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $x^{4}+x^{2}+1=\left(x^{2}+1\right)^{2}-x^{2}=(x^{2}+x+1)(x^{2}-x+1)$。设 $\frac{1}{x^{4}+x^{2}+1}=\frac{Ax+B}{x^{2}+x+1}+\frac{Cx+D}{x^{2}-x+1}$，通分比较系数（或由 $x\to-x$ 的对称性）得 $A=B=D=\frac{1}{2},\ C=-\frac{1}{2}$。于是 $\frac{1}{2}\cdot\frac{x+1}{x^{2}+x+1}$ 积为 $\frac{1}{4}\ln(x^{2}+x+1)+\frac{1}{2\sqrt{3}}\arctan\frac{2x+1}{\sqrt{3}}$，$\frac{1}{2}\cdot\frac{1-x}{x^{2}-x+1}$ 积为 $-\frac{1}{4}\ln(x^{2}-x+1)+\frac{1}{2\sqrt{3}}\arctan\frac{2x-1}{\sqrt{3}}$，合并即得。
+(2) 令 $t=x^{5}$，$dt=5x^{4}dx$，而 $x^{9}dx=x^{5}\cdot x^{4}dx=\frac{1}{5}t\,dt$，故原式 $=\frac{1}{5}\int\frac{t\,dt}{\left(t^{2}+2t+2\right)^{2}}$。再令 $s=t+1$，$t^{2}+2t+2=s^{2}+1$，得 $\frac{1}{5}\int\frac{s-1}{(s^{2}+1)^{2}}ds=\frac{1}{5}\left[-\frac{1}{2(s^{2}+1)}-\frac{1}{2}\left(\frac{s}{s^{2}+1}+\arctan s\right)\right]+C=-\frac{s+1}{10(s^{2}+1)}-\frac{1}{10}\arctan s+C$。回代 $s=x^{5}+1$，$(x^{5}+1)^{2}+1=x^{10}+2x^{5}+2$ 即得。
+(3) 令 $t=x^{n}$，$dt=nx^{n-1}dx$，而 $x^{3n-1}dx=x^{2n}\cdot x^{n-1}dx=\frac{1}{n}t^{2}dt$，故原式 $=\frac{1}{n}\int\frac{t^{2}dt}{(1+t^{2})^{2}}=\frac{1}{n}\left[\int\frac{dt}{1+t^{2}}-\int\frac{dt}{(1+t^{2})^{2}}\right]=\frac{1}{n}\left[\frac{1}{2}\arctan t-\frac{t}{2(1+t^{2})}\right]+C$，回代 $t=x^{n}$ 即得。
+(4) 令 $x=u+\frac{\pi}{4}$，则 $\cos x+\sin x=\sqrt{2}\cos u$，$\cos x=\frac{\cos u-\sin u}{\sqrt{2}}$，$dx=du$，被积式化为 $\frac{\left(\cos u-\sin u\right)^{3}}{4\cos u}=\frac{1}{4}\left[\cos^{2}u-3\sin u\cos u+3\sin^{2}u-\frac{\sin^{3}u}{\cos u}\right]$。逐项积分（$\int\frac{\sin^{3}u}{\cos u}du=-\ln|\cos u|-\frac{\sin^{2}u}{2}$），合并得 $\frac{u}{2}-\frac{\sin 2u}{8}+\frac{\cos 2u}{8}+\frac{1}{4}\ln|\cos u|+C$。由 $2u=2x-\frac{\pi}{2}$ 知 $\cos 2u=\sin 2x$、$\sin 2u=-\cos 2x$，且 $\cos u=\frac{\sin x+\cos x}{\sqrt{2}}$，回代即得 $\frac{x}{2}+\frac{1}{8}(\sin 2x+\cos 2x)+\frac{1}{4}\ln|\sin x+\cos x|+C$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.rev-3" data-search="求下列不定积分： (1) [3] 1+ [4] x x , d x ； (2) d x [4] 1+x^ 4 ； (3) d x x+ x^ 2 -x+1 ； (4) 1+x^ 4 (1-x^ 4 )^ 3/2 , d x 。 作 x=t^ 4 、 x=t^ 2 等根式代换；对 x+ x^ 2 -x+1 先有理化。 不定积分 根式代换 有理化 三角代换 计算 8.rev 3 第八章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">8.rev-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.rev-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定积分：
+(1) $\int \frac{\sqrt[3]{1+\sqrt[4]{x}}}{\sqrt{x}}\,\mathrm{d}x$；
+(2) $\int \frac{\mathrm{d}x}{\sqrt[4]{1+x^{4}}}$；
+(3) $\int \frac{\mathrm{d}x}{x+\sqrt{x^{2}-x+1}}$；
+(4) $\int \frac{1+x^{4}}{(1-x^{4})^{3/2}}\,\mathrm{d}x$。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac{12}{7}\left(1+\sqrt[4]{x}\right)^{7/3}-3\left(1+\sqrt[4]{x}\right)^{4/3}+C$；(2) $\frac{1}{4}\ln\left|\frac{\sqrt[4]{1+x^{4}}+x}{\sqrt[4]{1+x^{4}}-x}\right|-\frac{1}{2}\arctan\frac{\sqrt[4]{1+x^{4}}}{x}+C$；(3) $2\ln\left(x+\sqrt{x^{2}-x+1}\right)-\frac{3}{2}\ln\left(2x-1+2\sqrt{x^{2}-x+1}\right)-\frac{3}{2\left(2x-1+2\sqrt{x^{2}-x+1}\right)}+C$；(4) $\frac{x}{\sqrt{1-x^{4}}}+C$</div>
+              <div class="hint-box"><span class="info-label">提示</span>作 $x=t^{4}$、$x=t^{2}$ 等根式代换；对 $x+\sqrt{x^{2}-x+1}$ 先有理化。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 令 $t=\sqrt[4]{x}$，$x=t^{4}$，$dx=4t^{3}dt$，则 $\sqrt{x}=t^{2}$，被积式 $=\frac{(1+t)^{1/3}}{t^{2}}\cdot 4t^{3}dt=4t(1+t)^{1/3}dt$。再令 $w=(1+t)^{1/3}$，$t=w^{3}-1$，$dt=3w^{2}dw$，得 $12\int\left(w^{6}-w^{3}\right)dw=\frac{12}{7}w^{7}-3w^{4}+C$，回代 $w=\left(1+x^{1/4}\right)^{1/3}$ 即得。
+(2) 设 $x&gt;0$，令 $u=\frac{\sqrt[4]{1+x^{4}}}{x}$，则 $u^{4}=1+x^{-4}$，微分得 $4u^{3}du=-4x^{-5}dx$（即 $dx=-x^{5}u^{3}du$），且 $x^{-4}=u^{4}-1$。此时 $\sqrt[4]{1+x^{4}}=xu$，故被积式 $=\frac{-x^{5}u^{3}du}{xu}=-x^{4}u^{2}du=-\frac{u^{2}}{u^{4}-1}du$。而 $\frac{u^{2}}{u^{4}-1}=\frac{1}{2}\left(\frac{1}{u^{2}-1}+\frac{1}{u^{2}+1}\right)$，于是原式 $=-\frac{1}{2}\int\frac{du}{u^{2}-1}-\frac{1}{2}\int\frac{du}{u^{2}+1}=\frac{1}{4}\ln\left|\frac{u+1}{u-1}\right|-\frac{1}{2}\arctan u+C$，回代即得。
+(3) 有理化：$\frac{1}{x+\sqrt{x^{2}-x+1}}=\frac{x-\sqrt{x^{2}-x+1}}{x-1}$，但更简便的是用第二类换元——令 $t=2x-1+2\sqrt{x^{2}-x+1}$。由 $4\left(x^{2}-x+1\right) t^{2}$ 的关系式解得 $x=\frac{t^{2}+2t-3}{4t}$，$dx=\frac{t^{2}+3}{4t^{2}}dt$，$\sqrt{x^{2}-x+1}=\frac{t^{2}+3}{4t}$，从而 $x+\sqrt{x^{2}-x+1}=\frac{t+1}{2}$。于是原式 $=\int\frac{1}{t+1}\cdot\frac{t^{2}+3}{2t^{2}}dt=\frac{1}{2}\int\left(-\frac{3}{t}+\frac{3}{t^{2}}+\frac{4}{t+1}\right)dt=-\frac{3}{2}\ln|t|-\frac{3}{2t}+2\ln|t+1|+C$，回代 $t=2x-1+2\sqrt{x^{2}-x+1}$，并把 $2\ln(t+1)$ 写成 $2\ln\left(x+\sqrt{x^{2}-x+1}\right)$（常数差并入 $C$）即得。
+(4) 直接观察凑微分：$\frac{d}{dx}\left(\frac{x}{\sqrt{1-x^{4}}}\right)=\frac{1}{\sqrt{1-x^{4}}}+\frac{2x^{4}}{\left(1-x^{4}\right)^{3/2}}=\frac{1+x^{4}}{\left(1-x^{4}\right)^{3/2}}$，恰为被积函数，故原式 $=\frac{x}{\sqrt{1-x^{4}}}+C$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.rev-4" data-search="周期函数的原函数是否还是周期函数？ 考察 f 以 t 为周期时， _ 0 ^ t f(x) , d x 是否必为零。 周期函数 原函数 不定积分 概念题 讨论 8.rev 4 第八章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">8.rev-4</span>
+            <span class="prob-type">讨论</span>
+            <a class="q-anchor" href="#q-8.rev-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">周期函数的原函数是否还是周期函数？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>不一定。设 $f$ 以 $T&gt;0$ 为周期且连续，$F$ 是 $f$ 的任一原函数，则 $F$ 以 $T$ 为周期的充要条件是 $\int_{0}^{T}f(x)\,dx=0$（即 $f$ 在一个周期上的平均值为零）；此时全部原函数都是周期的，若 $\int_{0}^{T}f\neq0$，则原函数含线性项 $\frac{x}{T}\int_{0}^{T}f$，不是周期函数。反例：$f(x)=1+\sin x$（周期 $2\pi$，$\int_{0}^{2\pi}=2\pi\neq0$），$F(x)=x-\cos x+C$ 不是周期函数。</div>
+              <div class="hint-box"><span class="info-label">提示</span>考察 $f$ 以 $T$ 为周期时，$\int_{0}^{T}f(x)\,\mathrm{d}x$ 是否必为零。</div>
+              <div class="solution-box"><span class="info-label">详解</span>用变上限积分表示原函数。设 $f$ 在 $\mathbb{R}$ 上连续、以 $T&gt;0$ 为周期，$F(x)=\int_{0}^{x}f(t)\,dt$，则 $f$ 的全部原函数为 $F(x)+C$。由 $f$ 的周期性，
+$F(x+T)-F(x)=\int_{x}^{x+T}f(t)\,dt=\int_{0}^{T}f(t)\,dt=:A$，
+右端与 $x$ 无关。因此 $F$ 以 $T$ 为周期 $\iff A=0$，即 $\int_{0}^{T}f(x)\,dx=0$。
+反例：$f(x)=1+\sin x$ 以 $2\pi$ 为周期，但 $\int_{0}^{2\pi}(1+\sin x)\,dx=2\pi\neq0$，其原函数 $F(x)=x-\cos x+C$ 无界，不是周期函数。又如 $f(x)=\cos^{2}x$ 以 $\pi$ 为周期，$\int_{0}^{\pi}\cos^{2}x\,dx=\frac{\pi}{2}\neq0$，原函数 $\frac{x}{2}+\frac{\sin 2x}{4}+C$ 也不是周期函数。
+正例：$f(x)=\sin x$ 以 $2\pi$ 为周期且 $\int_{0}^{2\pi}\sin x\,dx=0$，原函数 $-\cos x+C$ 以 $2\pi$ 为周期。一般地，若 $f$ 是以 $T$ 为周期的奇函数，则由 $\int_{-T/2}^{T/2}f=0$ 及周期性得 $\int_{0}^{T}f=0$，其原函数必为周期函数。
+更细致的结论：若 $A\neq0$，把 $g(x)=f(x)-\frac{A}{T}$，则 $g$ 仍以 $T$ 为周期且 $\int_{0}^{T}g=0$，于是
+$F(x)=\frac{A}{T}x+G(x)$，其中 $G$ 以 $T$ 为周期，
+即可写成&quot;线性项 + 周期函数&quot;。所以周期函数的原函数是周期函数的充要条件是一个周期上的积分为零；一个原函数是周期的，则所有原函数（相差常数）都是周期的。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-8.rev-5" data-search="导出下列不定积分对于正整数 n 的递推公式： (1) d x ^ n x ； (2) nx x , d x 。 用分部积分建立 i_ n 与 i_ n-2 的递推关系，并给出初值。 递推公式 不定积分 分部积分 正整数n 计算 8.rev 5 第八章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">8.rev-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-8.rev-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">导出下列不定积分对于正整数 $n$ 的递推公式：
+(1) $\int \frac{\mathrm{d}x}{\cos^{n}x}$；
+(2) $\int \frac{\sin nx}{\sin x}\,\mathrm{d}x$。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $I_{n}=\frac{\sin x}{(n-1)\cos^{n-1}x}+\frac{n-2}{n-1}I_{n-2}\ (n\geq2)$，$I_{1}=\ln|\sec x+\tan x|+C$，$I_{0}=x+C$；(2) $I_{n}=I_{n-2}+\frac{2}{n-1}\sin(n-1)x\ (n\geq3)$（相差常数），$I_{1}=x+C$，$I_{2}=2\sin x+C$；闭式 $I_{2m+1}=x+\sum_{k=1}^{m}\frac{\sin 2kx}{k}+C$，$I_{2m}=2\sum_{k=1}^{m}\frac{\sin(2k-1)x}{2k-1}+C$</div>
+              <div class="hint-box"><span class="info-label">提示</span>用分部积分建立 $I_{n}$ 与 $I_{n-2}$ 的递推关系，并给出初值。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 记 $I_{n}=\int\sec^{n}x\,dx=\int\frac{dx}{\cos^{n}x}$。当 $n\geq2$ 时用分部积分：取 $u=\sec^{n-2}x$，$dv=\sec^{2}x\,dx$，则 $v=\tan x$，$du=(n-2)\sec^{n-2}x\tan x\,dx$，故
+$I_{n}=\sec^{n-2}x\tan x-(n-2)\int\sec^{n-2}x\tan^{2}x\,dx=\sec^{n-2}x\tan x-(n-2)\int\sec^{n-2}x\left(\sec^{2}x-1\right)dx$
+$=\sec^{n-2}x\tan x-(n-2)\left(I_{n}-I_{n-2}\right)$。
+移项得 $(n-1)I_{n}=\sec^{n-2}x\tan x+(n-2)I_{n-2}$，即
+$I_{n}=\frac{\sec^{n-2}x\tan x}{n-1}+\frac{n-2}{n-1}I_{n-2}=\frac{\sin x}{(n-1)\cos^{n-1}x}+\frac{n-2}{n-1}I_{n-2}$。
+初值：$I_{0}=\int dx=x+C$，$I_{1}=\int\sec x\,dx=\ln|\sec x+\tan x|+C$。由递推可依次得 $I_{2}=\int\sec^{2}x\,dx=\tan x+C$，$I_{3}=\frac{\sin x}{2\cos^{2}x}+\frac{1}{2}I_{1}=\frac{\sin x}{2\cos^{2}x}+\frac{1}{2}\ln|\sec x+\tan x|+C$ 等。
+(2) 记 $I_{n}=\int\frac{\sin nx}{\sin x}dx$。用积化和差 $\sin nx-\sin(n-2)x=2\cos(n-1)x\sin x$，得
+$\frac{\sin nx}{\sin x}=\frac{\sin(n-2)x}{\sin x}+2\cos(n-1)x$。
+两边积分（$n\geq3$，此时 $n-1\geq2$）：
+$I_{n}=I_{n-2}+\frac{2}{n-1}\sin(n-1)x$（两个原函数相差常数，并入 $C$）。
+初值：$I_{1}=\int dx=x+C$；$I_{2}=\int\frac{\sin 2x}{\sin x}dx=\int 2\cos x\,dx=2\sin x+C$。
+由递推叠加得闭式：$I_{2m+1}=x+\sum_{k=1}^{m}\frac{\sin 2kx}{k}+C$，$I_{2m}=2\sum_{k=1}^{m}\frac{\sin(2k-1)x}{2k-1}+C$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <nav class="chapter-pager" aria-label="章节切换">
+        <a class="pager-link prev" href="ch07.html"><small>← 上一章</small><strong>第 7 章 · 实数的完备性</strong></a>
+        <a class="pager-link next" href="index.html"><small>返回目录 →</small><strong>全站目录</strong></a>
+      </nav>
+
+      <footer class="page-footer">
+        <p>依据华东师范大学数学科学学院编《数学分析（第六版·上册）》整理，供个人学习与复习使用。</p>
+        <p>第 8 章共 22 题；答案与详解仅供参考，建议先独立完成再对照。</p>
+      </footer>
+    </main>
+  </div>
+  <a class="to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </a>
+</body>
+</html>

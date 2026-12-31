@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe6">
+  <title>第 1 章 实数集与函数 · 数学分析（第六版·上册）课后习题全解</title>
+  <meta name="description" content="《数学分析（第六版·上册）》第 1 章 实数集与函数 课后习题，共 59 题，附可折叠的答案与分步详解。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){
+  try{
+    var s=localStorage.getItem('ma-theme-choice');
+    var c=(s==='light'||s==='dark'||s==='system')?s:'system';
+    var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeChoice=c;
+    document.documentElement.dataset.theme=d?'dark':'light';
+  }catch(e){}
+})();</script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-chapter">
+<a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回数学分析习题全解首页">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-text"><strong>数学分析</strong><small>第六版 · 上册 · 习题全解</small></span>
+      </a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        返回目录
+      </a>
+      <div class="topbar-spacer"></div>
+      <form class="topbar-search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="chapter-search" type="search" placeholder="搜索本章习题…" aria-label="搜索本章习题" autocomplete="off" spellcheck="false">
+      </form>
+    <div class="theme-switch" role="group" aria-label="配色主题">
+      <button type="button" data-theme-choice="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="theme-label">系统</span>
+      </button>
+      <button type="button" data-theme-choice="light" aria-pressed="false" title="浅色模式" aria-label="浅色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <span class="theme-label">浅色</span>
+      </button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" title="深色模式" aria-label="深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.2A8.7 8.7 0 0 1 8.8 3.7a8.7 8.7 0 1 0 11.5 11.5Z"/></svg>
+        <span class="theme-label">深色</span>
+      </button>
+    </div>
+    </div>
+  </header>
+  <div class="chapter-layout" id="top">
+    <aside class="toc" aria-label="本章目录">
+      <p class="toc-kicker">Chapter navigation</p>
+      <a class="toc-chapter" href="index.html">
+        <small>CHAPTER 01</small>
+        <strong>实数集与函数</strong>
+        <span>59 题 · 5 个练习组</span>
+      </a>
+      <nav class="toc-list" aria-label="练习组">
+        <a class="toc-link" href="#sec-1.1"><span class="toc-n">§1</span><span class="toc-name">实数</span><span class="toc-count">9</span></a>
+        <a class="toc-link" href="#sec-1.2"><span class="toc-n">§2</span><span class="toc-name">数集·确界原理</span><span class="toc-count">7</span></a>
+        <a class="toc-link" href="#sec-1.3"><span class="toc-n">§3</span><span class="toc-name">函数概念</span><span class="toc-count">12</span></a>
+        <a class="toc-link" href="#sec-1.4"><span class="toc-n">§4</span><span class="toc-name">具有某些特性的函数</span><span class="toc-count">13</span></a>
+        <div class="toc-divider"></div>
+        <a class="toc-link toc-review" href="#sec-1.rev"><span class="toc-n">总</span><span class="toc-name">总练习题</span><span class="toc-count">18</span></a>
+      </nav>
+      <p class="toc-note">点击题号后的 # 可复制本题链接；直接打开带题号的网址，会自动展开该题并定位。</p>
+    </aside>
+
+    <main class="chapter-main" id="main-content">
+      <header class="chapter-hero" data-chapter="01">
+        <p class="eyebrow">Chapter 01 · 第一章 实数集与函数</p>
+        <h1>实数集与函数</h1>
+        <p class="chapter-lead">从实数与确界出发，建立函数概念，讨论函数的有界性、单调性、奇偶性与周期性。</p>
+        <div class="chapter-meta">
+          <span class="chip accent"><b>59</b> 道习题</span>
+          <span class="chip"><b>5</b> 个练习组</span>
+          <span class="chip">答案与详解 <b>可折叠</b></span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p class="toolbar-note">点击每题下方的「答案与详解」展开。上面输入关键词可只保留相关题目。</p>
+        <div class="toolbar-actions">
+          <button class="btn" type="button" data-expand-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            展开本章全部
+          </button>
+          <button class="btn" type="button" data-collapse-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+            全部收起
+          </button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" hidden></p>
+      <div class="filter-empty" id="filter-empty" hidden>没有找到匹配的题目。试试更短的关键词，或清空搜索框。</div>
+
+      <section class="chapter-group" id="sec-1.1" aria-labelledby="heading-1.1">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§1</span>
+            <h2 id="heading-1.1">实数</h2>
+          </div>
+          <span class="group-count">9 题</span>
+        </div>
+        <article class="prob" id="q-1.1-1" data-search="设 a 为有理数, x 为无理数. 证明: (1) a + x 是无理数；(2) 当 a 0 时， ax 是无理数. 实数 证明 §1 1 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a$ 为有理数, $x$ 为无理数. 证明:
+(1) $a + x$ 是无理数；(2) 当 $a \neq 0$ 时， $ax$ 是无理数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 反证法。设 $a+x$ 为有理数 $r$，则 $x=r-a$。有理数对减法封闭，故 $x$ 为有理数，与 $x$ 为无理数矛盾，所以 $a+x$ 是无理数。
+(2) 设 $ax$ 为有理数 $r$。由 $a\ne0$ 得 $x=\dfrac{r}{a}$，而有理数对非零数作除法封闭，故 $x$ 为有理数，矛盾。所以 $ax$ 是无理数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-2" data-search="试在数轴上表示出下列不等式的解： (1) x(x^ 2 - 1) &gt; 0 ; (2) |x - 1| &lt; |x - 3| ; (3) x - 1 - 2x - 1 3x - 2 . 实数 不等式 解答 §1 2 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-2</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.1-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试在数轴上表示出下列不等式的解：
+(1) $x(x^{2} - 1) &gt; 0$ ; (2) $|x - 1| &lt; |x - 3|$ ; (3) $\sqrt{x - 1} - \sqrt{2x - 1} \geqslant \sqrt{3x - 2}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $(-1,0)\cup(1,+\infty)$；(2) $(-\infty,2)$；(3) 无解（解集为 $\varnothing$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $x(x^2-1)=x(x-1)(x+1)&gt;0$，零点为 $-1,0,1$。按区间讨论符号：$x&gt;1$ 时三因子皆正，积正；$0&lt;x&lt;1$ 时积负；$-1&lt;x&lt;0$ 时积正；$x&lt;-1$ 时积负。故解集为 $(-1,0)\cup(1,+\infty)$。
+(2) 两边非负，平方得 $(x-1)^2&lt;(x-3)^2$，即 $(x-1)^2-(x-3)^2=4(x-2)&lt;0$，故 $x&lt;2$。
+(3) 存在域要求 $x\ge1$。此时 $x-1&lt;2x-1$，故 $\sqrt{x-1}&lt;\sqrt{2x-1}$，左边 $=\sqrt{x-1}-\sqrt{2x-1}&lt;0$，而右边 $\sqrt{3x-2}\ge0$，不等式不可能成立，解集为空集。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-3" data-search="设 a, b r . 证明: 若对任何正数 , 有 |a - b| &lt; , 则 a = b . 实数 证明 §1 3 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a, b \in \mathbb{R}$ . 证明: 若对任何正数 $\varepsilon$ , 有 $|a - b| &lt; \varepsilon$ , 则 $a = b$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>反证法。若 $a\ne b$，则 $|a-b|&gt;0$，取正数 $\varepsilon=|a-b|$，由题设 $|a-b|&lt;\varepsilon=|a-b|$，矛盾。故 $a=b$。
+（也可取 $\varepsilon=\frac{|a-b|}{2}$：得 $|a-b|&lt;\frac{|a-b|}{2}$，即 $|a-b|&lt;0$，矛盾。）关键在于 $\varepsilon$ 可任意小，而 $|a-b|$ 是固定非负数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-4" data-search="设 x 0 , 证明 |x + 1 x | 2 , 并说明其中等号何时成立. 实数 证明 §1 4 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $x \neq 0$ , 证明 $\left|x + \frac{1}{x}\right| \geqslant 2$ , 并说明其中等号何时成立.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析；等号当且仅当 $x=\pm1$ 时成立。</div>
+              <div class="solution-box"><span class="info-label">详解</span>由 $x\ne0$ 知 $x$ 与 $\frac1x$ 同号，故 $\left|x+\frac1x\right|=|x|+\frac1{|x|}$。由均值不等式
+$$\left|x+\frac1x\right|=|x|+\frac{1}{|x|}\ge 2\sqrt{|x|\cdot\frac{1}{|x|}}=2.$$
+等号成立当且仅当 $|x|=\frac1{|x|}$，即 $|x|=1$，即 $x=\pm1$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-5" data-search="证明: 对任何 x r , 有 (1) |x - 1| + |x - 2| 1 ; (2) |x - 1| + |x - 2| + |x - 3| 2 . 并说明等号何时成立. 实数 证明 §1 5 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 对任何 $x \in \mathbb{R}$ , 有
+(1) $|x - 1| + |x - 2| \geqslant 1$ ; (2) $|x - 1| + |x - 2| + |x - 3| \geqslant 2$ . 并说明等号何时成立.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 等号当 $x\in[1,2]$ 时成立；(2) 等号仅当 $x=2$ 时成立。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由三角不等式
+$$|x-1|+|x-2|\ge|(x-1)-(x-2)|=1.$$
+等号成立当且仅当 $x-1$ 与 $x-2$ 反号或其中之一为 $0$，即 $(x-1)(x-2)\le0$，亦即 $x\in[1,2]$。
+(2) 先合并首末两项：
+$$\begin{aligned}|x-1|+|x-2|+|x-3|&amp;=\big(|x-1|+|x-3|\big)+|x-2|\\&amp;\ge|(x-1)-(x-3)|+|x-2|=2+|x-2|\ge2.\end{aligned}$$
+等号需两处同时取等：第一处要求 $x\in[1,3]$，第二处要求 $x=2$，故仅当 $x=2$ 时等号成立。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-6" data-search="设 a, b, c r _+( r _+ 表示全体正实数的集合). 证明： | a ^ 2 + b ^ 2 - a ^ 2 + c ^ 2 | | b - c |. 你能说明此不等式的几何意义吗？ 实数 不等式 证明 §1 6 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a, b, c \in \mathbb{R}_+(\mathbb{R}_+$ 表示全体正实数的集合). 证明：
+$$
+\left| \sqrt {a ^ {2} + b ^ {2}} - \sqrt {a ^ {2} + c ^ {2}} \right| \leqslant | b - c |.
+$$
+你能说明此不等式的几何意义吗？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析；几何意义：三角形两边之差不超过第三边。</div>
+              <div class="solution-box"><span class="info-label">详解</span>记 $u=\sqrt{a^2+b^2}$，$v=\sqrt{a^2+c^2}$，则
+$$|u-v|=\frac{|u^2-v^2|}{u+v}=\frac{|b^2-c^2|}{\sqrt{a^2+b^2}+\sqrt{a^2+c^2}}.$$
+因 $\sqrt{a^2+b^2}\ge|b|$，$\sqrt{a^2+c^2}\ge|c|$，故分母 $\ge|b|+|c|$；又
+$$|b^2-c^2|=|b-c|\cdot|b+c|\le|b-c|\big(|b|+|c|\big).$$
+两式结合即得 $|u-v|\le|b-c|$。
+几何意义：取 $O(0,0)$，$P(a,b)$，$Q(a,c)$，则 $u=|OP|$，$v=|OQ|$，$|b-c|=|PQ|$，不等式即三角形 $OPQ$ 中「两边之差不超过第三边」。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-7" data-search="设 x &gt; 0, b &gt; 0, a b . 证明: a + x b + x 介于 1 与 a b 之间. 实数 证明 §1 7 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $x &gt; 0, b &gt; 0, a \neq b$ . 证明: $\frac{a + x}{b + x}$ 介于 1 与 $\frac{a}{b}$ 之间.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>作差：
+$$\frac{a+x}{b+x}-1=\frac{a-b}{b+x},\qquad \frac{a+x}{b+x}-\frac ab=\frac{b(a+x)-a(b+x)}{b(b+x)}=\frac{x(b-a)}{b(b+x)}.$$
+因 $a\ne b$、$x&gt;0$、$b&gt;0$、$b+x&gt;0$，故第一个差与第二个差的符号相反且都不为 $0$：
+若 $a&gt;b$，则前者 $&gt;0$、后者 $&lt;0$，得 $\dfrac ab&lt;\dfrac{a+x}{b+x}&lt;1$；
+若 $a&lt;b$，则前者 $&lt;0$、后者 $&gt;0$，得 $1&lt;\dfrac{a+x}{b+x}&lt;\dfrac ab$。
+总之 $\dfrac{a+x}{b+x}$ 严格介于 $1$ 与 $\dfrac ab$ 之间。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-8" data-search="设 p 为正整数. 证明: 若 p 不是完全平方数, 则 p 是无理数. 实数 证明 §1 8 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.1-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 p 为正整数. 证明: 若 p 不是完全平方数, 则 $\sqrt{p}$ 是无理数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>反证法。设 $\sqrt p=\dfrac mn$，$m,n\in\mathbb N_+$，且 $(m,n)=1$，则 $m^2=pn^2$。
+对任一素数 $q$，记 $v_q$ 为素因数分解中 $q$ 的指数。由 $m^2=pn^2$ 得
+$$2v_q(m)=v_q(p)+2v_q(n),$$
+左端为偶数，故 $v_q(p)$ 为偶数。此结论对一切素数 $q$ 成立，说明 $p$ 的素因数分解中各指数均为偶数，即 $p$ 是完全平方数，与题设矛盾。故 $\sqrt p$ 是无理数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.1-9" data-search="设 a, b 为给定实数. 试用不等式符号 (不用绝对值符号) 表示下列不等式的解: (1) |x - a| &lt; |x - b| ; (2) |x - a| &lt; x - b ; (3) |x^2 - a| &lt; b . 实数 不等式 绝对值 解答 §1 9 §1 实数">
+          <div class="prob-head">
+            <span class="prob-num">1.1-9</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.1-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a, b$ 为给定实数. 试用不等式符号 (不用绝对值符号) 表示下列不等式的解:
+(1) $|x - a| &lt; |x - b|$ ; (2) $|x - a| &lt; x - b$ ; (3) $|x^2 - a| &lt; b$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $a&lt;b$ 时 $x&lt;\dfrac{a+b}{2}$；$a&gt;b$ 时 $x&gt;\dfrac{a+b}{2}$；$a=b$ 时无解。
+(2) $a&gt;b$ 时 $x&gt;\dfrac{a+b}{2}$；$a\le b$ 时无解。
+(3) $b\le0$ 时无解；$b&gt;0,\ a\ge b$ 时 $\sqrt{a-b}&lt;|x|&lt;\sqrt{a+b}$；$b&gt;0,\ -b&lt;a&lt;b$ 时 $|x|&lt;\sqrt{a+b}$；$b&gt;0,\ a\le -b$ 时无解。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 两边平方得 $(x-a)^2&lt;(x-b)^2$，展开化为 $2(b-a)x&lt;(b-a)(a+b)$。故 $a&lt;b$ 时 $x&lt;\frac{a+b}{2}$；$a&gt;b$ 时 $x&gt;\frac{a+b}{2}$；$a=b$ 时原式为 $0&lt;0$，无解。
+
+(2) 由 $|x-a|&lt;x-b$ 知必须有 $x&gt;b$。此时不等式等价于 $-(x-b)&lt;x-a&lt;x-b$。右半 $x-a&lt;x-b$ 等价于 $a&gt;b$；左半 $-(x-b)&lt;x-a$ 等价于 $x&gt;\frac{a+b}{2}$。故 $a&gt;b$ 时解为 $x&gt;\frac{a+b}{2}$，且该区间包含于 $x&gt;b$；$a\le b$ 时无解。
+
+(3) $b\le0$ 时左边 $\ge0$、右边 $\le0$，无解。设 $b&gt;0$，则 $|x^2-a|&lt;b\iff a-b&lt;x^2&lt;a+b$。若 $a\le -b$，则 $a+b\le0$，无解；若 $-b&lt;a&lt;b$，则 $a-b&lt;0$，只需 $x^2&lt;a+b$，即 $|x|&lt;\sqrt{a+b}$；若 $a\ge b$，则 $a-b\ge0$，解为 $\sqrt{a-b}&lt;|x|&lt;\sqrt{a+b}$，即 $x\in(\sqrt{a-b},\sqrt{a+b})\cup(-\sqrt{a+b},-\sqrt{a-b})$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-1.2" aria-labelledby="heading-1.2">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§2</span>
+            <h2 id="heading-1.2">数集·确界原理</h2>
+          </div>
+          <span class="group-count">7 题</span>
+        </div>
+        <article class="prob" id="q-1.2-1" data-search="用区间表示下列不等式的解： (1) |1-x |-x 0; (2) |x+ 1 x | 6; (3) (x - a)(x - b)(x - c) &gt; 0(a, b, c 为常数，且 a &lt; b &lt; c ；(4) x 2 2 . 确界 不等式 解答 §2 1 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-1</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.2-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">用区间表示下列不等式的解：
+(1) $\left|1-x\right|-x\geqslant0;\quad(2)\left|x+\frac{1}{x}\right|\leqslant6;$ 
+(3) $(x - a)(x - b)(x - c) &gt; 0(a, b, c$ 为常数，且 $a &lt; b &lt; c$ ；(4) $\sin x \geqslant \frac{\sqrt{2}}{2}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\left(-\infty,\dfrac12\right]$；(2) $[3-2\sqrt2,3+2\sqrt2]\cup[-3-2\sqrt2,-3+2\sqrt2]$；(3) $(a,b)\cup(c,+\infty)$；(4) $\bigcup_{k\in\mathbb Z}\left[2k\pi+\dfrac{\pi}{4},\,2k\pi+\dfrac{3\pi}{4}\right]$（即 $2k\pi+\frac\pi4\le x\le2k\pi+\frac{3\pi}4$）。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 即 $|x-1|\ge x$。若 $x&lt;1$，得 $1-x\ge x$，即 $x\le\frac12$；若 $x\ge1$，得 $x-1\ge x$，即 $-1\ge0$，无解。故解集为 $\left(-\infty,\frac12\right]$（含 $x=\frac12$）。
+(2) 存在域 $x\ne0$，且 $x+\frac1x$ 与 $x$ 同号。当 $x&gt;0$ 时 $x+\frac1x\le6\iff x^2-6x+1\le0$，得 $3-2\sqrt2\le x\le3+2\sqrt2$；由 $x\mapsto x+\frac1x$ 的对称性（奇函数），当 $x&lt;0$ 时得 $-3-2\sqrt2\le x\le-3+2\sqrt2$。
+(3) 三个零点 $a&lt;b&lt;c$ 分四段定号，最右段 $x&gt;c$ 全为正，故解集为 $(a,b)\cup(c,+\infty)$。
+(4) 在 $[0,2\pi)$ 上 $\sin x\ge\frac{\sqrt2}2$ 的解为 $\frac\pi4\le x\le\frac{3\pi}4$，再由 $2\pi$ 周期性加上全部平移。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.2-2" data-search="设 s 为非空数集. 试对下列概念给出定义: (1) s 无上界；(2) s 无界. 确界 解答 §2 2 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-2</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.2-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 S 为非空数集. 试对下列概念给出定义:
+(1) S 无上界；(2) S 无界.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 对任意 $M&gt;0$，存在 $x\in S$ 使 $x&gt;M$；(2) 对任意 $M&gt;0$，存在 $x\in S$ 使 $|x|&gt;M$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $S$ 无上界：对任意 $M&gt;0$（等价地，对任意实数 $M$），总存在 $x\in S$ 使 $x&gt;M$。换言之，不存在实数 $M$ 使 $x\le M$ 对一切 $x\in S$ 成立。
+(2) $S$ 无界：对任意 $M&gt;0$，总存在 $x\in S$ 使 $|x|&gt;M$；即 $S$ 既无上界又无下界，等价于不存在 $M&gt;0$ 使 $|x|\le M$ 对一切 $x\in S$ 成立。
+注意「无上界」与「无界」不同：如 $S=(-\infty,0)$ 有上界 $0$，却无界（无下界）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.2-3" data-search="设 s= y y=2-x^ 2 , x r （即 §2 正文中的 (3) 式）. 证明：数集 s 有上界而无下界. 确界 证明 §2 3 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.2-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $S=\{y\mid y=2-x^{2},\ x\in\mathbb{R}\}$（即 §2 正文中的 (3) 式）. 证明：数集 $S$ 有上界而无下界.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>$S=\{y\mid y=2-x^2,\ x\in\mathbb R\}$。
+有上界：对任何 $x\in\mathbb R$ 有 $x^2\ge0$，故 $y=2-x^2\le2$，即 $2$ 是 $S$ 的一个上界。
+无下界：任给 $M&gt;0$，取 $x$ 使 $x^2&gt;2-M$（当 $2-M\le0$ 时任取 $x$ 即可；当 $2-M&gt;0$ 时取 $|x|&gt;\sqrt{2-M}$），则 $y=2-x^2&lt;M$。故不存在下界，$S$ 无下界，从而无界。
+综上，$S$ 有上界而无下界（实际上 $\sup S=2$，$\inf S=-\infty$，即无下确界）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.2-4" data-search="求下列数集的上、下确界，并依定义加以验证： (1) s = x x^2 &lt; 2 ；(2) s = x x = n!,n n _+ ； (3) s = x x 为 (0,1) 上的无理数；(4) s = x x = 1 - 1 2^n , n n _+ . 确界 计算 §2 4 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.2-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列数集的上、下确界，并依定义加以验证：
+(1) $S = \{x\mid x^2 &lt; 2\}$ ；(2) $S = \{x\mid x = n!,n\in \mathbb{N}_+\}$ ； 
+(3) $S = \{x \mid x$ 为 $(0,1)$ 上的无理数；(4) $S = \left\{x \mid x = 1 - \frac{1}{2^n}, n \in \mathbb{N}_+\right\}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\sup S=\sqrt2$，$\inf S=-\sqrt2$；(2) $\sup S=+\infty$（无上界），$\inf S=1$；(3) $\sup S=1$，$\inf S=0$；(4) $\sup S=1$，$\inf S=\dfrac12$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $S=(-\sqrt2,\sqrt2)$。$\sqrt2$ 是上界；任给 $\varepsilon&gt;0$，取 $x=\max\left\{0,\sqrt2-\frac\varepsilon2\right\}\in S$，有 $x&gt;\sqrt2-\varepsilon$，故 $\sup S=\sqrt2$。同法 $-\sqrt2$ 是下界，且取 $x=\min\left\{0,-\sqrt2+\frac\varepsilon2\right\}$ 得 $x&lt;-\sqrt2+\varepsilon$，故 $\inf S=-\sqrt2$。
+(2) $n!\ge n$ 说明 $S$ 无上界，故 $\sup S=+\infty$（无上确界）；又 $1\in S$ 且 $n!\ge1$，故 $\inf S=\min S=f(1)=1$。
+(3) 一切 $x\in S$ 满足 $0&lt;x&lt;1$，故 $0$ 是下界、$1$ 是上界。任给 $\varepsilon&gt;0$，取正整数 $n&gt;\frac{\sqrt2}{\varepsilon}$，则 $\frac{\sqrt2}{n}\in(0,\varepsilon)$ 为无理数，属于 $S$，故 $\inf S=0$；同法 $1-\frac{\sqrt2}{n}\in(1-\varepsilon,1)$ 为无理数，故 $\sup S=1$。
+(4) 记 $x_n=1-\frac1{2^n}$，则 $x_1=\frac12$ 为最小元，故 $\inf S=\frac12$；又 $x_n&lt;1$ 且 $1-x_n=2^{-n}$ 可任意小，故 $\sup S=1$（$1\notin S$）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.2-5" data-search="设 s 为非空有下界数集. 证明： inf s = s = s . 确界 证明 §2 5 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.2-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $S$ 为非空有下界数集. 证明：
+inf $S = \xi \in S \Leftrightarrow \xi = \min S$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $\xi=\inf S$。
+必要性：若 $\inf S=\xi\in S$，则 $\xi$ 是 $S$ 的下界且属于 $S$，即对一切 $x\in S$ 有 $\xi\le x$，故 $\xi=\min S$。
+充分性：若 $\xi=\min S$，则 $\xi\in S$ 且 $\xi\le x\ (\forall x\in S)$，故 $\xi$ 是下界；又任给 $\varepsilon&gt;0$，取 $x=\xi\in S$ 便有 $x&lt;\xi+\varepsilon$，故 $\xi=\inf S$。
+两方向合并得 $\inf S=\xi\in S\iff\xi=\min S$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.2-6" data-search="设 s 为非空数集, 定义 s^ - = x -x s . 证明: (1) s^ - = - s ; (2) s^ - = - s . 确界 证明 §2 6 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.2-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $S$ 为非空数集, 定义 $S^{-} = \{x \mid -x \in S\}$ . 证明:
+(1) $\inf S^{-} = -\sup S$ ; (2) $\sup S^{-} = -\inf S$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $M=\sup S$，$m=\inf S$（由 $S$ 非空及确界原理存在）。
+(1) 对任何 $-x\in S^-$，有 $x\le M$，故 $-x\ge-M$，即 $-M$ 是 $S^-$ 的下界。任给 $\varepsilon&gt;0$，存在 $x\in S$ 使 $x&gt;M-\varepsilon$，则 $-x\in S^-$ 且 $-x&lt;-M+\varepsilon$。故 $\inf S^-=-M=-\sup S$。
+(2) 对任何 $-x\in S^-$，有 $x\ge m$，故 $-x\le-m$，即 $-m$ 是 $S^-$ 的上界。任给 $\varepsilon&gt;0$，存在 $x\in S$ 使 $x&lt;m+\varepsilon$，则 $-x&gt;-m-\varepsilon$。故 $\sup S^-=-m=-\inf S$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.2-7" data-search="设 a, b 皆为非空有界数集, 定义数集 a + b = z z = x + y, x a, y b . 证明：(1) (a + b) = a + b ；(2) (a + b) = a + b . 确界 有界性 证明 §2 7 §2 数集·确界原理">
+          <div class="prob-head">
+            <span class="prob-num">1.2-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.2-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 A, B 皆为非空有界数集, 定义数集
+$$
+A + B = \{z \mid z = x + y, x \in A, y \in B \}.
+$$
+证明：(1) $\sup (A + B) = \sup A + \sup B$ ；(2) $\inf (A + B) = \inf A + \inf B$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $M_A=\sup A$，$M_B=\sup B$，$m_A=\inf A$，$m_B=\inf B$。
+(1) 对任何 $z=x+y\in A+B$，有 $x\le M_A$，$y\le M_B$，故 $z\le M_A+M_B$，即 $M_A+M_B$ 是上界。任给 $\varepsilon&gt;0$，取 $x\in A$ 使 $x&gt;M_A-\frac\varepsilon2$，$y\in B$ 使 $y&gt;M_B-\frac\varepsilon2$，则 $z=x+y\in A+B$ 且 $z&gt;M_A+M_B-\varepsilon$。故 $\sup(A+B)=M_A+M_B$。
+(2) 对任何 $z=x+y\in A+B$，有 $x\ge m_A$，$y\ge m_B$，故 $z\ge m_A+m_B$，即下界。任给 $\varepsilon&gt;0$，取 $x\in A$ 使 $x&lt;m_A+\frac\varepsilon2$，$y\in B$ 使 $y&lt;m_B+\frac\varepsilon2$，则 $z&lt;m_A+m_B+\varepsilon$。故 $\inf(A+B)=m_A+m_B$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-1.3" aria-labelledby="heading-1.3">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§3</span>
+            <h2 id="heading-1.3">函数概念</h2>
+          </div>
+          <span class="group-count">12 题</span>
+        </div>
+        <article class="prob" id="q-1.3-1" data-search="试作下列函数的图像： (1) y = x^ 2 + 1 ; (2) y = (x + 1)^ 2 ; (3) y = 1 - (x + 1)^ 2 ; (4) y = sgn ( x) ; (5) y = cases 3x, &amp; |x| &gt; 1, x^3, &amp; |x| &lt; 1, 3, &amp; |x| = 1. cases 函数 函数图像 作图 §3 1 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-1</span>
+            <span class="prob-type">作图</span>
+            <a class="q-anchor" href="#q-1.3-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试作下列函数的图像：
+(1) $y = x^{2} + 1$ ; (2) $y = (x + 1)^{2}$ ; (3) $y = 1 - (x + 1)^{2}$ ; 
+(4) $y = \text{sgn}(\sin x)$ ; (5) $y = \begin{cases} 3x, &amp; |x| &gt; 1, \\ x^3, &amp; |x| &lt; 1, \\ 3, &amp; |x| = 1. \end{cases}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（五条曲线的形状见解析所述）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 将 $y=x^2$ 的图像向上平移 $1$ 个单位，得到抛物线，顶点 $(0,1)$，开口向上，关于 $y$ 轴对称。
+(2) 将 $y=x^2$ 的图像向左平移 $1$ 个单位，得到抛物线，顶点 $(-1,0)$，开口向上。
+(3) 将 $y=x^2$ 的图像先关于 $x$ 轴翻折，再向上平移 $1$ 个单位，得到开口向下的抛物线，顶点 $(-1,1)$，与 $x$ 轴交于 $x=-2,0$。
+(4) 按 $2\pi$ 为周期画水平线段：$x\in(2k\pi,(2k+1)\pi)$ 时 $y=1$，$x\in((2k+1)\pi,(2k+2)\pi)$ 时 $y=-1$，$x=k\pi$ 时 $y=0$。
+(5) $|x|&gt;1$ 时为直线 $y=3x$ 的两支；$|x|&lt;1$ 时为三次曲线 $y=x^3$；$x=\pm1$ 处函数值单独规定为 $3$，所以图像在这两点与两侧的直线/曲线不衔接，应画成两个孤立点 $(-1,3)$、$(1,3)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-2" data-search="试比较函数 y = a^x 与 y = _a x 分别当 a = 2 和 a = 1 2 时的图像. 函数 函数图像 作图 §3 2 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-2</span>
+            <span class="prob-type">作图</span>
+            <a class="q-anchor" href="#q-1.3-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试比较函数 $y = a^x$ 与 $y = \log_a x$ 分别当 $a = 2$ 和 $a = \frac{1}{2}$ 时的图像.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>$y=2^x$ 与 $y=\log_2 x$ 互为反函数，图像关于直线 $y=x$ 对称：前者过 $(0,1)$、严格增、恒正、以 $x$ 轴为水平渐近线；后者过 $(1,0)$、严格增、定义域 $(0,+\infty)$、以 $y$ 轴为竖直渐近线。
+$a=\frac12$ 时 $y=\left(\frac12\right)^x=2^{-x}$ 与 $y=\log_{1/2}x=-\log_2 x$ 也互为反函数，图像同样关于 $y=x$ 对称，但二者都严格递减，分别过 $(0,1)$ 与 $(1,0)$。
+两组的差别：$a=2$ 时 $y=2^x$ 的图像在直线 $y=x$ 上方、$y=\log_2 x$ 的在下方；$a=\frac12$ 时位置相反。且 $y=\left(\frac12\right)^x$ 是 $y=2^x$ 关于 $y$ 轴的对称像，$y=\log_{1/2}x$ 是 $y=\log_2 x$ 关于 $x$ 轴的对称像。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-3" data-search="根据图1-4写出定义在 [0,1] 上的分段函数 f_ 1 (x) 和 f_ 2 (x) 的解析表示式. 图1-4 函数 解答 §3 3 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-3</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.3-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">根据图1-4写出定义在 $[0,1]$ 上的分段函数 $f_{1}(x)$ 和 $f_{2}(x)$ 的解析表示式.
+
+<figure class="figure"><img src="assets/img/fig-1-4.png" alt="教材图 1-4：两个分段线性函数的图像" loading="lazy"><figcaption>教材图 1-4</figcaption></figure></div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f_1(x)=\begin{cases}4x,&amp;0\le x\le\dfrac12,\\[2pt]4-4x,&amp;\dfrac12&lt;x\le1;\end{cases}$
+$f_2(x)=\begin{cases}16x,&amp;0\le x\le\dfrac14,\\[2pt]8-16x,&amp;\dfrac14&lt;x\le\dfrac12,\\[2pt]0,&amp;\dfrac12&lt;x\le1.\end{cases}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>$f_1$：折线过 $(0,0)$、$\left(\frac12,2\right)$，斜率 $4$，故 $0\le x\le\frac12$ 时 $f_1(x)=4x$；又过 $\left(\frac12,2\right)$、$(1,0)$，斜率 $-4$，故 $\frac12\le x\le1$ 时 $f_1(x)=2-4\left(x-\frac12\right)=4-4x$。
+$f_2$：过 $(0,0)$、$\left(\frac14,4\right)$，斜率 $16$，故 $0\le x\le\frac14$ 时 $f_2(x)=16x$；又过 $\left(\frac14,4\right)$、$\left(\frac12,0\right)$，斜率 $-16$，故 $\frac14\le x\le\frac12$ 时 $f_2(x)=4-16\left(x-\frac14\right)=8-16x$；该尖峰之外取 $0$，故 $f_2(x)=0\ \left(\frac12&lt;x\le1\right)$。（若教材图 1-4 中 $f_2$ 只在 $\left[0,\frac12\right]$ 上给出，则去掉末段。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-4" data-search="确定下列初等函数的存在域： (1) y = ( x) ; (2) y = ( x) ; (3) y = ( x 10 ) ; (4) y = ( x 10 ) . 函数 初等函数 解答 §3 4 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-4</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.3-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">确定下列初等函数的存在域：
+(1) $y = \sin(\sin x)$ ; (2) $y = \lg(\lg x)$ ;
+(3) $y = \arcsin\left(\lg \frac{x}{10}\right)$ ; (4) $y = \lg\left(\arcsin \frac{x}{10}\right)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\mathbb R$；(2) $(1,+\infty)$；(3) $[1,100]$；(4) $(0,10]$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 内层 $\sin x$ 的值域 $[-1,1]$ 含于外层 $\sin u$ 的存在域 $\mathbb R$，故存在域为 $\mathbb R$。
+(2) 需 $\lg x&gt;0$，即 $x&gt;1$，存在域 $(1,+\infty)$。
+(3) 需 $-1\le\lg\dfrac{x}{10}\le1$，即 $\dfrac1{10}\le\dfrac{x}{10}\le10$，得 $1\le x\le100$。
+(4) 需 $\arcsin\dfrac{x}{10}&gt;0$，再由 $\arcsin$ 的值域 $[-\frac\pi2,\frac\pi2]$ 得 $0&lt;\dfrac{x}{10}\le1$，即 $0&lt;x\le10$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-5" data-search="设函数 f (x) = array l l 2 + x, &amp; x 0, 2 ^ x , &amp; x &gt; 0. array . 求：(1) f(-3), f(0), f(1) ; (2) f( x) - f(0), f(- x) - f(0) ( x &gt; 0) . 函数 计算 §3 5 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.3-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数
+
+$$
+f (x) = \left\{ \begin{array}{l l} 2 + x, &amp; x \leqslant 0, \\ 2 ^ {x}, &amp; x &gt; 0. \end{array} \right.
+$$
+
+
+求：(1) $f(-3), f(0), f(1)$ ; (2) $f(\Delta x) - f(0), f(-\Delta x) - f(0) (\Delta x &gt; 0)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f(-3)=-1$，$f(0)=2$，$f(1)=2$；(2) $f(\Delta x)-f(0)=2^{\Delta x}-2$，$f(-\Delta x)-f(0)=-\Delta x$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>由分段定义：$x\le0$ 时 $f(x)=2+x$，$x&gt;0$ 时 $f(x)=2^x$。
+(1) $f(-3)=2+(-3)=-1$；$f(0)=2+0=2$；$f(1)=2^1=2$。
+(2) 因 $\Delta x&gt;0$ 用第二式：$f(\Delta x)=2^{\Delta x}$，故 $f(\Delta x)-f(0)=2^{\Delta x}-2$；又 $-\Delta x&lt;0$ 用第一式：$f(-\Delta x)=2-\Delta x$，故 $f(-\Delta x)-f(0)=-\Delta x$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-6" data-search="设函数 f(x) = 1 1 + x ，求 f(2 + x), f(2x), f(x^2), f(f(x)), f ( 1 f(x) ) . 函数 计算 §3 6 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.3-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f(x) = \frac{1}{1 + x}$ ，求 $f(2 + x), f(2x), f(x^2), f(f(x)), f\left(\frac{1}{f(x)}\right)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f(2+x)=\dfrac{1}{3+x}$，$f(2x)=\dfrac{1}{1+2x}$，$f(x^2)=\dfrac{1}{1+x^2}$，$f(f(x))=\dfrac{1+x}{2+x}$，$f\left(\dfrac{1}{f(x)}\right)=\dfrac{1}{2+x}$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>$f(x)=\dfrac{1}{1+x}$，逐一代入：
+$$f(2+x)=\frac{1}{1+(2+x)}=\frac{1}{3+x},\qquad f(2x)=\frac{1}{1+2x},\qquad f(x^2)=\frac{1}{1+x^2}.$$
+再算
+$$f(f(x))=\frac{1}{1+\frac{1}{1+x}}=\frac{1+x}{(1+x)+1}=\frac{1+x}{2+x}.$$
+最后 $\dfrac{1}{f(x)}=1+x$，故 $f\left(\dfrac{1}{f(x)}\right)=f(1+x)=\dfrac{1}{1+(1+x)}=\dfrac{1}{2+x}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-7" data-search="试问下列函数是由哪些初等函数复合而成： (1) y=(1+x)^ 20 ; (2) y=( x^ 2 )^ 2 ; (3) y= (1+ 1+x^ 2 ) ; (4) y=2^ 2x . 函数 复合函数 初等函数 辨析 §3 7 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-7</span>
+            <span class="prob-type">辨析</span>
+            <a class="q-anchor" href="#q-1.3-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试问下列函数是由哪些初等函数复合而成：
+(1) $y=(1+x)^{20}$ ; (2) $y=(\arcsin x^{2})^{2}$ ;
+(3) $y=\lg(1+\sqrt{1+x^{2}})$ ; (4) $y=2^{\sin2x}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $y=u^{20}$，$u=1+x$；(2) $y=u^{2}$，$u=\arcsin v$，$v=x^{2}$；(3) $y=\lg u$，$u=1+v$，$v=\sqrt w$，$w=1+x^{2}$；(4) $y=2^{u}$，$u=\sin v$，$v=2x$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>按「内层→外层」的顺序分解：
+(1) $u=1+x$（一次函数），$y=u^{20}$（幂函数）。
+(2) $v=x^2$，$u=\arcsin v$，$y=u^2$，即 $y=(\arcsin x^2)^2$。
+(3) $w=1+x^2$，$v=\sqrt w$，$u=1+v$，$y=\lg u$，即 $y=\lg\left(1+\sqrt{1+x^2}\right)$。
+(4) $v=2x$，$u=\sin v$，$y=2^u$，即 $y=2^{\sin2x}$。
+以上各层依次都是基本初等函数，作有限次复合即得原函数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-8" data-search="在什么条件下, 函数 y = a x + b c x + d 的反函数就是它本身？ 函数 反函数 解答 §3 8 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-8</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.3-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">在什么条件下, 函数
+$$
+y = \frac {a x + b}{c x + d}
+$$
+的反函数就是它本身？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$a+d=0$（且 $ad-bc\ne0$）；另有平凡情形 $f(x)=x$，即 $a=d\ne0$、$b=c=0$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $y=\dfrac{ax+b}{cx+d}$（$ad-bc\ne0$）。由 $y(cx+d)=ax+b$ 得 $(cy-a)x=b-dy$，故
+$$f^{-1}(x)=\frac{b-dx}{cx-a}.$$
+要求 $f^{-1}=f$，即在存在域内恒有 $\dfrac{b-dx}{cx-a}=\dfrac{ax+b}{cx+d}$，交叉相乘整理得
+$$(a+d)\big(cx^2-(a-d)x-b\big)\equiv0.$$
+故 $a+d=0$ 时恒成立：此时 $ad-bc=-(a^2+bc)\ne0$，$f$ 确为非退化分式线性函数，且直接验证得 $f(f(x))=x$。若 $a+d\ne0$，则须 $c=0$、$a=d$、$b=0$，即 $f(x)=x$。故一般条件下（$c\ne0$ 或 $b\ne0$）充要条件为 $a+d=0$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-9" data-search="试作函数 y = ( x) 的图像. 函数 函数图像 作图 §3 9 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-9</span>
+            <span class="prob-type">作图</span>
+            <a class="q-anchor" href="#q-1.3-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试作函数 $y = \arcsin (\sin x)$ 的图像.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$y=\arcsin(\sin x)$ 是以 $2\pi$ 为周期的三角波：在 $\left[k\pi-\frac\pi2,k\pi+\frac\pi2\right]$ 上 $y=(-1)^k(x-k\pi)$，值域 $\left[-\frac\pi2,\frac\pi2\right]$，峰 $\frac\pi2$ 在 $x=2k\pi+\frac\pi2$，谷 $-\frac\pi2$ 在 $x=2k\pi-\frac\pi2$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>$y$ 以 $2\pi$ 为周期（$\sin$ 以 $2\pi$ 为周期）。在 $\left[-\frac\pi2,\frac\pi2\right]$ 上 $\sin$ 严格增且取遍 $[-1,1]$，故 $y=x$。
+对 $x\in\left[k\pi-\frac\pi2,k\pi+\frac\pi2\right]$，令 $u=(-1)^k(x-k\pi)\in\left[-\frac\pi2,\frac\pi2\right]$：$k$ 偶时 $\sin u=\sin(x-k\pi)=\sin x$；$k$ 奇时 $u=k\pi-x$，$\sin u=\sin(k\pi-x)=\sin x$。故 $y=u=(-1)^k(x-k\pi)$。
+图像为锯齿形（三角波）：$\left[2k\pi-\frac\pi2,2k\pi+\frac\pi2\right]$ 上斜率为 $1$，$\left[2k\pi+\frac\pi2,2k\pi+\frac{3\pi}2\right]$ 上斜率为 $-1$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-10" data-search="试问下列等式是否成立： (1) ( x) = x, x r ; (2) ( x) = x, x k + 2 , k = 0, 1, 2, . 函数 辨析 §3 10 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-10</span>
+            <span class="prob-type">辨析</span>
+            <a class="q-anchor" href="#q-1.3-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试问下列等式是否成立：
+(1) $\tan (\arctan x) = x, x \in \mathbb{R}$ ; 
+(2) $\arctan (\tan x) = x, x \neq k\pi + \frac{\pi}{2}, k = 0, \pm 1, \pm 2, \dots.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 成立；(2) 不成立，仅当 $x\in\left(-\frac\pi2,\frac\pi2\right)$ 时成立，一般有 $\arctan(\tan x)=x-k\pi$（$k$ 使结果落入 $\left(-\frac\pi2,\frac\pi2\right)$）。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $\arctan$ 的值域为 $\left(-\frac\pi2,\frac\pi2\right)$，$\tan$ 在其上为恒等映射，故对一切 $x\in\mathbb R$ 有 $\tan(\arctan x)=x$。
+(2) 反例：$x=\frac{3\pi}4$，$\tan\frac{3\pi}4=-1$，$\arctan(-1)=-\frac\pi4\ne\frac{3\pi}4$，故等式不成立。原因是 $\arctan y$ 的值总落在 $\left(-\frac\pi2,\frac\pi2\right)$ 内，而 $x$ 可超出该区间。一般地 $\arctan(\tan x)=x-k\pi$，其中 $k$ 为使 $x-k\pi\in\left(-\frac\pi2,\frac\pi2\right)$ 的整数；等式成立的充要条件是 $x\in\left(-\frac\pi2,\frac\pi2\right)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-11" data-search="试问 y = |x| 是初等函数吗？ 函数 初等函数 辨析 §3 11 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-11</span>
+            <span class="prob-type">辨析</span>
+            <a class="q-anchor" href="#q-1.3-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试问 $y = |x|$ 是初等函数吗？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>是，因为 $|x|=\sqrt{x^2}$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>$|x|=\sqrt{x^2}$。它由幂函数复合而成：$u=x^2$（幂函数），$y=u^{1/2}=\sqrt u$（幂函数），二者都是基本初等函数，有限次复合仍为初等函数。
+故 $y=|x|$ 是初等函数（定义域 $\mathbb R$，图像是两条射线组成的折线）。这说明初等函数的图像不一定是「光滑」曲线；初等函数只要求能由基本初等函数经有限次四则运算与复合表示。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.3-12" data-search="证明关于函数 y = [x] 的如下不等式： (1) 当 x &gt; 0 时, 1 - x &lt; x [ 1 x ] 1 ; (2) 当 x &lt; 0 时, 1 x [ 1 x ] &lt; 1 - x . 函数 不等式 证明 §3 12 §3 函数概念">
+          <div class="prob-head">
+            <span class="prob-num">1.3-12</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.3-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明关于函数 $y = [x]$ 的如下不等式：
+(1) 当 x &gt; 0 时, $1 - x &lt; x \left[ \frac{1}{x} \right] \leqslant 1$ ;
+(2) 当 $x &lt; 0$ 时, $1 \leqslant x\left[\frac{1}{x}\right] &lt; 1 - x$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 设 $x&gt;0$。若 $x&gt;1$，则 $\left[\dfrac1x\right]=0$，$x\left[\dfrac1x\right]=0$，而 $1-x&lt;0$，不等式成立。若 $0&lt;x\le1$，令 $n=\left[\dfrac1x\right]\ge1$，则 $n\le\dfrac1x&lt;n+1$，即 $\dfrac1{n+1}&lt;x\le\dfrac1n$。于是
+$$x\left[\frac1x\right]=xn\le x\cdot\frac1x=1,$$
+又由 $n&gt;\dfrac1x-1$ 得 $xn&gt;x\left(\dfrac1x-1\right)=1-x$。故 $1-x&lt;x\left[\dfrac1x\right]\le1$。
+(2) 设 $x&lt;0$，令 $n=\left[\dfrac1x\right]$，则 $n\le\dfrac1x&lt;n+1$，且 $n\le-1$。用负数 $x$ 乘各边反号：
+$$xn\ge1&gt;x(n+1)=xn+x,$$
+即 $xn\ge1$ 且 $xn&lt;1-x$。故 $1\le x\left[\dfrac1x\right]&lt;1-x$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-1.4" aria-labelledby="heading-1.4">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§4</span>
+            <h2 id="heading-1.4">具有某些特性的函数</h2>
+          </div>
+          <span class="group-count">13 题</span>
+        </div>
+        <article class="prob" id="q-1.4-1" data-search="证明： f(x) = x x^2 + 1 是 r 上的有界函数. 函数性质 有界性 证明 §4 1 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明： $f(x) = \frac{x}{x^2 + 1}$ 是 R 上的有界函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析，事实上 $|f(x)|\le\dfrac12$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>因 $x^2+1\ge2|x|$（等价于 $(|x|-1)^2\ge0$），故当 $x\ne0$ 时
+$$|f(x)|=\frac{|x|}{x^2+1}\le\frac{|x|}{2|x|}=\frac12;$$
+当 $x=0$ 时 $f(0)=0$。故对一切 $x\in\mathbb R$ 有 $|f(x)|\le\frac12$，即 $f$ 在 $\mathbb R$ 上有界（且 $\sup f=\frac12$，$\inf f=-\frac12$，分别在 $x=1$、$x=-1$ 处达到）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-2" data-search="（1）叙述无界函数的定义； (2) 证明: f(x) = 1 x^2 为(0,1)上的无界函数; (3) 举出函数 f 的例子, 使 f 为闭区间 [0,1] 上的无界函数. 函数性质 证明 §4 2 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">（1）叙述无界函数的定义；
+(2) 证明: $f(x) = \frac{1}{x^2}$ 为(0,1)上的无界函数;
+(3) 举出函数 f 的例子, 使 f 为闭区间 $[0,1]$ 上的无界函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 见解析；(2) 见解析；(3) 例：$f(x)=\dfrac1x\ (0&lt;x\le1)$，$f(0)=0$，它在 $[0,1]$ 上无界。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f$ 在 $D$ 上无界，指对任意 $M&gt;0$，都存在 $x\in D$ 使 $|f(x)|&gt;M$；等价地，不存在正数 $M$ 使 $|f(x)|\le M$ 对一切 $x\in D$ 成立。
+(2) 任给 $M&gt;0$：若 $M\le4$，取 $x=\frac12\in(0,1)$，则 $f(x)=4\ge M$；若 $M&gt;4$，取 $x=\dfrac1{\sqrt{2M}}\in(0,1)$，则 $f(x)=2M&gt;M$。故 $f(x)=\frac1{x^2}$ 在 $(0,1)$ 上无界。
+(3) 取 $f(x)=\dfrac1x\ (0&lt;x\le1)$，$f(0)=0$。对任意 $M&gt;0$，取 $x=\dfrac1M$；当 $M&gt;1$ 时 $x\in(0,1)$，且 $f(x)=M$，故 $f$ 在闭区间 $[0,1]$ 上无界。这说明定义在闭区间上的函数不一定有界；本例在 $x=0$ 附近无界。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-3" data-search="证明下列函数在指定区间上的单调性： (1) y = 3x - 1 在 (-∞, +∞) 上严格递增； (2) y = x 在 [- 2 , 2 ] 上严格递增； (3) y = x 在 [0, ] 上严格递减. 函数性质 单调性 证明 §4 3 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明下列函数在指定区间上的单调性：
+(1) $y = 3x - 1$ 在 $(-∞, +∞)$ 上严格递增；
+(2) $y = \sin x$ 在 $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ 上严格递增；
+(3) $y = \cos x$ 在 $[0, \pi]$ 上严格递减.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 任取 $x_1&lt;x_2$，则 $y_2-y_1=3(x_2-x_1)&gt;0$，故在 $(-\infty,+\infty)$ 上严格增。
+(2) 任取 $-\frac\pi2\le x_1&lt;x_2\le\frac\pi2$，由和差化积
+$$\sin x_2-\sin x_1=2\cos\frac{x_1+x_2}{2}\sin\frac{x_2-x_1}{2}.$$
+此时 $\frac{x_2-x_1}{2}\in\left(0,\frac\pi2\right]$，正弦为正；$\frac{x_1+x_2}{2}\in\left(-\frac\pi2,\frac\pi2\right)$，余弦为正，故差 $&gt;0$，严格增。
+(3) 任取 $0\le x_1&lt;x_2\le\pi$，由
+$$\cos x_2-\cos x_1=-2\sin\frac{x_1+x_2}{2}\sin\frac{x_2-x_1}{2},$$
+其中 $\frac{x_1+x_2}{2}\in\left(0,\pi\right)$（因 $x_1&lt;x_2$），正弦为正；$\frac{x_2-x_1}{2}\in\left(0,\frac\pi2\right)$，正弦为正，故差 $&lt;0$，即 $\cos x_2&lt;\cos x_1$，在 $[0,\pi]$ 上严格减。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-4" data-search="判别下列函数的奇偶性： (1) f(x) = 1 2 x^4 + x^2 - 1 ; (2) f(x) = x + x ; (3) f(x) = x^2 e^ -x^2 ; (4) f(x) = (x + 1 + x^2 ) . 函数性质 解答 §4 4 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-4</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.4-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">判别下列函数的奇偶性：
+(1) $f(x) = \frac{1}{2} x^4 + x^2 - 1$ ; (2) $f(x) = x + \sin x$ ; (3) $f(x) = x^2 e^{-x^2}$ ; (4) $f(x) = \lg (x + \sqrt{1 + x^2})$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 偶函数；(2) 奇函数；(3) 偶函数；(4) 奇函数。</div>
+              <div class="solution-box"><span class="info-label">详解</span>四者的定义域均为 $\mathbb R$，关于原点对称。
+(1) $f(-x)=\frac12x^4+x^2-1=f(x)$，偶。
+(2) $f(-x)=-x+\sin(-x)=-x-\sin x=-f(x)$，奇。
+(3) $f(-x)=(-x)^2e^{-(-x)^2}=x^2e^{-x^2}=f(x)$，偶。
+(4) 因 $\left(\sqrt{1+x^2}-x\right)\left(\sqrt{1+x^2}+x\right)=1$，故
+$$f(-x)=\lg\left(\sqrt{1+x^2}-x\right)=\lg\frac{1}{\sqrt{1+x^2}+x}=-f(x),$$
+为奇函数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-5" data-search="求下列函数的周期： (1) ^2 x ; (2) 3x ; (3) x 2 + 2 x 3 . 函数性质 周期性 计算 §4 5 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.4-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的周期：
+(1) $\cos^2 x$ ; (2) $\tan 3x$ ; (3) $\cos \frac{x}{2} + 2\sin \frac{x}{3}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\pi$；(2) $\dfrac\pi3$；(3) $12\pi$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $\cos^2x=\dfrac{1+\cos2x}{2}$，其周期为 $\dfrac{2\pi}{2}=\pi$（且 $\pi$ 是最小正周期）。
+(2) $\tan 3x$ 的周期为 $\dfrac{\pi}{3}$。
+(3) $\cos\dfrac x2$ 的（最小正）周期为 $4\pi$，$2\sin\dfrac x3$ 的为 $6\pi$。二者之比 $\dfrac{4\pi}{6\pi}=\dfrac23$ 为有理数，故和函数以 $\operatorname{lcm}$ 意义下的 $12\pi$ 为周期：$12\pi$ 是 $4\pi$ 与 $6\pi$ 的公共倍数，确为周期；又若 $T$ 为周期，比较两个频率（三角函数的线性无关性）可知 $T$ 必同时为 $4\pi$ 与 $6\pi$ 的整数倍，故最小正周期为 $12\pi$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-6" data-search="设函数 f 定义在 [-a, a] 上，证明： (1) f(x) = f(x) + f(-x), x [-a, a] 为偶函数； (2) g(x) = f(x) - f(-x), x [-a, a] 为奇函数； (3) f 可表示为某个奇函数与某个偶函数之和. 函数性质 奇偶性 证明 §4 6 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 定义在 $[-a, a]$ 上，证明：
+(1) $F(x) = f(x) + f(-x), x \in [-a, a]$ 为偶函数；
+(2) $G(x) = f(x) - f(-x), x \in [-a, a]$ 为奇函数；
+(3) f 可表示为某个奇函数与某个偶函数之和.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) $F(-x)=f(-x)+f(-(-x))=f(-x)+f(x)=F(x)$，故 $F$ 为偶函数。
+(2) $G(-x)=f(-x)-f(-(-x))=f(-x)-f(x)=-G(x)$，故 $G$ 为奇函数。
+(3) 取 $F(x)=f(x)+f(-x)$，$G(x)=f(x)-f(-x)$，由 (1)(2) 知 $F$ 偶、$G$ 奇，且
+$$f(x)=\frac12F(x)+\frac12G(x)=\frac{f(x)+f(-x)}{2}+\frac{f(x)-f(-x)}{2},$$
+即 $f$ 表为偶函数 $\frac12F$ 与奇函数 $\frac12G$ 之和（定义域 $[-a,a]$ 关于原点对称，$F,G$ 均有定义）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-7" data-search="由三角函数的两角和(差)公式 array l ( ) = , ( ) = , array 推出： (1) 和差化积公式 + = 2 + 2 - 2 , - = 2 - 2 + 2 , + = 2 + 2 - 2 , - = - 2 + 2 - 2 ; (2) 积化和差公式 = 1 2 ( ( - ) - ( + )), = 1 2 ( ( + ) + ( - )), = 1 2 ( ( + ) + ( - )). 函数性质 解答 §4 7 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-7</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.4-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">由三角函数的两角和(差)公式
+$$
+\begin{array}{l} \sin (\alpha \pm \beta) = \sin \alpha \cos \beta \pm \sin \beta \cos \alpha , \\ \cos (\alpha \pm \beta) = \cos \alpha \cos \beta \mp \sin \alpha \sin \beta , \end{array}
+$$
+推出：
+(1) 和差化积公式
+$$
+\sin \alpha + \sin \beta = 2 \sin \frac {\alpha + \beta}{2} \cos \frac {\alpha - \beta}{2},
+$$
+$$
+\sin \alpha - \sin \beta = 2 \sin \frac {\alpha - \beta}{2} \cos \frac {\alpha + \beta}{2},
+$$
+$$
+\cos \alpha + \cos \beta = 2 \cos \frac {\alpha + \beta}{2} \cos \frac {\alpha - \beta}{2},
+$$
+$$
+\cos \alpha - \cos \beta = - 2 \sin \frac {\alpha + \beta}{2} \sin \frac {\alpha - \beta}{2};
+$$
+(2) 积化和差公式
+$$
+\sin \alpha \sin \beta = \frac {1}{2} (\cos (\alpha - \beta) - \cos (\alpha + \beta)),
+$$
+$$
+\sin \alpha \cos \beta = \frac {1}{2} (\sin (\alpha + \beta) + \sin (\alpha - \beta)),
+$$
+$$
+\cos \alpha \cos \beta = \frac {1}{2} (\cos (\alpha + \beta) + \cos (\alpha - \beta)).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>令 $u=\dfrac{\alpha+\beta}{2}$，$v=\dfrac{\alpha-\beta}{2}$，则 $\alpha=u+v$，$\beta=u-v$。
+(1) 由两角和差公式
+$$\sin\alpha+\sin\beta=\sin(u+v)+\sin(u-v)=2\sin u\cos v,$$
+$$\cos\alpha+\cos\beta=2\cos u\cos v,\qquad \cos\alpha-\cos\beta=-2\sin u\sin v,$$
+即得关于 $\cos$ 的两式与 $\sin\alpha+\sin\beta$ 一式；再把 $\beta$ 换为 $-\beta$（相当于 $u,v$ 互换）即得 $\sin\alpha-\sin\beta=2\sin\dfrac{\alpha-\beta}{2}\cos\dfrac{\alpha+\beta}{2}$。
+(2) $\sin(\alpha+\beta)$ 与 $\sin(\alpha-\beta)$ 两式相加、相减，分别得
+$$\sin\alpha\cos\beta=\frac12\left[\sin(\alpha+\beta)+\sin(\alpha-\beta)\right],\quad \cos\alpha\sin\beta=\frac12\left[\sin(\alpha+\beta)-\sin(\alpha-\beta)\right];$$
+$\cos(\alpha+\beta)$ 与 $\cos(\alpha-\beta)$ 两式相加、相减，分别得
+$$\cos\alpha\cos\beta=\frac12\left[\cos(\alpha+\beta)+\cos(\alpha-\beta)\right],\quad \sin\alpha\sin\beta=\frac12\left[\cos(\alpha-\beta)-\cos(\alpha+\beta)\right].$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-8" data-search="设 f, g 为定义在 d 上的有界函数，满足 f (x) g (x), x d. 证明：(1) _ x d f(x) _ x d g(x) ；(2) _ x d f(x) _ x d g(x) . 函数性质 有界性 证明 §4 8 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f, g$ 为定义在 $D$ 上的有界函数，满足
+$$
+f (x) \leqslant g (x), \quad x \in D.
+$$
+证明：(1) $\sup_{x\in D}f(x)\leqslant \sup_{x\in D}g(x)$ ；(2) $\inf_{x\in D}f(x)\leqslant \inf_{x\in D}g(x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 对任何 $x\in D$，由 $f(x)\le g(x)$ 及 $g(x)\le\sup\limits_D g$ 得 $f(x)\le\sup\limits_D g$，即 $\sup\limits_D g$ 是数集 $\{f(x)\mid x\in D\}$ 的上界，故 $\sup\limits_D f\le\sup\limits_D g$。
+(2) 对任何 $x\in D$，由 $\inf\limits_D f\le f(x)\le g(x)$ 得 $\inf\limits_D f\le g(x)$，即 $\inf\limits_D f$ 是 $\{g(x)\}$ 的下界，故 $\inf\limits_D f\le\inf\limits_D g$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-9" data-search="设 f 为定义在 d 上的有界函数, 证明: (1) _ x d - f (x) = - _ x d f (x); (2) _ x d - f (x) = - _ x d f (x). 函数性质 有界性 确界 证明 §4 9 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为定义在 $D$ 上的有界函数, 证明:
+$$
+(1) \sup _ {x \in D} \{- f (x) \} = - \inf _ {x \in D} f (x); \quad (2) \inf _ {x \in D} \{- f (x) \} = - \sup _ {x \in D} f (x).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $m=\inf\limits_D f$，$M=\sup\limits_D f$。
+(1) 对一切 $x\in D$ 有 $f(x)\ge m$，故 $-f(x)\le-m$，即 $-m$ 是 $\{-f(x)\}$ 的上界。任给 $\varepsilon&gt;0$，存在 $x_0\in D$ 使 $f(x_0)&lt;m+\varepsilon$，从而 $-f(x_0)&gt;-m-\varepsilon$。故 $\sup\limits_D\{-f(x)\}=-m=-\inf\limits_D f$。
+(2) 对一切 $x$ 有 $f(x)\le M$，故 $-f(x)\ge-M$，即 $-M$ 是下界。任给 $\varepsilon&gt;0$，存在 $x_0$ 使 $f(x_0)&gt;M-\varepsilon$，从而 $-f(x_0)&lt;-M+\varepsilon$。故 $\inf\limits_D\{-f(x)\}=-M=-\sup\limits_D f$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-10" data-search="证明: x 在 (- 2 , 2 ) 上无界, 而在任一闭区间 [a, b] (- 2 , 2 ) 上有界. 函数性质 有界性 证明 §4 10 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: $\tan x$ 在 $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ 上无界, 而在任一闭区间 $[a, b] \subset \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ 上有界.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>无界：任给 $M&gt;0$，取 $x=\arctan(M+1)\in\left(-\frac\pi2,\frac\pi2\right)$，则 $\tan x=M+1&gt;M$，故 $\tan x$ 在 $\left(-\frac\pi2,\frac\pi2\right)$ 上无界。
+有界：设 $[a,b]\subset\left(-\frac\pi2,\frac\pi2\right)$。$\tan$ 在 $[a,b]$ 上严格增，故对一切 $x\in[a,b]$ 有 $\tan a\le\tan x\le\tan b$，于是
+$$|\tan x|\le\max\{|\tan a|,|\tan b|\},$$
+即 $\tan x$ 在 $[a,b]$ 上有界（这里只用了 $\tan$ 在闭子区间上的严格单调性）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-11" data-search="讨论狄利克雷函数 d (x) = array l l 1, &amp; x 为有理数 , 0, &amp; x 为无理数 array . 的有界性、单调性与周期性. 函数性质 单调性 周期性 有界性 讨论 §4 11 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-11</span>
+            <span class="prob-type">讨论</span>
+            <a class="q-anchor" href="#q-1.4-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">讨论狄利克雷函数
+$$
+D (x) = \left\{ \begin{array}{l l} 1, &amp; x \text {为有理数}, \\ 0, &amp; x \text {为无理数} \end{array} \right.
+$$
+的有界性、单调性与周期性.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>有界（$0\le D(x)\le1$）；在任何区间上都不单调；以任意非零有理数为周期，从而没有最小正周期。</div>
+              <div class="solution-box"><span class="info-label">详解</span>有界性：$D(x)$ 只取 $0,1$，故 $0\le D(x)\le1$，有界。
+单调性：任何区间内既有有理数又有无理数，故 $D$ 在其中既取到 $1$ 又取到 $0$；在其上取有理数 $r_1&lt;r_2$ 得 $D(r_1)=D(r_2)$，取无理数 $\alpha_1&lt;\alpha_2$ 同理，故在任意区间上既不增也不减，即处处不单调。
+周期性：设 $r\in\mathbb Q$，$r\ne0$，则 $x+r$ 为有理数 $\iff x$ 为有理数，故 $D(x+r)=D(x)$ 对一切 $x$ 成立，$r$ 是周期。反之若 $T$ 是周期，取 $x=0$ 得 $D(T)=D(0)=1$，故 $T$ 必为有理数。因此周期集恰为全体非零有理数，无最小正周期。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-12" data-search="证明： f(x) = x + x 在 r 上严格增. 函数性质 证明 §4 12 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-12</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.4-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明： $f(x) = x + \sin x$ 在 R 上严格增.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>任取 $x_1&lt;x_2$，记 $d=x_2-x_1&gt;0$，$m=\dfrac{x_1+x_2}{2}$。由和差化积
+$$f(x_2)-f(x_1)=d+\left(\sin x_2-\sin x_1\right)=d+2\cos m\sin\frac d2\ge d-2\sin\frac d2.$$
+因 $d&gt;0$ 时 $\sin\dfrac d2&lt;\dfrac d2$（可用单位圆或 $\sin t&lt;t\ (t&gt;0)$），故
+$$f(x_2)-f(x_1)\ge d-2\sin\frac d2&gt;0,$$
+即 $f(x_1)&lt;f(x_2)$。由 $x_1&lt;x_2$ 的任意性，$f(x)=x+\sin x$ 在 $\mathbb R$ 上严格增。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.4-13" data-search="设定义在 [a, + ) 上的函数 f 在任何闭区间 [a, b] 上有界. 定义 [a, + ) 上的函数： m (x) = _ a y x f (y), m (x) = _ a y x f (y). 试讨论 m(x) 与 m(x) 的图像, 其中 (1) f (x) = x, x [ 0, + ); (2) f (x) = x ^ 2 , x [ - 1, + ). 函数性质 有界性 函数图像 确界 讨论 §4 13 §4 具有某些特性的函数">
+          <div class="prob-head">
+            <span class="prob-num">1.4-13</span>
+            <span class="prob-type">讨论</span>
+            <a class="q-anchor" href="#q-1.4-13" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设定义在 $[a, +\infty)$ 上的函数 $f$ 在任何闭区间 $[a, b]$ 上有界. 定义 $[a, +\infty)$ 上的函数：
+$$
+m (x) = \inf _ {a \leqslant y \leqslant x} f (y), \quad M (x) = \sup _ {a \leqslant y \leqslant x} f (y).
+$$
+试讨论 $m(x)$ 与 $M(x)$ 的图像, 其中
+$$
+(1) f (x) = \cos x, x \in [ 0, + \infty); (2) f (x) = x ^ {2}, x \in [ - 1, + \infty).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $m(x)=\cos x\ (0\le x\le\pi)$，$m(x)=-1\ (x&gt;\pi)$；$M(x)\equiv1\ (x\ge0)$。
+(2) $m(x)=x^2\ (-1\le x\le0)$，$m(x)=0\ (x\ge0)$；$M(x)=1\ (-1\le x\le1)$，$M(x)=x^2\ (x\ge1)$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 当 $0\le x\le\pi$ 时 $\cos$ 在 $[0,x]$ 上递减，$m(x)=\cos x$；当 $x\ge\pi$ 时 $\pi\in[0,x]$，$m(x)=-1$。又 $y=0$ 处 $\cos0=1$ 已是最大值，故 $M(x)\equiv1$。图像：$m$ 为一段余弦弧接水平射线 $y=-1$，$M$ 为水平射线 $y=1$。
+(2) $m(x)=\inf\limits_{-1\le y\le x}y^2$：当 $-1\le x\le0$ 时最小在 $y=x$ 处，$m(x)=x^2$；当 $x\ge0$ 时 $0\in[-1,x]$，$m(x)=0$。$M(x)=\sup\limits_{-1\le y\le x}y^2$：当 $-1\le x\le1$ 时最大在 $y=-1$ 处，$M(x)=1$；当 $x\ge1$ 时最大在 $y=x$ 处，$M(x)=x^2$。图像：$m$ 为抛物线弧（$-1\le x\le0$）接 $x$ 轴正半轴，$M$ 为水平线段 $y=1$ 接抛物线 $y=x^2$。两者都单调增。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group is-review" id="sec-1.rev" aria-labelledby="heading-1.rev">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">章末</span>
+            <h2 id="heading-1.rev">总练习题</h2>
+          </div>
+          <span class="group-count">18 题</span>
+        </div>
+        <article class="prob" id="q-1.rev-1" data-search="设 a, b r , 证明: (1) a, b = 1 2 (a + b + |a - b|) ; (2) a, b = 1 2 (a + b - |a - b|) . 综合题 证明 总练习题 1 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a, b \in \mathbb{R}$ , 证明:
+(1) $\max \{a, b\} = \frac{1}{2}(a + b + |a - b|)$ ; 
+(2) $\min \{a, b\} = \frac{1}{2}(a + b - |a - b|)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 若 $a\ge b$，则 $|a-b|=a-b$，右端 $=\frac12(a+b+a-b)=a=\max\{a,b\}$；若 $a&lt;b$，则 $|a-b|=b-a$，右端 $=\frac12(a+b+b-a)=b=\max\{a,b\}$。两种情形都成立。
+(2) 若 $a\ge b$，则 $|a-b|=a-b$，右端 $=\frac12(a+b-a+b)=b=\min\{a,b\}$；若 $a&lt;b$，则 $|a-b|=b-a$，右端 $=\frac12(a+b-b+a)=a=\min\{a,b\}$。
+结论说明 $\max,\min$ 可用绝对值与四则运算表示。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-2" data-search="设 f 和 g 都是 d 上的初等函数. 定义 m(x) = f(x), g(x) , m(x) = f(x), g(x) , x d . 试问 m(x) 和 m(x) 是否为初等函数？ 综合题 初等函数 辨析 总练习题 2 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-2</span>
+            <span class="prob-type">辨析</span>
+            <a class="q-anchor" href="#q-1.rev-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 f 和 g 都是 D 上的初等函数. 定义
+$M(x) = \max \{f(x), g(x)\}$ , $m(x) = \min \{f(x), g(x)\}$ , $x \in D$ . 试问 $M(x)$ 和 $m(x)$ 是否为初等函数？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>是，$M(x)$ 与 $m(x)$ 都是 $D$ 上的初等函数。</div>
+              <div class="solution-box"><span class="info-label">详解</span>由第 1 题，
+$$M(x)=\max\{f,g\}=\frac12\left(f(x)+g(x)+|f(x)-g(x)|\right),\qquad m(x)=\frac12\left(f(x)+g(x)-|f(x)-g(x)|\right).$$
+$f-g$ 是初等函数；又 $|u|=\sqrt{u^2}$，右端是幂函数 $u\mapsto u^2$ 与 $u\mapsto\sqrt u$ 的复合，故 $|f-g|=\sqrt{(f-g)^2}$ 是初等函数。于是 $M,m$ 均为初等函数经有限次四则运算所得，仍是初等函数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-3" data-search="设函数 f(x) = 1 - x 1 + x ，求： f (- x), f (x + 1), f (x) + 1, f ( 1 x ), 1 f (x) , f (x ^ 2 ), f (f (x)). 综合题 计算 总练习题 3 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.rev-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f(x) = \frac{1 - x}{1 + x}$ ，求：
+$$
+f (- x), f (x + 1), f (x) + 1, f \left(\frac {1}{x}\right), \frac {1}{f (x)}, f \left(x ^ {2}\right), f (f (x)).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f(-x)=\dfrac{1+x}{1-x}$；$f(x+1)=-\dfrac{x}{x+2}$；$f(x)+1=\dfrac{2}{1+x}$；$f\left(\dfrac1x\right)=\dfrac{x-1}{x+1}$；$\dfrac{1}{f(x)}=\dfrac{1+x}{1-x}$；$f(x^2)=\dfrac{1-x^2}{1+x^2}$；$f(f(x))=x$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>逐一代入 $f(x)=\dfrac{1-x}{1+x}$：
+$$f(-x)=\frac{1-(-x)}{1+(-x)}=\frac{1+x}{1-x},\qquad f(x+1)=\frac{1-(x+1)}{1+(x+1)}=\frac{-x}{x+2},$$
+$$f(x)+1=\frac{1-x}{1+x}+1=\frac{1-x+1+x}{1+x}=\frac{2}{1+x},\qquad f\left(\frac1x\right)=\frac{1-\frac1x}{1+\frac1x}=\frac{x-1}{x+1},$$
+$$\frac{1}{f(x)}=\frac{1+x}{1-x},\qquad f(x^2)=\frac{1-x^2}{1+x^2},$$
+$$f(f(x))=\frac{1-\frac{1-x}{1+x}}{1+\frac{1-x}{1+x}}=\frac{(1+x)-(1-x)}{(1+x)+(1-x)}=\frac{2x}{2}=x.$$
+可见 $f$ 的反函数就是它本身（与 1.3-8 的结论一致：此处 $a=-1,b=1,c=1,d=1$，$a+d=0$）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-4" data-search="已知 f ( 1 x ) = x + 1 + x^2 ，求 f(x) . 综合题 计算 总练习题 4 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.rev-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">已知 $f\left(\frac{1}{x}\right) = x + \sqrt{1 + x^2}$ ，求 $f(x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f(x)=\dfrac{1+\sqrt{1+x^2}}{x}\ (x&gt;0)$；一般地 $f(x)=\dfrac1x+\dfrac{\sqrt{1+x^2}}{|x|}\ (x\ne0)$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>令 $t=\dfrac1x$（$x\ne0$），则 $x=\dfrac1t$，代入 $f\left(\dfrac1x\right)=x+\sqrt{1+x^2}$ 得
+$$f(t)=\frac1t+\sqrt{1+\frac1{t^2}}=\frac1t+\frac{\sqrt{t^2+1}}{|t|}.$$
+故当 $t&gt;0$ 时 $f(t)=\dfrac{1+\sqrt{1+t^2}}{t}$；当 $t&lt;0$ 时 $f(t)=\dfrac{1-\sqrt{1+t^2}}{t}$。
+若只考虑原式中 $x&gt;0$ 的范围（即 $t&gt;0$），则 $f(x)=\dfrac{1+\sqrt{1+x^2}}{x}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-5" data-search="利用函数 y = [x] 求解： （1）某系各班级推选学生代表，每5人推选1名代表，余额满3人可增选1名，写出可推选代表数y与班级学生数x之间的函数关系(假设每班学生数为30~50)； (2) 正数 x 经四舍五入后得整数 y , 写出 y 与 x 之间的函数关系. 综合题 计算 总练习题 5 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-1.rev-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">利用函数 $y = [x]$ 求解：
+（1）某系各班级推选学生代表，每5人推选1名代表，余额满3人可增选1名，写出可推选代表数y与班级学生数x之间的函数关系(假设每班学生数为30~50)；
+(2) 正数 $x$ 经四舍五入后得整数 $y$ , 写出 $y$ 与 $x$ 之间的函数关系.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $y=\left[\dfrac x5\right]+\left[\dfrac{x-5\left[\frac x5\right]}{3}\right]$，$x=30,31,\dots,50$；(2) $y=\left[x+\dfrac12\right]$，$x&gt;0$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $\left[\dfrac x5\right]$ 是满 5 人可推选的代表数，余额 $r=x-5\left[\dfrac x5\right]\in\{0,1,2,3,4\}$；余额满 3 人可增选 1 名，即增选 $\left[\dfrac r3\right]$ 名。故
+$$y=\left[\frac x5\right]+\left[\dfrac{x-5\left[\frac x5\right]}{3}\right],\qquad x\in\{30,31,\dots,50\}.$$
+例如 $x=33$：$y=6+\left[\frac33\right]=7$；$x=32$：$y=6+\left[\frac23\right]=6$。
+(2) 四舍五入即 $y=\left[x+\frac12\right]\ (x&gt;0)$。例如 $x=2.4\mapsto2$，$x=2.5\mapsto3$，$x=2.99\mapsto3$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-6" data-search="试问如何从函数 y = f(x) 的图像得到下列各函数的图像： (1) y = -f(x) ; (2) y = f(-x) ; (3) y = -f(-x) ; (4) y = |f(x)| ; (5) y = sgn f(x) ; (6) y = 1 2 (|f(x)| + f(x)) ; (7) y = 1 2 (|f(x)| - f(x)) . 综合题 函数图像 作图 总练习题 6 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-6</span>
+            <span class="prob-type">作图</span>
+            <a class="q-anchor" href="#q-1.rev-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试问如何从函数 $y = f(x)$ 的图像得到下列各函数的图像：
+(1) $y = -f(x)$ ; (2) $y = f(-x)$ ; (3) $y = -f(-x)$ ; 
+(4) $y = |f(x)|$ ; (5) $y = \operatorname{sgn} f(x)$ ; (6) $y = \frac{1}{2}(|f(x)| + f(x))$ ; 
+(7) $y = \frac{1}{2} (|f(x)| - f(x))$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 关于 $x$ 轴翻折；(2) 关于 $y$ 轴翻折；(3) 关于原点对称；(4) 保留 $f\ge0$ 的部分，把 $f&lt;0$ 的部分关于 $x$ 轴翻到上方；(5) $f&gt;0$ 处取水平线 $y=1$，$f=0$ 处取 $y=0$，$f&lt;0$ 处取 $y=-1$；(6) 取 $f$ 的正部 $\max\{f,0\}$；(7) 取 $f$ 的负部翻上 $\max\{-f,0\}$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1)(2)(3) 分别是关于 $x$ 轴、$y$ 轴、原点的对称变换（(3) 也可看作先 (1) 后 (2)）。
+(4) $|f(x)|=f(x)$（当 $f\ge0$）或 $-f(x)$（当 $f&lt;0$），故保留上半部分、把下半部分翻折到 $x$ 轴上方，零点不动。
+(5) 按 $f$ 的符号取三条水平线上的点，图像为若干水平线段。
+(6) $\frac12(|f|+f)=f^+(x)=\max\{f(x),0\}$：正部原样保留，负部（含零点）改成 $0$。
+(7) $\frac12(|f|-f)=(-f)^+=\max\{-f(x),0\}$：把负部翻到上方保留，正部改成 $0$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-7" data-search="如何从函数 f 和 g 的图像得到下列函数的图像： (x) = f (x), g (x) ; (2) (x) = f (x), g (x) . 综合题 函数图像 作图 总练习题 7 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-7</span>
+            <span class="prob-type">作图</span>
+            <a class="q-anchor" href="#q-1.rev-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">如何从函数 $f$ 和 $g$ 的图像得到下列函数的图像：
+$$
+\varphi (x) = \max \{f (x), g (x) \}; \quad (2) \psi (x) = \min \{f (x), g (x) \}.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$\varphi$ 的图像是 $f,g$ 两图像的「上包络」：在 $f\ge g$ 处取 $f$，在 $g\ge f$ 处取 $g$；$\psi$ 的图像是「下包络」：在 $f\le g$ 处取 $f$，在 $g\le f$ 处取 $g$。拼接点为两图像的交点。</div>
+              <div class="solution-box"><span class="info-label">详解</span>由 $\varphi(x)=\max\{f(x),g(x)\}=\frac12\left(f+g+|f-g|\right)$：当 $f(x)\ge g(x)$ 时 $\varphi(x)=f(x)$，当 $g(x)\ge f(x)$ 时 $\varphi(x)=g(x)$。故 $\varphi$ 的图像由 $f$ 与 $g$ 图像中位置较高者逐段拼接而成（上包络），拼接点是两图像的交点；在交点处两条曲线交接，图像可能出现尖角。
+同理 $\psi(x)=\min\{f(x),g(x)\}$ 的图像由两图像中位置较低者拼接而成（下包络）：$f\le g$ 处取 $f$ 的弧段，$g\le f$ 处取 $g$ 的弧段。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-8" data-search="设 f, g 和 h 为增函数，满足 f (x) g (x) h (x), x r . 证明： f(f(x)) g(g(x)) h(h(x)). 综合题 证明 总练习题 8 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f, g$ 和 $h$ 为增函数，满足
+$$
+f (x) \leqslant g (x) \leqslant h (x), \quad x \in \mathbb {R}.
+$$
+证明： $f(f(x))\leqslant g(g(x))\leqslant h(h(x)).$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>由 $f(x)\le g(x)$ 及 $f$ 为增函数，得 $f(f(x))\le f(g(x))$；再由 $f\le g$（以 $g(x)$ 为自变量）得 $f(g(x))\le g(g(x))$。故
+$$f(f(x))\le g(g(x)).$$
+同法，由 $g(x)\le h(x)$ 及 $g$ 增得 $g(g(x))\le g(h(x))$，再由 $g\le h$ 得 $g(h(x))\le h(h(x))$，故 $g(g(x))\le h(h(x))$。合并即得
+$$f(f(x))\le g(g(x))\le h(h(x)),\qquad x\in\mathbb R.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-9" data-search="设 f,g 为区间 (a,b) 上的增函数， (x)= f(x),g(x) ， (x)= f(x),g(x) （即本章总练习题第 7 题中定义的函数）. 证明： 与 也都是 (a,b) 上的增函数. 综合题 证明 总练习题 9 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f,g$ 为区间 $(a,b)$ 上的增函数，$\varphi(x)=\max\{f(x),g(x)\}$，$\psi(x)=\min\{f(x),g(x)\}$（即本章总练习题第 7 题中定义的函数）. 证明：$\varphi$ 与 $\psi$ 也都是 $(a,b)$ 上的增函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $a&lt;x_1&lt;x_2&lt;b$，$f,g$ 在 $(a,b)$ 上增。
+对 $\varphi=\max\{f,g\}$：不妨设 $\varphi(x_1)=f(x_1)\ge g(x_1)$，则
+$$\varphi(x_1)=f(x_1)\le f(x_2)\le\max\{f(x_2),g(x_2)\}=\varphi(x_2).$$
+（若 $\varphi(x_1)=g(x_1)$ 同理。）故 $\varphi$ 在 $(a,b)$ 上增。
+对 $\psi=\min\{f,g\}$：不妨设 $\psi(x_1)=f(x_1)\le g(x_1)$，则 $f(x_1)\le f(x_2)$，且 $f(x_1)\le g(x_1)\le g(x_2)$，故 $\psi(x_1)=f(x_1)\le\min\{f(x_2),g(x_2)\}=\psi(x_2)$，即 $\psi$ 增。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-10" data-search="设 f 为 [-a, a] 上的奇（偶）函数。证明：若 f 在 [0, a] 上增，则 f 在 [-a, 0] 上增（减）。 综合题 证明 总练习题 10 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为 $[-a, a]$ 上的奇（偶）函数。证明：若 $f$ 在 $[0, a]$ 上增，则 $f$ 在 $[-a, 0]$ 上增（减）。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $f$ 为奇函数。任取 $-a\le x_1&lt;x_2\le0$，则 $0\le-x_2&lt;-x_1\le a$，由 $f$ 在 $[0,a]$ 上增得 $f(-x_2)\le f(-x_1)$；又 $f$ 为奇函数，即 $-f(x_2)\le-f(x_1)$，故 $f(x_1)\le f(x_2)$。所以 $f$ 在 $[-a,0]$ 上增。
+设 $f$ 为偶函数。同取 $-a\le x_1&lt;x_2\le0$，则 $0\le-x_2&lt;-x_1\le a$，故 $f(-x_2)\le f(-x_1)$；由偶性 $f(x_2)=f(-x_2)\le f(-x_1)=f(x_1)$，即 $f$ 在 $[-a,0]$ 上减。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-11" data-search="证明： (1) 两个奇函数之和为奇函数, 其积为偶函数; (2) 两个偶函数之和与积都为偶函数； (3) 奇函数与偶函数之积为奇函数. 综合题 奇偶性 证明 总练习题 11 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-11</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：
+(1) 两个奇函数之和为奇函数, 其积为偶函数;
+(2) 两个偶函数之和与积都为偶函数；
+(3) 奇函数与偶函数之积为奇函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $f,g$ 的定义域都关于原点对称。
+(1) $(f+g)(-x)=f(-x)+g(-x)=-f(x)-g(x)=-(f+g)(x)$，故和为奇函数；$(fg)(-x)=f(-x)g(-x)=(-f(x))(-g(x))=f(x)g(x)$，故积为偶函数。
+(2) $(f+g)(-x)=f(-x)+g(-x)=f(x)+g(x)$，$(fg)(-x)=f(-x)g(-x)=f(x)g(x)$，故和与积都是偶函数。
+(3) 设 $f$ 奇、$g$ 偶，则 $(fg)(-x)=f(-x)g(-x)=-f(x)g(x)=-(fg)(x)$，故积为奇函数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-12" data-search="设 f, g 为 d 上的有界函数。证明： (1) _ x d f(x) + g(x) _ x d f(x) + _ x d g(x); (2) _ x d f(x) + _ x d g(x) _ x d f(x) + g(x) . 综合题 有界性 证明 总练习题 12 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-12</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f, g$ 为 $D$ 上的有界函数。证明：
+(1) $\inf_{x\in D}\{f(x) + g(x)\} \leqslant \inf_{x\in D}f(x) + \sup_{x\in D}g(x);$ 
+(2) $\sup_{x\in D}f(x) + \inf_{x\in D}g(x)\leqslant \sup_{x\in D}\{f(x) + g(x)\}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 对一切 $x\in D$ 有 $f(x)+g(x)\le f(x)+\sup\limits_D g$，由 1.4-8 的单调性得
+$$\inf_D\{f+g\}\le\inf_D\left(f+\sup_D g\right)=\inf_D f+\sup_D g.$$
+(2) 对一切 $x$ 有 $f(x)+g(x)\ge f(x)+\inf\limits_D g$，同理
+$$\sup_D\{f+g\}\ge\sup_D\left(f+\inf_D g\right)=\sup_D f+\inf_D g.$$
+其中用到「加常数不改变确界」：$\inf(f+c)=\inf f+c$，$\sup(f+c)=\sup f+c$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-13" data-search="设 f, g 为 d 上的非负有界函数. 证明： (1) _ x d f(x) _ x d g(x) _ x d f(x)g(x) ; (2) _ x d f(x)g(x) _ x d f(x) _ x d g(x). 综合题 有界性 证明 总练习题 13 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-13</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-13" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f, g$ 为 $D$ 上的非负有界函数. 证明：
+(1) $\inf_{x\in D}f(x)\cdot \inf_{x\in D}g(x)\leqslant \inf_{x\in D}\{f(x)g(x)\}$ ; 
+(2) $\sup_{x\in D}\{f(x)g(x)\} \leqslant \sup_{x\in D}f(x)\cdot \sup_{x\in D}g(x).$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $f,g$ 非负且有界。
+(1) 对一切 $x$，$f(x)\ge\inf\limits_D f\ge0$，$g(x)\ge\inf\limits_D g\ge0$，两式相乘得 $f(x)g(x)\ge\inf\limits_D f\cdot\inf\limits_D g$。故右端是数集 $\{fg\}$ 的下界，从而 $\inf\limits_D f\cdot\inf\limits_D g\le\inf\limits_D\{fg\}$。
+(2) 对一切 $x$，$0\le f(x)\le\sup\limits_D f$，$0\le g(x)\le\sup\limits_D g$，相乘得 $f(x)g(x)\le\sup\limits_D f\cdot\sup\limits_D g$。故右端是 $\{fg\}$ 的上界，从而 $\sup\limits_D\{fg\}\le\sup\limits_D f\cdot\sup\limits_D g$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-14" data-search="将定义在 (0, + ) 上的函数 f 延拓到 r 上，使延拓后的函数为 (i) 奇函数；(ii) 偶函数. 设 (1) f(x) = x + 1 ; (2) f(x) = cases 1 - 1 - x^2 , &amp; 0 &lt; x 1, x^3, &amp; x &gt; 1. cases 综合题 奇偶性 解答 总练习题 14 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-14</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-1.rev-14" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">将定义在 $(0, +\infty)$ 上的函数 $f$ 延拓到 $\mathbb{R}$ 上，使延拓后的函数为 (i) 奇函数；(ii) 偶函数. 设
+(1) $f(x) = \sin x + 1$ ; 
+(2) $f(x) = \begin{cases} 1 - \sqrt{1 - x^2}, &amp; 0 &lt; x \leqslant 1, \\ x^3, &amp; x &gt; 1. \end{cases}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 奇延拓：$F(x)=\sin x+\operatorname{sgn}x\ (x\ne0)$，$F(0)=0$；偶延拓：$F(x)=\sin|x|+1\ (x\ne0)$，$F(0)$ 可任取。
+(2) 奇延拓：$|x|&gt;1$ 时 $F(x)=x^3$；$0&lt;|x|\le1$ 时 $F(x)=\operatorname{sgn}x\left(1-\sqrt{1-x^2}\right)$；$F(0)=0$。偶延拓：$|x|\le1$ 时 $F(x)=1-\sqrt{1-x^2}$；$|x|&gt;1$ 时 $F(x)=|x|^3$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f(x)=\sin x+1$，$x&gt;0$。奇延拓须 $F(0)=0$，且 $x&lt;0$ 时 $F(x)=-f(-x)=-\left(\sin(-x)+1\right)=\sin x-1$，即 $F(x)=\sin x+\operatorname{sgn}x\ (x\ne0)$。偶延拓：$x&lt;0$ 时 $F(x)=f(-x)=\sin(-x)+1=\sin|x|+1$，即 $F(x)=\sin|x|+1$；$F(0)$ 可任取；为与 $x&gt;0$ 的表达式衔接，取 $F(0)=1$。
+(2) 奇延拓：$x\in[-1,0)$ 时 $F(x)=-f(-x)=-\left(1-\sqrt{1-x^2}\right)=\sqrt{1-x^2}-1$；$x&lt;-1$ 时 $F(x)=-f(-x)=-(-x)^3=x^3$；$F(0)=0$。偶延拓：$F(x)=f(|x|)$，即 $0&lt;|x|\le1$ 时 $F(x)=1-\sqrt{1-|x|^2}=1-\sqrt{1-x^2}$，$|x|&gt;1$ 时 $F(x)=|x|^3$，且 $F(0)=0$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-15" data-search="设 f 为定义在 r 上以 h 为周期的函数, a 为实数. 证明: 若 f 在 [a, a + h] 上有界, 则 f 在 r 上有界. 综合题 周期性 有界性 证明 总练习题 15 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-15</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-15" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为定义在 $\mathbb{R}$ 上以 $h$ 为周期的函数, $a$ 为实数. 证明: 若 $f$ 在 $[a, a + h]$ 上有界, 则 $f$ 在 $\mathbb{R}$ 上有界.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $|f(x)|\le M$ 对一切 $x\in[a,a+h]$ 成立。任取 $x\in\mathbb R$，取整数 $n$ 使
+$$a+nh\le x\le a+(n+1)h,$$
+（区间族 $[a+nh,a+(n+1)h]\ (n\in\mathbb Z)$ 覆盖整个 $\mathbb R$）。因 $h$ 是周期，$f(x)=f(x-nh)$；而 $x-nh\in[a,a+h]$，故
+$$|f(x)|=|f(x-nh)|\le M.$$
+由 $x$ 的任意性，$f$ 在 $\mathbb R$ 上有界。（这说明周期函数只要在一个周期长度的闭区间上有界，就整体有界。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-16" data-search="设 f 在区间 i 上有界. 记 m = _ x i f (x), m = _ x i f (x). 证明： _ x ^ , x ^ i | f (x ^ ) - f (x ^ ) | = m - m. 综合题 有界性 确界 证明 总练习题 16 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-16</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-16" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 在区间 $I$ 上有界. 记
+$$
+M = \sup _ {x \in I} f (x), \quad m = \inf _ {x \in I} f (x).
+$$
+证明：
+$$
+\sup _ {x ^ {\prime}, x ^ {\prime \prime} \in I} | f (x ^ {\prime}) - f (x ^ {\prime \prime}) | = M - m.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $S=\left\{|f(x&#x27;)-f(x&#x27;&#x27;)|:\ x&#x27;,x&#x27;&#x27;\in I\right\}$。
+一方面，对任何 $x&#x27;,x&#x27;&#x27;\in I$ 有 $m\le f(x&#x27;)\le M$，$m\le f(x&#x27;&#x27;)\le M$，故 $m-M\le f(x&#x27;)-f(x&#x27;&#x27;)\le M-m$，即 $|f(x&#x27;)-f(x&#x27;&#x27;)|\le M-m$。故 $M-m$ 是 $S$ 的上界，$\sup S\le M-m$。
+另一方面，任给 $\varepsilon&gt;0$，由确界的定义存在 $x&#x27;,x&#x27;&#x27;\in I$ 使 $f(x&#x27;)&gt;M-\frac\varepsilon2$，$f(x&#x27;&#x27;)&lt;m+\frac\varepsilon2$，于是
+$$|f(x&#x27;)-f(x&#x27;&#x27;)|\ge f(x&#x27;)-f(x&#x27;&#x27;)&gt;M-m-\varepsilon,$$
+故 $\sup S\ge M-m$。综上 $\sup\limits_{x&#x27;,x&#x27;&#x27;\in I}|f(x&#x27;)-f(x&#x27;&#x27;)|=M-m$。（$M-m$ 称为 $f$ 在 $I$ 上的振幅。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-17" data-search="设 f(x) = array ll q, &amp; x = p q (p,q n _ + , p q 为既约真分数 ,0 &lt; p &lt; q ), 0, &amp; x 为 (0,1) 中的无理数 . array . 证明: 对任意 x_ 0 (0,1) ，任意满足 (x_ 0 - , x_ 0 + ) (0,1) 的正数 ，有 f(x) 在 (x_ 0 - , x_ 0 + ) 上无界. 综合题 证明 总练习题 17 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-17</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-17" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设
+$f(x) = \left\{ \begin{array}{ll}q, &amp; x = \frac{p}{q}\Big(p,q\in \mathbb{N}_{+},\frac{p}{q}\text{为既约真分数},0 &lt;   p &lt;   q\Big),\\ 0, &amp; x\text{为}(0,1)\text{中的无理数}. \end{array} \right.$ 
+证明: 对任意 $x_{0} \in (0,1)$ ，任意满足 $(x_{0}-\delta, x_{0}+\delta) \subset (0,1)$ 的正数 $\delta$ ，有 $f(x)$ 在 $(x_{0}-\delta, x_{0}+\delta)$ 上无界.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>任给 $x_0\in(0,1)$、$\delta&gt;0$（且 $(x_0-\delta,x_0+\delta)\subset(0,1)$）及 $M&gt;0$。取素数
+$$q&gt;\max\left\{M,\ \frac1\delta\right\},$$
+则 $2q\delta&gt;1$，故长度大于 $1$ 的区间 $\left(q(x_0-\delta),\,q(x_0+\delta)\right)$ 内必有整数 $p$。又由 $x_0-\delta\ge0$ 得 $p&gt;q(x_0-\delta)\ge0$，即 $p\ge1$；由 $x_0+\delta\le1$ 得 $p&lt;q(x_0+\delta)\le q$，即 $p\le q-1$。故 $\dfrac pq\in(0,1)$ 且落在 $\left(x_0-\delta,x_0+\delta\right)$ 内。
+因 $q$ 为素数、$1\le p\le q-1$，$\dfrac pq$ 已是既约真分数，故 $f\left(\dfrac pq\right)=q&gt;M$。由 $M$ 的任意性，$f$ 在 $\left(x_0-\delta,x_0+\delta\right)$ 上无界。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-1.rev-18" data-search="设 a &gt; 0, m, n, p 为正整数，规定 a^ m n = (a^ 1 n )^m . 证明： a^ pm pn = (a^ 1 pn )^ pm = a^ m n . 综合题 证明 总练习题 18 第一章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">1.rev-18</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-1.rev-18" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a &gt; 0, m, n, p$ 为正整数，规定 $a^{\frac{m}{n}} = (a^{\frac{1}{n}})^m$ . 证明： $a^{\frac{pm}{pn}} = (a^{\frac{1}{pn}})^{pm} = a^{\frac{m}{n}}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $b=a^{\frac1{pn}}&gt;0$，则 $b^{pn}=a$。
+先证 $a^{\frac1n}=b^{p}$：因 $(b^p)^n=b^{pn}=a$ 且 $b^p&gt;0$，由正实数 $n$ 次方根的存在唯一性得 $a^{\frac1n}=b^p$。于是按定义
+$$a^{\frac mn}=\left(a^{\frac1n}\right)^{m}=(b^p)^m=b^{pm}.$$
+另一方面，
+$$a^{\frac{pm}{pn}}=\left(a^{\frac1{pn}}\right)^{pm}=b^{pm}.$$
+两式右端相同，故 $a^{\frac{pm}{pn}}=\left(a^{\frac1{pn}}\right)^{pm}=a^{\frac mn}$。所用事实：正实数的正 $n$ 次方根存在且唯一，以及 $(x^r)^s=x^{rs}$（$r,s$ 为正整数）。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <nav class="chapter-pager" aria-label="章节切换">
+        <a class="pager-link prev" href="index.html"><small>← 返回</small><strong>全站目录</strong></a>
+        <a class="pager-link next" href="ch02.html"><small>下一章 →</small><strong>第 2 章 · 数列极限</strong></a>
+      </nav>
+
+      <footer class="page-footer">
+        <p>依据华东师范大学数学科学学院编《数学分析（第六版·上册）》整理，供个人学习与复习使用。</p>
+        <p>第 1 章共 59 题；答案与详解仅供参考，建议先独立完成再对照。</p>
+      </footer>
+    </main>
+  </div>
+  <a class="to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </a>
+</body>
+</html>

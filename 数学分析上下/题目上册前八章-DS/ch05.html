@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe6">
+  <title>第 5 章 导数和微分 · 数学分析（第六版·上册）课后习题全解</title>
+  <meta name="description" content="《数学分析（第六版·上册）》第 5 章 导数和微分 课后习题，共 51 题，附可折叠的答案与分步详解。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){
+  try{
+    var s=localStorage.getItem('ma-theme-choice');
+    var c=(s==='light'||s==='dark'||s==='system')?s:'system';
+    var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeChoice=c;
+    document.documentElement.dataset.theme=d?'dark':'light';
+  }catch(e){}
+})();</script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-chapter">
+<a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回数学分析习题全解首页">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-text"><strong>数学分析</strong><small>第六版 · 上册 · 习题全解</small></span>
+      </a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        返回目录
+      </a>
+      <div class="topbar-spacer"></div>
+      <form class="topbar-search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="chapter-search" type="search" placeholder="搜索本章习题…" aria-label="搜索本章习题" autocomplete="off" spellcheck="false">
+      </form>
+    <div class="theme-switch" role="group" aria-label="配色主题">
+      <button type="button" data-theme-choice="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="theme-label">系统</span>
+      </button>
+      <button type="button" data-theme-choice="light" aria-pressed="false" title="浅色模式" aria-label="浅色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <span class="theme-label">浅色</span>
+      </button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" title="深色模式" aria-label="深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.2A8.7 8.7 0 0 1 8.8 3.7a8.7 8.7 0 1 0 11.5 11.5Z"/></svg>
+        <span class="theme-label">深色</span>
+      </button>
+    </div>
+    </div>
+  </header>
+  <div class="chapter-layout" id="top">
+    <aside class="toc" aria-label="本章目录">
+      <p class="toc-kicker">Chapter navigation</p>
+      <a class="toc-chapter" href="index.html">
+        <small>CHAPTER 05</small>
+        <strong>导数和微分</strong>
+        <span>51 题 · 5 个练习组</span>
+      </a>
+      <nav class="toc-list" aria-label="练习组">
+        <a class="toc-link" href="#sec-5.1"><span class="toc-n">§1</span><span class="toc-name">导数的概念</span><span class="toc-count">17</span></a>
+        <a class="toc-link" href="#sec-5.2"><span class="toc-n">§2</span><span class="toc-name">求导法则</span><span class="toc-count">9</span></a>
+        <a class="toc-link" href="#sec-5.4"><span class="toc-n">§4</span><span class="toc-name">高阶导数</span><span class="toc-count">10</span></a>
+        <a class="toc-link" href="#sec-5.5"><span class="toc-n">§5</span><span class="toc-name">微分</span><span class="toc-count">6</span></a>
+        <div class="toc-divider"></div>
+        <a class="toc-link toc-review" href="#sec-5.rev"><span class="toc-n">总</span><span class="toc-name">总练习题</span><span class="toc-count">9</span></a>
+      </nav>
+      <p class="toc-note">点击题号后的 # 可复制本题链接；直接打开带题号的网址，会自动展开该题并定位。</p>
+    </aside>
+
+    <main class="chapter-main" id="main-content">
+      <header class="chapter-hero" data-chapter="05">
+        <p class="eyebrow">Chapter 05 · 第五章 导数和微分</p>
+        <h1>导数和微分</h1>
+        <p class="chapter-lead">导数定义、求导法则、参变量函数、高阶导数与微分，建立局部线性化思想。</p>
+        <div class="chapter-meta">
+          <span class="chip accent"><b>51</b> 道习题</span>
+          <span class="chip"><b>5</b> 个练习组</span>
+          <span class="chip">答案与详解 <b>可折叠</b></span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p class="toolbar-note">点击每题下方的「答案与详解」展开。上面输入关键词可只保留相关题目。</p>
+        <div class="toolbar-actions">
+          <button class="btn" type="button" data-expand-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            展开本章全部
+          </button>
+          <button class="btn" type="button" data-collapse-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+            全部收起
+          </button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" hidden></p>
+      <div class="filter-empty" id="filter-empty" hidden>没有找到匹配的题目。试试更短的关键词，或清空搜索框。</div>
+
+      <section class="chapter-group" id="sec-5.1" aria-labelledby="heading-5.1">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§1</span>
+            <h2 id="heading-5.1">导数的概念</h2>
+          </div>
+          <span class="group-count">17 题</span>
+        </div>
+        <article class="prob" id="q-5.1-1" data-search="已知直线运动方程为 s = 1 0 t + 5 t ^ 2 , 分别令 t = 1,0.1,0.01 ，求从 t = 4 至 t = 4 + t 这一段时间内运动的平均速度及 t = 4 时的瞬时速度. 导数定义 可导与连续 计算 5.1 1 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">已知直线运动方程为
+
+$$
+s = 1 0 t + 5 t ^ {2},
+$$
+
+分别令 $\Delta t = 1,0.1,0.01$ ，求从 $t = 4$ 至 $t = 4 + \Delta t$ 这一段时间内运动的平均速度及 $t = 4$ 时的瞬时速度.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$\Delta t=1$ 时 $\bar v=55$；$\Delta t=0.1$ 时 $\bar v=50.5$；$\Delta t=0.01$ 时 $\bar v=50.05$；$t=4$ 时的瞬时速度 $v=50$</div>
+              <div class="solution-box"><span class="info-label">详解</span>平均速度 $\bar v=\dfrac{\Delta s}{\Delta t}=\dfrac{s(4+\Delta t)-s(4)}{\Delta t}$。由 $s(t)=10t+5t^2$ 得 $s(4)=40+80=120$，而
+$$s(4+\Delta t)=10(4+\Delta t)+5(4+\Delta t)^2=120+50\Delta t+5(\Delta t)^2,$$
+故 $\bar v=\dfrac{50\Delta t+5(\Delta t)^2}{\Delta t}=50+5\Delta t$。代入得：$\Delta t=1$ 时 $\bar v=55$；$\Delta t=0.1$ 时 $\bar v=50.5$；$\Delta t=0.01$ 时 $\bar v=50.05$。
+令 $\Delta t\to0$，得 $t=4$ 时的瞬时速度
+$$v=\lim_{\Delta t\to0}\bar v=50,$$
+这与 $v(t)=s&#x27;(t)=10+10t$ 在 $t=4$ 处的值 $50$ 一致。可见 $\Delta t$ 越小，平均速度越接近瞬时速度。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-2" data-search="等速旋转的角速度等于旋转角与对应时间的比, 试由此给出变速旋转的角速度的定义. 导数定义 可导与连续 解答 5.1 2 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-2</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-5.1-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">等速旋转的角速度等于旋转角与对应时间的比, 试由此给出变速旋转的角速度的定义.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>变速旋转在时刻 $t_0$ 的角速度定义为 $\omega(t_0)=\lim\limits_{\Delta t\to0}\dfrac{\theta(t_0+\Delta t)-\theta(t_0)}{\Delta t}=\theta&#x27;(t_0)$，即转角对时间的导数</div>
+              <div class="solution-box"><span class="info-label">详解</span>等速旋转时转角与时间成正比，$\omega=\dfrac{\theta}{t}$ 为常数，这就是「旋转角与对应时间之比」。
+变速旋转时 $\theta=\theta(t)$ 随时刻而变，先考察时间段 $[t_0,t_0+\Delta t]$ 上的平均角速度
+$$\bar\omega=\frac{\Delta\theta}{\Delta t}=\frac{\theta(t_0+\Delta t)-\theta(t_0)}{\Delta t},$$
+它随 $t_0$ 与 $\Delta t$ 变化，不能刻画某一时刻转动的快慢。若 $\Delta t\to0$ 时该极限存在，则定义
+$$\omega(t_0)=\lim_{\Delta t\to0}\frac{\theta(t_0+\Delta t)-\theta(t_0)}{\Delta t}=\theta&#x27;(t_0)$$
+为物体在时刻 $t_0$ 的（瞬时）角速度。即：变速旋转的角速度是转角函数对时间的导数，平均角速度是它的近似值。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-3" data-search="设 f(x_0) = 0 , f&#x27;(x_0) = 4 , 试求极限 _ x 0 f (x _ 0 + x) x . 导数定义 可导与连续 计算 5.1 3 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(x_0) = 0$ , $f&#x27;(x_0) = 4$ , 试求极限
+
+$$
+\lim _ {\Delta x \rightarrow 0} \frac {f (x _ {0} + \Delta x)}{\Delta x}.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$4$</div>
+              <div class="solution-box"><span class="info-label">详解</span>由 $f(x_0)=0$，把所求极限凑成导数定义：
+$$\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)}{\Delta x}=\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}=f&#x27;(x_0)=4.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-4" data-search="设 f(x) = cases x^2, &amp; x 3, ax + b, &amp; x &lt; 3, cases 试确定 a, b 的值，使 f 在 x = 3 处可导. 导数定义 可导与连续 计算 5.1 4 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(x) = \begin{cases} x^2, &amp; x \geqslant 3, \\ ax + b, &amp; x &lt; 3, \end{cases}$ 试确定 $a, b$ 的值，使 $f$ 在 $x = 3$ 处可导.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$a=6$，$b=-9$</div>
+              <div class="solution-box"><span class="info-label">详解</span>可导必连续，故 $f$ 在 $x=3$ 处连续：左极限 $\lim\limits_{x\to3^-}(ax+b)=3a+b$ 应等于 $f(3)=3^2=9$，得
+$$3a+b=9.$$
+再由可导：左导数
+$$f&#x27;_-(3)=\lim_{x\to3^-}\frac{(ax+b)-9}{x-3}=\lim_{x\to3^-}\frac{a(x-3)}{x-3}=a,$$
+（其中用了 $b=9-3a$）而右导数
+$$f&#x27;_+(3)=\lim_{x\to3^+}\frac{x^2-9}{x-3}=\lim_{x\to3^+}(x+3)=6.$$
+令 $f&#x27;_-(3)=f&#x27;_+(3)$ 得 $a=6$，再由 $3a+b=9$ 得 $b=-9$。
+此时 $f(x)=6x-9\ (x&lt;3)$ 与 $y=x^2\ (x\ge3)$ 在 $x=3$ 处相切（斜率同为 $6$），$f$ 在 $x=3$ 确可导。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-5" data-search="试确定曲线 y = x 上哪些点的切线平行于下列直线：(1) y = x - 1 ; (2) y = 2x - 3 . 导数定义 可导与连续 计算 5.1 5 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试确定曲线 $y = \ln x$ 上哪些点的切线平行于下列直线：(1) $y = x - 1$ ; (2) $y = 2x - 3$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 点 $(1,0)$；(2) 点 $\left(\dfrac12,-\ln2\right)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>$y=\ln x$ 的导函数 $y&#x27;=\dfrac1x\ (x&gt;0)$，曲线上横坐标为 $x$ 的点处的切线斜率即为 $\dfrac1x$。切线与已知直线平行，当且仅当斜率相等。
+(1) 直线 $y=x-1$ 的斜率为 $1$，令 $\dfrac1x=1$，得 $x=1$，$y=\ln1=0$，所求点为 $(1,0)$。
+(2) 直线 $y=2x-3$ 的斜率为 $2$，令 $\dfrac1x=2$，得 $x=\dfrac12$，$y=\ln\dfrac12=-\ln2$，所求点为 $\left(\dfrac12,-\ln2\right)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-6" data-search="求下列曲线在指定点 p 的切线方程与法线方程：(1) y = x^2 4 , p(2,1) ; (2) y = x, p(0,1) . 导数定义 可导与连续 计算 5.1 6 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列曲线在指定点 $P$ 的切线方程与法线方程：(1) $y = \frac{x^2}{4}, P(2,1)$ ; (2) $y = \cos x, P(0,1)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 切线 $y=x-1$，法线 $y=-x+3$；(2) 切线 $y=1$，法线 $x=0$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y=\dfrac{x^2}{4}$，$y&#x27;=\dfrac x2$，在 $x=2$ 处 $y&#x27;=1$。切线：$y-1=1\cdot(x-2)$，即 $y=x-1$。法线斜率为 $-\dfrac{1}{y&#x27;}=-1$：$y-1=-(x-2)$，即 $y=-x+3$。
+(2) $y=\cos x$，$y&#x27;=-\sin x$，在 $x=0$ 处 $y&#x27;=0$。切线水平：$y=1$。法线竖直（斜率为无穷）：$x=0$。
+（法线过点 $P$ 且与切线垂直；当切线斜率不存在时法线为水平线，当切线斜率为 $0$ 时法线为竖直线。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-7" data-search="求下列函数的导函数： (1) f(x) = |x|^ 3 ; (2) f(x) = cases x + 1, &amp; x 0, 1, &amp; x &lt; 0. cases 导数定义 可导与连续 计算 5.1 7 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-7</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的导函数：
+(1) $f(x) = |x|^{3}$ ; (2) $f(x) = \begin{cases} x + 1, &amp; x \geqslant 0, \\ 1, &amp; x &lt; 0. \end{cases}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f&#x27;(x)=3x|x|$（在 $\mathbb R$ 上成立，特别 $f&#x27;(0)=0$）；(2) $f&#x27;(x)=\begin{cases}1,&amp;x&gt;0,\\0,&amp;x&lt;0,\end{cases}$ 而 $f&#x27;(0)$ 不存在</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f(x)=|x|^3$。$x&gt;0$ 时 $f(x)=x^3$，$f&#x27;(x)=3x^2$；$x&lt;0$ 时 $f(x)=-x^3$，$f&#x27;(x)=-3x^2$；在 $x=0$ 处按定义
+$$f&#x27;(0)=\lim_{\Delta x\to0}\frac{|\Delta x|^3-0}{\Delta x}=\lim_{\Delta x\to0}\frac{|\Delta x|^3}{\Delta x}=0,$$
+因为 $\left|\dfrac{|\Delta x|^3}{\Delta x}\right|=|\Delta x|^2\to0$。又 $x\ne0$ 时 $3x|x|$ 分别等于 $3x^2$ 与 $-3x^2$，故 $f&#x27;(x)=3x|x|\ (x\in\mathbb R)$。
+(2) $x&gt;0$ 时 $f(x)=x+1$，$f&#x27;(x)=1$；$x&lt;0$ 时 $f(x)=1$，$f&#x27;(x)=0$。在 $x=0$ 处
+$$f&#x27;_+(0)=\lim_{x\to0^+}\frac{(x+1)-1}{x}=1,\qquad f&#x27;_-(0)=\lim_{x\to0^-}\frac{1-1}{x}=0,$$
+左、右导数不相等，故 $f&#x27;(0)$ 不存在。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-8" data-search="设函数 f (x) = array c c x ^ m 1 x , &amp; x 0, 0, &amp; x = 0 array . (m 为正整数 ). 试问:(1) 当 m 等于何值时, f 在 x = 0 连续? (2) 当 m 等于何值时, f 在 x = 0 可导? 导数定义 可导与连续 解答 5.1 8 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-8</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-5.1-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数
+
+$$
+f (x) = \left\{ \begin{array}{c c} {x ^ {m} \sin \frac {1}{x},} &amp; {x \neq 0,} \\ {0,} &amp; {x = 0} \end{array} \right. (m \text {为正整数}).
+$$
+
+试问:(1) 当 m 等于何值时, f 在 x = 0 连续?
+
+(2) 当 m 等于何值时, f 在 x = 0 可导?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $m\ge1$ 时 $f$ 在 $x=0$ 连续；(2) $m\ge2$ 时 $f$ 在 $x=0$ 可导（且 $f&#x27;(0)=0$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>当 $x\ne0$ 时 $|f(x)-f(0)|=|x|^m\left|\sin\dfrac1x\right|\le|x|^m$。
+(1) 连续性：当 $m\ge1$ 时 $|x|^m\to0\ (x\to0)$，故 $\lim\limits_{x\to0}f(x)=0=f(0)$，$f$ 在 $x=0$ 连续。因 $m$ 为正整数，$m\ge1$ 恒成立，故 (1) 对一切正整数 $m$ 都成立。
+(2) 可导性：$x\ne0$ 时差商
+$$\frac{f(x)-f(0)}{x-0}=x^{m-1}\sin\frac1x.$$
+当 $m-1\ge1$（即 $m\ge2$）时 $\left|x^{m-1}\sin\dfrac1x\right|\le|x|^{m-1}\to0$，故 $f&#x27;(0)=0$ 存在。当 $m=1$ 时差商为 $\sin\dfrac1x$，$x\to0$ 时振荡无极限，$f&#x27;(0)$ 不存在。故 $m\ge2$ 时 $f$ 在 $x=0$ 可导，且 $f&#x27;(0)=0$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-9" data-search="求下列函数的稳定点： f (x) = x - x; f (x) = x - x. 导数定义 可导与连续 计算 5.1 9 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-9</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的稳定点：
+
+$$
+f (x) = \sin x - \cos x;
+$$
+
+$$
+f (x) = x - \ln x.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $x=k\pi-\dfrac{\pi}{4}\ (k\in\mathbb Z)$；(2) $x=1$</div>
+              <div class="solution-box"><span class="info-label">详解</span>稳定点即满足 $f&#x27;(x)=0$ 的点。
+(1) $f(x)=\sin x-\cos x$，$f&#x27;(x)=\cos x+\sin x$。令 $\cos x+\sin x=0$，即 $\tan x=-1$，得
+$$x=k\pi-\frac{\pi}{4}\qquad(k\in\mathbb Z).$$
+(2) $f(x)=x-\ln x\ (x&gt;0)$，$f&#x27;(x)=1-\dfrac1x=\dfrac{x-1}{x}$。令 $f&#x27;(x)=0$，得 $x=1$。
+故 (1) 的稳定点为 $x=k\pi-\dfrac\pi4\ (k\in\mathbb Z)$，(2) 的稳定点为 $x=1$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-10" data-search="设函数 f 在点 x_ 0 存在左、右导数，试证 f 在点 x_ 0 连续. 导数定义 可导与连续 证明 5.1 10 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.1-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 f 在点 $x_{0}$ 存在左、右导数，试证 f 在点 $x_{0}$ 连续.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $f&#x27;_-(x_0)=A_-$，$f&#x27;_+(x_0)=A_+$ 都存在（皆为有限数）。需证 $\lim\limits_{x\to x_0}f(x)=f(x_0)$，分左右两侧证。
+右侧：由 $A_+=\lim\limits_{h\to0^+}\dfrac{f(x_0+h)-f(x_0)}{h}$，差商在 $0&lt;h&lt;\delta$ 内有界，设 $\left|\dfrac{f(x_0+h)-f(x_0)}{h}\right|\le M$，则
+$$|f(x_0+h)-f(x_0)|\le Mh\to0\qquad(h\to0^+),$$
+即 $\lim\limits_{x\to x_0^+}f(x)=f(x_0)$。
+左侧：同理，$\dfrac{f(x_0-h)-f(x_0)}{-h}\to A_-$，其绝对值有界，故 $|f(x_0-h)-f(x_0)|\le M&#x27;h\to0\ (h\to0^+)$，即 $\lim\limits_{x\to x_0^-}f(x)=f(x_0)$。
+左右极限都等于 $f(x_0)$，故 $\lim\limits_{x\to x_0}f(x)=f(x_0)$，即 $f$ 在 $x_0$ 连续。
+（关键：单侧导数存在只保证差商单侧有界，由此得 $\Delta y=o(1)$；结论只要求连续，不要求 $f$ 在 $x_0$ 可导，如 $f(x)=|x|$ 在 $0$ 处。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-11" data-search="设 g(0) = g&#x27;(0) = 0 , f (x) = array c c g (x) 1 x , &amp; x 0, 0, &amp; x = 0. array . 求 f&#x27;(0) . 导数定义 可导与连续 计算 5.1 11 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-11</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $g(0) = g&#x27;(0) = 0$ ,
+
+$$
+f (x) = \left\{ \begin{array}{c c} g (x) \sin \frac {1}{x}, &amp; x \neq 0, \\ 0, &amp; x = 0. \end{array} \right.
+$$
+
+求 $f&#x27;(0)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f&#x27;(0)=0$</div>
+              <div class="solution-box"><span class="info-label">详解</span>按导数定义，
+$$f&#x27;(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x-0}=\lim_{x\to0}\frac{g(x)\sin\frac1x}{x}.$$
+由 $g(0)=0$、$g&#x27;(0)=0$ 知 $g(x)=g(x)-g(0)=\big(g&#x27;(0)+o(1)\big)x=o(x)\ (x\to0)$，即 $\dfrac{g(x)}{x}\to0$。又 $\left|\sin\dfrac1x\right|\le1$，故
+$$\left|\frac{g(x)\sin\frac1x}{x}\right|\le\left|\frac{g(x)}{x}\right|\to0,$$
+于是 $f&#x27;(0)=0$。（与 $5.1-8$ 同理：$g$ 在 $0$ 处比 $x$ 高阶小，乘上有界振荡因子仍为 $o(x)$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-12" data-search="设 f 是定义在 r 上的函数, 且对任何 x_ 1 , x_ 2 r , 都有 f (x _ 1 + x _ 2 ) = f (x _ 1 ) f (x _ 2 ). 若 f^ (0) = 1 ，证明：对任何 x r ，都有 f ^ (x) = f (x). 导数定义 可导与连续 证明 5.1 12 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-12</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.1-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 是定义在 $\mathbb{R}$ 上的函数, 且对任何 $x_{1}, x_{2} \in \mathbb{R}$ , 都有
+
+$$
+f \left(x _ {1} + x _ {2}\right) = f \left(x _ {1}\right) \cdot f \left(x _ {2}\right).
+$$
+
+若 $f^{\prime}(0) = 1$ ，证明：对任何 $x\in \mathbb{R}$ ，都有
+
+$$
+f ^ {\prime} (x) = f (x).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>先确定 $f(0)$：在 $f(x_1+x_2)=f(x_1)f(x_2)$ 中取 $x_1=x_2=0$，得 $f(0)=f(0)^2$，故 $f(0)=0$ 或 $1$。若 $f(0)=0$，则对任意 $x$ 有 $f(x)=f(x+0)=f(x)f(0)=0$，即 $f\equiv0$，与 $f&#x27;(0)=1$ 矛盾。故 $f(0)=1$。
+任取 $x\in\mathbb R$。由 $f(x+h)=f(x)f(h)$ 得
+$$\frac{f(x+h)-f(x)}{h}=\frac{f(x)f(h)-f(x)f(0)}{h}=f(x)\cdot\frac{f(h)-f(0)}{h},$$
+令 $h\to0$，右端趋于 $f(x)f&#x27;(0)=f(x)$，故左端极限存在且等于 $f(x)$，即
+$$f&#x27;(x)=f(x),\qquad x\in\mathbb R.$$
+（这说明 $f$ 处处可导；由 $f&#x27;=f,\ f(0)=1$ 可进一步求得 $f(x)=\mathrm e^x$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-13" data-search="证明: 若 f&#x27;(x_0) 存在, 则 _ x 0 f (x _ 0 + x) - f (x _ 0 - x) x = 2 f ^ (x _ 0 ). 导数定义 可导与连续 证明 5.1 13 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-13</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.1-13" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若 $f&#x27;(x_0)$ 存在, 则
+
+$$
+\lim _ {\Delta x \rightarrow 0} \frac {f (x _ {0} + \Delta x) - f (x _ {0} - \Delta x)}{\Delta x} = 2 f ^ {\prime} (x _ {0}).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>把分子拆成两段，分别凑成 $x_0$ 处的导数定义：
+$$\frac{f(x_0+\Delta x)-f(x_0-\Delta x)}{\Delta x}=\frac{f(x_0+\Delta x)-f(x_0)}{\Delta x}+\frac{f(x_0)-f(x_0-\Delta x)}{\Delta x}.$$
+第一项：令 $h=\Delta x\to0$，得 $\dfrac{f(x_0+h)-f(x_0)}{h}\to f&#x27;(x_0)$。
+第二项：$\dfrac{f(x_0)-f(x_0-\Delta x)}{\Delta x}=\dfrac{f(x_0+(-\Delta x))-f(x_0)}{-\Delta x}$，令 $h=-\Delta x\to0$，仍趋于 $f&#x27;(x_0)$。
+两个极限都存在，由极限的四则运算，
+$$\lim_{\Delta x\to0}\frac{f(x_0+\Delta x)-f(x_0-\Delta x)}{\Delta x}=f&#x27;(x_0)+f&#x27;(x_0)=2f&#x27;(x_0).$$
+（注意：只用了 $f&#x27;(x_0)$ 存在，未用 $f&#x27;$ 连续。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-14" data-search="证明: 若函数 f 在 [a, b] 上连续, 且 f(a) = f(b) = k , f&#x27;_ + (a)f&#x27;_ - (b) &gt; 0 , 则至少有一点 (a, b) , 使 f( ) = k . 导数定义 可导与连续 证明 5.1 14 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-14</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.1-14" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若函数 $f$ 在 $[a, b]$ 上连续, 且 $f(a) = f(b) = K$ , $f&#x27;_{+}(a)f&#x27;_{-}(b) &gt; 0$ , 则至少有一点 $\xi \in (a, b)$ , 使 $f(\xi) = K$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $A=f&#x27;_+(a)$，$B=f&#x27;_-(b)$，题设 $AB&gt;0$，故 $A,B$ 同号。
+情形一 $A&gt;0,\ B&gt;0$。由
+$$A=\lim_{x\to a^+}\frac{f(x)-f(a)}{x-a}=\lim_{x\to a^+}\frac{f(x)-K}{x-a}&gt;0,$$
+存在 $x_1\in(a,b)$ 使 $\dfrac{f(x_1)-K}{x_1-a}&gt;0$，而 $x_1-a&gt;0$，故 $f(x_1)&gt;K$。同理，由
+$$B=\lim_{x\to b^-}\frac{f(x)-K}{x-b}&gt;0$$
+存在 $x_2\in(a,b)$ 使 $\dfrac{f(x_2)-K}{x_2-b}&gt;0$，而 $x_2-b&lt;0$，故 $f(x_2)&lt;K$。
+情形二 $A&lt;0,\ B&lt;0$。同样的推理（不等式反向）给出靠近 $a$ 的 $x_1$ 满足 $f(x_1)&lt;K$，靠近 $b$ 的 $x_2$ 满足 $f(x_2)&gt;K$。
+总之存在 $x_1,x_2\in(a,b)$，使 $f(x_1)-K$ 与 $f(x_2)-K$ 异号。$f$ 在 $[a,b]$ 上连续，故在以 $x_1,x_2$ 为端点的闭区间上也连续，由介值定理，在 $x_1$ 与 $x_2$ 之间存在 $\xi\in(a,b)$ 使 $f(\xi)=K$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-15" data-search="设 f(x) = x^ n + a_ n-1 x^ n-1 + + a_ 0 的最大零点为 x_ 0 . 证明: f&#x27;(x_ 0 ) 0 . 导数定义 可导与连续 证明 5.1 15 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-15</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.1-15" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(x) = x^{n} + a_{n-1}x^{n-1} + \cdots + a_{0}$ 的最大零点为 $x_{0}$ . 证明: $f&#x27;(x_{0}) \geqslant 0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>因 $f(x)=x^n+a_{n-1}x^{n-1}+\cdots+a_0$ 首项系数为 $1$，$\lim\limits_{x\to+\infty}f(x)=+\infty$，故零点集有上界，最大零点 $x_0$ 存在（例如可取 $M&gt;0$ 使 $x&gt;M$ 时 $f(x)&gt;0$，则一切零点 $\le M$）。
+当 $x&gt;x_0$ 时 $f(x)\ne0$。若存在 $x_1&gt;x_0$ 使 $f(x_1)&lt;0$，则由 $f$ 连续及介值定理，在 $(x_0,x_1)$ 内存在零点，与 $x_0$ 是最大零点矛盾。故
+$$f(x)&gt;0,\qquad x&gt;x_0.$$
+于是 $f$ 在 $x_0$ 的右导数为
+$$f&#x27;_+(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0}=\lim_{x\to x_0^+}\frac{f(x)}{x-x_0}\ge0,$$
+因为分子 $f(x)&gt;0$、分母 $x-x_0&gt;0$。题设 $f&#x27;(x_0)$ 存在，故 $f&#x27;(x_0)=f&#x27;_+(x_0)\ge0$。
+（也可写成 $f(x)=(x-x_0)q(x)$，$q(x_0)=f&#x27;(x_0)$，且 $x&gt;x_0$ 时 $q(x)=\dfrac{f(x)}{x-x_0}&gt;0$，取极限得 $f&#x27;(x_0)\ge0$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-16" data-search="设有一吊桥, 其铁链呈抛物线形, 两端系于相距 100 ~m 高度相同的支柱上, 铁链之最低点在悬点下 10 ~m 处, 求铁链与支柱所成之角. 导数定义 可导与连续 计算 5.1 16 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-16</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.1-16" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设有一吊桥, 其铁链呈抛物线形, 两端系于相距 $100 \mathrm{~m}$ 高度相同的支柱上, 铁链之最低点在悬点下 $10 \mathrm{~m}$ 处, 求铁链与支柱所成之角.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>铁链与支柱所成的角 $\theta\approx68.2^\circ$，即约 $68^\circ12&#x27;$（铁链在支柱处与水平方向约成 $21^\circ48&#x27;$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>建坐标系：取铁链最低点为原点 $O(0,0)$，$y$ 轴竖直向上，铁链所在抛物线为 $y=kx^2$（最低点处切线水平，故无一次项）。
+两支柱相距 $100\,\mathrm m$ 且等高，故支柱在 $x=\pm50$ 处；最低点在悬点下方 $10\,\mathrm m$，即支柱处 $y=10$。代入得
+$$10=k\cdot50^2\ \Longrightarrow\ k=\frac{1}{250},\qquad y=\frac{x^2}{250}.$$
+斜率 $y&#x27;=\dfrac{2x}{250}=\dfrac{x}{125}$，在支柱处 $x=50$：
+$$\tan\alpha=\frac{50}{125}=0.4,$$
+其中 $\alpha$ 是铁链切线与水平方向的夹角，$\alpha\approx21.8^\circ=21^\circ48&#x27;$。
+铁链与支柱（竖直方向）所成之角 $\theta=90^\circ-\alpha$，于是
+$$\tan\theta=\cot\alpha=\frac{1}{0.4}=2.5,\qquad \theta\approx68.2^\circ\approx68^\circ12&#x27;.$$
+故铁链与支柱约成 $68^\circ12&#x27;$ 的角（等价地，铁链在该处与水平方向约成 $21^\circ48&#x27;$）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.1-17" data-search="在曲线 y = x^3 上取一点 p ，过 p 的切线与该曲线交于 q ，证明：曲线在 q 处的切线斜率正好是在 p 处切线斜率的四倍. 导数定义 可导与连续 证明 5.1 17 §1 导数的概念">
+          <div class="prob-head">
+            <span class="prob-num">5.1-17</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.1-17" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">在曲线 $y = x^3$ 上取一点 $P$ ，过 $P$ 的切线与该曲线交于 $Q$ ，证明：曲线在 $Q$ 处的切线斜率正好是在 $P$ 处切线斜率的四倍.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $P(a,a^3)$。$y=x^3$ 的导数 $y&#x27;=3x^2$，故 $P$ 处切线斜率 $3a^2$，切线方程
+$$y=a^3+3a^2(x-a).$$
+求切线与曲线的交点，把 $y=x^3$ 代入：
+$$x^3-3a^2x+2a^3=0\ \Longleftrightarrow\ (x-a)^2(x+2a)=0.$$
+除 $P$（对应二重根 $x=a$，即切点）外，还有交点
+$$Q=(-2a,\,-8a^3).$$
+曲线在 $Q$ 处的切线斜率为
+$$y&#x27;|_{x=-2a}=3(-2a)^2=12a^2=4\cdot(3a^2),$$
+恰为 $P$ 处切线斜率 $3a^2$ 的四倍。
+（$a=0$ 时 $P$ 为原点，切线 $y=0$ 与曲线只在 $P$ 处相交，$Q$ 退化为 $P$，此时两斜率皆为 $0$；题设「交于 $Q$」默认 $a\ne0$。）
+一般地，对 $y=x^3$ 上任一点 $P(a,a^3)$，切线重交点为 $Q(-2a,-8a^3)$，其横坐标与 $P$ 的横坐标之比为 $-2$，故斜率比为 $(-2)^2=4$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-5.2" aria-labelledby="heading-5.2">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§2</span>
+            <h2 id="heading-5.2">求导法则</h2>
+          </div>
+          <span class="group-count">9 题</span>
+        </div>
+        <article class="prob" id="q-5.2-1" data-search="求下列函数在指定点的导数： (1) 设 f(x) = 3x^ 4 + 2x^ 3 + 5 ，求 f&#x27;(0) ， f&#x27;(1) ; (2) 设 f(x) = x x ，求 f&#x27;(0) ， f&#x27;( ) ; (3) 设 f(x)= 1+ x ，求 f&#x27;(0) ， f&#x27;(1) ， f&#x27;(4) . 求导法则 复合函数 计算 5.2 1 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数在指定点的导数：
+
+(1) 设 $f(x) = 3x^{4} + 2x^{3} + 5$ ，求 $f&#x27;(0)$ ， $f&#x27;(1)$ ;
+
+(2) 设 $f(x) = \frac{x}{\cos x}$ ，求 $f&#x27;(0)$ ， $f&#x27;(\pi)$ ;
+
+(3) 设 $f(x)=\sqrt{1+\sqrt{x}}$ ，求 $f&#x27;(0)$ ， $f&#x27;(1)$ ， $f&#x27;(4)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f&#x27;(0)=0$，$f&#x27;(1)=18$；(2) $f&#x27;(0)=1$，$f&#x27;(\pi)=-1$；(3) $f&#x27;(0)$ 不存在（$f&#x27;_+(0)=+\infty$），$f&#x27;(1)=\dfrac{\sqrt2}{8}$，$f&#x27;(4)=\dfrac{\sqrt3}{24}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=12x^3+6x^2$，故 $f&#x27;(0)=0$，$f&#x27;(1)=18$。
+
+(2) 由商的求导法则
+$$f&#x27;(x)=\frac{\cos x+x\sin x}{\cos^2x},$$
+故 $f&#x27;(0)=\frac{1}{1}=1$，$f&#x27;(\pi)=\frac{-1+0}{1}=-1$。
+
+(3) 由链式法则
+$$f&#x27;(x)=\frac{1}{2\sqrt{1+\sqrt x}}\cdot\frac{1}{2\sqrt x}=\frac{1}{4\sqrt x\,\sqrt{1+\sqrt x}}\quad(x&gt;0),$$
+故 $f&#x27;(1)=\frac{1}{4\sqrt2}=\frac{\sqrt2}{8}$，$f&#x27;(4)=\frac{1}{4\cdot2\cdot\sqrt3}=\frac{\sqrt3}{24}$。
+
+在 $x=0$ 处只存在右导数：
+$$f&#x27;_+(0)=\lim_{h\to0^+}\frac{\sqrt{1+\sqrt h}-1}{h}=\lim_{h\to0^+}\frac{\sqrt h}{h\left(\sqrt{1+\sqrt h}+1\right)}=\lim_{h\to0^+}\frac{1}{\sqrt h\left(\sqrt{1+\sqrt h}+1\right)}=+\infty,$$
+故 $f&#x27;(0)$ 不存在（导数为 $+\infty$）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-2" data-search="求下列函数的导数： (1) y = 3x^ 2 + 2 ; (2) y = 1 - x^2 1 + x + x^2 ; (3) y = x^n + nx ; (4) y = x m + m x + 2 x + 2 x ; (5) y = x^ 3 _ 3 x ; (6) y = e^ x x; (7) y = (x^2 + 1)(3x - 1)(1 - x^3) ; (8) y = x x ; (9) y = x 1 - x ; (10) y = 1 + x 1 - x ; (11) y = ( x + 1) x ; (12) y = 1 + x^2 x + x . 求导法则 复合函数 计算 5.2 2 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的导数：
+
+(1) $y = 3x^{2} + 2$ ; 
+
+(2) $y = \frac{1 - x^2}{1 + x + x^2};$ 
+
+(3) $y = x^n + nx$ ; 
+
+(4) $y = \frac{x}{m} + \frac{m}{x} + 2\sqrt{x} + \frac{2}{\sqrt{x}};$ 
+
+(5) $y = x^{3}\log_{3}x$ ; 
+
+(6) $y = e^{x}\cos x;$ 
+
+(7) $y = (x^2 + 1)(3x - 1)(1 - x^3)$ ; 
+
+(8) $y = \frac{\tan x}{x};$ 
+
+(9) $y = \frac{x}{1 - \cos x}$ ; 
+
+(10) $y = \frac{1 + \ln x}{1 - \ln x}$ ; 
+
+(11) $y = (\sqrt{x} + 1)\arctan x$ ; 
+
+(12) $y = \frac{1 + x^2}{\sin x + \cos x}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $6x$；(2) $-\dfrac{x^2+4x+1}{(1+x+x^2)^2}$；(3) $nx^{n-1}+n$；(4) $\dfrac1m-\dfrac{m}{x^2}+\dfrac{1}{\sqrt x}-\dfrac{1}{x\sqrt x}$；(5) $3x^2\log_3x+\dfrac{x^2}{\ln3}$；(6) $e^x(\cos x-\sin x)$；(7) $-18x^5+5x^4-12x^3+12x^2-2x+3$；(8) $\dfrac{x\sec^2x-\tan x}{x^2}$；(9) $\dfrac{1-\cos x-x\sin x}{(1-\cos x)^2}$；(10) $\dfrac{2}{x(1-\ln x)^2}$；(11) $\dfrac{\arctan x}{2\sqrt x}+\dfrac{\sqrt x+1}{1+x^2}$；(12) $\dfrac{2x(\sin x+\cos x)-(1+x^2)(\cos x-\sin x)}{(\sin x+\cos x)^2}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 逐项求导：$y&#x27;=6x$。
+
+(2) 先分离多项式部分：$\dfrac{1-x^2}{1+x+x^2}=-1+\dfrac{x+2}{1+x+x^2}$，故
+$$y&#x27;=\frac{(1+x+x^2)-(x+2)(1+2x)}{(1+x+x^2)^2}=\frac{-x^2-4x-1}{(1+x+x^2)^2}.$$
+
+(3) $y&#x27;=nx^{n-1}+n$。
+
+(4) 写成幂函数 $y=\frac xm+mx^{-1}+2x^{1/2}+2x^{-1/2}$，则
+$$y&#x27;=\frac1m-\frac{m}{x^2}+\frac{1}{\sqrt x}-\frac{1}{x^{3/2}}.$$
+
+(5) 乘积法则：$y&#x27;=3x^2\log_3x+x^3\cdot\dfrac{1}{x\ln3}=3x^2\log_3x+\dfrac{x^2}{\ln3}$。
+
+(6) $y&#x27;=e^x\cos x+e^x(-\sin x)=e^x(\cos x-\sin x)$。
+
+(7) 先算前两个因子：$(x^2+1)(3x-1)=3x^3-x^2+3x-1$，于是
+$$y=(3x^3-x^2+3x-1)(1-x^3)=-3x^6+x^5-3x^4+4x^3-x^2+3x-1,$$
+故 $y&#x27;=-18x^5+5x^4-12x^3+12x^2-2x+3$。
+
+(8) $y&#x27;=\dfrac{x\sec^2x-\tan x}{x^2}$。
+
+(9) $y&#x27;=\dfrac{(1-\cos x)-x\sin x}{(1-\cos x)^2}$。
+
+(10) $y&#x27;=\dfrac{\frac1x(1-\ln x)-(1+\ln x)\left(-\frac1x\right)}{(1-\ln x)^2}=\dfrac{2}{x(1-\ln x)^2}$。
+
+(11) $y&#x27;=\dfrac{\arctan x}{2\sqrt x}+\dfrac{\sqrt x+1}{1+x^2}$。
+
+(12) $y&#x27;=\dfrac{2x(\sin x+\cos x)-(1+x^2)(\cos x-\sin x)}{(\sin x+\cos x)^2}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-3" data-search="求下列函数的导数： (1) y = x 1 - x^2 ; (2) y = (x^ 2 - 1)^ 3 ; (3) y = ( 1 + x^2 1 - x )^3; (4) y = ( x) ; (5) y = ( x) ; (6) y = (x^2 + x + 1) ; (7) y = (x + 1 + x^2 ) ; (8) y = 1 + x - 1 - x 1 + x + 1 - x ; (9) y = ( x + x)^ 3 ; (10) y = ^3 4x ; (11) y = 1 + x^2 ; (12) y = ( x^2)^3 ; (13) y = 1 x ; (14) y = ( x^3)^2 ; (15) y = arccot 1 + x 1 - x ; (16) y = ( ^2 x) ; (17) y = e ^ x + 1 ; (18) y = 2^ x ; (19) y = x^ x ; (20) y = x^ x^x ; (21) y = e ^ -x 2x; (22) y = x + x + x ; (23) y = ( ( x)) ; (24) y = ( x ( x x ) ) ; (25) y = (x - a_ 1 )^ _ 1 (x - a_ 2 )^ _ 2 (x - a_ n )^ _ n ; (26) y = 1 a^ 2 - b^ 2 a x + b a + b x . 求导法则 复合函数 计算 5.2 3 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的导数：
+
+(1) $y = x\sqrt{1 - x^2}$ ; 
+
+(2) $y = (x^{2} - 1)^{3}$ ; 
+
+(3) $y = \left(\frac{1 + x^2}{1 - x}\right)^3;$ 
+
+(4) $y = \ln (\ln x)$ ; 
+
+(5) $y = \ln (\sin x)$ ; 
+
+(6) $y = \lg (x^2 + x + 1)$ ; 
+
+(7) $y = \ln (x + \sqrt{1 + x^2})$ ; 
+
+(8) $y = \ln \frac{\sqrt{1 + x} - \sqrt{1 - x}}{\sqrt{1 + x} + \sqrt{1 - x}};$ 
+
+(9) $y = (\sin x + \cos x)^{3}$ ; 
+
+(10) $y = \cos^3 4x$ ; 
+
+(11) $y = \sin \sqrt{1 + x^2}$ ; 
+
+(12) $y = (\sin x^2)^3$ ; 
+
+(13) $y = \arcsin \frac{1}{x}$ ; 
+
+(14) $y = (\arctan x^3)^2$ ; 
+
+(15) $y = \operatorname{arccot} \frac{1 + x}{1 - x};$ 
+
+(16) $y = \arcsin (\sin^2 x)$ ; 
+
+(17) $y = \mathrm{e}^{x + 1};$ (18) $y = 2^{\sin x};$ 
+
+(19) $y = x^{\sin x}$ ; 
+
+(20) $y = x^{x^x}$ ; 
+
+(21) $y = \mathrm{e}^{-x}\sin 2x;$ (22) $y = \sqrt{x + \sqrt{x + \sqrt{x}}};$ 
+
+(23) $y = \sin (\sin (\sin x))$ ; 
+
+(24) $y = \sin \left( \frac{x}{\sin \left( \frac{x}{\sin x} \right)} \right)$ ; 
+
+(25) $y = (x - a_{1})^{\alpha_{1}}(x - a_{2})^{\alpha_{2}} \cdots (x - a_{n})^{\alpha_{n}};$ (26) $y = \frac{1}{\sqrt{a^{2} - b^{2}}} \arcsin \frac{a \sin x + b}{a + b \sin x}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（26 个小题的导数均列于解析中）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y&#x27;=\sqrt{1-x^2}-\dfrac{x^2}{\sqrt{1-x^2}}=\dfrac{1-2x^2}{\sqrt{1-x^2}}$。
+
+(2) $y&#x27;=3(x^2-1)^2\cdot2x=6x(x^2-1)^2$。
+
+(3) $y&#x27;=3\left(\dfrac{1+x^2}{1-x}\right)^2\cdot\dfrac{2x(1-x)+(1+x^2)}{(1-x)^2}=\dfrac{3(1+x^2)^2(1+2x-x^2)}{(1-x)^4}$。
+
+(4) $y&#x27;=\dfrac{1}{\ln x}\cdot\dfrac1x=\dfrac{1}{x\ln x}$。
+
+(5) $y&#x27;=\dfrac{\cos x}{\sin x}=\cot x$。
+
+(6) $y&#x27;=\dfrac{2x+1}{(x^2+x+1)\ln10}$。
+
+(7) $y&#x27;=\dfrac{1+\frac{x}{\sqrt{1+x^2}}}{x+\sqrt{1+x^2}}=\dfrac{1}{\sqrt{1+x^2}}$。
+
+(8) 令 $u=\sqrt{1+x}$，$v=\sqrt{1-x}$，则 $y=\ln(u-v)-\ln(u+v)$，
+$$y&#x27;=\frac{u&#x27;-v&#x27;}{u-v}-\frac{u&#x27;+v&#x27;}{u+v}=\frac{u+v}{2uv(u-v)}+\frac{u-v}{2uv(u+v)}=\frac{(u+v)^2+(u-v)^2}{2uv(u^2-v^2)}=\frac{u^2+v^2}{2uv\cdot2x}=\frac{1}{x\sqrt{1-x^2}}.$$
+
+(9) $y&#x27;=3(\sin x+\cos x)^2(\cos x-\sin x)$。
+
+(10) $y&#x27;=3\cos^24x\cdot(-\sin4x)\cdot4=-12\cos^24x\sin4x$。
+
+(11) $y&#x27;=\cos\sqrt{1+x^2}\cdot\dfrac{x}{\sqrt{1+x^2}}=\dfrac{x\cos\sqrt{1+x^2}}{\sqrt{1+x^2}}$。
+
+(12) $y&#x27;=3\sin^2(x^2)\cos(x^2)\cdot2x=6x\sin^2(x^2)\cos(x^2)$。
+
+(13) $y&#x27;=\dfrac{1}{\sqrt{1-\frac{1}{x^2}}}\cdot\left(-\dfrac{1}{x^2}\right)=-\dfrac{1}{|x|\sqrt{x^2-1}}$（$|x|&gt;1$）。
+
+(14) $y&#x27;=2\arctan x^3\cdot\dfrac{3x^2}{1+x^6}=\dfrac{6x^2\arctan x^3}{1+x^6}$。
+
+(15) 令 $u=\dfrac{1+x}{1-x}$，$u&#x27;=\dfrac{2}{(1-x)^2}$，则
+$$y&#x27;=-\frac{u&#x27;}{1+u^2}=-\frac{2}{(1-x)^2+(1+x)^2}=-\frac{1}{1+x^2}.$$
+
+(16) $y&#x27;=\dfrac{2\sin x\cos x}{\sqrt{1-\sin^4x}}=\dfrac{\sin2x}{\sqrt{1-\sin^4x}}$。
+
+(17) $y&#x27;=e^{x+1}$。
+
+(18) $y&#x27;=2^{\sin x}\ln2\cdot\cos x$。
+
+(19) 取对数 $\ln y=\sin x\ln x$，两边求导得 $\dfrac{y&#x27;}{y}=\cos x\ln x+\dfrac{\sin x}{x}$，故
+$$y&#x27;=x^{\sin x}\left(\cos x\ln x+\frac{\sin x}{x}\right).$$
+
+(20) 取对数 $\ln y=x^x\ln x$，而 $(x^x)&#x27;=x^x(\ln x+1)$，故
+$$\frac{y&#x27;}{y}=x^x(\ln x+1)\ln x+x^x\cdot\frac1x,$$
+即 $y&#x27;=x^{x^x}\cdot x^x\left[(\ln x+1)\ln x+\dfrac1x\right]$。
+
+(21) $y&#x27;=-e^{-x}\sin2x+2e^{-x}\cos2x=e^{-x}(2\cos2x-\sin2x)$。
+
+(22) 由外向内逐层求导：
+$$y&#x27;=\frac{1}{2\sqrt{x+\sqrt{x+\sqrt x}}}\left[1+\frac{1+\frac{1}{2\sqrt x}}{2\sqrt{x+\sqrt x}}\right].$$
+
+(23) $y&#x27;=\cos(\sin(\sin x))\cdot\cos(\sin x)\cdot\cos x$。
+
+(24) 令 $u=\dfrac{x}{\sin x}$，$v=\dfrac{x}{\sin u}$，则 $y=\sin v$，
+$$y&#x27;=\cos v\cdot\frac{\sin u-xu&#x27;\cos u}{\sin^2u},\qquad u&#x27;=\frac{\sin x-x\cos x}{\sin^2x}.$$
+
+(25) 取对数 $\ln y=\sum\limits_{k=1}^{n}\alpha_k\ln(x-a_k)$，故
+$$y&#x27;=y\sum_{k=1}^{n}\frac{\alpha_k}{x-a_k}.$$
+
+(26) 令 $u=\dfrac{a\sin x+b}{a+b\sin x}$，则
+$$u&#x27;=\frac{a\cos x(a+b\sin x)-(a\sin x+b)b\cos x}{(a+b\sin x)^2}=\frac{(a^2-b^2)\cos x}{(a+b\sin x)^2},$$
+且
+$$1-u^2=\frac{(a+b\sin x)^2-(a\sin x+b)^2}{(a+b\sin x)^2}=\frac{(a^2-b^2)\cos^2x}{(a+b\sin x)^2}.$$
+于是
+$$y&#x27;=\frac{1}{\sqrt{a^2-b^2}}\cdot\frac{u&#x27;}{\sqrt{1-u^2}}=\frac{1}{a+b\sin x}$$
+（这里设 $a&gt;|b|$，并在 $\cos x&gt;0$ 的区间上求导）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-4" data-search="对下列各函数计算 f&#x27;(x) , f&#x27;(x+1) , f&#x27;(x-1) . (1) f(x) = x^3 ; (2) f(x + 1) = x^3 ; (3) f(x - 1) = x^3 . 求导法则 复合函数 计算 5.2 4 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">对下列各函数计算 $f&#x27;(x)$ , $f&#x27;(x+1)$ , $f&#x27;(x-1)$ .
+
+(1) $f(x) = x^3$ ; (2) $f(x + 1) = x^3$ ; 
+
+(3) $f(x - 1) = x^3$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f&#x27;(x)=3x^2$，$f&#x27;(x+1)=3(x+1)^2$，$f&#x27;(x-1)=3(x-1)^2$；(2) $f&#x27;(x)=3(x-1)^2$，$f&#x27;(x+1)=3x^2$，$f&#x27;(x-1)=3(x-2)^2$；(3) $f&#x27;(x)=3(x+1)^2$，$f&#x27;(x+1)=3(x+2)^2$，$f&#x27;(x-1)=3x^2$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=3x^2$，故 $f&#x27;(x+1)=3(x+1)^2$，$f&#x27;(x-1)=3(x-1)^2$。
+
+(2) 由 $f(x+1)=x^3$ 得 $f(t)=(t-1)^3$，故 $f&#x27;(t)=3(t-1)^2$，即
+$$f&#x27;(x)=3(x-1)^2,\quad f&#x27;(x+1)=3x^2,\quad f&#x27;(x-1)=3(x-2)^2.$$
+
+(3) 由 $f(x-1)=x^3$ 得 $f(t)=(t+1)^3$，故 $f&#x27;(t)=3(t+1)^2$，即
+$$f&#x27;(x)=3(x+1)^2,\quad f&#x27;(x+1)=3(x+2)^2,\quad f&#x27;(x-1)=3x^2.$$
+
+说明：$f&#x27;(x\pm1)$ 是把 $f&#x27;$ 中的自变量换成 $x\pm1$，而不是对 $f(x\pm1)$ 求导。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-5" data-search="已知 g 为可导函数, a 为实数, 试求下列函数 f 的导数: (1) f(x) = g(x + g(a)) ; (2) f(x) = g(x + g(x)) ; (3) f(x) = g(xg(a)) ; (4) f(x) = g(xg(x)) . 求导法则 复合函数 计算 5.2 5 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">已知 $g$ 为可导函数, $a$ 为实数, 试求下列函数 $f$ 的导数:
+
+(1) $f(x) = g(x + g(a))$ ; (2) $f(x) = g(x + g(x))$ ; 
+
+(3) $f(x) = g(xg(a))$ ; 
+
+(4) $f(x) = g(xg(x))$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $g&#x27;(x+g(a))$；(2) $g&#x27;(x+g(x))\left(1+g&#x27;(x)\right)$；(3) $g(a)g&#x27;(xg(a))$；(4) $g&#x27;(xg(x))\left(g(x)+xg&#x27;(x)\right)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $g(a)$ 为常数，故 $f&#x27;(x)=g&#x27;(x+g(a))$。
+
+(2) 由链式法则 $f&#x27;(x)=g&#x27;(x+g(x))\cdot(1+g&#x27;(x))$。
+
+(3) $g(a)$ 为常数，故 $f&#x27;(x)=g&#x27;(xg(a))\cdot g(a)$。
+
+(4) 由链式法则与乘积法则 $f&#x27;(x)=g&#x27;(xg(x))\cdot\left(g(x)+xg&#x27;(x)\right)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-6" data-search="设 f 为可导函数, 证明: 若 x = 1 时有 d d x f (x ^ 2 ) = d d x f ^ 2 (x), 则必有 f&#x27;(1)=0 或 f(1)=1 . 求导法则 复合函数 证明 5.2 6 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.2-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为可导函数, 证明: 若 $x = 1$ 时有
+
+$$
+\frac {\mathrm{d}}{\mathrm{d} x} f (x ^ {2}) = \frac {\mathrm{d}}{\mathrm{d} x} f ^ {2} (x),
+$$
+
+则必有 $f&#x27;(1)=0$ 或 $f(1)=1$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>由链式法则
+$$\frac{\mathrm{d}}{\mathrm{d}x}f(x^2)=2xf&#x27;(x^2),\qquad \frac{\mathrm{d}}{\mathrm{d}x}f^2(x)=2f(x)f&#x27;(x).$$
+按题意在 $x=1$ 处两式相等：
+$$2f&#x27;(1)=2f(1)f&#x27;(1),$$
+即
+$$f&#x27;(1)\left(1-f(1)\right)=0.$$
+两个因子中至少有一个为 $0$，故 $f&#x27;(1)=0$ 或 $f(1)=1$。证毕。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-7" data-search="定义双曲函数如下： 双曲正弦函数 x = e ^x - e ^ -x 2 , 双曲余弦函数 x = e ^x + e ^ -x 2 ; 双曲正切函数 x = x x , 双曲余切函数 x = x x . 证明： (1) ( x)&#x27; = x; (2) ( x)&#x27; = x; (3) ( x)&#x27; = 1 ^2 x ; (4) ( x)&#x27; = - 1 ^2 x . 求导法则 复合函数 证明 5.2 7 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.2-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">定义双曲函数如下：
+
+双曲正弦函数 $\sinh x = \frac{\mathrm{e}^x - \mathrm{e}^{-x}}{2}$ , 双曲余弦函数 $\cosh x = \frac{\mathrm{e}^x + \mathrm{e}^{-x}}{2}$ ;
+
+双曲正切函数 $\tanh x = \frac{\sinh x}{\cosh x}$ , 双曲余切函数 $\coth x = \frac{\cosh x}{\sinh x}$ .
+
+证明：
+
+(1) $(\sinh x)&#x27; = \cosh x;$ (2) $(\cosh x)&#x27; = \sinh x;$ 
+
+(3) $(\tanh x)&#x27; = \frac{1}{\cosh^2 x}$ ; (4) $(\coth x)&#x27; = -\frac{1}{\sinh^2 x}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) $(\sinh x)&#x27;=\left(\dfrac{e^x-e^{-x}}{2}\right)&#x27;=\dfrac{e^x+e^{-x}}{2}=\cosh x$。
+
+(2) $(\cosh x)&#x27;=\left(\dfrac{e^x+e^{-x}}{2}\right)&#x27;=\dfrac{e^x-e^{-x}}{2}=\sinh x$。
+
+(3) 由商的求导法则及 $\cosh^2x-\sinh^2x=1$：
+$$(\tanh x)&#x27;=\frac{\cosh x\cdot\cosh x-\sinh x\cdot\sinh x}{\cosh^2x}=\frac{1}{\cosh^2x}.$$
+
+(4) 同法
+$$(\coth x)&#x27;=\frac{\sinh x\cdot\sinh x-\cosh x\cdot\cosh x}{\sinh^2x}=-\frac{1}{\sinh^2x}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-8" data-search="求下列函数的导数： (1) y = ^ 3 x ; (2) y = ( x) ; (3) y = ( x) ; (4) y = ( x) . 求导法则 复合函数 计算 5.2 8 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-8</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的导数：
+(1) $y = \sinh^{3}x$ ; (2) $y = \cosh(\sinh x)$ ;
+(3) $y = \ln (\cosh x)$ ; (4) $y = \arctan (\tanh x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $3\sinh^2x\cosh x$；(2) $\cosh x\,\sinh(\sinh x)$；(3) $\tanh x$；(4) $\dfrac{1}{\cosh2x}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y&#x27;=3\sinh^2x\cdot(\sinh x)&#x27;=3\sinh^2x\cosh x$。
+
+(2) $y&#x27;=\sinh(\sinh x)\cdot(\sinh x)&#x27;=\cosh x\,\sinh(\sinh x)$。
+
+(3) $y&#x27;=\dfrac{(\cosh x)&#x27;}{\cosh x}=\dfrac{\sinh x}{\cosh x}=\tanh x$。
+
+(4) $y&#x27;=\dfrac{1}{1+\tanh^2x}\cdot\dfrac{1}{\cosh^2x}=\dfrac{1}{\cosh^2x+\sinh^2x}=\dfrac{1}{\cosh2x}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.2-9" data-search="以 arsinh x, arcosh x, artanh x, arcoth x 分别表示各双曲函数的反函数. 试求下列函数的导数: (1) y = arsinh x ; (2) y = arcosh x ; (3) y = artanh x ; (4) y = arcoth x ; (5) y = artanh x - arcoth 1 x ; (6) y = arsinh ( x) . 求导法则 复合函数 计算 5.2 9 §2 求导法则">
+          <div class="prob-head">
+            <span class="prob-num">5.2-9</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.2-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">以 $\operatorname{arsinh} x, \operatorname{arcosh} x, \operatorname{artanh} x, \operatorname{arcoth} x$ 分别表示各双曲函数的反函数. 试求下列函数的导数:
+
+(1) $y = \operatorname{arsinh} x$ ;
+
+(2) $y = \operatorname{arcosh} x$ ;
+
+(3) $y = \operatorname{artanh} x$ ;
+
+(4) $y = \operatorname{arcoth} x$ ;
+
+(5) $y = \operatorname{artanh} x - \operatorname{arcoth} \frac{1}{x}$ ;
+
+(6) $y = \operatorname{arsinh} (\tan x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac{1}{\sqrt{1+x^2}}$；(2) $\dfrac{1}{\sqrt{x^2-1}}$；(3) $\dfrac{1}{1-x^2}$；(4) $\dfrac{1}{1-x^2}$；(5) $0$；(6) $\sec x$</div>
+              <div class="solution-box"><span class="info-label">详解</span>统一用反函数求导法则：若 $y=f^{-1}(x)$ 即 $x=f(y)$，则 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{f&#x27;(y)}$。
+
+(1) $x=\sinh y$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{\cosh y}=\dfrac{1}{\sqrt{1+\sinh^2y}}=\dfrac{1}{\sqrt{1+x^2}}$。
+
+(2) $x=\cosh y\ (y&gt;0)$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{1}{\sinh y}=\dfrac{1}{\sqrt{\cosh^2y-1}}=\dfrac{1}{\sqrt{x^2-1}}\ (x&gt;1)$。
+
+(3) $x=\tanh y$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=\cosh^2y=\dfrac{1}{1-\tanh^2y}=\dfrac{1}{1-x^2}\ (|x|&lt;1)$。
+
+(4) $x=\coth y$，$\dfrac{\mathrm{d}y}{\mathrm{d}x}=-\sinh^2y=\dfrac{1}{1-\coth^2y}=\dfrac{1}{1-x^2}\ (|x|&gt;1)$。
+
+(5) 当 $|x|&lt;1$ 时 $\operatorname{artanh}x=\operatorname{arcoth}\dfrac1x$，故 $y\equiv0$，$y&#x27;=0$。也可直接算：
+$$\left(\operatorname{arcoth}\frac1x\right)&#x27;=\frac{1}{1-\frac{1}{x^2}}\cdot\left(-\frac{1}{x^2}\right)=\frac{1}{1-x^2},$$
+与 $\left(\operatorname{artanh}x\right)&#x27;=\dfrac{1}{1-x^2}$ 相减得 $y&#x27;=0$。
+
+(6) 令 $u=\tan x$，则
+$$y&#x27;=\frac{1}{\sqrt{1+\tan^2x}}\cdot\sec^2x=\frac{\sec^2x}{|\sec x|}=\sec x\quad\left(|x|&lt;\frac{\pi}{2}\right).$$</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-5.4" aria-labelledby="heading-5.4">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§4</span>
+            <h2 id="heading-5.4">高阶导数</h2>
+          </div>
+          <span class="group-count">10 题</span>
+        </div>
+        <article class="prob" id="q-5.4-1" data-search="求下列函数在指定点的高阶导数： (1) f(x) = 3x^ 3 + 4x^ 2 - 5x - 9 , 求 f&#x27;&#x27;(1), f&#x27;&#x27;&#x27;(1), f^ (4) (1) ; (2) f(x)= x 1+x^ 2 ，求 f&#x27;&#x27;(0) ， f&#x27;&#x27;(1) ， f&#x27;&#x27;(-1) . 高阶导数 参变量函数 计算 5.4 1 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.4-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数在指定点的高阶导数：
+
+(1) $f(x) = 3x^{3} + 4x^{2} - 5x - 9$ , 求 $f&#x27;&#x27;(1), f&#x27;&#x27;&#x27;(1), f^{(4)}(1)$ ;
+
+(2) $f(x)=\frac{x}{\sqrt{1+x^{2}}}$ ，求 $f&#x27;&#x27;(0)$ ， $f&#x27;&#x27;(1)$ ， $f&#x27;&#x27;(-1)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f&#x27;&#x27;(1)=26$，$f&#x27;&#x27;&#x27;(1)=18$，$f^{(4)}(1)=0$；(2) $f&#x27;&#x27;(0)=0$，$f&#x27;&#x27;(1)=-\dfrac{3\sqrt2}{8}$，$f&#x27;&#x27;(-1)=\dfrac{3\sqrt2}{8}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=9x^2+8x-5$，$f&#x27;&#x27;(x)=18x+8$，$f&#x27;&#x27;&#x27;(x)=18$，$f^{(4)}(x)=0$，故
+$$f&#x27;&#x27;(1)=26,\qquad f&#x27;&#x27;&#x27;(1)=18,\qquad f^{(4)}(1)=0.$$
+
+(2) 由商的求导法则
+$$f&#x27;(x)=\frac{\sqrt{1+x^2}-x\cdot\frac{x}{\sqrt{1+x^2}}}{1+x^2}=\frac{1}{(1+x^2)^{3/2}},$$
+再求导得
+$$f&#x27;&#x27;(x)=-\frac32(1+x^2)^{-5/2}\cdot2x=-\frac{3x}{(1+x^2)^{5/2}}.$$
+故
+$$f&#x27;&#x27;(0)=0,\qquad f&#x27;&#x27;(1)=-\frac{3}{2^{5/2}}=-\frac{3\sqrt2}{8},\qquad f&#x27;&#x27;(-1)=\frac{3\sqrt2}{8}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-2" data-search="设函数 f 在 x = 1 处二阶可导. 证明: 若 f&#x27;(1) = 0, f&#x27;&#x27;(1) = 0 , 则在 x = 1 处有 d d x f(x^2) = d ^2 d x^2 f^2(x) . 高阶导数 参变量函数 证明 5.4 2 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.4-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在 $x = 1$ 处二阶可导. 证明: 若 $f&#x27;(1) = 0, f&#x27;&#x27;(1) = 0$ , 则在 $x = 1$ 处有 $\frac{\mathrm{d}}{\mathrm{d}x} f(x^2) = \frac{\mathrm{d}^2}{\mathrm{d}x^2} f^2(x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>由链式法则
+$$\frac{\mathrm{d}}{\mathrm{d}x}f(x^2)=2xf&#x27;(x^2),\qquad \frac{\mathrm{d}}{\mathrm{d}x}f^2(x)=2f(x)f&#x27;(x).$$
+再求一次导得
+$$\frac{\mathrm{d}^2}{\mathrm{d}x^2}f^2(x)=2\left[f&#x27;(x)\right]^2+2f(x)f&#x27;&#x27;(x).$$
+在 $x=1$ 处，由 $f&#x27;(1)=0$、$f&#x27;&#x27;(1)=0$：
+$$\left.\frac{\mathrm{d}}{\mathrm{d}x}f(x^2)\right|_{x=1}=2f&#x27;(1)=0,$$
+$$\left.\frac{\mathrm{d}^2}{\mathrm{d}x^2}f^2(x)\right|_{x=1}=2\left[f&#x27;(1)\right]^2+2f(1)f&#x27;&#x27;(1)=0+0=0.$$
+两者都等于 $0$，故在 $x=1$ 处相等。证毕。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-3" data-search="求下列函数的高阶导数： (1) f(x) = x x ，求 f&#x27;&#x27;(x) ; (2) f(x) = e^ -x^ 2 ，求 f&#x27;&#x27;&#x27;(x) ; (3) f(x) = (1 + x) , 求 f^ (5) (x) ; (4) f(x) = x^ 3 e^ x , 求 f^ (10) (x) . 高阶导数 参变量函数 计算 5.4 3 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.4-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的高阶导数：
+(1) $f(x) = x \ln x$ ，求 $f&#x27;&#x27;(x)$ ; (2) $f(x) = e^{-x^{2}}$ ，求 $f&#x27;&#x27;&#x27;(x)$ ;
+(3) $f(x) = \ln(1 + x)$ , 求 $f^{(5)}(x)$ ; (4) $f(x) = x^{3}e^{x}$ , 求 $f^{(10)}(x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac1x$；(2) $4x(3-2x^2)e^{-x^2}$；(3) $\dfrac{24}{(1+x)^5}$；(4) $e^x\left(x^3+30x^2+270x+720\right)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=\ln x+1$，$f&#x27;&#x27;(x)=\dfrac1x$。
+
+(2) $f&#x27;(x)=-2xe^{-x^2}$，$f&#x27;&#x27;(x)=\left(-2+4x^2\right)e^{-x^2}$，
+$$f&#x27;&#x27;&#x27;(x)=8xe^{-x^2}+\left(4x^2-2\right)(-2x)e^{-x^2}=\left(12x-8x^3\right)e^{-x^2}=4x\left(3-2x^2\right)e^{-x^2}.$$
+
+(3) 由 $\left[\ln(1+x)\right]^{(n)}=\dfrac{(-1)^{n-1}(n-1)!}{(1+x)^n}$，取 $n=5$：
+$$f^{(5)}(x)=\frac{4!}{(1+x)^5}=\frac{24}{(1+x)^5}.$$
+
+(4) 用莱布尼茨公式（因 $x^3$ 只有 $k=0,1,2,3$ 四个非零项）：
+$$f^{(n)}(x)=\sum_{k=0}^{3}\mathrm{C}_n^k\left(x^3\right)^{(k)}\left(e^x\right)^{(n-k)}=e^x\left[x^3+3nx^2+3n(n-1)x+n(n-1)(n-2)\right].$$
+取 $n=10$：
+$$f^{(10)}(x)=e^x\left(x^3+30x^2+270x+720\right).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-4" data-search="设 f 为二阶可导函数，求下列各函数的二阶导数：(1) y = f( x) ；(2) y = f(x^n), n n _+ ; (3) y = f(f(x)) . 高阶导数 参变量函数 计算 5.4 4 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.4-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为二阶可导函数，求下列各函数的二阶导数：(1) $y = f(\ln x)$ ；(2) $y = f(x^n), n \in \mathbb{N}_+$ ; (3) $y = f(f(x))$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac{f&#x27;&#x27;(\ln x)-f&#x27;(\ln x)}{x^2}$；(2) $n(n-1)x^{n-2}f&#x27;(x^n)+n^2x^{2n-2}f&#x27;&#x27;(x^n)$；(3) $f&#x27;&#x27;(f(x))\left[f&#x27;(x)\right]^2+f&#x27;(f(x))f&#x27;&#x27;(x)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y&#x27;=f&#x27;(\ln x)\cdot\dfrac1x$，故
+$$y&#x27;&#x27;=f&#x27;&#x27;(\ln x)\cdot\frac1x\cdot\frac1x+f&#x27;(\ln x)\cdot\left(-\frac{1}{x^2}\right)=\frac{f&#x27;&#x27;(\ln x)-f&#x27;(\ln x)}{x^2}.$$
+
+(2) $y&#x27;=nx^{n-1}f&#x27;(x^n)$，故
+$$y&#x27;&#x27;=n(n-1)x^{n-2}f&#x27;(x^n)+nx^{n-1}\cdot f&#x27;&#x27;(x^n)\cdot nx^{n-1}=n(n-1)x^{n-2}f&#x27;(x^n)+n^2x^{2n-2}f&#x27;&#x27;(x^n).$$
+
+(3) $y&#x27;=f&#x27;(f(x))f&#x27;(x)$，故
+$$y&#x27;&#x27;=f&#x27;&#x27;(f(x))\left[f&#x27;(x)\right]^2+f&#x27;(f(x))f&#x27;&#x27;(x).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-5" data-search="求下列函数的 n 阶导数：(1) y = x ; (2) y = a^x (a &gt; 0, a 1) ; (3) y = 1 x(1 - x) ; (4) y = x x ; (5) y = x^n 1 - x ; (6) y = e ^ ax bx(a, b 均为实数). 高阶导数 参变量函数 计算 5.4 5 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.4-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的 $n$ 阶导数：(1) $y = \ln x$ ; (2) $y = a^x (a &gt; 0, a \neq 1)$ ; (3) $y = \frac{1}{x(1 - x)}$ ; (4) $y = \frac{\ln x}{x}$ ; (5) $y = \frac{x^n}{1 - x}$ ; (6) $y = \mathrm{e}^{ax}\sin bx(a, b$ 均为实数).</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $(-1)^{n-1}\dfrac{(n-1)!}{x^n}$；(2) $a^x(\ln a)^n$；(3) $n!\left[\dfrac{1}{(1-x)^{n+1}}+\dfrac{(-1)^n}{x^{n+1}}\right]$；(4) $\dfrac{(-1)^nn!}{x^{n+1}}\left(\ln x-\sum\limits_{k=1}^{n}\dfrac1k\right)$；(5) $\dfrac{n!}{(1-x)^{n+1}}$；(6) $\left(a^2+b^2\right)^{n/2}e^{ax}\sin(bx+n\varphi)$，其中 $\tan\varphi=\dfrac ba$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由 $\left(\ln x\right)^{(n)}=(-1)^{n-1}\dfrac{(n-1)!}{x^n}$（对 $n$ 归纳可得），
+$$y^{(n)}=(-1)^{n-1}\frac{(n-1)!}{x^n}.$$
+
+(2) $y&#x27;=a^x\ln a$，每次求导都乘一个 $\ln a$，故 $y^{(n)}=a^x(\ln a)^n$。
+
+(3) 拆成部分分式：$\dfrac{1}{x(1-x)}=\dfrac1x+\dfrac1{1-x}$。由
+$$\left(\frac1x\right)^{(n)}=\frac{(-1)^nn!}{x^{n+1}},\qquad \left(\frac{1}{1-x}\right)^{(n)}=\frac{n!}{(1-x)^{n+1}},$$
+得
+$$y^{(n)}=n!\left[\frac{1}{(1-x)^{n+1}}+\frac{(-1)^n}{x^{n+1}}\right].$$
+
+(4) $y=\ln x\cdot x^{-1}$，用莱布尼茨公式，注意 $\left(\ln x\right)^{(k)}=(-1)^{k-1}(k-1)!x^{-k}$（$k\ge1$）、$\left(x^{-1}\right)^{(m)}=(-1)^mm!x^{-m-1}$，并把 $\mathrm{C}_n^k(k-1)!(n-k)!=\dfrac{n!}{k}$ 代入：
+$$y^{(n)}=\frac{(-1)^nn!\ln x}{x^{n+1}}+\frac{(-1)^{n-1}n!}{x^{n+1}}\sum_{k=1}^{n}\frac1k=\frac{(-1)^nn!}{x^{n+1}}\left(\ln x-\sum_{k=1}^{n}\frac1k\right).$$
+
+(5) 作带余除法：$x^n=(x-1)\left(1+x+\cdots+x^{n-1}\right)+1$，于是
+$$\frac{x^n}{1-x}=-\left(1+x+\cdots+x^{n-1}\right)+\frac{1}{1-x}.$$
+右端多项式次数为 $n-1$，其 $n$ 阶导数为 $0$，故
+$$y^{(n)}=\left(\frac{1}{1-x}\right)^{(n)}=\frac{n!}{(1-x)^{n+1}}.$$
+
+(6) 每求一次导，振幅放大 $\sqrt{a^2+b^2}$ 倍、相位前移 $\varphi$：因
+$$y&#x27;=e^{ax}\left(a\sin bx+b\cos bx\right)=\sqrt{a^2+b^2}\,e^{ax}\sin(bx+\varphi),$$
+其中 $\cos\varphi=\dfrac{a}{\sqrt{a^2+b^2}}$，$\sin\varphi=\dfrac{b}{\sqrt{a^2+b^2}}$（即 $\tan\varphi=\frac ba$），归纳得
+$$y^{(n)}=\left(a^2+b^2\right)^{n/2}e^{ax}\sin(bx+n\varphi).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-6" data-search="求由下列参数方程所确定的函数的二阶导数 d ^2y d x^2 : (1) array l x = a ^3 t, y = a ^3 t; array . (2) array l x = e^t t, y = e^t t. array . 高阶导数 参变量函数 计算 5.4 6 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.4-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求由下列参数方程所确定的函数的二阶导数 $\frac{\mathrm{d}^2y}{\mathrm{d}x^2}$ : (1) $\left\{ \begin{array}{l} x = a\cos^3 t, \\ y = a\sin^3 t; \end{array} \right.$ (2) $\left\{ \begin{array}{l} x = e^t\cos t, \\ y = e^t\sin t. \end{array} \right.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\dfrac{1}{3a\cos^4t\,\sin t}$；(2) $\dfrac{2}{e^t\left(\cos t-\sin t\right)^3}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>用参数方程求导公式 $\dfrac{\mathrm{d}y}{\mathrm{d}x}=\dfrac{y&#x27;(t)}{x&#x27;(t)}$，$\dfrac{\mathrm{d}^2y}{\mathrm{d}x^2}=\dfrac{\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)&#x27;_t}{x&#x27;(t)}$。
+
+(1) $x&#x27;=-3a\cos^2t\sin t$，$y&#x27;=3a\sin^2t\cos t$，
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{\sin t}{\cos t}=-\tan t,$$
+$$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{-\sec^2t}{-3a\cos^2t\sin t}=\frac{1}{3a\cos^4t\,\sin t}.$$
+
+(2) $x&#x27;=e^t(\cos t-\sin t)$，$y&#x27;=e^t(\sin t+\cos t)$，
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{\sin t+\cos t}{\cos t-\sin t},$$
+$$\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)&#x27;_t=\frac{(\cos t-\sin t)^2+(\sin t+\cos t)^2}{(\cos t-\sin t)^2}=\frac{2}{(\cos t-\sin t)^2},$$
+故
+$$\frac{\mathrm{d}^2y}{\mathrm{d}x^2}=\frac{2}{(\cos t-\sin t)^2}\cdot\frac{1}{e^t(\cos t-\sin t)}=\frac{2}{e^t(\cos t-\sin t)^3}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-7" data-search="研究函数 f(x) = |x^3| 在 x = 0 处的各阶导数. 高阶导数 参变量函数 讨论 5.4 7 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-7</span>
+            <span class="prob-type">讨论</span>
+            <a class="q-anchor" href="#q-5.4-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">研究函数 $f(x) = |x^3|$ 在 $x = 0$ 处的各阶导数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f&#x27;(0)=f&#x27;&#x27;(0)=0$；$f&#x27;&#x27;&#x27;(0)$ 不存在，从而 $n\ge3$ 时 $f^{(n)}(0)$ 均不存在</div>
+              <div class="solution-box"><span class="info-label">详解</span>$f(x)=|x^3|=|x|^3$，当 $x\ne0$ 时 $f&#x27;(x)=3x|x|$。
+
+一阶：由定义
+$$f&#x27;(0)=\lim_{h\to0}\frac{|h|^3-0}{h}=\lim_{h\to0}h|h|=0,$$
+故 $f&#x27;(x)=3x|x|$ 在 $x=0$ 处也成立。
+
+二阶：$x\ne0$ 时 $f&#x27;&#x27;(x)=6|x|$（即 $x&gt;0$ 时为 $6x$，$x&lt;0$ 时为 $-6x$），且
+$$f&#x27;&#x27;(0)=\lim_{h\to0}\frac{3h|h|-0}{h}=\lim_{h\to0}3|h|=0,$$
+故 $f&#x27;&#x27;(x)=6|x|$。
+
+三阶：
+$$f&#x27;&#x27;&#x27;(0)=\lim_{h\to0}\frac{6|h|-0}{h},$$
+其右极限为 $6$、左极限为 $-6$，二者不等，故 $f&#x27;&#x27;&#x27;(0)$ 不存在；三阶导数不存在，更高阶导数在 $x=0$ 处自然也不存在。
+
+结论：$f&#x27;(0)=f&#x27;&#x27;(0)=0$，$f&#x27;&#x27;&#x27;(0)$ 与所有 $n\ge3$ 的 $f^{(n)}(0)$ 都不存在。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-8" data-search="设函数 y = f(x) 在点 x 三阶可导，且 f&#x27;(x) 0 . 若 f(x) 存在反函数 x = f^ -1 (y) ，试用 f&#x27;(x), f&#x27;&#x27;(x) 以及 f&#x27;&#x27;&#x27;(x) 表示 (f^ -1 )&#x27;&#x27;&#x27;(y) . 高阶导数 参变量函数 解答 5.4 8 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-8</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-5.4-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $y = f(x)$ 在点 $x$ 三阶可导，且 $f&#x27;(x) \neq 0$ . 若 $f(x)$ 存在反函数 $x = f^{-1}(y)$ ，试用 $f&#x27;(x), f&#x27;&#x27;(x)$ 以及 $f&#x27;&#x27;&#x27;(x)$ 表示 $(f^{-1})&#x27;&#x27;&#x27;(y)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$\left(f^{-1}\right)&#x27;&#x27;&#x27;(y)=\dfrac{3\left[f&#x27;&#x27;(x)\right]^2-f&#x27;(x)f&#x27;&#x27;&#x27;(x)}{\left[f&#x27;(x)\right]^5}$（其中 $y=f(x)$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>记 $x=f^{-1}(y)$，即 $y=f(x)$。由反函数求导法则
+$$\left(f^{-1}\right)&#x27;(y)=\frac{1}{f&#x27;(x)}.$$
+再对 $y$ 求导，注意 $\dfrac{\mathrm{d}x}{\mathrm{d}y}=\dfrac{1}{f&#x27;(x)}$：
+$$\left(f^{-1}\right)&#x27;&#x27;(y)=\frac{\mathrm{d}}{\mathrm{d}x}\left(\frac{1}{f&#x27;(x)}\right)\cdot\frac{\mathrm{d}x}{\mathrm{d}y}=-\frac{f&#x27;&#x27;(x)}{\left[f&#x27;(x)\right]^3}.$$
+继续求导：
+$$\left(f^{-1}\right)&#x27;&#x27;&#x27;(y)=\frac{\mathrm{d}}{\mathrm{d}x}\left(-\frac{f&#x27;&#x27;(x)}{\left[f&#x27;(x)\right]^3}\right)\cdot\frac{1}{f&#x27;(x)}=-\frac{f&#x27;&#x27;&#x27;(x)\left[f&#x27;(x)\right]^3-3\left[f&#x27;(x)\right]^2f&#x27;&#x27;(x)\cdot f&#x27;&#x27;(x)}{\left[f&#x27;(x)\right]^6}\cdot\frac{1}{f&#x27;(x)},$$
+整理得
+$$\left(f^{-1}\right)&#x27;&#x27;&#x27;(y)=\frac{3\left[f&#x27;&#x27;(x)\right]^2-f&#x27;(x)f&#x27;&#x27;&#x27;(x)}{\left[f&#x27;(x)\right]^5}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-9" data-search="设 y = x . (1) 证明它满足方程 (1+x^ 2 )y&#x27;&#x27;+2xy&#x27;=0 ; (2) 求 y^ (n) |_ x=0 . 高阶导数 参变量函数 证明 5.4 9 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.4-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $y = \arctan x$ .
+
+(1) 证明它满足方程 $(1+x^{2})y&#x27;&#x27;+2xy&#x27;=0$ ;
+
+(2) 求 $y^{(n)} \big|_{x=0}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 见解析；(2) $y^{(2k)}(0)=0$，$y^{(2k+1)}(0)=(-1)^k(2k)!$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y&#x27;=\dfrac{1}{1+x^2}$，即 $\left(1+x^2\right)y&#x27;=1$。两边对 $x$ 求导：
+$$2xy&#x27;+\left(1+x^2\right)y&#x27;&#x27;=0,$$
+即 $\left(1+x^2\right)y&#x27;&#x27;+2xy&#x27;=0$。
+
+(2) 对 $\left(1+x^2\right)y&#x27;=1$ 两边求 $n$ 阶导（莱布尼茨公式）：
+$$\left(1+x^2\right)y^{(n+1)}+2nx\,y^{(n)}+n(n-1)y^{(n-1)}=0.$$
+令 $x=0$ 得
+$$y^{(n+1)}(0)=-n(n-1)y^{(n-1)}(0).$$
+由 $y(0)=0$ 递推得一切偶数阶导数 $y^{(2k)}(0)=0$；由 $y&#x27;(0)=1$ 递推（把 $n$ 换成 $2k$）得
+$$y^{(2k+1)}(0)=-(2k)(2k-1)y^{(2k-1)}(0)=\cdots=(-1)^k(2k)!\,y&#x27;(0)=(-1)^k(2k)!.$$
+所以
+$$y^{(n)}(0)=\begin{cases}0,&amp;n=2k,\\[2pt] (-1)^k(2k)!,&amp;n=2k+1.\end{cases}$$
+（与展开式 $\arctan x=\sum\limits_{k\ge0}\dfrac{(-1)^kx^{2k+1}}{2k+1}$ 一致。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.4-10" data-search="设 y = x . (1) 证明它满足方程 (1 - x^ 2 )y^ (n + 2) - (2n + 1)xy^ (n + 1) - n^ 2 y^ (n) = 0 (n 0) ; (2) 求 y^ (n) _ x=0 高阶导数 参变量函数 证明 5.4 10 §4 高阶导数">
+          <div class="prob-head">
+            <span class="prob-num">5.4-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.4-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $y = \arcsin x$ .
+
+(1) 证明它满足方程 $(1 - x^{2})y^{(n + 2)} - (2n + 1)xy^{(n + 1)} - n^{2}y^{(n)} = 0 (n\geqslant 0)$ ;
+
+(2) 求 $y^{(n)} \mid_{x=0}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 见解析；(2) $y^{(2k)}(0)=0$，$y^{(2k+1)}(0)=\left[(2k-1)!!\right]^2=\left[\dfrac{(2k)!}{2^kk!}\right]^2$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y&#x27;=\dfrac{1}{\sqrt{1-x^2}}$，两边平方得 $\left(1-x^2\right)y&#x27;^2=1$。对 $x$ 求导：
+$$-2xy&#x27;^2+2\left(1-x^2\right)y&#x27;y&#x27;&#x27;=0.$$
+因 $y&#x27;\ne0$，约去 $2y&#x27;$ 得
+$$\left(1-x^2\right)y&#x27;&#x27;-xy&#x27;=0.$$
+对上式两边求 $n$ 阶导（莱布尼茨公式）：
+$$\left(1-x^2\right)y^{(n+2)}-2nxy^{(n+1)}-n(n-1)y^{(n)}-xy^{(n+1)}-ny^{(n)}=0,$$
+合并同类项即得
+$$\left(1-x^2\right)y^{(n+2)}-(2n+1)xy^{(n+1)}-n^2y^{(n)}=0\qquad(n\ge0).$$
+
+(2) 在上式中令 $x=0$：
+$$y^{(n+2)}(0)=n^2y^{(n)}(0).$$
+由 $y(0)=0$ 得 $y^{(2k)}(0)=0$；由 $y&#x27;(0)=1$ 及 $n=2k-1$ 逐步递推：
+$$y^{(2k+1)}(0)=(2k-1)^2y^{(2k-1)}(0)=\cdots=\left[(2k-1)!!\right]^2y&#x27;(0)=\left[(2k-1)!!\right]^2.$$
+即
+$$y^{(n)}(0)=\begin{cases}0,&amp;n=2k,\\[2pt] \left[\dfrac{(2k)!}{2^kk!}\right]^2,&amp;n=2k+1.\end{cases}$$</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-5.5" aria-labelledby="heading-5.5">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§5</span>
+            <h2 id="heading-5.5">微分</h2>
+          </div>
+          <span class="group-count">6 题</span>
+        </div>
+        <article class="prob" id="q-5.5-1" data-search="若 x = 1 ，而 x = 0.1, 0.01 . 问对于 y = x^2, y 与 dy 之差分别是多少？ 微分 近似计算 解答 5.5 1 §5 微分">
+          <div class="prob-head">
+            <span class="prob-num">5.5-1</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-5.5-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">若 $x = 1$ ，而 $\Delta x = 0.1, 0.01$ . 问对于 $y = x^2, \Delta y$ 与 $\mathrm{dy}$ 之差分别是多少？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$\Delta x=0.1$ 时 $\Delta y-\mathrm{d}y=0.01$；$\Delta x=0.01$ 时 $\Delta y-\mathrm{d}y=0.0001$（一般地 $\Delta y-\mathrm{d}y=(\Delta x)^{2}$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>$\Delta y=(1+\Delta x)^{2}-1=2\Delta x+(\Delta x)^{2}$，而 $\mathrm{d}y=y^{\prime}(1)\Delta x=2\Delta x$，故
+$$\Delta y-\mathrm{d}y=(\Delta x)^{2}.$$
+$\Delta x=0.1$ 时差为 $0.01$；$\Delta x=0.01$ 时差为 $0.0001$。
+可见 $\Delta y-\mathrm{d}y=o(\Delta x)$：微分与增量之差是比 $\Delta x$ 高阶的无穷小；$\Delta x$ 缩小 $10$ 倍，误差按 $(\Delta x)^2$ 缩小 $100$ 倍，故 $\Delta x$ 很小时可用 $\mathrm{d}y$ 代替 $\Delta y$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.5-2" data-search="求下列函数的微分： (1) y = x + 2x^ 2 - 1 3 x^ 3 + x^ 4 ; (2) y = x x - x ; (3) y = x^ 2 2x ; (4) y = x 1 - x^ 2 ; (5) y = e^ ax bx ; (6) y = 1 - x^ 2 . 微分 近似计算 计算 5.5 2 §5 微分">
+          <div class="prob-head">
+            <span class="prob-num">5.5-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.5-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的微分：
+(1) $y = x + 2x^{2} - \frac{1}{3}x^{3} + x^{4}$ ;
+
+(2) $y = x \ln x - x$ ;
+
+(3) $y = x^{2} \cos 2x$ ;
+
+(4) $y = \frac{x}{1 - x^{2}}$ ;
+
+(5) $y = e^{ax} \sin bx$ ;
+
+(6) $y = \arcsin \sqrt{1 - x^{2}}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\mathrm{d}y=(1+4x-x^{2}+4x^{3})\mathrm{d}x$；(2) $\mathrm{d}y=\ln x\,\mathrm{d}x$；(3) $\mathrm{d}y=2x(\cos2x-x\sin2x)\mathrm{d}x$；(4) $\mathrm{d}y=\dfrac{1+x^{2}}{(1-x^{2})^{2}}\mathrm{d}x$；(5) $\mathrm{d}y=\mathrm{e}^{ax}(a\sin bx+b\cos bx)\mathrm{d}x$；(6) $\mathrm{d}y=-\dfrac{\operatorname{sgn}x}{\sqrt{1-x^{2}}}\mathrm{d}x\ (0&lt;|x|&lt;1)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $y^{\prime}=1+4x-x^{2}+4x^{3}$，故 $\mathrm{d}y=(1+4x-x^{2}+4x^{3})\mathrm{d}x$。
+(2) $y^{\prime}=\ln x+x\cdot\frac{1}{x}-1=\ln x$，故 $\mathrm{d}y=\ln x\,\mathrm{d}x$。
+(3) $y^{\prime}=2x\cos2x+x^{2}(-2\sin2x)=2x(\cos2x-x\sin2x)$，故 $\mathrm{d}y=2x(\cos2x-x\sin2x)\mathrm{d}x$。
+(4) $y^{\prime}=\frac{(1-x^{2})-x(-2x)}{(1-x^{2})^{2}}=\frac{1+x^{2}}{(1-x^{2})^{2}}$，故 $\mathrm{d}y=\frac{1+x^{2}}{(1-x^{2})^{2}}\mathrm{d}x$。
+(5) $y^{\prime}=a\mathrm{e}^{ax}\sin bx+b\mathrm{e}^{ax}\cos bx=\mathrm{e}^{ax}(a\sin bx+b\cos bx)$，故 $\mathrm{d}y=\mathrm{e}^{ax}(a\sin bx+b\cos bx)\mathrm{d}x$。
+(6) 令 $u=\sqrt{1-x^{2}}$，则 $y=\arcsin u$，
+$$y^{\prime}=\frac{u^{\prime}}{\sqrt{1-u^{2}}}=\frac{1}{\sqrt{x^{2}}}\cdot\frac{-x}{\sqrt{1-x^{2}}}=-\frac{\operatorname{sgn}x}{\sqrt{1-x^{2}}}\quad(0&lt;|x|&lt;1),$$
+故 $\mathrm{d}y=-\frac{\operatorname{sgn}x}{\sqrt{1-x^{2}}}\mathrm{d}x$。这里 $\sqrt{1-u^{2}}=\sqrt{x^{2}}=|x|$ 不能写成 $x$：$x&gt;0$ 时 $y=\arccos x$，$y^{\prime}=-\frac{1}{\sqrt{1-x^{2}}}$；$x&lt;0$ 时 $y=\pi-\arccos x$，$y^{\prime}=\frac{1}{\sqrt{1-x^{2}}}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.5-3" data-search="求下列函数的高阶微分： (1) 设 u(x) = x, v(x) = e^ x ，求 d ^ 3 (uv), d ^ 3 ( u v ) ; (2) 设 u(x) = e ^ x 2 , v(x) = 2x ，求 d ^ 3 (uv), d ^ 3 ( u v ) 微分 近似计算 计算 5.5 3 §5 微分">
+          <div class="prob-head">
+            <span class="prob-num">5.5-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.5-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的高阶微分：
+(1) 设 $u(x) = \ln x, v(x) = e^{x}$ ，求 $\mathrm{d}^{3}(uv), \mathrm{d}^{3}\left(\frac{u}{v}\right)$ ;
+
+(2) 设 $u(x) = \mathrm{e}^{\frac{x}{2}}, v(x) = \cos 2x$ ，求 $\mathrm{d}^{3}(uv), \mathrm{d}^{3}\left(\frac{u}{v}\right)$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\mathrm{d}^{3}(uv)=\mathrm{e}^{x}\Big(\ln x+\dfrac{3}{x}-\dfrac{3}{x^{2}}+\dfrac{2}{x^{3}}\Big)\mathrm{d}x^{3}$，$\mathrm{d}^{3}\Big(\dfrac{u}{v}\Big)=\mathrm{e}^{-x}\Big(-\ln x+\dfrac{3}{x}+\dfrac{3}{x^{2}}+\dfrac{2}{x^{3}}\Big)\mathrm{d}x^{3}$；(2) $\mathrm{d}^{3}(uv)=\dfrac{\mathrm{e}^{x/2}}{8}(52\sin2x-47\cos2x)\mathrm{d}x^{3}$，$\mathrm{d}^{3}\Big(\dfrac{u}{v}\Big)=\mathrm{e}^{x/2}\sec2x\Big(48\tan^{3}2x+12\tan^{2}2x+\dfrac{83}{2}\tan2x+\dfrac{49}{8}\Big)\mathrm{d}x^{3}$；第 4 题：$\sqrt[3]{1.02}\approx1.00667$，$\ln2.7\approx0.99327$，$\tan45^{\circ}10^{\prime}\approx1.00582$，$\sqrt{26}\approx5.100$（误差均不超过 $10^{-3}$，详见解析）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 用三阶微分的莱布尼茨公式
+$$\mathrm{d}^{3}(uv)=u\,\mathrm{d}^{3}v+3\,\mathrm{d}u\,\mathrm{d}^{2}v+3\,\mathrm{d}^{2}u\,\mathrm{d}v+v\,\mathrm{d}^{3}u.$$
+取 $u=\ln x$：$\mathrm{d}u=\frac{\mathrm{d}x}{x}$，$\mathrm{d}^{2}u=-\frac{\mathrm{d}x^{2}}{x^{2}}$，$\mathrm{d}^{3}u=\frac{2\mathrm{d}x^{3}}{x^{3}}$；$v=\mathrm{e}^{x}$：$\mathrm{d}^{k}v=\mathrm{e}^{x}\mathrm{d}x^{k}$。代入得
+$$\mathrm{d}^{3}(uv)=\mathrm{e}^{x}\Big(\ln x+\frac{3}{x}-\frac{3}{x^{2}}+\frac{2}{x^{3}}\Big)\mathrm{d}x^{3}.$$
+又 $\frac{u}{v}=\mathrm{e}^{-x}\ln x$，记 $g=\mathrm{e}^{-x}\ln x$，逐次求导（乘积法则）：
+$$g^{\prime}=\mathrm{e}^{-x}\Big(\frac{1}{x}-\ln x\Big),\quad g^{\prime\prime}=\mathrm{e}^{-x}\Big(\ln x-\frac{2}{x}-\frac{1}{x^{2}}\Big),\quad g^{\prime\prime\prime}=\mathrm{e}^{-x}\Big(-\ln x+\frac{3}{x}+\frac{3}{x^{2}}+\frac{2}{x^{3}}\Big),$$
+故 $\mathrm{d}^{3}\Big(\frac{u}{v}\Big)=\mathrm{e}^{-x}\Big(-\ln x+\frac{3}{x}+\frac{3}{x^{2}}+\frac{2}{x^{3}}\Big)\mathrm{d}x^{3}$。
+(2) $u=\mathrm{e}^{x/2}$：$\mathrm{d}u=\frac{1}{2}u\,\mathrm{d}x$，$\mathrm{d}^{2}u=\frac{1}{4}u\,\mathrm{d}x^{2}$，$\mathrm{d}^{3}u=\frac{1}{8}u\,\mathrm{d}x^{3}$；$v=\cos2x$：$\mathrm{d}v=-2\sin2x\,\mathrm{d}x$，$\mathrm{d}^{2}v=-4\cos2x\,\mathrm{d}x^{2}$，$\mathrm{d}^{3}v=8\sin2x\,\mathrm{d}x^{3}$。由莱布尼茨公式
+$$\mathrm{d}^{3}(uv)=\mathrm{e}^{x/2}\Big(8\sin2x-6\cos2x-\frac{3}{2}\sin2x+\frac{1}{8}\cos2x\Big)\mathrm{d}x^{3}=\frac{\mathrm{e}^{x/2}}{8}\big(52\sin2x-47\cos2x\big)\mathrm{d}x^{3}.$$
+再算 $\frac{u}{v}=\mathrm{e}^{x/2}\sec2x$。记 $s=\sec2x$，$t=\tan2x$，则 $s^{\prime}=2st$，$t^{\prime}=2(1+t^{2})$，于是
+$$h^{\prime}=\mathrm{e}^{x/2}s\Big(\frac{1}{2}+2t\Big),$$
+$$h^{\prime\prime}=\frac{1}{2}\mathrm{e}^{x/2}s\Big(\frac{1}{2}+2t\Big)+\mathrm{e}^{x/2}\cdot2st\Big(\frac{1}{2}+2t\Big)+\mathrm{e}^{x/2}s\cdot2(1+t^{2})\cdot2=\mathrm{e}^{x/2}s\Big(\frac{17}{4}+2t+8t^{2}\Big),$$
+$$h^{\prime\prime\prime}=\mathrm{e}^{x/2}s\Big[48t^{3}+12t^{2}+\frac{83}{2}t+\frac{49}{8}\Big],$$
+故 $\mathrm{d}^{3}\Big(\frac{u}{v}\Big)=\mathrm{e}^{x/2}\sec2x\Big(48\tan^{3}2x+12\tan^{2}2x+\frac{83}{2}\tan2x+\frac{49}{8}\Big)\mathrm{d}x^{3}$。
+第 4 题（原书与本题合并排版）用 $\Delta y\approx\mathrm{d}y=f^{\prime}(x_{0})\Delta x$，绝对误差由二阶余项 $\frac{1}{2}f^{\prime\prime}(\xi)(\Delta x)^{2}$ 控制。
+① $\sqrt[3]{1.02}$：取 $f(x)=x^{1/3}$，$x_{0}=1$，$\Delta x=0.02$，$f^{\prime}(1)=\frac{1}{3}$，得
+$$\sqrt[3]{1.02}\approx1+\frac{0.02}{3}\approx1.00667;$$
+$|f^{\prime\prime}(x)|=\frac{2}{9}x^{-5/3}\le\frac{2}{9}$，误差 $\le\frac{1}{2}\cdot\frac{2}{9}\cdot(0.02)^{2}\approx4.4\times10^{-5}$（真值 $1.0066227$）。
+② $\ln2.7$：取 $f(x)=\ln x$，$x_{0}=\mathrm{e}$（已知 $\ln\mathrm{e}=1$），$\Delta x=2.7-\mathrm{e}\approx-0.0182818$，$f^{\prime}(\mathrm{e})=\frac{1}{\mathrm{e}}$，得
+$$\ln2.7\approx1+\frac{2.7-\mathrm{e}}{\mathrm{e}}\approx0.99327;$$
+$|f^{\prime\prime}(x)|=\frac{1}{x^{2}}\le\frac{1}{2.7^{2}}$，误差 $\le\frac{1}{2}\cdot\frac{1}{2.7^{2}}\cdot(0.01828)^{2}\approx2.3\times10^{-5}$（真值 $0.9932518$）。
+③ $\tan45^{\circ}10^{\prime}$：$45^{\circ}10^{\prime}=\frac{\pi}{4}+\Delta$，$\Delta=10^{\prime}=\frac{10}{60}\cdot\frac{\pi}{180}=\frac{\pi}{1080}\approx0.0029089$，$f^{\prime}\big(\frac{\pi}{4}\big)=\sec^{2}\frac{\pi}{4}=2$，得
+$$\tan45^{\circ}10^{\prime}\approx1+2\Delta\approx1.00582;$$
+$|f^{\prime\prime}(x)|=|2\sec^{2}x\tan x|\le4.1$（$x\in\big[\frac{\pi}{4},\frac{\pi}{4}+\Delta\big]$），误差 $\le\frac{1}{2}\cdot4.1\cdot\Delta^{2}\approx1.8\times10^{-5}$（真值 $1.0058348$）。
+④ $\sqrt{26}$：取 $f(x)=\sqrt{x}$，$x_{0}=25$，$\Delta x=1$，$f^{\prime}(25)=\frac{1}{10}$，得
+$$\sqrt{26}\approx5+\frac{1}{10}=5.1;$$
+$|f^{\prime\prime}(x)|=\frac{1}{4x^{3/2}}\le\frac{1}{4\cdot125}=0.002$，误差 $\le\frac{1}{2}\cdot0.002\cdot1^{2}=0.001$（真值 $5.0990195$，即 $\sqrt{26}\approx5.099$）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.5-5" data-search="为了使计算出球的体积准确到 1 % ，问度量半径为 r 时允许发生的相对误差至多应为多少？ 微分 近似计算 计算 5.5 5 §5 微分">
+          <div class="prob-head">
+            <span class="prob-num">5.5-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.5-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">为了使计算出球的体积准确到 $1\%$ ，问度量半径为 $r$ 时允许发生的相对误差至多应为多少？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>半径的相对误差至多为 $\dfrac{1}{3}\%\approx0.33\%$</div>
+              <div class="solution-box"><span class="info-label">详解</span>球体积 $V=\frac{4}{3}\pi r^{3}$。两边取对数：
+$$\ln V=\ln\frac{4\pi}{3}+3\ln r,$$
+求微分得
+$$\frac{\mathrm{d}V}{V}=3\,\frac{\mathrm{d}r}{r}.$$
+即半径的相对误差会被放大 $3$ 倍传给体积。要求体积的相对误差不超过 $1\%$：
+$$\Big|\frac{\Delta V}{V}\Big|\approx3\Big|\frac{\Delta r}{r}\Big|\le1\%\quad\Longrightarrow\quad\Big|\frac{\Delta r}{r}\Big|\le\frac{1}{3}\%\approx0.33\%.$$
+故度量半径时允许发生的相对误差至多约为 $0.33\%$。这也说明：$V$ 是 $r$ 的三次齐次函数，其相对误差是半径相对误差的 $3$ 倍。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.5-6" data-search="检验一个半径为 2 m, 中心角为 55^ 的工件面积 (图 5-10), 现可直接测量其中心角或此角所对的弦长, 设量角最大误差为 0.5^ , 量弦长最大误差为 3 mm, 试问用哪一种方法检验的结果较为精确. 微分 近似计算 计算 5.5 6 §5 微分">
+          <div class="prob-head">
+            <span class="prob-num">5.5-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.5-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">检验一个半径为 2 m, 中心角为 $55^{\circ}$ 的工件面积 (图 5-10), 现可直接测量其中心角或此角所对的弦长, 设量角最大误差为 $0.5^{\circ}$ , 量弦长最大误差为 3 mm, 试问用哪一种方法检验的结果较为精确.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>用测量弦长的方法较为精确：量角法所得面积的最大绝对误差约 $0.0175\ \mathrm{m^{2}}$（相对 $0.91\%$），量弦长法约 $0.0034\ \mathrm{m^{2}}$（相对 $0.18\%$），后者误差约为前者的 $\dfrac{1}{5}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>工件是半径 $r=2$ 的扇形，面积
+$$S=\frac{1}{2}r^{2}\theta=2\theta\quad(\theta\ \text{为弧度}),$$
+$\theta=55^{\circ}=\frac{11\pi}{36}\approx0.95993$ rad，故 $S\approx1.9199\ \mathrm{m^{2}}$。
+法一（量中心角）：$\Delta\theta=0.5^{\circ}=\frac{\pi}{360}\approx0.0087266$ rad，
+$$\Delta S\approx\mathrm{d}S=2\,\Delta\theta=0.01745\ \mathrm{m^{2}},$$
+相对误差 $0.01745/1.9199\approx0.91\%$。
+法二（量弦长）：弦长
+$$l=2r\sin\frac{\theta}{2}=4\sin27.5^{\circ}\approx1.8470\ \mathrm{m},$$
+由 $\theta=2\arcsin\frac{l}{4}$ 得 $S=4\arcsin\frac{l}{4}$，故
+$$\frac{\mathrm{d}S}{\mathrm{d}l}=\frac{1}{\sqrt{1-\big(\frac{l}{4}\big)^{2}}}=\frac{1}{\cos27.5^{\circ}}\approx1.1274,$$
+$\Delta l=3\ \mathrm{mm}=0.003\ \mathrm{m}$，于是
+$$\Delta S\approx1.1274\times0.003\approx0.00338\ \mathrm{m^{2}},$$
+相对误差 $\approx0.18\%$。
+比较：$0.00338&lt;0.01745$，量弦长法的误差只有量角法的约 $\frac{1}{5}$，故用测量弦长的方法检验结果较为精确。直观原因是 $3\ \mathrm{mm}$ 的测长误差只相当于中心角误差 $\Delta\theta\approx\frac{\Delta l}{r\cos(\theta/2)}\approx0.0017$ rad $\approx0.097^{\circ}$，远小于量角器的 $0.5^{\circ}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.5-4" data-search="利用微分求近似值： (1) [3] 1.02 ； (2) 2.7 ； (3) 45^ 10&#x27; ； (4) 26 . 微分 近似计算 计算 5.5 4 §5 微分">
+          <div class="prob-head">
+            <span class="prob-num">5.5-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.5-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">利用微分求近似值：
+(1) $\sqrt[3]{1.02}$；
+(2) $\ln 2.7$；
+(3) $\tan 45^{\circ}10&#x27;$；
+(4) $\sqrt{26}$.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\sqrt[3]{1.02}\approx1.0067$；(2) $\ln2.7\approx0.9933$；(3) $\tan45^\circ10&#x27;\approx1.0058$；(4) $\sqrt{26}\approx5.1$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>用 $f(x_0+\Delta x)\approx f(x_0)+f&#x27;(x_0)\Delta x$。
+(1) 取 $f(x)=\sqrt[3]{x},x_0=1,\Delta x=0.02$，$f&#x27;(1)=1/3$，故近似 $1+\frac13(0.02)=1.0067$。
+(2) 取 $f(x)=\ln x,x_0=e,\Delta x=2.7-e\approx-0.01828$，$f&#x27;(e)=1/e$，故近似 $1-0.01828/e\approx0.9933$。
+(3) $45^\circ10&#x27;=45^\circ+\frac{\pi}{1080}$，取 $f(x)=\tan x,x_0=\pi/4$，$f&#x27;(x_0)=2$，故近似 $1+2\cdot\frac{\pi}{1080}\approx1.0058$。
+(4) $\sqrt{26}=5\sqrt{1+0.04}$，取 $f(x)=\sqrt{x},x_0=25,\Delta x=1$，$f&#x27;(25)=1/10$，故近似 $5+0.1=5.1$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group is-review" id="sec-5.rev" aria-labelledby="heading-5.rev">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">章末</span>
+            <h2 id="heading-5.rev">总练习题</h2>
+          </div>
+          <span class="group-count">9 题</span>
+        </div>
+        <article class="prob" id="q-5.rev-1" data-search="设 y = ax + b cx + d ，证明：（1） y&#x27; = 1 (cx + d)^2 | array cc a &amp; b c &amp; d array | ；（2） y^ (n) = (-1)^ n+1 n!c^ n-1 (cx + d)^ n+1 | array cc a &amp; b c &amp; d array | . 综合题 导数应用 证明 5.rev 1 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.rev-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $y = \frac{ax + b}{cx + d}$ ，证明：（1） $y&#x27; = \frac{1}{(cx + d)^2} \left| \begin{array}{cc} a &amp; b \\ c &amp; d \end{array} \right|$ ；（2） $y^{(n)} = (-1)^{n+1} \frac{n!c^{n-1}}{(cx + d)^{n+1}} \left| \begin{array}{cc} a &amp; b \\ c &amp; d \end{array} \right|$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（记 $\Delta=\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc$，则 $y^{\prime}=\dfrac{\Delta}{(cx+d)^{2}}$，$y^{(n)}=(-1)^{n+1}\dfrac{n!\,c^{n-1}\Delta}{(cx+d)^{n+1}}$，$n\geqslant1$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>记 $\Delta=\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}=ad-bc$，$y=\frac{ax+b}{cx+d}$（$cx+d\ne0$，$\Delta\ne0$）。
+(1) 由商法则
+$$y^{\prime}=\frac{a(cx+d)-(ax+b)c}{(cx+d)^{2}}=\frac{ad-bc}{(cx+d)^{2}}=\frac{1}{(cx+d)^{2}}\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}.$$
+(2) 对 $n$ 作归纳。$n=1$ 时右端为 $(-1)^{2}\cdot1!\cdot c^{0}\Delta(cx+d)^{-2}=\Delta(cx+d)^{-2}=y^{\prime}$，成立。
+设 $n$ 时成立，即 $y^{(n)}=(-1)^{n+1}n!\,c^{n-1}\Delta(cx+d)^{-(n+1)}$，则由 $\big[(cx+d)^{-(n+1)}\big]^{\prime}=-(n+1)c(cx+d)^{-(n+2)}$ 得
+$$y^{(n+1)}=(-1)^{n+1}n!\,c^{n-1}\Delta\cdot\big[-(n+1)c(cx+d)^{-(n+2)}\big]=(-1)^{n+2}(n+1)!\,c^{n}\Delta(cx+d)^{-(n+2)},$$
+即公式对 $n+1$ 也成立。故对一切正整数 $n$
+$$y^{(n)}=(-1)^{n+1}\frac{n!\,c^{n-1}}{(cx+d)^{n+1}}\begin{vmatrix}a&amp;b\\c&amp;d\end{vmatrix}.$$
+当 $c=0$ 时 $y=\frac{a}{d}x+\frac{b}{d}$ 为一次函数：$y^{\prime}=\frac{a}{d}=\frac{ad}{d^{2}}=\frac{\Delta}{d^{2}}$，与 (1) 相符；而 $n\geqslant2$ 时 $y^{(n)}=0$，公式右端含因子 $c^{n-1}=0$ 也为 $0$，仍成立。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-2" data-search="证明下列函数在 x = 0 处不可导： (1) f(x) = x^ 2 3 ; (2) f(x) = | |x - 1| . 综合题 导数应用 证明 5.rev 2 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.rev-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明下列函数在 $x = 0$ 处不可导：
+
+(1) $f(x) = x^{\frac{2}{3}}$ ; (2) $f(x) = |\ln |x - 1|$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（(1) 差商 $x^{-1/3}\to\pm\infty$；(2) $f^{\prime}_{+}(0)=1$，$f^{\prime}_{-}(0)=-1$，左右导数不相等）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f(0)=0$，故 $x\ne0$ 时差商为
+$$\frac{f(x)-f(0)}{x-0}=\frac{x^{2/3}}{x}=x^{-1/3}.$$
+当 $x\to0^{+}$ 时 $x^{-1/3}\to+\infty$，当 $x\to0^{-}$ 时 $x^{-1/3}\to-\infty$，差商没有有限的极限，故 $f(x)=x^{2/3}$ 在 $x=0$ 处不可导（$f$ 在 $0$ 处连续，$x=0$ 处切线竖直，图像呈尖点）。
+(2) 在 $x=0$ 附近 $|x-1|=1-x$，$f(0)=|\ln1|=0$，差商为
+$$\frac{f(x)-f(0)}{x}=\frac{\big|\ln(1-x)\big|}{x}.$$
+当 $0&lt;x&lt;1$ 时 $\ln(1-x)&lt;0$，$\big|\ln(1-x)\big|=-\ln(1-x)$，故
+$$f^{\prime}_{+}(0)=\lim_{x\to0^{+}}\frac{-\ln(1-x)}{x}=1;$$
+当 $x&lt;0$ 时 $\ln(1-x)&gt;0$，$\big|\ln(1-x)\big|=\ln(1-x)$，故
+$$f^{\prime}_{-}(0)=\lim_{x\to0^{-}}\frac{\ln(1-x)}{x}=-1.$$
+（两处都用到 $\ln(1-x)\sim-x\ (x\to0)$。）左右导数都存在但不相等，故 $f$ 在 $x=0$ 处不可导。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-3" data-search="（1）举出一个连续函数，它仅在已知点 a_1, a_2, , a_n 不可导； (2) 举出一个函数, 它仅在点 a_1, a_2, , a_n 可导. ## 综合题 导数应用 解答 5.rev 3 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-3</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-5.rev-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">（1）举出一个连续函数，它仅在已知点 $a_1, a_2, \cdots, a_n$ 不可导；
+
+(2) 举出一个函数, 它仅在点 $a_1, a_2, \cdots, a_n$ 可导.
+
+##</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f(x)=\sum\limits_{i=1}^{n}|x-a_{i}|$；(2) $f(x)=D(x)\prod\limits_{i=1}^{n}(x-a_{i})^{2}$，其中 $D(x)$ 为狄利克雷函数（有理点取 $1$，无理点取 $0$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $a_{1},\dots,a_{n}$ 互不相同。
+(1) 取 $f(x)=\sum_{i=1}^{n}|x-a_{i}|$。它是有穷个连续函数之和，故在 $\mathbb{R}$ 上连续；当 $x\notin\{a_{1},\dots,a_{n}\}$ 时每一项都可导，故 $f$ 可导。在 $x=a_{i}$ 处，$|x-a_{i}|$ 的左、右导数分别为 $-1$ 与 $1$，而其余各项 $|x-a_{j}|\ (j\ne i)$ 在 $a_{i}$ 处可导，所以
+$$f^{\prime}_{-}(a_{i})=-1+\sum_{j\ne i}\operatorname{sgn}(a_{i}-a_{j}),\qquad f^{\prime}_{+}(a_{i})=1+\sum_{j\ne i}\operatorname{sgn}(a_{i}-a_{j}),$$
+二者相差 $2$，故 $f$ 在 $a_{i}$ 处不可导。于是 $f$ 连续且恰在 $a_{1},\dots,a_{n}$ 不可导。
+(2) 取 $D(x)=\begin{cases}1,&amp;x\in\mathbb{Q},\\0,&amp;x\notin\mathbb{Q},\end{cases}$ 及 $f(x)=D(x)P(x)$，其中 $P(x)=\prod_{i=1}^{n}(x-a_{i})^{2}$。
+在 $x=a_{i}$ 处，$P(a_{i})=P^{\prime}(a_{i})=0$，且 $P(x)=O\big((x-a_{i})^{2}\big)$，于是
+$$\Big|\frac{f(a_{i}+h)-f(a_{i})}{h}\Big|=\Big|\frac{D(a_{i}+h)P(a_{i}+h)}{h}\Big|\le\frac{|P(a_{i}+h)|}{|h|}=|h|\prod_{j\ne i}(a_{i}+h-a_{j})^{2}\to0,$$
+故 $f^{\prime}(a_{i})=0$，即 $f$ 在 $a_{i}$ 处可导。
+在 $x_{0}\notin\{a_{1},\dots,a_{n}\}$ 处，$P(x_{0})&gt;0$，由连续性存在邻域使 $P(x)\ge m&gt;0$；在该邻域内取有理点 $f\ge m$、取无理点 $f=0$，故 $f$ 在 $x_{0}$ 不连续，从而不可导。
+所以 $f$ 仅在 $a_{1},\dots,a_{n}$ 这 $n$ 个点可导。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-4" data-search="证明： (1) 可导的偶函数, 其导函数为奇函数; (2) 可导的奇函数, 其导函数为偶函数; (3) 可导的周期函数, 其导函数仍为周期函数. 综合题 导数应用 证明 5.rev 4 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.rev-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：
+
+(1) 可导的偶函数, 其导函数为奇函数;
+
+(2) 可导的奇函数, 其导函数为偶函数;
+
+(3) 可导的周期函数, 其导函数仍为周期函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $f$ 在关于原点对称的区间上可导（(3) 中设 $f$ 以 $T$ 为周期且处处可导）。对恒等式两边求导，左端用复合函数求导法则。
+(1) 由 $f(-x)=f(x)$，两边对 $x$ 求导得
+$$-f^{\prime}(-x)=f^{\prime}(x),\quad\text{即}\quad f^{\prime}(-x)=-f^{\prime}(x),$$
+故 $f^{\prime}$ 是奇函数。
+(2) 由 $f(-x)=-f(x)$，两边对 $x$ 求导得
+$$-f^{\prime}(-x)=-f^{\prime}(x),\quad\text{即}\quad f^{\prime}(-x)=f^{\prime}(x),$$
+故 $f^{\prime}$ 是偶函数。
+(3) 由 $f(x+T)=f(x)$，两边对 $x$ 求导得
+$$f^{\prime}(x+T)=f^{\prime}(x),$$
+故 $f^{\prime}$ 仍以 $T$ 为周期（注意：$f^{\prime}$ 的最小正周期可能比 $T$ 小，例如 $f(x)=\sin x+1$ 时 $T=2\pi$，而 $f^{\prime}=\cos x$ 的最小正周期仍是 $2\pi$；又如常函数，任何 $T&gt;0$ 都是周期）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-5" data-search="对下列命题, 若认为是正确的, 请给予证明; 若认为是错误的, 请举一反例予以否定: （1）设 f = + ，若 f 在点 x_0 可导，则 , 在点 x_0 可导； (2) 设 f = + ，若 在点 x_ 0 可导， 在点 x_ 0 不可导，则 f 在点 x_ 0 一定不可导； (3) 设 f = ，若 f 在点 x_ 0 可导，则 , 在点 x_ 0 可导； (4) 设 f = ，若 在点 x_ 0 可导， 在点 x_ 0 不可导，则 f 在点 x_ 0 一定不可导. 综合题 导数应用 证明 5.rev 5 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.rev-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">对下列命题, 若认为是正确的, 请给予证明; 若认为是错误的, 请举一反例予以否定:
+
+（1）设 $f = \varphi +\psi$ ，若 $f$ 在点 $x_0$ 可导，则 $\varphi ,\psi$ 在点 $x_0$ 可导；
+
+(2) 设 $f = \varphi + \psi$ ，若 $\varphi$ 在点 $x_{0}$ 可导， $\psi$ 在点 $x_{0}$ 不可导，则 f 在点 $x_{0}$ 一定不可导；
+
+(3) 设 $f = \varphi \cdot \psi$ ，若 f 在点 $x_{0}$ 可导，则 $\varphi, \psi$ 在点 $x_{0}$ 可导；
+
+(4) 设 $f = \varphi \cdot \psi$ ，若 $\varphi$ 在点 $x_{0}$ 可导， $\psi$ 在点 $x_{0}$ 不可导，则 f 在点 $x_{0}$ 一定不可导.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 错（反例 $\varphi=|x|,\ \psi=-|x|$）；(2) 正确；(3) 错（反例 $\varphi=\psi=|x|$）；(4) 错（反例 $\varphi=x,\ \psi=|x|$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 错误。取 $\varphi(x)=|x|$，$\psi(x)=-|x|$，则 $f=\varphi+\psi\equiv0$ 在 $x_{0}=0$ 处可导，但 $\varphi,\psi$ 在 $0$ 处都不可导。
+(2) 正确。反证：若 $f$ 在 $x_{0}$ 可导，由 $\psi=f-\varphi$ 及「两个可导函数之差可导」知 $\psi$ 在 $x_{0}$ 可导，与题设矛盾。故 $f$ 在 $x_{0}$ 一定不可导。
+(3) 错误。取 $\varphi(x)=\psi(x)=|x|$，二者在 $0$ 处不可导，但 $f=\varphi\psi=x^{2}$ 在 $0$ 处可导（$f^{\prime}(0)=0$）。
+(4) 错误。取 $\varphi(x)=x$（处处可导），$\psi(x)=|x|$（在 $0$ 处不可导），则 $f=x|x|$，而
+$$f^{\prime}(0)=\lim_{x\to0}\frac{x|x|-0}{x}=\lim_{x\to0}|x|=0,$$
+即 $f$ 在 $x_{0}=0$ 处可导。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-6" data-search="设 (x) 在点 a 连续, f(x) = |x - a| (x) , 求 f&#x27;_ - (a) 和 f&#x27;_ + (a) . 问在什么条件下 f&#x27;(a) 存在? 综合题 导数应用 计算 5.rev 6 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.rev-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\varphi(x)$ 在点 $a$ 连续, $f(x) = |x - a| \varphi(x)$ , 求 $f&#x27;_{-}(a)$ 和 $f&#x27;_{+}(a)$ . 问在什么条件下 $f&#x27;(a)$ 存在?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$f^{\prime}_{-}(a)=-\varphi(a)$，$f^{\prime}_{+}(a)=\varphi(a)$；当且仅当 $\varphi(a)=0$ 时 $f^{\prime}(a)$ 存在，且 $f^{\prime}(a)=0$</div>
+              <div class="solution-box"><span class="info-label">详解</span>注意 $f(a)=|a-a|\varphi(a)=0$。
+当 $x&lt;a$ 时 $|x-a|=-(x-a)$，由 $\varphi$ 在 $a$ 连续，
+$$f^{\prime}_{-}(a)=\lim_{x\to a^{-}}\frac{|x-a|\varphi(x)-0}{x-a}=\lim_{x\to a^{-}}\big(-\varphi(x)\big)=-\varphi(a).$$
+当 $x&gt;a$ 时 $|x-a|=x-a$，同理
+$$f^{\prime}_{+}(a)=\lim_{x\to a^{+}}\frac{(x-a)\varphi(x)}{x-a}=\lim_{x\to a^{+}}\varphi(x)=\varphi(a).$$
+$f^{\prime}(a)$ 存在 $\iff f^{\prime}_{-}(a)=f^{\prime}_{+}(a)\iff-\varphi(a)=\varphi(a)\iff\varphi(a)=0$。
+故当且仅当 $\varphi(a)=0$ 时 $f^{\prime}(a)$ 存在，此时 $f^{\prime}(a)=0$；若 $\varphi(a)\ne0$，则 $f$ 在 $a$ 处左右导数异号，图像出现尖角（$|x-a|\varphi(x)$ 的形状由 $\varphi(a)$ 的符号决定）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-7" data-search="设 f 为可导函数, 求下列各函数的一阶导数: (1) y = f(e^ x )e^ f(x) ; (2) y = f(f(f(x))) . 综合题 导数应用 计算 5.rev 7 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-7</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.rev-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 f 为可导函数, 求下列各函数的一阶导数:
+
+(1) $y = f(e^{x})e^{f(x)}$ ; (2) $y = f(f(f(x)))$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $y^{\prime}=\mathrm{e}^{f(x)}\big[\mathrm{e}^{x}f^{\prime}(\mathrm{e}^{x})+f(\mathrm{e}^{x})f^{\prime}(x)\big]$；(2) $y^{\prime}=f^{\prime}\big(f(f(x))\big)f^{\prime}\big(f(x)\big)f^{\prime}(x)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由乘积法则与复合函数求导法则
+$$y^{\prime}=\big[f(\mathrm{e}^{x})\big]^{\prime}\mathrm{e}^{f(x)}+f(\mathrm{e}^{x})\big[\mathrm{e}^{f(x)}\big]^{\prime}=f^{\prime}(\mathrm{e}^{x})\mathrm{e}^{x}\mathrm{e}^{f(x)}+f(\mathrm{e}^{x})\mathrm{e}^{f(x)}f^{\prime}(x),$$
+即 $y^{\prime}=\mathrm{e}^{f(x)}\big[\mathrm{e}^{x}f^{\prime}(\mathrm{e}^{x})+f(\mathrm{e}^{x})f^{\prime}(x)\big]$。
+(2) 三层复合，由链式法则自外向内逐层求导：
+$$y^{\prime}=f^{\prime}\big(f(f(x))\big)\cdot\big[f(f(x))\big]^{\prime}=f^{\prime}\big(f(f(x))\big)f^{\prime}\big(f(x)\big)f^{\prime}(x).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-8" data-search="设 , 为可导函数, 求 y&#x27; : (1) y = ^2(x) + ^2(x) ; (2) y = (x) (x) ; (3) y = _ (x) (x) ( , &gt; 0, 1). 综合题 导数应用 计算 5.rev 8 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-8</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-5.rev-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\varphi, \psi$ 为可导函数, 求 $y&#x27;$ :
+
+(1) $y = \sqrt{\varphi^2(x) + \psi^2(x)}$ ; (2) $y = \arctan \frac{\varphi(x)}{\psi(x)}$ ; 
+
+(3) $y = \log_{\varphi(x)} \psi(x) (\varphi, \psi &gt; 0, \varphi \neq 1).$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $y^{\prime}=\dfrac{\varphi\varphi^{\prime}+\psi\psi^{\prime}}{\sqrt{\varphi^{2}+\psi^{2}}}$；(2) $y^{\prime}=\dfrac{\varphi^{\prime}\psi-\varphi\psi^{\prime}}{\varphi^{2}+\psi^{2}}$；(3) $y^{\prime}=\dfrac{\varphi\psi^{\prime}\ln\varphi-\psi\varphi^{\prime}\ln\psi}{\varphi\psi(\ln\varphi)^{2}}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 令 $u=\varphi^{2}+\psi^{2}$，则 $y=\sqrt{u}$，
+$$y^{\prime}=\frac{u^{\prime}}{2\sqrt{u}}=\frac{2\varphi\varphi^{\prime}+2\psi\psi^{\prime}}{2\sqrt{\varphi^{2}+\psi^{2}}}=\frac{\varphi\varphi^{\prime}+\psi\psi^{\prime}}{\sqrt{\varphi^{2}+\psi^{2}}}.$$
+(2) 令 $u=\frac{\varphi}{\psi}$，则 $y=\arctan u$，
+$$y^{\prime}=\frac{u^{\prime}}{1+u^{2}}=\frac{1}{1+\frac{\varphi^{2}}{\psi^{2}}}\cdot\frac{\varphi^{\prime}\psi-\varphi\psi^{\prime}}{\psi^{2}}=\frac{\varphi^{\prime}\psi-\varphi\psi^{\prime}}{\varphi^{2}+\psi^{2}}.$$
+(3) 由换底公式 $y=\log_{\varphi}\psi=\frac{\ln\psi}{\ln\varphi}$，用商法则
+$$y^{\prime}=\frac{\frac{\psi^{\prime}}{\psi}\ln\varphi-\ln\psi\cdot\frac{\varphi^{\prime}}{\varphi}}{(\ln\varphi)^{2}}=\frac{\varphi\psi^{\prime}\ln\varphi-\psi\varphi^{\prime}\ln\psi}{\varphi\psi(\ln\varphi)^{2}}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-5.rev-9" data-search="设 f_ ij (x) ( i,j=1,2, ,n ) 为可导函数，证明： d d x | array c c c c f _ 1 1 (x) &amp; f _ 1 2 (x) &amp; &amp; f _ 1 n (x) f _ 2 1 (x) &amp; f _ 2 2 (x) &amp; &amp; f _ 2 n (x) &amp; &amp; &amp; f _ n 1 (x) &amp; f _ n 2 (x) &amp; &amp; f _ n n (x) array | = _ k ^ = 1 ^ n | array c c c c f _ 1 1 (x) &amp; f _ 1 2 (x) &amp; &amp; f _ 1 n (x) f _ 2 1 (x) &amp; f _ 2 2 (x) &amp; &amp; f _ 2 n (x) &amp; &amp; &amp; f _ k 1 ^ (x) &amp; f _ k 2 ^ (x) &amp; &amp; f _ k n ^ (x) &amp; &amp; &amp; f _ n 1 (x) &amp; f _ n 2 (x) &amp; &amp; f _ n n (x) array |. 并利用这个结果求 f&#x27;(x) : f (x) = | array c c c x - 1 &amp; 1 &amp; 2 - 3 &amp; x &amp; 3 - 2 &amp; - 3 &amp; x + 1 array |; f (x) = | array c c c x &amp; x ^ 2 &amp; x ^ 3 1 &amp; 2 x &amp; 3 x ^ 2 0 &amp; 2 &amp; 6 x array |. 综合题 导数应用 证明 5.rev 9 第五章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">5.rev-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-5.rev-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f_{ij}(x)$ ( $i,j=1,2,\cdots,n$ ) 为可导函数，证明：
+
+$$
+\frac {\mathrm{d}}{\mathrm{d} x} \left| \begin{array}{c c c c} f _ {1 1} (x) &amp; f _ {1 2} (x) &amp; \dots &amp; f _ {1 n} (x) \\ f _ {2 1} (x) &amp; f _ {2 2} (x) &amp; \dots &amp; f _ {2 n} (x) \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ f _ {n 1} (x) &amp; f _ {n 2} (x) &amp; \dots &amp; f _ {n n} (x) \end{array} \right| = \sum_ {k ^ {\prime} = 1} ^ {n} \left| \begin{array}{c c c c} f _ {1 1} (x) &amp; f _ {1 2} (x) &amp; \dots &amp; f _ {1 n} (x) \\ f _ {2 1} (x) &amp; f _ {2 2} (x) &amp; \dots &amp; f _ {2 n} (x) \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ f _ {\mathbf {k} 1} ^ {\prime} (x) &amp; f _ {\mathbf {k} 2} ^ {\prime} (x) &amp; \dots &amp; f _ {\mathbf {k} n} ^ {\prime} (x) \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ f _ {n 1} (x) &amp; f _ {n 2} (x) &amp; \dots &amp; f _ {n n} (x) \end{array} \right|.
+$$
+
+并利用这个结果求 $F&#x27;(x)$ :
+
+$$
+F (x) = \left| \begin{array}{c c c} x - 1 &amp; 1 &amp; 2 \\ - 3 &amp; x &amp; 3 \\ - 2 &amp; - 3 &amp; x + 1 \end{array} \right|;
+$$
+
+$$
+F (x) = \left| \begin{array}{c c c} x &amp; x ^ {2} &amp; x ^ {3} \\ 1 &amp; 2 x &amp; 3 x ^ {2} \\ 0 &amp; 2 &amp; 6 x \end{array} \right|.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析；两个 $F$ 的导数分别为 $F^{\prime}(x)=3x^{2}+15$ 与 $F^{\prime}(x)=6x^{2}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>按行列式定义
+$$F(x)=\sum_{\sigma}\operatorname{sgn}\sigma\prod_{i=1}^{n}f_{i\sigma(i)}(x),$$
+其中 $\sigma$ 取遍 $1,2,\dots,n$ 的排列。每个乘积是 $n$ 个可导函数之积，故 $F$ 可导，且由乘积法则
+$$F^{\prime}(x)=\sum_{\sigma}\operatorname{sgn}\sigma\sum_{k=1}^{n}\Big(\prod_{i\ne k}f_{i\sigma(i)}(x)\Big)f^{\prime}_{k\sigma(k)}(x).$$
+交换两个求和次序。对固定的 $k$，$\sum_{\sigma}\operatorname{sgn}\sigma\big(\prod_{i\ne k}f_{i\sigma(i)}\big)f^{\prime}_{k\sigma(k)}$ 正是把第 $k$ 行换成导数行 $\big(f^{\prime}_{k1},\dots,f^{\prime}_{kn}\big)$ 后所得行列式按第一行（按定义）的展开，因此
+$$F^{\prime}(x)=\sum_{k=1}^{n}\begin{vmatrix}f_{11}&amp;\cdots&amp;f_{1n}\\ \vdots&amp;&amp;\vdots\\ f^{\prime}_{k1}&amp;\cdots&amp;f^{\prime}_{kn}\\ \vdots&amp;&amp;\vdots\\ f_{n1}&amp;\cdots&amp;f_{nn}\end{vmatrix},$$
+即「每一行求导一次，其余行不动，所得 $n$ 个行列式相加」。（本质是行列式对每一行都是线性的。）
+第一个行列式：
+$$F(x)=\begin{vmatrix}x-1&amp;1&amp;2\\-3&amp;x&amp;3\\-2&amp;-3&amp;x+1\end{vmatrix}=x^{3}+15x+6,$$
+三行求导后分别为 $(1,0,0)$、$(0,1,0)$、$(0,0,1)$，故
+$$F^{\prime}(x)=\begin{vmatrix}1&amp;0&amp;0\\-3&amp;x&amp;3\\-2&amp;-3&amp;x+1\end{vmatrix}+\begin{vmatrix}x-1&amp;1&amp;2\\0&amp;1&amp;0\\-2&amp;-3&amp;x+1\end{vmatrix}+\begin{vmatrix}x-1&amp;1&amp;2\\-3&amp;x&amp;3\\0&amp;0&amp;1\end{vmatrix}$$
+$$=(x^{2}+x+9)+(x^{2}+3)+(x^{2}-x+3)=3x^{2}+15,$$
+与直接对 $F(x)=x^{3}+15x+6$ 求导的结果一致。
+第二个行列式：三行求导后分别为 $(1,2x,3x^{2})$（恰为原第二行）、$(0,2,6x)$（恰为原第三行）、$(0,0,6)$，故前两个行列式有两行相同而等于 $0$，
+$$F^{\prime}(x)=\begin{vmatrix}x&amp;x^{2}&amp;x^{3}\\1&amp;2x&amp;3x^{2}\\0&amp;0&amp;6\end{vmatrix}=6\begin{vmatrix}x&amp;x^{2}\\1&amp;2x\end{vmatrix}=6(2x^{2}-x^{2})=6x^{2}.$$
+（直接展开也得 $F(x)=2x^{3}$，故 $F^{\prime}(x)=6x^{2}$。）</div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <nav class="chapter-pager" aria-label="章节切换">
+        <a class="pager-link prev" href="ch04.html"><small>← 上一章</small><strong>第 4 章 · 函数的连续性</strong></a>
+        <a class="pager-link next" href="ch06.html"><small>下一章 →</small><strong>第 6 章 · 微分中值定理及其应用</strong></a>
+      </nav>
+
+      <footer class="page-footer">
+        <p>依据华东师范大学数学科学学院编《数学分析（第六版·上册）》整理，供个人学习与复习使用。</p>
+        <p>第 5 章共 51 题；答案与详解仅供参考，建议先独立完成再对照。</p>
+      </footer>
+    </main>
+  </div>
+  <a class="to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </a>
+</body>
+</html>

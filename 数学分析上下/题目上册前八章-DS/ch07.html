@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe6">
+  <title>第 7 章 实数的完备性 · 数学分析（第六版·上册）课后习题全解</title>
+  <meta name="description" content="《数学分析（第六版·上册）》第 7 章 实数的完备性 课后习题，共 21 题，附可折叠的答案与分步详解。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){
+  try{
+    var s=localStorage.getItem('ma-theme-choice');
+    var c=(s==='light'||s==='dark'||s==='system')?s:'system';
+    var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeChoice=c;
+    document.documentElement.dataset.theme=d?'dark':'light';
+  }catch(e){}
+})();</script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-chapter">
+<a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回数学分析习题全解首页">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-text"><strong>数学分析</strong><small>第六版 · 上册 · 习题全解</small></span>
+      </a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        返回目录
+      </a>
+      <div class="topbar-spacer"></div>
+      <form class="topbar-search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="chapter-search" type="search" placeholder="搜索本章习题…" aria-label="搜索本章习题" autocomplete="off" spellcheck="false">
+      </form>
+    <div class="theme-switch" role="group" aria-label="配色主题">
+      <button type="button" data-theme-choice="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="theme-label">系统</span>
+      </button>
+      <button type="button" data-theme-choice="light" aria-pressed="false" title="浅色模式" aria-label="浅色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <span class="theme-label">浅色</span>
+      </button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" title="深色模式" aria-label="深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.2A8.7 8.7 0 0 1 8.8 3.7a8.7 8.7 0 1 0 11.5 11.5Z"/></svg>
+        <span class="theme-label">深色</span>
+      </button>
+    </div>
+    </div>
+  </header>
+  <div class="chapter-layout" id="top">
+    <aside class="toc" aria-label="本章目录">
+      <p class="toc-kicker">Chapter navigation</p>
+      <a class="toc-chapter" href="index.html">
+        <small>CHAPTER 07</small>
+        <strong>实数的完备性</strong>
+        <span>21 题 · 3 个练习组</span>
+      </a>
+      <nav class="toc-list" aria-label="练习组">
+        <a class="toc-link" href="#sec-7.1"><span class="toc-n">§1</span><span class="toc-name">关于实数集完备性的基本定理</span><span class="toc-count">11</span></a>
+        <a class="toc-link" href="#sec-7.2"><span class="toc-n">§2</span><span class="toc-name">上极限和下极限</span><span class="toc-count">7</span></a>
+        <div class="toc-divider"></div>
+        <a class="toc-link toc-review" href="#sec-7.rev"><span class="toc-n">总</span><span class="toc-name">总练习题</span><span class="toc-count">3</span></a>
+      </nav>
+      <p class="toc-note">点击题号后的 # 可复制本题链接；直接打开带题号的网址，会自动展开该题并定位。</p>
+    </aside>
+
+    <main class="chapter-main" id="main-content">
+      <header class="chapter-hero" data-chapter="07">
+        <p class="eyebrow">Chapter 07 · 第七章 实数的完备性</p>
+        <h1>实数的完备性</h1>
+        <p class="chapter-lead">区间套、聚点、有限覆盖与实数完备性，以及上极限、下极限的刻画。</p>
+        <div class="chapter-meta">
+          <span class="chip accent"><b>21</b> 道习题</span>
+          <span class="chip"><b>3</b> 个练习组</span>
+          <span class="chip">答案与详解 <b>可折叠</b></span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p class="toolbar-note">点击每题下方的「答案与详解」展开。上面输入关键词可只保留相关题目。</p>
+        <div class="toolbar-actions">
+          <button class="btn" type="button" data-expand-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            展开本章全部
+          </button>
+          <button class="btn" type="button" data-collapse-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+            全部收起
+          </button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" hidden></p>
+      <div class="filter-empty" id="filter-empty" hidden>没有找到匹配的题目。试试更短的关键词，或清空搜索框。</div>
+
+      <section class="chapter-group" id="sec-7.1" aria-labelledby="heading-7.1">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§1</span>
+            <h2 id="heading-7.1">关于实数集完备性的基本定理</h2>
+          </div>
+          <span class="group-count">11 题</span>
+        </div>
+        <article class="prob" id="q-7.1-1" data-search="证明: 数集 (-1)^ n + 1 n 有且只有两个聚点 _ 1 =-1 和 _ 2 =1 . 区间套 聚点 有限覆盖 证明 7.1 1 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 数集 $\left\{(-1)^{n}+\frac{1}{n}\right\}$ 有且只有两个聚点 $\xi_{1}=-1$ 和 $\xi_{2}=1$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（聚点恰为 $\xi_1=-1$ 与 $\xi_2=1$，再无其他）</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：聚点就是“某个各项互异的收敛子列的极限”（定义 $2&#x27;&#x27;$）。所以先把数列按奇偶拆成两个子列求出全部可能的极限，再说明其余点不是聚点。
+记 $x_n=(-1)^n+\dfrac1n$，$S=\left\{x_n\right\}$。
+1° 偶数项 $x_{2k}=1+\dfrac{1}{2k}\to1$，各项互异，故 $\xi_2=1$ 是 $S$ 的聚点。
+2° 奇数项 $x_{2k-1}=-1+\dfrac{1}{2k-1}\to-1$，各项互异，故 $\xi_1=-1$ 是 $S$ 的聚点。
+3° 无其他聚点。任取 $\xi\notin\{-1,1\}$，令 $\varepsilon=\dfrac12\min\left\{|\xi-1|,\ |\xi+1|\right\}&gt;0$。由 1°、2° 的极限，存在 $N$，当 $k&gt;N$ 时
+$$|x_{2k}-1|&lt;\varepsilon,\qquad |x_{2k-1}+1|&lt;\varepsilon .$$
+于是当 $n&gt;2N$ 时 $x_n\notin U(\xi;\varepsilon)$，即 $U(\xi;\varepsilon)$ 中至多含 $S$ 的有限个点（下标不超过 $2N$ 的那些），故 $\xi$ 不是 $S$ 的聚点。
+综上，$S$ 有且只有两个聚点 $-1$ 与 $1$。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-2" data-search="证明: 任何有限数集都没有聚点. 区间套 聚点 有限覆盖 证明 7.1 2 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 任何有限数集都没有聚点.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：有限集只有有限个点，“离 $\xi$ 最近的那个点”给出一段正距离，以它为半径的邻域内至多含一个点，当然不含无穷多个点。
+设 $S=\{x_1,x_2,\cdots,x_m\}$ 为有限集，$\xi$ 为任一实数。
+1° 若 $S\setminus\{\xi\}=\varnothing$，取 $\varepsilon=1$，则 $U(\xi;1)\cap S\subset\{\xi\}$，只含一个点。
+2° 若 $S\setminus\{\xi\}\ne\varnothing$，令
+$$\varepsilon=\min\left\{|x-\xi|\ :\ x\in S,\ x\ne\xi\right\}.$$
+这是有限个正数中的最小者，故 $\varepsilon&gt;0$。而对任何 $x\in S$，若 $x\ne\xi$，则 $|x-\xi|\ge\varepsilon$，即 $x\notin U(\xi;\varepsilon)$；于是 $U(\xi;\varepsilon)\cap S\subset\{\xi\}$，至多含 $S$ 中一个点。
+可见任何点的任何邻域都不含 $S$ 中无穷多个点，按定义 $S$ 没有聚点。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-3" data-search="设 (a_n, b_n) 是一个严格开区间套，即满足 a _ 1 &lt; a _ 2 &lt; &lt; a _ n &lt; &lt; b _ n &lt; &lt; b _ 2 &lt; b _ 1 , 且 _ n (b_n - a_n) = 0. 证明：存在唯一的一点 ，使得 a _ n &lt; &lt; b _ n , n = 1, 2, . 区间套 聚点 有限覆盖 证明 7.1 3 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\{(a_n, b_n)\}$ 是一个严格开区间套，即满足
+
+$$
+a _ {1} &lt;   a _ {2} &lt;   \dots &lt;   a _ {n} &lt;   \dots &lt;   b _ {n} &lt;   \dots &lt;   b _ {2} &lt;   b _ {1},
+$$
+
+且 $\lim_{n\to \infty}(b_n - a_n) = 0.$ 证明：存在唯一的一点 $\xi$ ，使得
+
+$$
+a _ {n} &lt;   \xi &lt;   b _ {n}, \quad n = 1, 2, \dots .
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：先对闭区间套用区间套定理得到公共点，再借端点严格单调把 $\xi=a_n$、$\xi=b_n$ 这两种“贴边”情形排除，最后用 $b_n-a_n\to0$ 得唯一性。
+1° 由 $a_n&lt;a_{n+1}&lt;b_{n+1}&lt;b_n$ 知 $[a_n,b_n]\supset[a_{n+1},b_{n+1}]$，又 $\lim\limits_{n\to\infty}(b_n-a_n)=0$，故 $\{[a_n,b_n]\}$ 是闭区间套。由区间套定理，存在唯一的 $\xi$ 使
+$$a_n\le\xi\le b_n,\qquad n=1,2,\cdots .$$
+2° 化为严格不等式。若对某个 $n$ 有 $\xi=a_n$，则由 $\xi\in[a_{n+1},b_{n+1}]$ 得 $\xi\ge a_{n+1}&gt;a_n=\xi$，矛盾；故对一切 $n$ 有 $\xi&gt;a_n$。同法，若 $\xi=b_n$，则由 $\xi\le b_{n+1}&lt;b_n=\xi$ 得矛盾；故对一切 $n$ 有 $\xi&lt;b_n$。于是
+$$a_n&lt;\xi&lt;b_n,\qquad n=1,2,\cdots .$$
+3° 唯一性。若 $\xi&#x27;$ 也满足 $a_n&lt;\xi&#x27;&lt;b_n$，则 $\xi,\xi&#x27;\in[a_n,b_n]$，故 $|\xi-\xi&#x27;|\le b_n-a_n$ 对一切 $n$ 成立；令 $n\to\infty$ 得 $|\xi-\xi&#x27;|\le0$，即 $\xi&#x27;=\xi$。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-4" data-search="试举例说明: 在有理数集上, 确界原理、单调有界定理、聚点定理和柯西收敛准则一般都不能成立. 区间套 聚点 有限覆盖 解答 7.1 4 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-4</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-7.1-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试举例说明: 在有理数集上, 确界原理、单调有界定理、聚点定理和柯西收敛准则一般都不能成立.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（确界原理取 $S=\{q\in\mathbb Q:q&gt;0,\ q^2&lt;2\}$；其余三条都取 $\sqrt2$ 的不足十进制近似列）</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：有理数集的“毛病”是缺了 $\sqrt2$ 这一类的点。凡以 $\sqrt2$ 为目标的集合或数列，在 $\mathbb Q$ 内都表现为：有界却取不到确界、单调有界却不收敛、有界无限却无聚点、柯西却不收敛。逐条给出反例即可。
+记 $[t]$ 为不超过 $t$ 的最大整数，
+$$x_n=\frac{[10^n\sqrt2]}{10^n}\in\mathbb Q,\qquad \sqrt2-10^{-n}&lt;x_n&lt;\sqrt2,\qquad n=0,1,2,\cdots .$$
+(1) 确界原理。取 $S=\{q\in\mathbb Q:q&gt;0,\ q^2&lt;2\}$。则 $1\in S$（$S$ 非空），且 $2$ 是 $S$ 在 $\mathbb Q$ 中的上界。设 $r\in\mathbb Q$ 是 $S$ 的上界，则 $r\ge1&gt;0$，并且必有 $r^2&gt;2$：$r^2=2$ 在 $\mathbb Q$ 中不可能；若 $r^2&lt;2$，由 $\mathbb Q$ 在 $\mathbb R$ 中稠密，取有理数 $t$ 使 $r&lt;t&lt;\sqrt2$，则 $t^2&lt;2$，即 $t\in S$ 且 $t&gt;r$，与 $r$ 是上界矛盾。于是
+$$r&#x27;=\frac{r^2+2}{2r}\in\mathbb Q,\qquad r&#x27;^2-2=\frac{(r^2-2)^2}{4r^2}&gt;0,\qquad r&#x27;-r=\frac{2-r^2}{2r}&lt;0,$$
+即 $r&#x27;$ 也是 $S$ 的上界且 $r&#x27;&lt;r$。故 $r$ 不是最小上界，$S$ 在 $\mathbb Q$ 中无上确界：确界原理不成立。
+(2) 单调有界定理。$\{x_n\}$ 递增且 $x_n&lt;\sqrt2&lt;\dfrac32$，在 $\mathbb Q$ 中有上界。若它在 $\mathbb Q$ 中收敛于 $q$，则由 $\mathbb R$ 中极限的唯一性得 $q=\lim\limits_{n\to\infty}x_n=\sqrt2\notin\mathbb Q$，矛盾。故递增有上界却不收敛。
+(3) 聚点定理。把 $S_0=\{x_n:n\ge0\}\subset\mathbb Q$ 看作 $\mathbb Q$ 中的点集：它无限、有界（$0&lt;x_n&lt;\dfrac32$）。但 $x_n\to\sqrt2$，故 $S_0$ 在 $\mathbb R$ 中只有唯一聚点 $\sqrt2$，而 $\sqrt2\notin\mathbb Q$，所以 $S_0$ 在 $\mathbb Q$ 中没有聚点。
+(4) 柯西收敛准则。$\{x_n\}$ 在 $\mathbb R$ 中收敛，故是柯西列；由 (2) 它在 $\mathbb Q$ 中不收敛。故 $\mathbb Q$ 中柯西列未必收敛。
+根源：$\mathbb Q$ 对极限运算不封闭（不完备），而上述四条定理都等价于实数的完备性。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-5" data-search="设 h = ( 1 n+2 , 1 n ) n = 1, 2, . 问 (1) h 能否覆盖 (0,1) ? (2) 能否从 h 中选出有限个开区间分别覆盖 (i) (0, 1 2 ) , (ii) ( 1 100 , 1 ) ? 区间套 聚点 有限覆盖 解答 7.1 5 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-5</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-7.1-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $H = \left\{\left(\frac{1}{n+2}, \frac{1}{n}\right) \mid n = 1, 2, \cdots\right\}$ . 问
+
+(1) H 能否覆盖 $(0,1)$ ?
+
+(2) 能否从 $H$ 中选出有限个开区间分别覆盖 (i) $\left(0, \frac{1}{2}\right)$ , (ii) $\left(\frac{1}{100}, 1\right)$ ?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 能覆盖 $(0,1)$；(2)(i) 不能有限覆盖 $\left(0,\dfrac12\right)$，(ii) 能，如 $I_1,I_2,\cdots,I_{99}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：看区间族靠近 0 的方式。$I_n=\left(\dfrac{1}{n+2},\dfrac1n\right)$ 随 $n$ 增大越贴近 0，有限个区间只能盖到某个正数 $\dfrac{1}{N+2}$ 为止，故靠近 0 的部分非无穷多个不可；而离 0 有正距离的区间可以有限覆盖。
+(1) 能。任取 $x\in(0,1)$，取 $n$ 为满足 $n&lt;\dfrac1x$ 的最大整数。因 $x&lt;1$，有 $\dfrac1x&gt;1$，故 $n\ge1$；又 $n+1\ge\dfrac1x$，故 $n\ge\dfrac1x-1&gt;\dfrac1x-2$，即 $\dfrac{1}{n+2}&lt;x$；与 $n&lt;\dfrac1x$ 合并得 $\dfrac{1}{n+2}&lt;x&lt;\dfrac1n$，即 $x\in I_n$。故 $H$ 覆盖 $(0,1)$。
+(2)(i) 不能。任取 $H$ 中有限个区间 $I_{n_1},\cdots,I_{n_k}$，令 $N=\max\{n_1,\cdots,n_k\}$。每个 $I_{n_j}$ 的左端点 $\dfrac{1}{n_j+2}\ge\dfrac{1}{N+2}$，故这有限个区间的并集与 $\left(0,\dfrac{1}{N+2}\right)$ 不相交。取 $x=\dfrac{1}{2(N+2)}\in\left(0,\dfrac12\right)$，则 $x$ 不被覆盖。故 $\left(0,\dfrac12\right)$ 不能由 $H$ 中有限个区间覆盖。
+(2)(ii) 能。相邻两区间相交：$I_n\cap I_{n+1}=\left(\dfrac{1}{n+2},\dfrac{1}{n+1}\right)\ne\varnothing$，故 $\bigcup_{n=1}^{99}I_n$ 是一个区间，其右端点为 $I_1$ 的右端点 $1$，左端点为 $I_{99}$ 的左端点 $\dfrac{1}{101}$，即
+$$\bigcup_{n=1}^{99}I_n=\left(\frac{1}{101},1\right)\supset\left(\frac{1}{100},1\right).$$
+故 $I_1,I_2,\cdots,I_{99}$ 这有限个区间覆盖了 $\left(\dfrac{1}{100},1\right)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-6" data-search="证明: 闭区间 [a, b] 的全体聚点的集合是 [a, b] 本身. 区间套 聚点 有限覆盖 证明 7.1 6 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 闭区间 $[a, b]$ 的全体聚点的集合是 $[a, b]$ 本身.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：分“区间内的点”与“区间外的点”两类。区间内任一点的任何邻域与 $[a,b]$ 的交都有正长度，含无穷多个点；区间外的点可取足够小的邻域与 $[a,b]$ 不相交。
+1° 设 $\xi\in[a,b]$。任给 $\varepsilon&gt;0$，$U(\xi;\varepsilon)\cap[a,b]$ 是含 $\xi$ 的区间（$\xi$ 为端点时为半区间），含无穷多个实数，故 $\xi$ 是 $[a,b]$ 的聚点。
+2° 设 $\xi\notin[a,b]$。若 $\xi&gt;b$，取 $\varepsilon=\xi-b&gt;0$，则
+$$U(\xi;\varepsilon)=(\xi-\varepsilon,\xi+\varepsilon)=(b,\,2\xi-b)$$
+与 $[a,b]$ 不相交；若 $\xi&lt;a$，取 $\varepsilon=a-\xi&gt;0$，同理 $U(\xi;\varepsilon)\cap[a,b]=\varnothing$。故 $\xi$ 不是聚点。
+结论：$[a,b]$ 的全体聚点恰为 $[a,b]$ 本身。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-7" data-search="设 x_ n 为单调数列. 证明: 若 x_ n 存在聚点, 则必是唯一的, 且为 x_ n 的确界. 区间套 聚点 有限覆盖 证明 7.1 7 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\{x_{n}\}$ 为单调数列. 证明: 若 $\{x_{n}\}$ 存在聚点, 则必是唯一的, 且为 $\{x_{n}\}$ 的确界.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（聚点唯一；递增时等于 $\sup\{x_n\}$，递减时等于 $\inf\{x_n\}$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：单调数列“要么收敛，要么趋于 $\pm\infty$”。存在聚点就排除了跑向无穷，于是单调有界、整列收敛；而收敛数列的聚点只能是它的极限，这一句话同时给出唯一性与“等于确界”。
+以 $\{x_n\}$ 递增为例（递减时见 4°）。
+1° 先证有上界。若 $\{x_n\}$ 无上界，则 $x_n\to+\infty$：任给 $M&gt;0$，存在 $N$，当 $n&gt;N$ 时 $x_n&gt;M$。取 $M=|\xi|+1$，则 $U(\xi;1)$ 中至多含 $\{x_n\}$ 的前 $N$ 项，不可能含无穷多项，与 $\xi$ 是聚点矛盾。故 $\{x_n\}$ 有上界，记 $A=\sup\limits_{n}x_n$。
+2° 由单调有界定理，$\lim\limits_{n\to\infty}x_n=A$。
+3° $A$ 是聚点。任给 $\varepsilon&gt;0$，由上确界的定义，存在 $N$ 使 $x_N&gt;A-\varepsilon$；于是当 $n&gt;N$ 时 $A-\varepsilon&lt;x_n\le A$，即 $x_n\in U(A;\varepsilon)$。故 $U(A;\varepsilon)$ 含 $\{x_n\}$ 中无穷多项，$A$ 是聚点。
+4° 唯一性。设 $\xi$ 是任一聚点。任给 $\varepsilon&gt;0$，由 3° 存在 $N$，当 $n&gt;N$ 时 $x_n\in U(A;\varepsilon)$，即至多只有 $N$ 项落在 $U(A;\varepsilon)$ 之外。因 $U(\xi;\varepsilon)$ 含无穷多项，其中必有某项 $x_n$ 满足 $n&gt;N$，于是 $x_n\in U(A;\varepsilon)\cap U(\xi;\varepsilon)$，得
+$$|\xi-A|\le|\xi-x_n|+|x_n-A|&lt;2\varepsilon .$$
+由 $\varepsilon$ 的任意性得 $\xi=A$。故递增时聚点唯一且等于 $\sup\limits_n x_n$。递减时对 $\{-x_n\}$（递增）用上述结论：其聚点为 $\sup(-x_n)=-\inf x_n$，故 $\{x_n\}$ 的聚点唯一且等于 $\inf\limits_n x_n$。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-8" data-search="试用有限覆盖定理证明聚点定理. 区间套 聚点 有限覆盖 证明 7.1 8 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试用有限覆盖定理证明聚点定理.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：反证。聚点定理的否定是“每一点都有一个只含 $S$ 中有限个点的邻域”；把这族邻域当作开覆盖，用有限覆盖定理压缩成有限个，就把无限集说成了有限集。
+设 $S$ 为有界无限点集，取闭区间 $[a,b]\supset S$。反设 $S$ 无聚点，则对每个 $x\in[a,b]$，$x$ 不是 $S$ 的聚点，即存在开区间 $I_x\ni x$，使 $I_x$ 中只含 $S$ 的有限个点。
+令 $H=\{I_x:x\in[a,b]\}$，则 $H$ 是 $[a,b]$ 的开覆盖。由有限覆盖定理，存在 $x_1,\cdots,x_k\in[a,b]$ 使 $[a,b]\subset\bigcup_{j=1}^{k}I_{x_j}$。于是
+$$S=S\cap[a,b]\subset\bigcup_{j=1}^{k}\left(I_{x_j}\cap S\right),$$
+右端是有限个有限集之并，故 $S$ 为有限集，与 $S$ 无限矛盾。所以 $S$ 至少有一个聚点。□
+注：有界性不可少，如 $\mathbb N_+$ 无聚点。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-9" data-search="试用聚点定理证明柯西收敛准则. 区间套 聚点 有限覆盖 证明 7.1 9 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试用聚点定理证明柯西收敛准则.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：两步走。先用“柯西列必有界”把问题纳入有界范围，由聚点定理得到收敛子列；再用柯西条件把“子列收敛”放大为“整列收敛”——这是柯西准则的标准套路。
+设 $\{x_n\}$ 是柯西列。
+1° 有界。取 $\varepsilon=1$，存在 $N_0$，当 $m,n&gt;N_0$ 时 $|x_m-x_n|&lt;1$。固定 $n_0&gt;N_0$，则 $n&gt;N_0$ 时 $|x_n|\le|x_n-x_{n_0}|+|x_{n_0}|&lt;1+|x_{n_0}|$。令
+$$M=\max\left\{|x_1|,\cdots,|x_{N_0}|,\ 1+|x_{n_0}|\right\},$$
+则 $|x_n|\le M$ 对一切 $n$ 成立。
+2° 存在收敛子列。令 $S=\{x_n:n\in\mathbb N_+\}$，则 $S\subset[-M,M]$。若 $S$ 有限，则某个值 $c$ 在 $\{x_n\}$ 中出现无穷多次，取这些项即得常子列 $x_{n_k}=c\to c$。若 $S$ 无限，则 $S$ 是有界无限点集，由聚点定理，$S$ 有聚点 $\xi$：存在 $S$ 中各项互异的点 $y_k\to\xi$，把 $y_k$ 对应的（递增）下标记为 $n_k$，则 $x_{n_k}=y_k\to\xi$。两种情形都得到子列 $x_{n_k}\to\xi$。
+3° 整列收敛。任给 $\varepsilon&gt;0$，存在 $N_1$，当 $m,n&gt;N_1$ 时 $|x_m-x_n|&lt;\dfrac{\varepsilon}{2}$；又 $x_{n_k}\to\xi$，取 $k$ 使 $n_k&gt;N_1$ 且 $|x_{n_k}-\xi|&lt;\dfrac{\varepsilon}{2}$。则当 $n&gt;N_1$ 时
+$$|x_n-\xi|\le|x_n-x_{n_k}|+|x_{n_k}-\xi|&lt;\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .$$
+故 $x_n\to\xi$，即柯西列收敛。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-10" data-search="用有限覆盖定理证明连续函数根的存在性定理. 区间套 聚点 有限覆盖 证明 7.1 10 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">用有限覆盖定理证明连续函数根的存在性定理.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：反证。若 $f$ 处处不为零，则每点附近 $f$ 与 $f(x)$ 同号（局部定号）；这些邻域盖住 $[a,b]$，由有限覆盖定理取有限个，再把“有限个区间覆盖一个区间”的链式结构理清，让 $a$ 端的符号顺着“相邻区间相交”一路传到 $b$ 端，与 $f(a)f(b)&lt;0$ 冲突。核心是：连续 + 无零点 $\Rightarrow$ 局部定号，有限覆盖把局部结论提升为整体结论。
+设 $f$ 在 $[a,b]$ 上连续，$f(a)f(b)&lt;0$。反设 $f$ 在 $[a,b]$ 上无零点。
+1° 局部定号。对每个 $x\in[a,b]$，$f(x)\ne0$，取 $\delta_x&gt;0$ 使 $|t-x|&lt;\delta_x$ 时 $|f(t)-f(x)|&lt;\dfrac{|f(x)|}{2}$；则在该邻域内 $f(t)$ 与 $f(x)$ 同号（否则 $|f(t)-f(x)|\ge|f(x)|$，矛盾）。记 $I_x=U(x;\delta_x)$，并记 $f$ 在 $I_x$ 上的符号为 $\sigma(I_x)$。
+2° 有限覆盖。$H=\{I_x:x\in[a,b]\}$ 是 $[a,b]$ 的开覆盖，由有限覆盖定理，存在 $x_1,\cdots,x_n$ 使 $[a,b]\subset\bigcup_{j=1}^{n}I_{x_j}$。
+3° 沿链传递符号。从含 $a$ 的区间 $J_1$ 出发。设已选出 $J_1,\cdots,J_m$（每个都是某个 $I_{x_j}$，相邻者相交），且并集 $U_m=\bigcup_{i=1}^{m}J_i$ 是区间、右端点为 $r$。若 $r&lt;b$，则 $r\in[a,b]$ 被某个 $I_{x_j}$ 覆盖，其左端点 $l&lt;r$；取 $t$ 使 $\max\{a,l\}&lt;t&lt;r$，则 $t\in U_m\cap I_{x_j}$，即两者有公共点，取 $J_{m+1}=I_{x_j}$；此时 $U_{m+1}$ 仍是区间，右端点严格增大。因只有 $n$ 个区间，经至多 $n$ 步必有右端点 $r=b$。
+4° 相邻区间有公共点，在公共点上两种定号一致，故所有被选区间的符号相同，$f$ 在 $[a,b]$ 上定号，特别地 $f(a)$ 与 $f(b)$ 同号，与 $f(a)f(b)&lt;0$ 矛盾。
+所以存在 $\xi\in(a,b)$ 使 $f(\xi)=0$。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.1-11" data-search="用有限覆盖定理证明连续函数的一致连续性定理. 区间套 聚点 有限覆盖 证明 7.1 11 §1 关于实数集完备性的基本定理">
+          <div class="prob-head">
+            <span class="prob-num">7.1-11</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.1-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">用有限覆盖定理证明连续函数的一致连续性定理.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：一致连续要求 $\delta$ 与点无关；连续性只给每点一个 $\delta_x$。用有限覆盖定理把无限多个 $\delta_x$ 压成有限个，取它们的最小值作为统一的 $\delta$。技巧在于取邻域时把半径放大一倍：这样 $x,y$ 都落在同一个 $U(x_i;2\delta_{x_i})$ 内，才能用同一点的连续性同时估计。
+设 $f$ 在 $[a,b]$ 上连续，任给 $\varepsilon&gt;0$。
+1° 局部。对每个 $x\in[a,b]$，由连续性，存在 $\delta_x&gt;0$，使 $t\in U(x;2\delta_x)\cap[a,b]$ 时
+$$|f(t)-f(x)|&lt;\frac{\varepsilon}{2}.$$
+令 $I_x=U(x;\delta_x)$。
+2° 有限覆盖。$H=\{I_x:x\in[a,b]\}$ 覆盖 $[a,b]$，由有限覆盖定理，存在 $x_1,\cdots,x_n$ 使 $[a,b]\subset\bigcup_{i=1}^{n}I_{x_i}$。令
+$$\delta=\min\left\{\delta_{x_1},\cdots,\delta_{x_n}\right\}&gt;0 .$$
+3° 统一估计。设 $x,y\in[a,b]$ 且 $|x-y|&lt;\delta$。取 $i$ 使 $x\in I_{x_i}$，即 $|x-x_i|&lt;\delta_{x_i}$，于是
+$$|y-x_i|\le|y-x|+|x-x_i|&lt;\delta+\delta_{x_i}\le2\delta_{x_i},$$
+故 $x,y\in U(x_i;2\delta_{x_i})$，由 1° 得
+$$|f(x)-f(y)|\le|f(x)-f(x_i)|+|f(x_i)-f(y)|&lt;\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon .$$
+这里 $\delta$ 只依赖于 $\varepsilon$，故 $f$ 在 $[a,b]$ 上一致连续。□</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-7.2" aria-labelledby="heading-7.2">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§2</span>
+            <h2 id="heading-7.2">上极限和下极限</h2>
+          </div>
+          <span class="group-count">7 题</span>
+        </div>
+        <article class="prob" id="q-7.2-1" data-search="求以下数列的上、下极限： (1) 1 + (-1)^n ; (2) (-1)^n n 2n + 1 ; (3) 2n + 1 ; (4) 2n n + 1 n 4 ; (5) n^2 + 1 n n ; (6) [n] | n 3 | . 上极限 下极限 计算 7.2 1 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-7.2-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求以下数列的上、下极限：
+
+(1) $\{1 + (-1)^n\}$ ; 
+
+(2) $\left\{(-1)^n \frac{n}{2n + 1}\right\}$ ; 
+
+(3) $\{2n + 1\}$ ; 
+
+(4) $\left\{\frac{2n}{n + 1}\sin \frac{n\pi}{4}\right\}$ ; 
+
+(5) $\left\{\frac{n^2 + 1}{n}\sin \frac{\pi}{n}\right\}$ ; 
+
+(6) $\left\{\sqrt[n]{|\cos\frac{n\pi}{3}|}\right\} .$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\varlimsup=2,\ \varliminf=0$；(2) $\varlimsup=\dfrac12,\ \varliminf=-\dfrac12$；(3) $\varlimsup=\varliminf=+\infty$；(4) $\varlimsup=2,\ \varliminf=-2$；(5) $\varlimsup=\varliminf=\pi$；(6) $\varlimsup=\varliminf=1$</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：上、下极限是全部聚点（即一切收敛子列的极限）中的最大者与最小者。因此只需按 $n$ 的余数类把数列拆成若干子列，求出各子列的极限，其中最大、最小的就是答案；若整列收敛（或趋于 $+\infty$），两者相等。
+(1) $x_{2k}=2\to2$，$x_{2k-1}=0\to0$，故 $\varlimsup\limits_{n\to\infty}x_n=2$，$\varliminf\limits_{n\to\infty}x_n=0$。
+(2) $x_{2k}=\dfrac{2k}{4k+1}\to\dfrac12$，$x_{2k-1}=-\dfrac{2k-1}{4k-1}\to-\dfrac12$，故 $\varlimsup=\dfrac12$，$\varliminf=-\dfrac12$。
+(3) $x_n=2n+1\to+\infty$（无上界），故 $\varlimsup\limits_{n\to\infty}x_n=\varliminf\limits_{n\to\infty}x_n=+\infty$（非正常上、下极限）。
+(4) $x_n=\dfrac{2n}{n+1}\sin\dfrac{n\pi}{4}$，其中 $\dfrac{2n}{n+1}\to2$，而 $\sin\dfrac{n\pi}{4}$ 以 $8$ 为周期取 $\dfrac{\sqrt2}{2},1,\dfrac{\sqrt2}{2},0,-\dfrac{\sqrt2}{2},-1,-\dfrac{\sqrt2}{2},0$。取 $n=8k+2$ 得 $x_n=\dfrac{2n}{n+1}\to2$；取 $n=8k+6$ 得 $x_n=-\dfrac{2n}{n+1}\to-2$；又 $|x_n|&lt;\dfrac{2n}{n+1}&lt;2$。故 $\varlimsup=2$，$\varliminf=-2$。
+(5) 由 $\sin t\sim t\ (t\to0)$，
+$$x_n=\frac{n^2+1}{n}\sin\frac{\pi}{n}=n\sin\frac{\pi}{n}+\frac{1}{n}\sin\frac{\pi}{n}\to\pi+0=\pi,$$
+故 $\varlimsup\limits_{n\to\infty}x_n=\varliminf\limits_{n\to\infty}x_n=\pi$。
+(6) $\left|\cos\dfrac{n\pi}{3}\right|=1$（当 $3\mid n$）或 $\dfrac12$（当 $3\nmid n$）。$3\mid n$ 时 $x_n=1$；$3\nmid n$ 时 $x_n=\left(\dfrac12\right)^{1/n}\to1$。故 $x_n\to1$，$\varlimsup=\varliminf=1$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.2-2" data-search="设 a_ n 为有界数列, 证明: (1) 若 _ n a_ n &gt;0 ，则存在 n，当 n&gt;n 时，有 a_ n &gt;0 ; (2) 若 _ n a_n&lt;0 ，则存在 n，当 n&gt;n 时，有 a_n&lt;0 . 上极限 下极限 证明 7.2 2 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.2-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\{a_{n}\}$ 为有界数列, 证明:
+
+(1) 若 $\lim_{n\to\infty}a_{n}&gt;0$ ，则存在 N，当 n&gt;N 时，有 $a_{n}&gt;0$ ;
+
+(2) 若 $\lim_{n\to\infty}a_n&lt;0$ ，则存在 N，当 n&gt;N 时，有 $a_n&lt;0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：题中的 $\lim$ 在 (1) 是下极限 $\varliminf$、在 (2) 是上极限 $\varlimsup$——只有它们能由“存在 $N$，当 $n&gt;N$ 时 $a_n$ 定号”来刻画（若把 $\lim$ 理解为极限存在，则结论只是下述论证的特例）。工具是定理 7.7：上极限有“最终上界”性质，下极限有“最终下界”性质。
+(1) 设 $\underline A=\varliminf\limits_{n\to\infty}a_n&gt;0$，取 $\varepsilon=\dfrac{\underline A}{2}&gt;0$。由定理 7.7(2)(i)，存在 $N$，当 $n&gt;N$ 时
+$$a_n&gt;\underline A-\varepsilon=\frac{\underline A}{2}&gt;0 .$$
+(2) 设 $\overline A=\varlimsup\limits_{n\to\infty}a_n&lt;0$，取 $\varepsilon=-\dfrac{\overline A}{2}&gt;0$。由定理 7.7(1)(i)，存在 $N$，当 $n&gt;N$ 时
+$$a_n&lt;\overline A+\varepsilon=\frac{\overline A}{2}&lt;0 .$$
+两题的要点相同：极限严格离开 $0$，就留下一个“最终”的固定余量，符号便被锁定。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.2-3" data-search="设 a_ n , b_ n 为有界数列，证明： (1) _ n a_n = - _ n (-a_n) ; (2) _ n a_n + _ n b_n _ n (a_n + b_n) (3) 若 a_ n &gt;0, b_ n &gt;0 (n=1,2, ) ，则 _ n a _ n _ n b _ n _ n a _ n b _ n , _ n a _ n _ n b _ n _ n a _ n b _ n ; (4) 若 a_ n &gt;0, _ n a_ n &gt;0 , 则 _ n 1 a _ n = 1 n a _ n . 上极限 下极限 证明 7.2 3 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.2-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\{a_{n}\}, \{b_{n}\}$ 为有界数列，证明：
+
+(1) $\lim_{n\to \infty}a_n = -\overline{\lim_{n\to\infty}}(-a_n)$ ; 
+
+(2) $\lim_{n\to \infty}a_n + \lim_{n\to \infty}b_n\leqslant \lim_{n\to \infty}(a_n + b_n)$ 
+
+(3) 若 $a_{n}&gt;0, b_{n}&gt;0 (n=1,2,\cdots)$ ，则
+
+$$
+\varliminf_ {n \to \infty} a _ {n} \varliminf_ {n \to \infty} b _ {n} \leqslant \varliminf_ {n \to \infty} a _ {n} b _ {n}, \quad \varlimsup_ {n \to \infty} a _ {n} \varlimsup_ {n \to \infty} b _ {n} \geqslant \varlimsup_ {n \to \infty} a _ {n} b _ {n};
+$$
+
+(4) 若 $a_{n}&gt;0, \lim_{n\to\infty}a_{n}&gt;0$ , 则
+
+$$
+\varlimsup_ {n \rightarrow \infty} \frac {1}{a _ {n}} = \frac {1}{\underset {n \rightarrow \infty} {\lim} a _ {n}}.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：(1) 用“聚点集互为相反数”的对称性；(2) 先由定理 7.7 得最终的估计，再用定理 7.8（保不等式性）过渡、让 $\varepsilon\to0$；(3) 乘积型同样先对“最终下界/上界”作估计，注意正性保证不等号方向；(4) 倒数把“最终上界”与“最终下界”互换，从两侧夹逼。
+(1) 子列 $a_{n_k}\to\xi$ 等价于 $-a_{n_k}\to-\xi$，故 $\{-a_n\}$ 的聚点集恰为 $\{a_n\}$ 的聚点集取相反数。由定义 2（上、下极限分别是最大、最小聚点）得
+$$\varliminf_{n\to\infty}a_n=-\varlimsup_{n\to\infty}(-a_n).$$
+(2) 记 $\underline A=\varliminf a_n$，$\underline B=\varliminf b_n$。任给 $\varepsilon&gt;0$，由定理 7.7(2)(i)，存在 $N$，当 $n&gt;N$ 时
+$$a_n&gt;\underline A-\frac{\varepsilon}{2},\qquad b_n&gt;\underline B-\frac{\varepsilon}{2},$$
+相加得 $a_n+b_n&gt;\underline A+\underline B-\varepsilon$。把常数列 $\underline A+\underline B-\varepsilon$ 与 $\{a_n+b_n\}$ 比较，由定理 7.8 得
+$$\varliminf_{n\to\infty}(a_n+b_n)\ge\underline A+\underline B-\varepsilon .$$
+令 $\varepsilon\to0^+$ 即得 $\varliminf a_n+\varliminf b_n\le\varliminf(a_n+b_n)$。
+反向不等式一般不成立，如 $a_n=(-1)^n$，$b_n=(-1)^{n+1}$：左端为 $-1+(-1)=-2$，而 $a_n+b_n\equiv0$，右端为 $0$。
+(3) 设 $a_n&gt;0,\ b_n&gt;0$，记 $\underline A=\varliminf a_n\ge0$，$\underline B=\varliminf b_n\ge0$，$\overline A=\varlimsup a_n\ge0$，$\overline B=\varlimsup b_n\ge0$。
+下极限的不等式。若 $\underline A=0$ 或 $\underline B=0$，则右端 $\underline A\underline B=0\le\varliminf(a_nb_n)$（因 $a_nb_n&gt;0$，其下极限 $\ge0$）。设 $\underline A&gt;0,\ \underline B&gt;0$，任给 $0&lt;\varepsilon&lt;\min\{\underline A,\underline B\}$，存在 $N$，当 $n&gt;N$ 时
+$$a_n&gt;\underline A-\varepsilon&gt;0,\qquad b_n&gt;\underline B-\varepsilon&gt;0,$$
+两式相乘（正数同向相乘）得 $a_nb_n&gt;(\underline A-\varepsilon)(\underline B-\varepsilon)$，由定理 7.8 得 $\varliminf(a_nb_n)\ge(\underline A-\varepsilon)(\underline B-\varepsilon)$，令 $\varepsilon\to0^+$ 得 $\varliminf a_nb_n\ge\underline A\underline B$。
+上极限的不等式。任给 $\varepsilon&gt;0$，存在 $N$，当 $n&gt;N$ 时 $a_n&lt;\overline A+\varepsilon$，$b_n&lt;\overline B+\varepsilon$，相乘得 $a_nb_n&lt;(\overline A+\varepsilon)(\overline B+\varepsilon)$，由定理 7.8 得 $\varlimsup(a_nb_n)\le(\overline A+\varepsilon)(\overline B+\varepsilon)$，令 $\varepsilon\to0^+$ 得 $\varlimsup a_nb_n\le\overline A\overline B$。
+(4) 设 $a_n&gt;0$，$\underline A=\varliminf a_n&gt;0$。
+先证 $\varlimsup\dfrac{1}{a_n}\le\dfrac1{\underline A}$：任给 $0&lt;\varepsilon&lt;\underline A$，存在 $N$，当 $n&gt;N$ 时 $a_n&gt;\underline A-\varepsilon&gt;0$，故 $\dfrac{1}{a_n}&lt;\dfrac{1}{\underline A-\varepsilon}$；由定理 7.8 得 $\varlimsup\dfrac{1}{a_n}\le\dfrac{1}{\underline A-\varepsilon}$，令 $\varepsilon\to0^+$ 得 $\varlimsup\dfrac{1}{a_n}\le\dfrac1{\underline A}$。
+再证 $\varlimsup\dfrac{1}{a_n}\ge\dfrac1{\underline A}$：任给 $\varepsilon&gt;0$，由定理 7.7(2)(ii)，存在子列 $a_{n_k}&lt;\underline A+\varepsilon$，于是 $\dfrac{1}{a_{n_k}}&gt;\dfrac{1}{\underline A+\varepsilon}$ 对无穷多个 $k$ 成立，故 $\varlimsup\dfrac{1}{a_n}\ge\dfrac{1}{\underline A+\varepsilon}$，令 $\varepsilon\to0^+$ 得 $\varlimsup\dfrac{1}{a_n}\ge\dfrac1{\underline A}$。
+两端合并即得 $\varlimsup\limits_{n\to\infty}\dfrac{1}{a_n}=\dfrac{1}{\varliminf\limits_{n\to\infty}a_n}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.2-4" data-search="证明: 若 a_ n 为递增数列, 则 _ n a_n = _ n a_n . 上极限 下极限 证明 7.2 4 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.2-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若 $\{a_{n}\}$ 为递增数列, 则 $\lim_{n\to \infty}a_n = \lim_{n\to \infty}a_n$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（递增时 $\varliminf=\varlimsup=\sup\{a_n\}$；若 $\{a_n\}$ 无上界，则两者同为 $+\infty$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：递增数列的项“只往上走”，最大聚点与最小聚点只能重合。用定理 7.7 的刻画最省事：验证 $\sup\{a_n\}$ 同时满足上极限与下极限的两条充要条件。
+设 $\{a_n\}$ 递增（递减时对 $\{-a_n\}$ 用同样结论）。
+情形一：$\{a_n\}$ 有上界。记 $A=\sup\limits_{n}a_n$，由单调有界定理 $a_n\to A$。任给 $\varepsilon&gt;0$，存在 $N$ 使 $a_N&gt;A-\varepsilon$；于是当 $n&gt;N$ 时
+$$A-\varepsilon&lt; a_n\le A&lt;A+\varepsilon,\qquad\text{即}\quad a_n\in U(A;\varepsilon).$$
+验证上极限：$A$ 满足定理 7.7(1) 的两条——(i) 当 $n&gt;N$ 时 $a_n&lt;A+\varepsilon$；(ii) 取 $n_k=N+k$，则 $a_{n_k}&gt;A-\varepsilon$。故 $\varlimsup\limits_{n\to\infty}a_n=A$。
+验证下极限：$A$ 满足定理 7.7(2) 的两条——(i) 当 $n&gt;N$ 时 $a_n&gt;A-\varepsilon$；(ii) 对一切 $n$ 有 $a_n\le A&lt;A+\varepsilon$，故任一子列都满足 $a_{n_k}&lt;A+\varepsilon$。故 $\varliminf\limits_{n\to\infty}a_n=A$。
+于是 $\varliminf\limits_{n\to\infty}a_n=\varlimsup\limits_{n\to\infty}a_n=\sup\limits_{n}a_n$。
+情形二：$\{a_n\}$ 无上界。则任给 $M&gt;0$，存在 $N$ 使 $a_N&gt;M$，从而当 $n&gt;N$ 时 $a_n&gt;M$，即 $a_n\to+\infty$；按非正常上、下极限的规定，$\varliminf\limits_{n\to\infty}a_n=\varlimsup\limits_{n\to\infty}a_n=+\infty$。
+本质：单调数列至多有一个聚点，故上、下极限必重合。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.2-5" data-search="证明: 若 a_ n &gt; 0 (n = 1,2, ) 且 _ n a_n _ n 1 a_n = 1 ，则数列 a_n 收敛. 上极限 下极限 证明 7.2 5 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.2-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若 $a_{n} &gt; 0 (n = 1,2,\dots)$ 且 $\lim_{n\to \infty}a_n \cdot \lim_{n\to \infty}\frac{1}{a_n} = 1$ ，则数列 $\{a_n\}$ 收敛.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：把条件读成 $\varlimsup a_n\cdot\varlimsup\dfrac{1}{a_n}=1$。若对 $\left\{\dfrac{1}{a_n}\right\}$ 用上题 (4)（$\varlimsup\dfrac{1}{b_n}=\dfrac{1}{\varliminf b_n}$ 的对称形式），条件就变成 $\dfrac{\varlimsup(1/a_n)}{\varliminf(1/a_n)}=1$，即 $\left\{\dfrac{1}{a_n}\right\}$ 的上、下极限相等，由定理 7.6 收敛，取倒数即得 $\{a_n\}$ 收敛。为此先要说明 $\left\{\dfrac{1}{a_n}\right\}$ 有界且下极限为正，才能取倒数。
+设 $a_n&gt;0$，且 $\overline A\,\overline B=1$，其中 $\overline A=\varlimsup\limits_{n\to\infty}a_n$，$\overline B=\varlimsup\limits_{n\to\infty}\dfrac{1}{a_n}$。由 $\overline A\,\overline B=1$ 知 $\overline A,\overline B$ 都是有限正数。
+1° $\{a_n\}$ 有正上界。取 $\varepsilon=1$，存在 $N$，当 $n&gt;N$ 时 $a_n&lt;\overline A+1$；令 $M=\max\{a_1,\cdots,a_N,\overline A+1\}$，则 $0&lt;a_n\le M$ 对一切 $n$ 成立。于是 $b_n:=\dfrac{1}{a_n}\ge\dfrac1M&gt;0$，由定理 7.8 得 $\varliminf\limits_{n\to\infty}b_n\ge\dfrac1M&gt;0$。
+2° 对 $\{b_n\}$ 用 7.2-3(4) 的对称形式（把 $a_n$ 换成 $b_n$）：
+$$\varlimsup_{n\to\infty}\frac{1}{b_n}=\frac{1}{\varliminf\limits_{n\to\infty}b_n},\qquad\text{即}\qquad \overline A=\frac{1}{\varliminf\limits_{n\to\infty}b_n},$$
+故 $\varliminf\limits_{n\to\infty}b_n=\dfrac1{\overline A}$。
+3° 于是
+$$1=\overline A\,\overline B=\overline A\varlimsup_{n\to\infty}b_n\ge\overline A\varliminf_{n\to\infty}b_n=\overline A\cdot\frac{1}{\overline A}=1,$$
+故 $\varlimsup\limits_{n\to\infty}b_n=\varliminf\limits_{n\to\infty}b_n=\dfrac1{\overline A}$，由定理 7.6，$\{b_n\}$ 收敛。再由 $a_n=\dfrac{1}{b_n}$ 及极限四则运算（极限 $\dfrac1{\overline A}\ne0$）得 $a_n\to\overline A$，即 $\{a_n\}$ 收敛。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.2-6" data-search="证明定理 7.8. 上极限 下极限 证明 7.2 6 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.2-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明定理 7.8.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：定理 7.8 说的是“最终有 $a_n\le b_n$，则上、下极限也保持不等号”。最省力的证法是反证加定理 7.7&#x27;（用“大于某数的项至多有限个／有无限多个”刻画上、下极限）：若上极限严格反向，就可在中间取一个 $\gamma$，使一边有无限多项超过它、另一边只有有限项超过它，与 $a_n\le b_n$ 冲突。
+设 $\{a_n\},\{b_n\}$ 有界，且存在 $N_0$，当 $n&gt;N_0$ 时 $a_n\le b_n$。记 $\overline A=\varlimsup a_n$，$\overline B=\varlimsup b_n$，$\underline A=\varliminf a_n$，$\underline B=\varliminf b_n$。
+1° 证 $\overline A\le\overline B$。反设 $\overline A&gt;\overline B$，取 $\gamma$ 使 $\overline B&lt;\gamma&lt;\overline A$。由定理 7.7&#x27;(1)：对 $\{a_n\}$，因 $\gamma&lt;\overline A$，大于 $\gamma$ 的项有无限多个；对 $\{b_n\}$，因 $\gamma&gt;\overline B$，大于 $\gamma$ 的项至多有限个。但当 $n&gt;N_0$ 时 $a_n&gt;\gamma\Rightarrow b_n\ge a_n&gt;\gamma$，即
+$$\{n:n&gt;N_0,\ a_n&gt;\gamma\}\subset\{n:b_n&gt;\gamma\}$$
+是有限集，矛盾。故 $\overline A\le\overline B$。
+2° 证 $\underline A\le\underline B$。反设 $\underline A&gt;\underline B$，取 $\gamma$ 使 $\underline B&lt;\gamma&lt;\underline A$。由定理 7.7&#x27;(2)：对 $\{a_n\}$，因 $\gamma&lt;\underline A$，小于 $\gamma$ 的项至多有限个；对 $\{b_n\}$，因 $\gamma&gt;\underline B$，小于 $\gamma$ 的项有无限多个。但当 $n&gt;N_0$ 时 $b_n&lt;\gamma\Rightarrow a_n\le b_n&lt;\gamma$，即
+$$\{n:n&gt;N_0,\ b_n&lt;\gamma\}\subset\{n:a_n&lt;\gamma\}$$
+是有限集，矛盾。故 $\underline A\le\underline B$。
+3° 特别地，若存在 $N_0$ 使 $\alpha\le a_n\le\beta\ (n&gt;N_0)$，把常数列 $\alpha$、$\beta$ 分别与 $\{a_n\}$ 比较，得 $\alpha\le\varliminf a_n\le\varlimsup a_n\le\beta$。
+另证：2° 也可由 1° 得到——因 $-b_n\le-a_n$（$n&gt;N_0$），由 1° 有 $\varlimsup(-a_n)\le\varlimsup(-b_n)$，再由 7.2-3(1) 取反号即得 $\varliminf a_n\le\varliminf b_n$。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.2-7" data-search="证明定理 7.9. 上极限 下极限 证明 7.2 7 §2 上极限和下极限">
+          <div class="prob-head">
+            <span class="prob-num">7.2-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.2-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明定理 7.9.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：定理 7.9 给出上、下极限的“尾段确界之极限”刻画：$\sup\limits_{k\ge n}x_k$ 随 $n$ 递减，其极限就是最大聚点；$\inf\limits_{k\ge n}x_k$ 随 $n$ 递增，其极限就是最小聚点。证明的实质是：这两个尾段确界的极限恰好满足定理 7.7 的两条充要条件。
+设 $\{x_n\}$ 有界，记
+$$M_n=\sup_{k\ge n}x_k,\qquad m_n=\inf_{k\ge n}x_k .$$
+则 $\{M_n\}$ 递减有下界、$\{m_n\}$ 递增有上界，由单调有界定理，$M=\lim\limits_{n\to\infty}M_n$、$m=\lim\limits_{n\to\infty}m_n$ 都存在。显然 $M_n\ge x_n\ge m_n$。
+1° 证 $M=\varlimsup\limits_{n\to\infty}x_n$。任给 $\varepsilon&gt;0$。
+(i) 因 $M_n\downarrow M$，存在 $N$，当 $n&gt;N$ 时 $M_n&lt;M+\varepsilon$；于是当 $n&gt;N$ 时 $x_n\le M_n&lt;M+\varepsilon$。
+(ii) 对任一 $N$，由 $M_N\ge M&gt;M-\varepsilon$ 及 $M_N=\sup\limits_{k\ge N}x_k$，存在 $k\ge N$ 使 $x_k&gt;M-\varepsilon$。反复取 $N=n_{j-1}+1$，得严格递增的下标使 $x_{n_j}&gt;M-\varepsilon$。
+由定理 7.7(1)，$M$ 是 $\{x_n\}$ 的上极限。
+2° 证 $m=\varliminf\limits_{n\to\infty}x_n$。任给 $\varepsilon&gt;0$。
+(i) 因 $m_n\uparrow m$，存在 $N$，当 $n&gt;N$ 时 $m_n&gt;m-\varepsilon$；于是当 $n&gt;N$ 时 $x_n\ge m_n&gt;m-\varepsilon$。
+(ii) 对任一 $N$，由 $m_N\le m&lt;m+\varepsilon$ 及 $m_N=\inf\limits_{k\ge N}x_k$，存在 $k\ge N$ 使 $x_k&lt;m+\varepsilon$；取严格递增的下标即得子列。
+由定理 7.7(2)，$m$ 是 $\{x_n\}$ 的下极限。
+3° 结论。既然 $\lim\limits_{n\to\infty}\sup\limits_{k\ge n}x_k$ 与 $\lim\limits_{n\to\infty}\inf\limits_{k\ge n}x_k$ 分别就是 $\varlimsup\limits_{n\to\infty}x_n$ 与 $\varliminf\limits_{n\to\infty}x_n$，故
+$$\overline A=\varlimsup_{n\to\infty}x_n\iff\overline A=\lim_{n\to\infty}\sup_{k\ge n}x_k,\qquad \underline A=\varliminf_{n\to\infty}x_n\iff\underline A=\lim_{n\to\infty}\inf_{k\ge n}x_k .$$
+即 (3)、(4) 两式成立。□</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group is-review" id="sec-7.rev" aria-labelledby="heading-7.rev">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">章末</span>
+            <h2 id="heading-7.rev">总练习题</h2>
+          </div>
+          <span class="group-count">3 题</span>
+        </div>
+        <article class="prob" id="q-7.rev-1" data-search="设 e&#x27; 是集合 e 的全体聚点所成的点集, x_0 是 e&#x27; 的一个聚点. 试证: x_0 e&#x27; . 实数完备性 综合题 证明 7.rev 1 第七章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">7.rev-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.rev-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $E&#x27;$ 是集合 $E$ 的全体聚点所成的点集, $x_0$ 是 $E&#x27;$ 的一个聚点. 试证: $x_0 \in E&#x27;$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（即导集是闭集：$(E&#x27;)&#x27;\subset E&#x27;$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：要证 $x_0$ 是 $E$ 的聚点，只需对任意 $\varepsilon&gt;0$ 在 $U(x_0;\varepsilon)$ 中找到 $E$ 的无穷多个点。已知 $x_0$ 是 $E&#x27;$ 的聚点，故该邻域内有某个 $y\in E&#x27;$（$y\ne x_0$）；而 $y$ 是 $E$ 的聚点，$y$ 的某个小邻域含 $E$ 的无穷多个点。只要把这个小邻域整个塞进 $U(x_0;\varepsilon)$ 即可。
+任给 $\varepsilon&gt;0$。因 $x_0$ 是 $E&#x27;$ 的聚点，$U(x_0;\varepsilon)$ 中含 $E&#x27;$ 的点 $y\ne x_0$。取
+$$\rho=\min\left\{|y-x_0|,\ \varepsilon-|y-x_0|\right\}&gt;0 .$$
+因 $y\in E&#x27;$，$U(y;\rho)$ 中含 $E$ 的无穷多个点。而对任何 $z\in U(y;\rho)$，
+$$|z-x_0|\le|z-y|+|y-x_0|&lt;\rho+|y-x_0|\le\varepsilon,$$
+故 $U(y;\rho)\subset U(x_0;\varepsilon)$。于是 $U(x_0;\varepsilon)$ 含 $E$ 的无穷多个点，按定义 $x_0\in E&#x27;$。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.rev-2" data-search="用确界原理证明有限覆盖定理. 实数完备性 综合题 证明 7.rev 2 第七章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">7.rev-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.rev-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">用确界原理证明有限覆盖定理.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>思路：用确界原理的办法是考察“能盖到哪儿”：把 $[a,x]$ 能被有限覆盖的那些 $x$ 收集成集合 $S$，取 $\xi=\sup S$。若 $\xi&lt;b$，$\xi$ 落在某个开区间里，于是往右挪一点仍可有限覆盖，与上确界矛盾；故 $\xi=b$，即整个区间被有限覆盖。
+设 $H$ 是闭区间 $[a,b]$ 的开覆盖，令
+$$S=\{x\in[a,b]\ :\ [a,x]\ \text{可被}\ H\ \text{中有限个开区间覆盖}\}.$$
+1° $S$ 非空、有上界。$a$ 属于 $H$ 中某个开区间 $(\alpha,\beta)$，故 $[a,a]=\{a\}$ 已被一个开区间覆盖，$a\in S$。又 $S\subset[a,b]$，故 $b$ 是 $S$ 的上界。由确界原理，$\xi=\sup S$ 存在，且 $\xi\in[a,b]$。
+2° 证 $\xi\in S$。因 $\xi\in[a,b]$，存在 $(\alpha,\beta)\in H$ 使 $\alpha&lt;\xi&lt;\beta$。由 $\xi=\sup S$ 及 $\alpha&lt;\xi$，存在 $x\in S$ 使 $\alpha&lt;x\le\xi$。$[a,x]$ 由 $H$ 中有限个开区间覆盖，而
+$$[x,\xi]\subset(\alpha,\beta)\qquad(\alpha&lt;x,\ \xi&lt;\beta),$$
+故 $[a,\xi]$ 由这有限个开区间再加上 $(\alpha,\beta)$ 覆盖，即 $\xi\in S$。
+3° 证 $\xi=b$。若 $\xi&lt;b$，取 $\xi&#x27;$ 使 $\xi&lt;\xi&#x27;&lt;\min\{\beta,b\}$（$(\alpha,\beta)$ 如 2°）。同上，$[a,\xi&#x27;]$ 由那有限个开区间加 $(\alpha,\beta)$ 覆盖，故 $\xi&#x27;\in S$，但 $\xi&#x27;&gt;\xi=\sup S$，矛盾。故 $\xi=b$。
+于是 $b\in S$，即 $[a,b]$ 可被 $H$ 中有限个开区间覆盖。□</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-7.rev-3" data-search="设 _ n x_n = a &lt; b = _ n x_n, _ n (x_ n + 1 - x_n) = 0. 试证：数列 x_ n 的聚点全体恰为闭区间 [a,b] . 第七章自测题 实数完备性 综合题 证明 7.rev 3 第七章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">7.rev-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-7.rev-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $\lim_{n\to \infty}x_n = A &lt; B = \varlimsup_{n\to \infty}x_n, \lim_{n\to \infty}(x_{n + 1} - x_n) = 0.$ 试证：数列 $\{x_{n}\}$ 的聚点全体恰为闭区间 $[A,B]$ .
+
+第七章自测题</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（聚点全体恰为闭区间 $[A,B]$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>思路：两个方向。一方面 $A$ 是最小聚点、$B$ 是最大聚点，聚点自然落在 $[A,B]$ 内；另一方面，相邻两项之差趋于 $0$ 说明数列不能“跳跃”，要从 $A$ 附近爬到 $B$ 附近，必在途中经过中间每个值的附近——用“跨越取点”把任意 $\xi\in[A,B]$ 做成聚点。
+设 $\underline A=\varliminf\limits_{n\to\infty}x_n=A&lt;B=\varlimsup\limits_{n\to\infty}x_n$，且 $\lim\limits_{n\to\infty}(x_{n+1}-x_n)=0$。由定义 2，$A$ 是 $\{x_n\}$ 的最小聚点，$B$ 是最大聚点。
+1° 聚点必在 $[A,B]$ 中。设 $\xi$ 是任一聚点，则 $A\le\xi\le B$（最小聚点 $\le$ 任一聚点 $\le$ 最大聚点）。
+2° $[A,B]$ 中每点都是聚点。设 $\xi\in[A,B]$，任给 $\varepsilon&gt;0$。由 $\lim\limits_{n\to\infty}(x_{n+1}-x_n)=0$，存在 $N_0$，当 $n&gt;N_0$ 时 $|x_{n+1}-x_n|&lt;\varepsilon$。
+若 $\xi=A$：由定理 7.7(2)(ii)，存在子列 $x_{n_k}&lt;A+\varepsilon$；又由 7.7(2)(i)，当 $n$ 充分大时 $x_n&gt;A-\varepsilon$，故对充分大的 $k$ 有 $|x_{n_k}-A|&lt;\varepsilon$，且这样的项有无穷多个。
+若 $\xi=B$：由定理 7.7(1)(ii) 有子列 $x_{n_k}&gt;B-\varepsilon$；又由 7.7(1)(i)，当 $n$ 充分大时 $x_n&lt;B+\varepsilon$，故对充分大的 $k$ 有 $|x_{n_k}-B|&lt;\varepsilon$，这样的项也有无穷多个。
+若 $A&lt;\xi&lt;B$：由定理 7.7&#x27;，因 $\xi&gt;A$，小于 $\xi$ 的项有无限多个；因 $\xi&lt;B$，大于 $\xi$ 的项有无限多个。于是对任给 $N$，可取 $p&gt;\max\{N,N_0\}$ 使 $x_p&lt;\xi$，再取 $q&gt;p$ 使 $x_q&gt;\xi$。令
+$$k=\min\{j&gt;p\ :\ x_j\ge\xi\},$$
+则 $p&lt;k\le q$，$x_{k-1}&lt;\xi\le x_k$；若 $x_k=\xi$ 则已得 $|x_k-\xi|=0$，否则
+$$0&lt;x_k-\xi&lt;x_k-x_{k-1}=|x_k-x_{k-1}|&lt;\varepsilon\qquad(k-1\ge p&gt;N_0).$$
+总之，对任意 $\varepsilon&gt;0$ 与任意 $N$，总存在 $k&gt;N$ 使 $|x_k-\xi|&lt;\varepsilon$，即 $U(\xi;\varepsilon)$ 含 $\{x_n\}$ 中无穷多项，故 $\xi$ 是聚点。
+综合 1°、2°，$\{x_n\}$ 的聚点全体恰为 $[A,B]$。□</div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <nav class="chapter-pager" aria-label="章节切换">
+        <a class="pager-link prev" href="ch06.html"><small>← 上一章</small><strong>第 6 章 · 微分中值定理及其应用</strong></a>
+        <a class="pager-link next" href="ch08.html"><small>下一章 →</small><strong>第 8 章 · 不定积分</strong></a>
+      </nav>
+
+      <footer class="page-footer">
+        <p>依据华东师范大学数学科学学院编《数学分析（第六版·上册）》整理，供个人学习与复习使用。</p>
+        <p>第 7 章共 21 题；答案与详解仅供参考，建议先独立完成再对照。</p>
+      </footer>
+    </main>
+  </div>
+  <a class="to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </a>
+</body>
+</html>

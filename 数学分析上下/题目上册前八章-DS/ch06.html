@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3efe6">
+  <title>第 6 章 微分中值定理及其应用 · 数学分析（第六版·上册）课后习题全解</title>
+  <meta name="description" content="《数学分析（第六版·上册）》第 6 章 微分中值定理及其应用 课后习题，共 82 题，附可折叠的答案与分步详解。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>(function(){
+  try{
+    var s=localStorage.getItem('ma-theme-choice');
+    var c=(s==='light'||s==='dark'||s==='system')?s:'system';
+    var d=c==='dark'||(c==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.themeChoice=c;
+    document.documentElement.dataset.theme=d?'dark':'light';
+  }catch(e){}
+})();</script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/contrib/auto-render.min.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body class="page-chapter">
+<a class="skip-link" href="#main-content">跳到正文</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html" aria-label="返回数学分析习题全解首页">
+        <span class="brand-mark" aria-hidden="true">∫</span>
+        <span class="brand-text"><strong>数学分析</strong><small>第六版 · 上册 · 习题全解</small></span>
+      </a>
+      <a class="back-link" href="index.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        返回目录
+      </a>
+      <div class="topbar-spacer"></div>
+      <form class="topbar-search" role="search" onsubmit="return false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="chapter-search" type="search" placeholder="搜索本章习题…" aria-label="搜索本章习题" autocomplete="off" spellcheck="false">
+      </form>
+    <div class="theme-switch" role="group" aria-label="配色主题">
+      <button type="button" data-theme-choice="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span class="theme-label">系统</span>
+      </button>
+      <button type="button" data-theme-choice="light" aria-pressed="false" title="浅色模式" aria-label="浅色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <span class="theme-label">浅色</span>
+      </button>
+      <button type="button" data-theme-choice="dark" aria-pressed="false" title="深色模式" aria-label="深色模式">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 15.2A8.7 8.7 0 0 1 8.8 3.7a8.7 8.7 0 1 0 11.5 11.5Z"/></svg>
+        <span class="theme-label">深色</span>
+      </button>
+    </div>
+    </div>
+  </header>
+  <div class="chapter-layout" id="top">
+    <aside class="toc" aria-label="本章目录">
+      <p class="toc-kicker">Chapter navigation</p>
+      <a class="toc-chapter" href="index.html">
+        <small>CHAPTER 06</small>
+        <strong>微分中值定理及其应用</strong>
+        <span>82 题 · 7 个练习组</span>
+      </a>
+      <nav class="toc-list" aria-label="练习组">
+        <a class="toc-link" href="#sec-6.1"><span class="toc-n">§1</span><span class="toc-name">拉格朗日中值定理和函数的单调性</span><span class="toc-count">15</span></a>
+        <a class="toc-link" href="#sec-6.2"><span class="toc-n">§2</span><span class="toc-name">柯西中值定理和不定式极限</span><span class="toc-count">11</span></a>
+        <a class="toc-link" href="#sec-6.3"><span class="toc-n">§3</span><span class="toc-name">泰勒公式</span><span class="toc-count">5</span></a>
+        <a class="toc-link" href="#sec-6.4"><span class="toc-n">§4</span><span class="toc-name">函数的极值与最大(小)值</span><span class="toc-count">13</span></a>
+        <a class="toc-link" href="#sec-6.5"><span class="toc-n">§5</span><span class="toc-name">函数的凸性与拐点</span><span class="toc-count">11</span></a>
+        <a class="toc-link" href="#sec-6.6"><span class="toc-n">§6</span><span class="toc-name">函数图像的讨论</span><span class="toc-count">8</span></a>
+        <div class="toc-divider"></div>
+        <a class="toc-link toc-review" href="#sec-6.rev"><span class="toc-n">总</span><span class="toc-name">总练习题</span><span class="toc-count">19</span></a>
+      </nav>
+      <p class="toc-note">点击题号后的 # 可复制本题链接；直接打开带题号的网址，会自动展开该题并定位。</p>
+    </aside>
+
+    <main class="chapter-main" id="main-content">
+      <header class="chapter-hero" data-chapter="06">
+        <p class="eyebrow">Chapter 06 · 第六章 微分中值定理及其应用</p>
+        <h1>微分中值定理及其应用</h1>
+        <p class="chapter-lead">拉格朗日与柯西中值定理、洛必达法则、泰勒公式，并用导数研究极值、凸性与函数图像。</p>
+        <div class="chapter-meta">
+          <span class="chip accent"><b>82</b> 道习题</span>
+          <span class="chip"><b>7</b> 个练习组</span>
+          <span class="chip">答案与详解 <b>可折叠</b></span>
+        </div>
+      </header>
+
+      <div class="toolbar">
+        <p class="toolbar-note">点击每题下方的「答案与详解」展开。上面输入关键词可只保留相关题目。</p>
+        <div class="toolbar-actions">
+          <button class="btn" type="button" data-expand-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            展开本章全部
+          </button>
+          <button class="btn" type="button" data-collapse-all>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+            全部收起
+          </button>
+        </div>
+      </div>
+      <p class="filter-status" id="filter-status" hidden></p>
+      <div class="filter-empty" id="filter-empty" hidden>没有找到匹配的题目。试试更短的关键词，或清空搜索框。</div>
+
+      <section class="chapter-group" id="sec-6.1" aria-labelledby="heading-6.1">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§1</span>
+            <h2 id="heading-6.1">拉格朗日中值定理和函数的单调性</h2>
+          </div>
+          <span class="group-count">15 题</span>
+        </div>
+        <article class="prob" id="q-6.1-1" data-search="试讨论下列函数在指定区间上是否存在一点 ，使 f&#x27;( ) = 0 ： (1) f(x) = array l x 1 x , 0, array . 0 &lt; x 1 , (2) f(x) = |x|, -1 x 1. 中值定理 单调性 讨论 6.1 1 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-1</span>
+            <span class="prob-type">讨论</span>
+            <a class="q-anchor" href="#q-6.1-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试讨论下列函数在指定区间上是否存在一点 $\xi$ ，使 $f&#x27;(\xi) = 0$ ：
+
+(1) $f(x) = \left\{ \begin{array}{l} x \sin \frac{1}{x}, \\ 0, \end{array} \right.$ $0 &lt; x \leqslant \frac{1}{\pi},$ (2) $f(x) = |x|, -1 \leqslant x \leqslant 1.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 存在这样的 $\xi$；(2) 不存在</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 按题意补上 $f(0)=0$，即 $f(x)=x\sin\dfrac1x\ \left(0&lt;x\leqslant\frac1\pi\right)$。此时 $f\left(\frac1\pi\right)=\frac1\pi\sin\pi=0$，即 $f(0)=f\left(\frac1\pi\right)$；$f$ 在 $\left[0,\frac1\pi\right]$ 上连续，在 $\left(0,\frac1\pi\right)$ 内可导，罗尔定理的条件全部满足，故存在 $\xi\in\left(0,\frac1\pi\right)$ 使 $f&#x27;(\xi)=0$。
+(2) $f(x)=|x|$ 在 $[-1,1]$ 上连续，且 $f(-1)=f(1)=1$，但 $f$ 在 $x=0$ 处不可导，罗尔定理不适用。直接计算：$x&gt;0$ 时 $f&#x27;(x)=1$，$x&lt;0$ 时 $f&#x27;(x)=-1$，故在 $(-1,1)$ 内 $f&#x27;(x)=\pm1\neq0$，即不存在 $\xi$ 使 $f&#x27;(\xi)=0$。
+两小题说明：罗尔定理中&quot;闭区间连续、开区间可导&quot;的条件缺一不可。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-2" data-search="证明： (1) 方程 x^ 3 -3x+c=0 (这里 c 为常数) 在区间 [0,1] 上不可能有两个不同的实根； (2) 方程 x^ n + px + q = 0 ( n 为大于 1 的正整数, p, q 为实数) 当 n 为偶数时至多有两个实根, 当 n 为奇数时至多有三个实根. 中值定理 单调性 证明 6.1 2 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：
+
+(1) 方程 $x^{3}-3x+c=0$ (这里 c 为常数) 在区间 $[0,1]$ 上不可能有两个不同的实根；
+
+(2) 方程 $x^{n} + px + q = 0$ ( $n$ 为大于 1 的正整数, $p, q$ 为实数) 当 $n$ 为偶数时至多有两个实根, 当 $n$ 为奇数时至多有三个实根.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 反证。设 $x_1&lt;x_2$ 是 $[0,1]$ 上两个不同的根，则 $f(x)=x^3-3x+c$ 在 $[x_1,x_2]$ 上满足罗尔定理条件，故存在 $\xi\in(x_1,x_2)\subset(0,1)$ 使 $f&#x27;(\xi)=0$。但 $f&#x27;(x)=3x^2-3=3(x-1)(x+1)$，在 $(0,1)$ 内 $f&#x27;(x)&lt;0$，矛盾。
+（也可直接用单调性：$f$ 在 $[0,1]$ 上严格递减，故每个值至多取一次。）
+(2) 记 $f(x)=x^n+px+q$，$f&#x27;(x)=nx^{n-1}+p$。
+$n$ 为偶数时，$n-1$ 为奇数，$x^{n-1}$ 在 $\mathbb R$ 上严格递增，故 $f&#x27;(x)=0$ 至多有一个实根。若 $f$ 有三个不同实根 $x_1&lt;x_2&lt;x_3$，则在 $[x_1,x_2]$、$[x_2,x_3]$ 上分别用罗尔定理得 $f&#x27;$ 的两个不同零点，矛盾，故 $f$ 至多有两个实根。
+$n$ 为奇数时，$n-1$ 为偶数，$x^{n-1}\geqslant0$。若 $p&gt;0$，方程 $nx^{n-1}=-p$ 无解；若 $p=0$，$f&#x27;(x)=nx^{n-1}=0$ 只有 $x=0$ 一个零点；若 $p&lt;0$，$x^{n-1}=-\frac pn&gt;0$，恰有两个互为相反数的实根。总之 $f&#x27;$ 至多有两个零点，故 $f$ 至多有三个实根。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-3" data-search="证明定理6.2的推论2. 中值定理 单调性 证明 6.1 3 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明定理6.2的推论2.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>推论 2：若 $f,g$ 在区间 $I$ 上可导且 $f&#x27;(x)=g&#x27;(x)\ (x\in I)$，则存在常数 $C$，使 $f(x)=g(x)+C$（特例 $g\equiv0$ 即&quot;$f&#x27;\equiv0$ 则 $f$ 为常数&quot;，也就是推论 1）。
+证明：令 $F(x)=f(x)-g(x)$，则 $F$ 在 $I$ 上可导且 $F&#x27;(x)=f&#x27;(x)-g&#x27;(x)=0$。任取 $x_1,x_2\in I$，$x_1&lt;x_2$，对 $F$ 在 $[x_1,x_2]$ 上用拉格朗日中值定理，存在 $\xi\in(x_1,x_2)$ 使
+$$F(x_2)-F(x_1)=F&#x27;(\xi)(x_2-x_1)=0,$$
+故 $F(x_2)=F(x_1)$。由 $x_1,x_2$ 的任意性，$F$ 在 $I$ 上恒等于某个常数 $C$，即 $f(x)=g(x)+C$。
+（要点：区间的&quot;连通性&quot;使局部导数为零推出整体为常数。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-4" data-search="证明： (1) 若函数 f 在 [a, b] 上可导，且 f&#x27;(x) m ，则 f (b) f (a) + m (b - a); (2) 若函数 f 在 [a, b] 上可导，且 |f&#x27;(x) | m ，则 | f (b) - f (a) | m (b - a); (3) 对任意实数 x_ 1 , x_ 2 , 都有 | x_ 1 - x_ 2 | |x_ 1 - x_ 2 | . 中值定理 单调性 证明 6.1 4 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：
+
+(1) 若函数 f 在 $[a, b]$ 上可导，且 $f&#x27;(x) \geqslant m$ ，则
+
+$$
+f (b) \geqslant f (a) + m (b - a);
+$$
+
+(2) 若函数 f 在 $[a, b]$ 上可导，且 $\left|f&#x27;(x)\right| \leqslant M$ ，则
+
+$$
+\left| f (b) - f (a) \right| \leqslant M (b - a);
+$$
+
+(3) 对任意实数 $x_{1}, x_{2}$ , 都有 $\left|\sin x_{1} - \sin x_{2}\right| \leqslant \left|x_{1} - x_{2}\right|$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由拉格朗日中值定理，存在 $\xi\in(a,b)$ 使 $f(b)-f(a)=f&#x27;(\xi)(b-a)$。因 $b-a&gt;0$ 且 $f&#x27;(\xi)\geqslant m$，故 $f(b)-f(a)\geqslant m(b-a)$，即 $f(b)\geqslant f(a)+m(b-a)$。
+(2) 同上有 $|f(b)-f(a)|=|f&#x27;(\xi)|(b-a)\leqslant M(b-a)$。
+(3) 若 $x_1=x_2$ 显然。设 $x_1&lt;x_2$，对 $\sin x$ 在 $[x_1,x_2]$ 上用拉格朗日中值定理，存在 $\xi$ 使 $\sin x_2-\sin x_1=\cos\xi\cdot(x_2-x_1)$，于是
+$$|\sin x_1-\sin x_2|=|\cos\xi|\,|x_1-x_2|\leqslant|x_1-x_2|.$$
+（这说明 $\sin x$ 是压缩常数不超过 $1$ 的 Lipschitz 函数。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-5" data-search="应用拉格朗日中值定理证明下列不等式： (1) b - a b &lt; b a &lt; b - a a , 其中 0 &lt; a &lt; b ; (2) h 1 + h^2 &lt; h &lt; h ，其中 h &gt; 0 . 中值定理 单调性 证明 6.1 5 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">应用拉格朗日中值定理证明下列不等式：
+
+(1) $\frac{b - a}{b} &lt; \ln \frac{b}{a} &lt; \frac{b - a}{a}$ , 其中 $0 &lt; a &lt; b$ ;
+
+(2) $\frac{h}{1 + h^2} &lt; \arctan h &lt; h$ ，其中 $h &gt; 0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 对 $f(x)=\ln x$ 在 $[a,b]$ 上用拉格朗日中值定理（$0&lt;a&lt;b$），存在 $\xi\in(a,b)$ 使
+$$\ln b-\ln a=\frac{b-a}{\xi}.$$
+由 $a&lt;\xi&lt;b$ 得 $\dfrac1b&lt;\dfrac1\xi&lt;\dfrac1a$，两边同乘 $b-a&gt;0$：
+$$\frac{b-a}{b}&lt;\ln\frac ba&lt;\frac{b-a}{a}.$$
+(2) 对 $f(x)=\arctan x$ 在 $[0,h]$ 上用拉格朗日中值定理，存在 $\xi\in(0,h)$ 使
+$$\arctan h-\arctan 0=\frac{h}{1+\xi^2}.$$
+由 $0&lt;\xi&lt;h$ 得 $1&lt;1+\xi^2&lt;1+h^2$，故 $\dfrac1{1+h^2}&lt;\dfrac1{1+\xi^2}&lt;1$，同乘 $h&gt;0$ 得
+$$\frac{h}{1+h^2}&lt;\arctan h&lt;h.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-6" data-search="确定下列函数的单调区间： f (x) = 3 x - x ^ 2 ; (2) f(x) = 2x^ 2 - x ; f (x) = 2 x - x ^ 2 ; f (x) = x ^ 2 - 1 x . 中值定理 单调性 计算 6.1 6 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-6</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.1-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">确定下列函数的单调区间：
+
+$$
+f (x) = 3 x - x ^ {2};
+$$
+
+(2) $f(x) = 2x^{2} - \ln x$ ; 
+
+$$
+f (x) = \sqrt {2 x - x ^ {2}};
+$$
+
+$$
+f (x) = \frac {x ^ {2} - 1}{x}.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 在 $(-\infty,\frac32]$ 上递增，在 $[\frac32,+\infty)$ 上递减；(2) 在 $(0,\frac12]$ 上递减，在 $[\frac12,+\infty)$ 上递增；(3) 在 $[0,1]$ 上递增，在 $[1,2]$ 上递减；(4) 在 $(-\infty,0)$ 与 $(0,+\infty)$ 上均递增</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=3-2x$，故 $x&lt;\frac32$ 时 $f&#x27;&gt;0$，$x&gt;\frac32$ 时 $f&#x27;&lt;0$：在 $\left(-\infty,\frac32\right]$ 上递增，在 $\left[\frac32,+\infty\right)$ 上递减。
+(2) 存在域 $x&gt;0$，$f&#x27;(x)=4x-\dfrac1x=\dfrac{4x^2-1}{x}$。当 $0&lt;x&lt;\frac12$ 时 $f&#x27;&lt;0$，当 $x&gt;\frac12$ 时 $f&#x27;&gt;0$：在 $\left(0,\frac12\right]$ 上递减，在 $\left[\frac12,+\infty\right)$ 上递增。
+(3) 存在域 $[0,2]$，$f&#x27;(x)=\dfrac{2-2x}{2\sqrt{2x-x^2}}=\dfrac{1-x}{\sqrt{2x-x^2}}$。当 $0&lt;x&lt;1$ 时 $f&#x27;&gt;0$，当 $1&lt;x&lt;2$ 时 $f&#x27;&lt;0$：在 $[0,1]$ 上递增，在 $[1,2]$ 上递减。
+(4) 存在域 $x\neq0$，$f(x)=x-\dfrac1x$，$f&#x27;(x)=1+\dfrac1{x^2}&gt;0$：在 $(-\infty,0)$ 与 $(0,+\infty)$ 上各段均严格递增（不能合并写成&quot;在 $\mathbb R$ 上递增&quot;）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-7" data-search="应用函数的单调性证明下列不等式： x &gt; x - x ^ 3 3 , x (0, 2 ); 1 2 x &lt; x &lt; x, x (0, 2 ); 2 (3) x - x ^ 2 2 &lt; (1 + x) &lt; x - x ^ 2 2 (1 + x) , x &gt; 0. 中值定理 单调性 证明 6.1 7 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">应用函数的单调性证明下列不等式：
+
+$$
+\tan x &gt; x - \frac {x ^ {3}}{3}, x \in \left(0, \frac {\pi}{2}\right); \tag {1}
+$$
+
+$$
+\frac {2 x}{\pi} &lt;   \sin x &lt;   x, x \in \left(0, \frac {\pi}{2}\right); \tag {2}
+$$
+
+$$
+(3) x - \frac {x ^ {2}}{2} &lt;   \ln (1 + x) &lt;   x - \frac {x ^ {2}}{2 (1 + x)}, x &gt; 0.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 令 $f(x)=\tan x-x+\dfrac{x^3}{3}$，则 $f(0)=0$，
+$$f&#x27;(x)=\sec^2x-1+x^2=\tan^2x+x^2\geqslant0,$$
+且 $x&gt;0$ 时 $f&#x27;(x)&gt;0$，故 $f$ 在 $\left[0,\frac\pi2\right)$ 上严格递增，$f(x)&gt;f(0)=0$，即 $\tan x&gt;x-\dfrac{x^3}3$。
+(2) 右半：令 $g(x)=x-\sin x$，$g(0)=0$，$g&#x27;(x)=1-\cos x\geqslant0$ 且不恒为零，故 $g$ 严格递增，$g(x)&gt;0$，即 $\sin x&lt;x$。
+左半：令 $h(x)=\dfrac{\sin x}{x}$，$h&#x27;(x)=\dfrac{x\cos x-\sin x}{x^2}$。记 $u(x)=x\cos x-\sin x$，则 $u&#x27;(x)=-x\sin x&lt;0\ (x&gt;0)$，$u(0)=0$，故 $u(x)&lt;0$，$h&#x27;(x)&lt;0$，$h$ 在 $\left(0,\frac\pi2\right]$ 上严格递减。于是 $x&lt;\frac\pi2$ 时 $h(x)&gt;h\left(\frac\pi2\right)=\dfrac2\pi$，即 $\sin x&gt;\dfrac{2x}{\pi}$。
+(3) 左边：令 $F(x)=\ln(1+x)-x+\dfrac{x^2}{2}$，$F(0)=0$，
+$$F&#x27;(x)=\frac1{1+x}-1+x=\frac{x^2}{1+x}&gt;0\ (x&gt;0),$$
+故 $F(x)&gt;0$，即 $x-\dfrac{x^2}2&lt;\ln(1+x)$。
+右边：令 $G(x)=x-\dfrac{x^2}{2(1+x)}-\ln(1+x)$，$G(0)=0$，
+$$G&#x27;(x)=1-\frac{2x+x^2}{2(1+x)^2}-\frac1{1+x}=\frac{x^2}{2(1+x)^2}&gt;0,$$
+故 $G(x)&gt;0$，即 $\ln(1+x)&lt;x-\dfrac{x^2}{2(1+x)}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-8" data-search="以 s(x) 记由 (a, f(a)), (b, f(b)), (x, f(x)) 三点组成的三角形面积，试对 s(x) 应用罗尔中值定理证明拉格朗日中值定理. 中值定理 单调性 证明 6.1 8 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">以 $S(x)$ 记由 $(a, f(a)), (b, f(b)), (x, f(x))$ 三点组成的三角形面积，试对 $S(x)$ 应用罗尔中值定理证明拉格朗日中值定理.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>把三点 $(a,f(a)),(b,f(b)),(x,f(x))$ 的三角形面积写成行列式：
+$$S(x)=\frac12\left|\begin{array}{ccc}x&amp;f(x)&amp;1\\ a&amp;f(a)&amp;1\\ b&amp;f(b)&amp;1\end{array}\right|=\frac12\left|(b-a)f(x)-(f(b)-f(a))x+c_0\right|,$$
+其中 $c_0=(f(b)-f(a))a-(b-a)f(a)$ 为常数。去掉绝对值与因子 $\frac12$，令
+$$F(x)=(b-a)f(x)-\big(f(b)-f(a)\big)x-\big[(b-a)f(a)-(f(b)-f(a))a\big].$$
+则 $F$ 与 $S$ 有相同的零点，且 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导。直接验证：
+$$F(a)=(b-a)f(a)-\big(f(b)-f(a)\big)a-(b-a)f(a)+\big(f(b)-f(a)\big)a=0,$$
+$$F(b)=(b-a)f(b)-\big(f(b)-f(a)\big)b-(b-a)f(a)+\big(f(b)-f(a)\big)a=(b-a)\big[f(b)-f(a)\big]-(b-a)\big[f(b)-f(a)\big]=0 .$$
+由罗尔定理，存在 $\xi\in(a,b)$ 使 $F&#x27;(\xi)=0$，而 $F&#x27;(x)=(b-a)f&#x27;(x)-\big(f(b)-f(a)\big)$，故
+$$f&#x27;(\xi)=\frac{f(b)-f(a)}{b-a},$$
+这正是拉格朗日中值定理的结论。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-9" data-search="设 f 为 [a, b] 上二阶可导函数， f(a) = f(b) = 0 ，并存在一点 c (a, b) ，使得 f(c) &gt; 0 . 证明：至少存在一点 (a, b) ，使得 f&#x27;&#x27;( ) &lt; 0 . 中值定理 单调性 证明 6.1 9 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为 $[a, b]$ 上二阶可导函数， $f(a) = f(b) = 0$ ，并存在一点 $c \in (a, b)$ ，使得 $f(c) &gt; 0$ . 证明：至少存在一点 $\xi \in (a, b)$ ，使得 $f&#x27;&#x27;(\xi) &lt; 0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>由 $f(a)=f(b)=0&lt;f(c)$，在 $[a,c]$、$[c,b]$ 上分别用拉格朗日中值定理：
+存在 $\xi_1\in(a,c)$ 使 $f&#x27;(\xi_1)=\dfrac{f(c)-f(a)}{c-a}=\dfrac{f(c)}{c-a}&gt;0$；
+存在 $\xi_2\in(c,b)$ 使 $f&#x27;(\xi_2)=\dfrac{f(b)-f(c)}{b-c}=\dfrac{-f(c)}{b-c}&lt;0$。
+显然 $\xi_1&lt;\xi_2$。对 $f&#x27;$ 在 $[\xi_1,\xi_2]$（$f&#x27;$ 在其上连续、在内部可导，因 $f$ 二阶可导）用拉格朗日中值定理，存在 $\xi\in(\xi_1,\xi_2)\subset(a,b)$ 使
+$$f&#x27;&#x27;(\xi)=\frac{f&#x27;(\xi_2)-f&#x27;(\xi_1)}{\xi_2-\xi_1}&lt;0,$$
+因为分子为负、分母为正。证毕。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-10" data-search="设函数 f 在 (a, b) 上可导，且 f&#x27; 单调。证明： f&#x27; 在 (a, b) 上连续。 中值定理 单调性 证明 6.1 10 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在 $(a, b)$ 上可导，且 $f&#x27;$ 单调。证明： $f&#x27;$ 在 $(a, b)$ 上连续。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>不妨设 $f&#x27;$ 在 $(a,b)$ 上单调递增（递减时同理）。任取 $x_0\in(a,b)$，证明 $f&#x27;$ 在 $x_0$ 连续。
+由于 $f&#x27;$ 单调，右极限 $L=f&#x27;(x_0+0)=\inf_{x&gt;x_0}f&#x27;(x)$ 存在且 $L\geqslant f&#x27;(x_0)$。若 $L&gt;f&#x27;(x_0)$，取 $y$ 使 $f&#x27;(x_0)&lt;y&lt;L$。由极限定义，存在 $\delta&gt;0$，当 $x_0&lt;x&lt;x_0+\delta$ 时 $\dfrac{f(x)-f(x_0)}{x-x_0}&lt;y$；又因 $x&gt;x_0$ 时 $f&#x27;(x)\geqslant L&gt;y$。
+令 $F(x)=f(x)-yx$，则 $F&#x27;(x_0)=f&#x27;(x_0)-y&lt;0$，故当 $h&gt;0$ 充分小时 $\dfrac{F(x_0+h)-F(x_0)}{h}&lt;0$，即 $F(x_0+h)&lt;F(x_0)$；但当 $x&gt;x_0$ 时 $F&#x27;(x)=f&#x27;(x)-y&gt;0$，$F$ 在 $(x_0,b)$ 上严格递增，再由 $F$ 在 $x_0$ 连续得 $F(x_0+h)&gt;F(x_0)$，矛盾。故 $L=f&#x27;(x_0)$，$f&#x27;$ 在 $x_0$ 右连续。
+同法（若左极限 $f&#x27;(x_0-0)&lt;f&#x27;(x_0)$，取 $y$ 介于二者之间，则 $x&lt;x_0$ 时 $F&#x27;(x)=f&#x27;(x)-y&lt;0$ 使 $F$ 递减，而 $F&#x27;(x_0)&gt;0$）可证左连续。故 $f&#x27;$ 在 $x_0$ 连续。由 $x_0$ 的任意性，$f&#x27;$ 在 $(a,b)$ 上连续。
+（本质上是达布定理的推论：导函数具有介值性，而单调且具有介值性的函数必连续。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-11" data-search="设 p(x) 为多项式, 为 p(x) = 0 的 r 重实根. 证明: 必定是 p&#x27;(x) = 0 的 r - 1 重实根. 中值定理 单调性 证明 6.1 11 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-11</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $p(x)$ 为多项式, $\alpha$ 为 $p(x) = 0$ 的 $r$ 重实根. 证明: $\alpha$ 必定是 $p&#x27;(x) = 0$ 的 $r - 1$ 重实根.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $p(x)=(x-\alpha)^r q(x)$，其中 $q$ 为多项式，$q(\alpha)\neq0$（$r$ 重根的定义）。求导得
+$$p&#x27;(x)=r(x-\alpha)^{r-1}q(x)+(x-\alpha)^r q&#x27;(x)=(x-\alpha)^{r-1}\big[rq(x)+(x-\alpha)q&#x27;(x)\big].$$
+记 $Q(x)=rq(x)+(x-\alpha)q&#x27;(x)$，则 $Q(\alpha)=rq(\alpha)\neq0$（因 $r\geqslant1$、$q(\alpha)\neq0$）。故
+$$p&#x27;(x)=(x-\alpha)^{r-1}Q(x),\qquad Q(\alpha)\neq0,$$
+即 $\alpha$ 是 $p&#x27;(x)=0$ 的 $r-1$ 重根（$r=1$ 时 $p&#x27;(\alpha)=Q(\alpha)\neq0$，$\alpha$ 不是 $p&#x27;$ 的根，结论按&quot;$0$ 重&quot;理解）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-12" data-search="设 f 为 n 阶可导函数. 证明: 若方程 f(x) = 0 有 n + 1 个相异的实根, 则方程 f^ (n) (x) = 0 至少有一个实根. 中值定理 单调性 证明 6.1 12 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-12</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为 $n$ 阶可导函数. 证明: 若方程 $f(x) = 0$ 有 $n + 1$ 个相异的实根, 则方程 $f^{(n)}(x) = 0$ 至少有一个实根.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $x_1&lt;x_2&lt;\cdots&lt;x_{n+1}$ 是 $f(x)=0$ 的 $n+1$ 个相异实根。
+对每个 $i=1,2,\cdots,n$，$f$ 在 $[x_i,x_{i+1}]$ 上满足罗尔定理条件，故存在 $\xi_i^{(1)}\in(x_i,x_{i+1})$ 使 $f&#x27;(\xi_i^{(1)})=0$。这些 $\xi_i^{(1)}$ 两两不同，故 $f&#x27;$ 至少有 $n$ 个相异零点。
+再对 $f&#x27;$ 在其相邻零点构成的 $n-1$ 个区间上用罗尔定理，得 $f&#x27;&#x27;$ 至少有 $n-1$ 个相异零点。
+如此逐次进行（每次零点个数减少 $1$），第 $k$ 步得 $f^{(k)}$ 至少有 $n+1-k$ 个相异零点。取 $k=n$，得 $f^{(n)}$ 至少有 $1$ 个零点，即方程 $f^{(n)}(x)=0$ 至少有一个实根。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-13" data-search="设 a &gt; 0 . 证明: 函数 f(x) = x^3 + ax + b 存在唯一的零点. 中值定理 单调性 证明 6.1 13 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-13</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-13" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a &gt; 0$ . 证明: 函数 $f(x) = x^3 + ax + b$ 存在唯一的零点.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>$f(x)=x^3+ax+b$，$f&#x27;(x)=3x^2+a\geqslant a&gt;0$，故 $f$ 在 $\mathbb R$ 上严格递增，从而零点至多一个。
+又 $\lim_{x\to+\infty}f(x)=+\infty$，$\lim_{x\to-\infty}f(x)=-\infty$，故存在 $x_1&lt;x_2$ 使 $f(x_1)&lt;0&lt;f(x_2)$；$f$ 连续，由介值定理，存在 $\xi\in(x_1,x_2)$ 使 $f(\xi)=0$。
+综上，$f$ 存在且只存在一个零点。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-14" data-search="证明: x x &gt; x x , x (0, 2 ) . 中值定理 单调性 证明 6.1 14 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-14</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-14" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: $\frac{\tan x}{x} &gt; \frac{x}{\sin x}, x \in \left(0, \frac{\pi}{2}\right)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>在 $\left(0,\frac\pi2\right)$ 上 $x&gt;0$，$\sin x&gt;0$，原不等式等价于
+$$\frac{\tan x}{x}&gt;\frac{x}{\sin x}\iff \sin x\tan x&gt;x^2\iff \sin^2x&gt;x^2\cos x .$$
+令 $g(x)=\sin x\tan x-x^2=\dfrac{\sin^2x}{\cos x}-x^2$，则 $g(0)=0$，且
+$$g&#x27;(x)=\sin x+\frac{\sin x}{\cos^2x}-2x=\sin x\left(1+\frac1{\cos^2x}\right)-2x,\qquad g&#x27;(0)=0,$$
+$$g&#x27;&#x27;(x)=\cos x+\frac{1+\sin^2x}{\cos^3x}-2\geqslant\cos x+\frac1{\cos^3x}-2\geqslant2\sqrt{\cos x\cdot\frac1{\cos^3x}}-2=\frac{2}{\cos x}-2&gt;0,$$
+（末一步用了均值不等式，且 $x\in\left(0,\frac\pi2\right)$ 时 $0&lt;\cos x&lt;1$）。故 $g&#x27;$ 严格递增，$g&#x27;(x)&gt;g&#x27;(0)=0$；从而 $g$ 严格递增，$g(x)&gt;g(0)=0$。即 $\sin x\tan x&gt;x^2$，原不等式成立。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.1-15" data-search="证明: 若函数 f, g 在区间 [a, b] 上可导, 且 f&#x27;(x) &gt; g&#x27;(x), f(a) = g(a) , 则在 (a, b] 上有 f(x) &gt; g(x) . 中值定理 单调性 证明 6.1 15 §1 拉格朗日中值定理和函数的单调性">
+          <div class="prob-head">
+            <span class="prob-num">6.1-15</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.1-15" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若函数 $f, g$ 在区间 $[a, b]$ 上可导, 且 $f&#x27;(x) &gt; g&#x27;(x), f(a) = g(a)$ , 则在 $(a, b]$ 上有 $f(x) &gt; g(x)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>令 $h(x)=f(x)-g(x)$，则 $h$ 在 $[a,b]$ 上可导，$h&#x27;(x)=f&#x27;(x)-g&#x27;(x)&gt;0\ (x\in(a,b))$，$h(a)=0$。
+任取 $x\in(a,b]$，对 $h$ 在 $[a,x]$ 上用拉格朗日中值定理，存在 $\xi\in(a,x)$ 使
+$$h(x)-h(a)=h&#x27;(\xi)(x-a)&gt;0,$$
+故 $h(x)&gt;0$，即 $f(x)&gt;g(x)$。
+（也可直接说 $h&#x27;&gt;0$ 使 $h$ 在 $[a,b]$ 上严格递增。）</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-6.2" aria-labelledby="heading-6.2">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§2</span>
+            <h2 id="heading-6.2">柯西中值定理和不定式极限</h2>
+          </div>
+          <span class="group-count">11 题</span>
+        </div>
+        <article class="prob" id="q-6.2-1" data-search="试问函数 f(x) = x^ 2 , g(x) = x^ 3 在区间 [-1, 1] 上能否应用柯西中值定理得到相应的结论，为什么？ 柯西中值定理 洛必达法则 解答 6.2 1 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-1</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.2-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">试问函数 $f(x) = x^{2}, g(x) = x^{3}$ 在区间 $[-1, 1]$ 上能否应用柯西中值定理得到相应的结论，为什么？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>不能应用；因 $g&#x27;(x)=3x^2$ 在 $x=0$ 处为零（$g&#x27;(0)=0$），柯西中值定理的条件不满足，且结论本身也不成立</div>
+              <div class="solution-box"><span class="info-label">详解</span>柯西中值定理要求 $f,g$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $g&#x27;(x)\neq0\ (x\in(a,b))$。
+本题 $a=-1,b=1$，$g(x)=x^3$，$g&#x27;(x)=3x^2$，而 $g&#x27;(0)=0$，即 $0\in(-1,1)$ 处 $g&#x27;$ 为零，条件不满足，故不能直接应用。
+再看结论是否可能成立：$\dfrac{f(1)-f(-1)}{g(1)-g(-1)}=\dfrac{1-1}{1-(-1)}=0$，而 $\dfrac{f&#x27;(\xi)}{g&#x27;(\xi)}=\dfrac{2\xi}{3\xi^2}=\dfrac{2}{3\xi}$（$\xi\neq0$）恒不为 $0$，故不存在这样的 $\xi$。可见条件&quot;$g&#x27;\neq0$&quot;不可去掉。
+（$\xi=0$ 处 $f&#x27;(\xi)/g&#x27;(\xi)$ 无意义，故结论确实不成立。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-2" data-search="设函数 f 在 [a, b] 上连续，在 (a, b) 上可导. 证明: 存在 (a, b) , 使得 2 (f (b) - f (a)) = (b ^ 2 - a ^ 2 ) f ^ ( ). 柯西中值定理 洛必达法则 证明 6.2 2 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在 $[a, b]$ 上连续，在 $(a, b)$ 上可导. 证明: 存在 $\xi \in (a, b)$ , 使得
+
+$$
+2 \xi (f (b) - f (a)) = (b ^ {2} - a ^ {2}) f ^ {\prime} (\xi).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>作辅助函数
+$$F(x)=\big(b^2-a^2\big)f(x)-\big(f(b)-f(a)\big)x^2 .$$
+则 $F$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且
+$$F(a)=f(a)b^2-a^2f(b),\qquad F(b)=b^2f(a)-a^2f(b),$$
+故 $F(a)=F(b)$。由罗尔定理，存在 $\xi\in(a,b)$ 使 $F&#x27;(\xi)=0$，即
+$$\big(b^2-a^2\big)f&#x27;(\xi)=2\xi\big(f(b)-f(a)\big).$$
+此即为所求。（注意此辅助函数对 $0\in(a,b)$ 的情形同样有效，无需假定 $\xi\neq0$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-3" data-search="设函数 f 在点 a 处具有连续的二阶导数. 证明： _ h 0 f (a + h) + f (a - h) - 2 f (a) h ^ 2 = f ^ (a). 柯西中值定理 洛必达法则 证明 6.2 3 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在点 $a$ 处具有连续的二阶导数. 证明：
+
+$$
+\lim _ {h \rightarrow 0} \frac {f (a + h) + f (a - h) - 2 f (a)}{h ^ {2}} = f ^ {\prime \prime} (a).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $F(h)=f(a+h)+f(a-h)-2f(a)$，$G(h)=h^2$。则 $F(0)=G(0)=0$，$F,G$ 在 $[0,h]$ 上连续、在 $(0,h)$ 内可导（$h&gt;0$），$G&#x27;(x)=2x\neq0$。由柯西中值定理，存在 $\theta\in(0,1)$ 使
+$$\frac{F(h)}{G(h)}=\frac{F&#x27;(\theta h)}{G&#x27;(\theta h)},\qquad F&#x27;(\theta h)=f&#x27;(a+\theta h)-f&#x27;(a-\theta h),\ \ G&#x27;(\theta h)=2\theta h .$$
+于是
+$$\frac{f(a+h)+f(a-h)-2f(a)}{h^2}=\frac{f&#x27;(a+\theta h)-f&#x27;(a-\theta h)}{2\theta h}
+=\frac12\left[\frac{f&#x27;(a+\theta h)-f&#x27;(a)}{\theta h}+\frac{f&#x27;(a)-f&#x27;(a-\theta h)}{\theta h}\right].$$
+因 $f&#x27;&#x27;$ 在 $a$ 连续，当 $h\to0$ 时 $\theta h\to0$，上式两个方括号分别趋于 $f&#x27;&#x27;(a)$ 与 $f&#x27;&#x27;(a)$。故
+$$\lim_{h\to0}\frac{f(a+h)+f(a-h)-2f(a)}{h^2}=\frac12\big[f&#x27;&#x27;(a)+f&#x27;&#x27;(a)\big]=f&#x27;&#x27;(a).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-4" data-search="设 0 &lt; &lt; &lt; 2 . 证明: 存在 ( , ) , 使得 - - = . 柯西中值定理 洛必达法则 证明 6.2 4 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $0 &lt; \alpha &lt; \beta &lt; \frac{\pi}{2}$ . 证明: 存在 $\theta \in (\alpha, \beta)$ , 使得
+
+$$
+\frac {\sin \alpha - \sin \beta}{\cos \beta - \cos \alpha} = \cot \theta .
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>在 $[\alpha,\beta]$ 上取 $f(x)=\sin x$，$g(x)=\cos x$。二者在 $[\alpha,\beta]$ 上连续、在 $(\alpha,\beta)$ 内可导，且 $g&#x27;(x)=-\sin x\neq0$（因 $0&lt;\alpha&lt;x&lt;\beta&lt;\frac\pi2$）。由柯西中值定理，存在 $\theta\in(\alpha,\beta)$ 使
+$$\frac{\sin\alpha-\sin\beta}{\cos\alpha-\cos\beta}=\frac{\cos\theta}{-\sin\theta}=-\cot\theta .$$
+将分母两边同时变号，得
+$$\frac{\sin\alpha-\sin\beta}{\cos\beta-\cos\alpha}=\cot\theta,\qquad \theta\in(\alpha,\beta).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-5" data-search="求下列不定式极限： (1) _ x 0 e ^x - 1 x ; (2) _ x 6 1 - 2 x 3x ; (3) _ x 0 (1 + x) - x x - 1 ; (4) _ x 0 x - x x - x ; (5) _ x 2 x - 6 x + 5 ; (6) _ x 0 ( 1 x - 1 e ^x - 1 ); (7) _ x 0^ + ( x)^ x ; (8) _ x 1 x^ 1 1 - x ; (9) _ x 0 (1 + x^2 )^ 1 x ; (10) _ x 0^ + x x; (11) _ x 0 ( 1 x^2 - 1 ^2x ) ; (12) _ x 0 ( x x )^ 1 x^2 . 柯西中值定理 洛必达法则 计算 6.2 5 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.2-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定式极限：
+
+(1) $\lim_{x\to 0}\frac{\mathrm{e}^x - 1}{\sin x};$ 
+
+(2) $\lim_{x\to \frac{\pi}{6}}\frac{1 - 2\sin x}{\cos 3x};$ 
+
+(3) $\lim_{x\to 0}\frac{\ln(1 + x) - x}{\cos x - 1};$ 
+
+(4) $\lim_{x\to 0}\frac{\tan x - x}{x - \sin x};$ 
+
+(5) $\lim_{x\to \frac{\pi}{2}}\frac{\tan x - 6}{\sec x + 5};$ 
+
+(6) $\lim_{x\to 0}\left(\frac{1}{\dot{x}} -\frac{1}{\mathrm{e}^x - 1}\right);$ 
+
+(7) $\lim_{x\to 0^{+}}(\tan x)^{\sin x}$ ; 
+
+(8) $\lim_{x\to 1}x^{\frac{1}{1 - x}};$ 
+
+(9) $\lim_{x\to 0}\left(1 + x^2\right)^{\frac{1}{x}};$ 
+
+(10) $\lim_{x\to 0^{+}}\sin x\ln x;$ 
+
+(11) $\lim_{x\to 0}\left(\frac{1}{x^2} -\frac{1}{\sin^2x}\right)$ ; 
+
+(12) $\lim_{x\to 0}\left(\frac{\tan x}{x}\right)^{\frac{1}{x^2}}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $1$；(2) $\frac{\sqrt3}{3}$；(3) $1$；(4) $2$；(5) $1$；(6) $\frac12$；(7) $1$；(8) $\frac1e$；(9) $1$；(10) $0$；(11) $-\frac13$；(12) $\mathrm{e}^{1/3}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $\dfrac00$ 型，洛必达：$\displaystyle\lim_{x\to0}\frac{\mathrm e^x-1}{\sin x}=\lim_{x\to0}\frac{\mathrm e^x}{\cos x}=1$。
+(2) $x=\frac\pi6$ 时分子分母均为 $0$，洛必达：$\displaystyle\lim_{x\to\pi/6}\frac{-2\cos x}{-3\sin3x}=\frac{-\sqrt3}{-3}=\frac{\sqrt3}{3}$。
+(3) $\dfrac00$ 型，洛必达：$\displaystyle\lim_{x\to0}\frac{\frac1{1+x}-1}{-\sin x}=\lim_{x\to0}\frac{x}{(1+x)\sin x}=1$。
+(4) 用泰勒：$\tan x-x=\frac{x^3}{3}+o(x^3)$，$x-\sin x=\frac{x^3}{6}+o(x^3)$，故极限为 $\dfrac{1/3}{1/6}=2$。
+(5) 分子分母同乘 $\cos x$：$\dfrac{\tan x-6}{\sec x+5}=\dfrac{\sin x-6\cos x}{1+5\cos x}\to\dfrac{1-0}{1+0}=1$。
+(6) 通分：$\dfrac1x-\dfrac1{\mathrm e^x-1}=\dfrac{\mathrm e^x-1-x}{x(\mathrm e^x-1)}$，分子 $\sim\frac{x^2}{2}$，分母 $\sim x^2$，故极限为 $\frac12$。
+(7) 取对数：$\sin x\ln\tan x=\sin x(\ln\sin x-\ln\cos x)$，其中 $\sin x\ln\sin x=\dfrac{\sin x}{x}\cdot x\ln x\to0$，$\sin x\ln\cos x\to0\cdot0=0$，故原式 $=\mathrm e^0=1$。
+(8) 取对数：$\dfrac{\ln x}{1-x}\xrightarrow{\text{洛必达}}\dfrac{1/x}{-1}\to-1$，故原式 $=\mathrm e^{-1}$。
+(9) 取对数：$\dfrac{\ln(1+x^2)}{x}\xrightarrow{\text{洛必达}}\dfrac{2x}{1+x^2}\to0$，故原式 $=\mathrm e^0=1$。
+(10) $\sin x\ln x=\dfrac{\sin x}{x}\cdot x\ln x\to1\cdot0=0$。
+(11) 通分：$\dfrac1{x^2}-\dfrac1{\sin^2x}=\dfrac{\sin^2x-x^2}{x^2\sin^2x}\sim\dfrac{\sin^2x-x^2}{x^4}$。由 $\sin x=x-\frac{x^3}{6}+o(x^3)$ 得 $\sin^2x=x^2-\frac{x^4}{3}+o(x^4)$，故极限为 $-\frac13$。
+(12) 取对数：$\dfrac{1}{x^2}\ln\dfrac{\tan x}{x}$。由 $\tan x=x+\frac{x^3}{3}+o(x^3)$ 得 $\dfrac{\tan x}{x}=1+\frac{x^2}{3}+o(x^2)$，$\ln\dfrac{\tan x}{x}=\frac{x^2}{3}+o(x^2)$，于是对数的极限为 $\frac13$，原式 $=\mathrm e^{1/3}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-6" data-search="设函数 f 在点 a 的某个邻域上具有二阶导数. 证明: 对充分小的 h , 存在 , 0 &lt; &lt; 1 , 使得 f (a + h) + f (a - h) - 2 f (a) h ^ 2 = f ^ (a + h) + f ^ (a - h) 2 . 柯西中值定理 洛必达法则 证明 6.2 6 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在点 $a$ 的某个邻域上具有二阶导数. 证明: 对充分小的 $h$ , 存在 $\theta, 0 &lt; \theta &lt; 1$ , 使得
+
+$$
+\frac {f (a + h) + f (a - h) - 2 f (a)}{h ^ {2}} = \frac {f ^ {\prime \prime} (a + \theta h) + f ^ {\prime \prime} (a - \theta h)}{2}.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $F(x)=f(a+x)+f(a-x)-2f(a)$。则 $F(0)=0$，且
+$$F&#x27;(x)=f&#x27;(a+x)-f&#x27;(a-x),\quad F&#x27;(0)=0,\quad F&#x27;&#x27;(x)=f&#x27;&#x27;(a+x)+f&#x27;&#x27;(a-x),$$
+其中 $F&#x27;$ 在 $[0,h]$ 上连续（因 $f&#x27;$ 可导故连续），$F&#x27;&#x27;$ 在 $(0,h)$ 内存在。
+对固定的 $h&gt;0$，令 $M=\dfrac{2F(h)}{h^2}$，作辅助函数
+$$\varphi(x)=F(h)-F(x)-F&#x27;(x)(h-x)-\frac M2(h-x)^2 .$$
+则 $\varphi(h)=0$，$\varphi(0)=F(h)-0-0-\dfrac M2h^2=0$。由罗尔定理，存在 $\xi\in(0,h)$ 使 $\varphi&#x27;(\xi)=0$。而
+$$\varphi&#x27;(x)=-F&#x27;(x)-\big[F&#x27;&#x27;(x)(h-x)-F&#x27;(x)\big]+M(h-x)=(h-x)\big[M-F&#x27;&#x27;(x)\big],$$
+在 $x=\xi\ (\xi\neq h)$ 处得 $M=F&#x27;&#x27;(\xi)$，即 $F(h)=\dfrac{h^2}{2}F&#x27;&#x27;(\xi)$。取 $\theta=\dfrac\xi h\in(0,1)$，则
+$$\frac{f(a+h)+f(a-h)-2f(a)}{h^2}=\frac{F(h)}{h^2}=\frac{F&#x27;&#x27;(\theta h)}{2}=\frac{f&#x27;&#x27;(a+\theta h)+f&#x27;&#x27;(a-\theta h)}{2}.$$
+（这就是对 $F$ 写带拉格朗日余项的二阶泰勒公式，$F(0)=F&#x27;(0)=0$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-7" data-search="求下列不定式极限： (1) _ x 1 (x - 1) 1 - x 2 ; (2) _ x + ( -2 x) x; (3) _ x 0^ + x^ x ; (4) _ x 4 ( x)^ 2x ; (5) _ x 0 ( (1 + x)^ (1 + x) x^2 - 1 x ) ; (6) _ x 0 ( x - 1 x ) ; (7) _ x 0 (1 + x)^ 1 x - e x ; (8) _ x + ( 2 - x )^ 1 x . 柯西中值定理 洛必达法则 计算 6.2 7 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-7</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.2-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列不定式极限：
+
+(1) $\lim_{x\to 1}\frac{\ln\cos(x - 1)}{1 - \sin\frac{\pi x}{2}};$ (2) $\lim_{x\to +\infty}(\pi -2\arctan x)\ln x;$ 
+
+(3) $\lim_{x\to 0^{+}}x^{\sin x}$ ; (4) $\lim_{x\to \frac{\pi}{4}}(\tan x)^{\tan 2x}$ ; 
+
+(5) $\lim_{x\to 0}\left(\frac{\ln(1 + x)^{(1 + x)}}{x^2} -\frac{1}{x}\right)$ ; 
+
+(6) $\lim_{x\to 0}\left(\cot x - \frac{1}{x}\right)$ ; 
+
+(7) $\lim_{x\to 0}\frac{(1 + x)^{\frac{1}{x}} - e}{x};$ 
+
+(8) $\lim_{x\to +\infty}\left(\frac{\pi}{2} -\arctan x\right)^{\frac{1}{\ln x}}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $-\frac{4}{\pi^2}$；(2) $0$；(3) $1$；(4) $\frac1e$；(5) $\frac12$；(6) $0$；(7) $-\frac{\mathrm e}{2}$；(8) $\frac1e$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 令 $t=x-1\to0$：$\ln\cos t\sim-\dfrac{t^2}{2}$，而 $1-\sin\dfrac{\pi x}{2}=1-\cos\dfrac{\pi t}{2}\sim\dfrac{\pi^2t^2}{8}$，故极限 $=\dfrac{-1/2}{\pi^2/8}=-\dfrac{4}{\pi^2}$。
+(2) $\pi-2\arctan x=2\left(\dfrac\pi2-\arctan x\right)=2\arctan\dfrac1x\sim\dfrac2x$，故原式 $\sim\dfrac{2\ln x}{x}\to0$。
+(3) 取对数：$\sin x\ln x\to0$（因 $\sin x\sim x$，$x\ln x\to0$），故原式 $=\mathrm e^0=1$。
+(4) 令 $t=\tan x-1\to0$，则 $\tan x=1+t$，$\ln\tan x\sim t$；又 $\tan2x=\dfrac{2\tan x}{1-\tan^2x}=\dfrac{2(1+t)}{-2t-t^2}\sim-\dfrac1t$。故 $\tan2x\ln\tan x\to-1$，原式 $=\mathrm e^{-1}$。
+(5) 通分：$\dfrac{\ln(1+x)^{1+x}}{x^2}-\dfrac1x=\dfrac{(1+x)\ln(1+x)-x}{x^2}$。由 $(1+x)\ln(1+x)=x+\dfrac{x^2}{2}-\dfrac{x^3}{6}+o(x^3)$，得极限为 $\dfrac12$。
+(6) 通分：$\cot x-\dfrac1x=\dfrac{x\cos x-\sin x}{x\sin x}$，分子 $=x\left(1-\frac{x^2}{2}\right)-\left(x-\frac{x^3}{6}\right)+o(x^3)=-\dfrac{x^3}{3}+o(x^3)$，分母 $\sim x^2$，故极限为 $0$。
+(7) 由 $\ln(1+x)=x-\dfrac{x^2}{2}+\dfrac{x^3}{3}-\cdots$ 得 $\dfrac1x\ln(1+x)=1-\dfrac x2+\dfrac{x^2}{3}-\cdots$，故
+$$(1+x)^{1/x}=\mathrm e\cdot\mathrm e^{-x/2+O(x^2)}=\mathrm e\left(1-\frac x2+o(x)\right),$$
+于是 $\displaystyle\lim_{x\to0}\frac{(1+x)^{1/x}-\mathrm e}{x}=-\frac{\mathrm e}{2}$。
+(8) 令 $u=\dfrac\pi2-\arctan x=\arctan\dfrac1x\sim\dfrac1x\to0^+$，则 $\ln u\sim-\ln x$，$\dfrac{\ln u}{\ln x}\to-1$，原式 $=\mathrm e^{-1}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-8" data-search="设 f(0) = 0 , f&#x27; 在原点的某邻域上连续, 且 f&#x27;(0) 0 . 证明: _ x 0 ^ + x ^ f (x) = 1. 柯西中值定理 洛必达法则 证明 6.2 8 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(0) = 0$ , $f&#x27;$ 在原点的某邻域上连续, 且 $f&#x27;(0) \neq 0$ . 证明:
+
+$$
+\lim _ {x \rightarrow 0 ^ {+}} x ^ {f (x)} = 1.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>因 $f&#x27;$ 在 $0$ 的某邻域内连续，故存在 $M&gt;0$，使该邻域内 $|f&#x27;(x)|\leqslant M$。由 $f(0)=0$ 及拉格朗日中值定理，
+$$|f(x)|=|f(x)-f(0)|=|f&#x27;(\xi)|\,|x|\leqslant M|x| .$$
+于是当 $x&gt;0$ 时
+$$|f(x)\ln x|\leqslant M\,x\,|\ln x|\to0\qquad(x\to0^+),$$
+故 $\displaystyle\lim_{x\to0^+}f(x)\ln x=0$。由 $x^{f(x)}=\mathrm e^{f(x)\ln x}$ 及指数函数的连续性，
+$$\lim_{x\to0^+}x^{f(x)}=\mathrm e^{0}=1 .$$
+（条件 $f&#x27;(0)\neq0$ 保证 $f(x)\sim f&#x27;(0)x$ 与 $x$ 同阶，但它对结论并非必需；关键是 $f$ 在 $0$ 附近与 $x$ 同阶。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-9" data-search="证明定理6.7中 _ x + f(x) = 0, _ x + g(x) = 0 情形时的洛必达法则. 柯西中值定理 洛必达法则 证明 6.2 9 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明定理6.7中 $\lim_{x\to +\infty}f(x) = 0,\lim_{x\to +\infty}g(x) = 0$ 情形时的洛必达法则.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设 $\lim_{x\to+\infty}\dfrac{f&#x27;(x)}{g&#x27;(x)}=A$（有限或 $\pm\infty$），$\lim_{x\to+\infty}f(x)=\lim_{x\to+\infty}g(x)=0$，且 $x$ 充分大时 $g&#x27;(x)\neq0$。
+作代换 $x=\dfrac1t$，令 $F(t)=f\left(\dfrac1t\right)$，$G(t)=g\left(\dfrac1t\right)$，$t\in(0,\delta)$。由 $x\to+\infty$ 时 $f,g\to0$ 得 $\lim_{t\to0^+}F(t)=\lim_{t\to0^+}G(t)=0$，且 $F,G$ 在 $(0,\delta)$ 内可导，
+$$F&#x27;(t)=-\frac{1}{t^2}f&#x27;\left(\frac1t\right),\quad G&#x27;(t)=-\frac{1}{t^2}g&#x27;\left(\frac1t\right),\quad \frac{F&#x27;(t)}{G&#x27;(t)}=\frac{f&#x27;(1/t)}{g&#x27;(1/t)},$$
+故 $\lim_{t\to0^+}\dfrac{F&#x27;(t)}{G&#x27;(t)}=A$，且 $G&#x27;(t)\neq0$。对 $t\to0^+$ 的 $\dfrac00$ 型用洛必达法则，得 $\lim_{t\to0^+}\dfrac{F(t)}{G(t)}=A$，即
+$$\lim_{x\to+\infty}\frac{f(x)}{g(x)}=\lim_{x\to+\infty}\frac{f&#x27;(x)}{g&#x27;(x)}=A .$$
+（$x\to-\infty$ 时取 $x=-\frac1t$ 同理；这一步把无穷远点化归为有限点，是洛必达法则各种情形的统一证法。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-10" data-search="证明: f(x) = x^3 e ^ -x^2 为有界函数. 柯西中值定理 洛必达法则 证明 6.2 10 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: $f(x) = x^3 \mathrm{e}^{-x^2}$ 为有界函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（$|f(x)|\leqslant\left(\frac32\right)^{3/2}\mathrm e^{-3/2}=\frac{3\sqrt6}{4}\mathrm e^{-3/2}&lt;1$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>$f(x)=x^3\mathrm e^{-x^2}$ 在 $\mathbb R$ 上连续。先看无穷远处：令 $t=x^2\to+\infty$，则
+$$|f(x)|=|x|^3\mathrm e^{-x^2}=t^{3/2}\mathrm e^{-t}\to0\qquad(t\to+\infty),$$
+故存在 $X&gt;0$，当 $|x|&gt;X$ 时 $|f(x)|&lt;1$；而在 $[-X,X]$ 上 $f$ 连续，故有界，设 $|f(x)|\leqslant K$。于是 $f$ 在 $\mathbb R$ 上有界。
+进一步可求出精确上界：$f&#x27;(x)=x^2\mathrm e^{-x^2}\left(3-2x^2\right)$，稳定点为 $x=0$ 与 $x=\pm\sqrt{\dfrac32}$，且
+$$\left|f\left(\pm\sqrt{\frac32}\right)\right|=\left(\frac32\right)^{3/2}\mathrm e^{-3/2}=\frac{3\sqrt6}{4}\mathrm e^{-3/2}\approx0.41&lt;1 .$$
+故 $|f(x)|\leqslant\left(\dfrac32\right)^{3/2}\mathrm e^{-3/2}&lt;1$，$f$ 有界。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.2-11" data-search="证明: 函数 f (x) = array l l e ^ 1 x ^ 2 , &amp; x 0, 0, &amp; x = 0 array . 在 x = 0 处 n 阶可导且 f^ (n) (0) = 0 ，其中 n 为任意正整数. 柯西中值定理 洛必达法则 证明 6.2 11 §2 柯西中值定理和不定式极限">
+          <div class="prob-head">
+            <span class="prob-num">6.2-11</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.2-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 函数
+
+$$
+f (x) = \left\{ \begin{array}{l l} \mathrm{e} ^ {\frac {1}{x ^ {2}}}, &amp; x \neq 0, \\ 0, &amp; x = 0 \end{array} \right.
+$$
+
+在 $x = 0$ 处 $n$ 阶可导且 $f^{(n)}(0) = 0$ ，其中 $n$ 为任意正整数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（题中函数应为 $\mathrm e^{-1/x^2}$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>按题意取 $f(x)=\mathrm e^{-1/x^2}\ (x\neq0)$，$f(0)=0$（若为 $\mathrm e^{1/x^2}$，则 $x\to0$ 时 $f(x)\to+\infty$，在 $0$ 处连续都不成立，$f^{(n)}(0)=0$ 无从谈起）。以下按 $f(x)=\mathrm e^{-1/x^2}$ 证明。
+先证一个基本事实：对任意多项式 $P$，$\displaystyle\lim_{x\to0}P\left(\frac1x\right)\mathrm e^{-1/x^2}=0$。事实上令 $t=\frac1x\to\infty$，$P(t)\mathrm e^{-t^2}$ 是 $t^k\mathrm e^{-t^2}$ 的线性组合，而由洛必达法则（或 $\mathrm e^{t^2}$ 增长快于任何幂）$\lim_{t\to\infty}t^k\mathrm e^{-t^2}=0$。
+下面归纳证明：对每个 $n\geqslant0$，$f$ 在 $0$ 处 $n$ 阶可导、$f^{(n)}(0)=0$，且 $x\neq0$ 时
+$$f^{(n)}(x)=P_n\left(\frac1x\right)\mathrm e^{-1/x^2},\qquad P_n\ \text{为多项式}.$$
+$n=0$ 时 $P_0\equiv1$ 成立。设 $n$ 时成立，则 $x\neq0$ 时
+$$f^{(n+1)}(x)=\left[P_n\left(\frac1x\right)\mathrm e^{-1/x^2}\right]&#x27;=\left(\frac{2}{x^3}P_n\left(\frac1x\right)-\frac{1}{x^2}P_n&#x27;\left(\frac1x\right)\right)\mathrm e^{-1/x^2}=P_{n+1}\left(\frac1x\right)\mathrm e^{-1/x^2},$$
+仍为同一形状。而
+$$f^{(n+1)}(0)=\lim_{x\to0}\frac{f^{(n)}(x)-f^{(n)}(0)}{x}=\lim_{x\to0}\frac{1}{x}P_n\left(\frac1x\right)\mathrm e^{-1/x^2}=0,$$
+最后一步由基本事实（$\frac1xP_n(\frac1x)$ 仍是 $\frac1x$ 的多项式）。故 $f$ 在 $0$ 处任意阶可导且各阶导数在 $0$ 处均为 $0$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-6.3" aria-labelledby="heading-6.3">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§3</span>
+            <h2 id="heading-6.3">泰勒公式</h2>
+          </div>
+          <span class="group-count">5 题</span>
+        </div>
+        <article class="prob" id="q-6.3-1" data-search="求下列函数带佩亚诺型余项的麦克劳林公式： (1) f(x) = 1 1 + x ; (2) f(x)= x 到含 x^ 5 的项； (3) f(x) = x 到含 x^5 的项. 泰勒公式 余项 计算 6.3 1 §3 泰勒公式">
+          <div class="prob-head">
+            <span class="prob-num">6.3-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.3-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数带佩亚诺型余项的麦克劳林公式：
+
+(1) $f(x) = \frac{1}{\sqrt{1 + x}};$ 
+
+(2) $f(x)=\arctan x$ 到含 $x^{5}$ 的项；
+
+(3) $f(x) = \tan x$ 到含 $x^5$ 的项.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $(1+x)^{-1/2}=1-\frac x2+\frac38x^2-\frac5{16}x^3+\cdots+\frac{(-1)^n(2n-1)!!}{2^nn!}x^n+o(x^n)$；(2) $\arctan x=x-\frac{x^3}3+\frac{x^5}5+o(x^5)$；(3) $\tan x=x+\frac{x^3}3+\frac{2x^5}{15}+o(x^5)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 取 $\alpha=-\frac12$，由 $(1+x)^\alpha$ 的麦克劳林公式
+$$(1+x)^{-\frac12}=1-\frac12x+\frac{\left(-\frac12\right)\left(-\frac32\right)}{2!}x^2+\cdots+\frac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n+o(x^n),$$
+其中 $\alpha(\alpha-1)\cdots(\alpha-n+1)=(-1)^n\dfrac{(2n-1)!!}{2^n}$，故
+$$(1+x)^{-\frac12}=1-\frac x2+\frac38x^2-\frac5{16}x^3+\frac{35}{128}x^4-\cdots+\frac{(-1)^n(2n-1)!!}{2^nn!}x^n+o(x^n).$$
+(2) 由 $\arctan x=\displaystyle\int_0^x\frac{\mathrm dt}{1+t^2}$ 及
+$$\frac{1}{1+t^2}=1-t^2+t^4+o(t^4)\qquad(t\to0),$$
+逐项积分（或用 $\arctan x$ 的各阶导数在 $0$ 处的值）得
+$$\arctan x=x-\frac{x^3}{3}+\frac{x^5}{5}+o(x^5).$$
+(3) 设 $\tan x=x+ax^3+bx^5+o(x^5)$。由恒等式 $\sin x=\tan x\cdot\cos x$ 比较系数：
+$$\sin x=x-\frac{x^3}{6}+\frac{x^5}{120}+o(x^5),$$
+$$\tan x\cos x=(x+ax^3+bx^5)\left(1-\frac{x^2}{2}+\frac{x^4}{24}\right)=x+\left(a-\frac12\right)x^3+\left(b-\frac a2+\frac1{24}\right)x^5+o(x^5).$$
+比较 $x^3$、$x^5$ 的系数：$a-\frac12=-\frac16$ 得 $a=\frac13$；$b-\frac16+\frac1{24}=\frac1{120}$ 得 $b=\frac{2}{15}$。故
+$$\tan x=x+\frac{x^3}{3}+\frac{2x^5}{15}+o(x^5).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.3-2" data-search="按例4的方法求下列极限：(1) _ x 0 e ^x x - x(1 + x) x^3 ; (2) _ x (x - x^2 (1 + 1 x ) ); _ x 0 1 x ( 1 x - x ) 泰勒公式 余项 计算 6.3 2 §3 泰勒公式">
+          <div class="prob-head">
+            <span class="prob-num">6.3-2</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.3-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">按例4的方法求下列极限：(1) $\lim_{x\to 0}\frac{\mathrm{e}^x\sin x - x(1 + x)}{x^3};$ (2) $\lim_{x\to \infty}\left(x - x^2\ln \left(1 + \frac{1}{x}\right)\right);$ 
+
+$$
+\lim _ {x \rightarrow 0} \frac {1}{x} \left(\frac {1}{x} - \cot x\right)
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\frac13$；(2) $\frac12$；(3) $\frac13$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由 $\mathrm e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}+o(x^3)$，$\sin x=x-\frac{x^3}{6}+o(x^4)$ 得
+$$\mathrm e^x\sin x=\left(1+x+\frac{x^2}{2}+\frac{x^3}{6}\right)\left(x-\frac{x^3}{6}\right)+o(x^3)=x+x^2+\frac{x^3}{3}+o(x^3).$$
+而 $x(1+x)=x+x^2$，故分子 $=\frac{x^3}{3}+o(x^3)$，极限为 $\frac13$。
+(2) 令 $t=\dfrac1x\to0^+$，则 $x-x^2\ln\left(1+\dfrac1x\right)=\dfrac{1}{t}-\dfrac{\ln(1+t)}{t^2}=\dfrac{t-\ln(1+t)}{t^2}$。由 $\ln(1+t)=t-\dfrac{t^2}{2}+\dfrac{t^3}{3}+o(t^3)$ 得分子 $=\dfrac{t^2}{2}+o(t^2)$，故极限为 $\dfrac12$。
+(3) 
+$$\frac1x\left(\frac1x-\cot x\right)=\frac{1}{x^2}-\frac{\cos x}{x\sin x}=\frac{\sin x-x\cos x}{x^2\sin x}.$$
+由 $\sin x=x-\frac{x^3}{6}+o(x^4)$，$x\cos x=x-\frac{x^3}{2}+o(x^4)$，得分子 $=\frac{x^3}{3}+o(x^3)$，分母 $\sim x^3$，故极限为 $\frac13$。
+（也可写 $\dfrac{1-x\cot x}{x^2}$，用 $x\cot x=1-\frac{x^2}{3}+o(x^2)$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.3-3" data-search="求下列函数在指定点处带拉格朗日型余项的泰勒公式： (1) f(x)=x^ 3 +4x^ 2 +5 ，在x=1处；(2) f(x)= 1 1+x ，在x=0处. 泰勒公式 余项 计算 6.3 3 §3 泰勒公式">
+          <div class="prob-head">
+            <span class="prob-num">6.3-3</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.3-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数在指定点处带拉格朗日型余项的泰勒公式：
+(1) $f(x)=x^{3}+4x^{2}+5$ ，在x=1处；(2) $f(x)=\frac{1}{1+x}$ ，在x=0处.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $f(x)=10+11(x-1)+7(x-1)^2+(x-1)^3$（三阶以上导数为零，余项为 $0$）；(2) $f(x)=\sum_{k=0}^{n}(-1)^kx^k+\frac{(-1)^{n+1}x^{n+1}}{(1+\theta x)^{n+2}},\ 0&lt;\theta&lt;1$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f(x)=x^3+4x^2+5$，$f(1)=10$，$f&#x27;(x)=3x^2+8x$，$f&#x27;(1)=11$，$f&#x27;&#x27;(x)=6x+8$，$f&#x27;&#x27;(1)=14$，$f&#x27;&#x27;&#x27;(x)=6$，$f&#x27;&#x27;&#x27;(1)=6$，$f^{(4)}(x)\equiv0$。按 $x=1$ 处的三阶泰勒公式，
+$$f(x)=f(1)+f&#x27;(1)(x-1)+\frac{f&#x27;&#x27;(1)}{2!}(x-1)^2+\frac{f&#x27;&#x27;&#x27;(1)}{3!}(x-1)^3+R_3,$$
+其中 $R_3=\dfrac{f^{(4)}(\xi)}{4!}(x-1)^4=0$。故
+$$f(x)=10+11(x-1)+7(x-1)^2+(x-1)^3 .$$
+(2) $f(x)=\dfrac1{1+x}$，$f^{(k)}(x)=\dfrac{(-1)^kk!}{(1+x)^{k+1}}$，故 $f^{(k)}(0)=(-1)^kk!$。按 $x=0$ 处的 $n$ 阶泰勒公式，
+$$f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(0)}{k!}x^k+R_n(x),\qquad R_n(x)=\frac{f^{(n+1)}(\theta x)}{(n+1)!}x^{n+1}=\frac{(-1)^{n+1}x^{n+1}}{(1+\theta x)^{n+2}},\ 0&lt;\theta&lt;1,$$
+即
+$$\frac{1}{1+x}=1-x+x^2-\cdots+(-1)^nx^n+\frac{(-1)^{n+1}x^{n+1}}{(1+\theta x)^{n+2}},\qquad 0&lt;\theta&lt;1.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.3-4" data-search="估计下列近似公式的绝对误差： (1) x x - x^ 3 6 , |x| 1 2 ; (2) 1+x 1 + x 2 - x^ 2 8 , x [0,1]. 泰勒公式 余项 解答 6.3 4 §3 泰勒公式">
+          <div class="prob-head">
+            <span class="prob-num">6.3-4</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.3-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">估计下列近似公式的绝对误差：
+(1) $\sin x \approx x - \frac{x^{3}}{6}, |x| \leqslant \frac{1}{2};$ (2) $\sqrt{1+x} \approx 1 + \frac{x}{2} - \frac{x^{2}}{8}, x \in [0,1].$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 绝对误差不超过 $\frac1{384}\approx0.0026$；(2) 绝对误差不超过 $\frac1{16}=0.0625$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由 $\sin x$ 的三阶麦克劳林公式
+$$\sin x=x-\frac{x^3}{6}+R_3(x),\qquad R_3(x)=\frac{\sin^{(4)}(\xi)}{4!}x^4=\frac{\sin\xi}{24}x^4,\ \xi\ \text{介于}\ 0,x\ \text{之间}.$$
+当 $|x|\leqslant\frac12$ 时 $|\sin\xi|\leqslant1$，故
+$$|R_3(x)|\leqslant\frac{1}{24}\left(\frac12\right)^4=\frac{1}{384}\approx0.0026 .$$
+(2) $f(x)=\sqrt{1+x}=(1+x)^{1/2}$，$f&#x27;&#x27;&#x27;(x)=\dfrac38(1+x)^{-5/2}$。二阶泰勒公式
+$$\sqrt{1+x}=1+\frac x2-\frac{x^2}{8}+R_2(x),\qquad R_2(x)=\frac{f&#x27;&#x27;&#x27;(\xi)}{3!}x^3=\frac{1}{16}\cdot\frac{x^3}{(1+\xi)^{5/2}},$$
+$\xi$ 介于 $0$ 与 $x$ 之间。当 $x\in[0,1]$ 时 $1+\xi\geqslant1$，故
+$$|R_2(x)|\leqslant\frac{x^3}{16}\leqslant\frac{1}{16}=0.0625 .$$
+（$x$ 越接近 $0$ 误差越小，最坏情形在 $x=1$ 附近。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.3-5" data-search="计算: (1) 数 e 准确到 10^ -9 ; (2) 2.7 准确到 10^ -5 . 泰勒公式 余项 计算 6.3 5 §3 泰勒公式">
+          <div class="prob-head">
+            <span class="prob-num">6.3-5</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.3-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">计算: (1) 数 e 准确到 $10^{-9}$ ;
+
+(2) $\ln 2.7$ 准确到 $10^{-5}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 取 $n=12$，$\mathrm e\approx2.718281828$；(2) 取到 $t^{17}/17$ 项，$\ln2.7\approx0.9932517$（即 $\ln 2.7\approx0.99325$，准确到 $10^{-5}$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由 $\mathrm e^x$ 的麦克劳林公式（$x=1$）：
+$$\mathrm e=1+1+\frac1{2!}+\cdots+\frac1{n!}+\frac{\mathrm e^{\theta}}{(n+1)!},\qquad 0&lt;\theta&lt;1 .$$
+因 $\mathrm e^\theta&lt;3$，取 $n=12$，$13!=6227020800$，故
+$$0&lt;R_{12}&lt;\frac{3}{13!}\approx4.8\times10^{-10}&lt;10^{-9}.$$
+于是
+$$\mathrm e\approx1+1+\frac1{2!}+\frac1{3!}+\cdots+\frac1{12!}=2.718281828\qquad(\text{准确到}\ 10^{-9}).$$
+(2) 用 $\ln\dfrac{1+t}{1-t}=2\left(t+\dfrac{t^3}{3}+\dfrac{t^5}{5}+\cdots\right)\ (|t|&lt;1)$ 加速收敛。取 $\dfrac{1+t}{1-t}=2.7$，即 $t=\dfrac{1.7}{3.7}=\dfrac{17}{37}\approx0.4595$，则
+$$\ln2.7=2\left(t+\frac{t^3}{3}+\frac{t^5}{5}+\cdots+\frac{t^{2m+1}}{2m+1}\right)+R,\qquad |R|\leqslant\frac{2t^{2m+3}}{(2m+3)(1-t^2)} .$$
+取到 $t^{17}/17$（即 $m=8$），余项 $|R|&lt;\dfrac{2t^{19}}{19(1-t^2)}\approx5\times10^{-8}&lt;10^{-5}$（更早，取到 $t^{13}/13$ 时余项已 $&lt;1.5\times10^{-6}$）。逐项相加得
+$$\ln2.7\approx0.9189189+0.0646622+0.0081902+0.0012350+0.0002028+0.0000350+0.0000063+0.0000011+0.0000002\approx0.9932517,$$
+即 $\ln2.7\approx0.99325$（准确到 $10^{-5}$）。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-6.4" aria-labelledby="heading-6.4">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§4</span>
+            <h2 id="heading-6.4">函数的极值与最大(小)值</h2>
+          </div>
+          <span class="group-count">13 题</span>
+        </div>
+        <article class="prob" id="q-6.4-1" data-search="求下列函数的极值： (1) f(x)=2x^ 3 -x^ 4 ; (2) f(x)= 2x 1+x^ 2 ; (3) f(x)= ( x )^ 2 x ; (4) f(x)= x- 1 2 (1+x^ 2 ) . 极值 最值 计算 6.4 1 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.4-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的极值：
+(1) $f(x)=2x^{3}-x^{4}$ ; (2) $f(x)=\frac{2x}{1+x^{2}}$ ;
+(3) $f(x)=\frac{\left(\ln x\right)^{2}}{x}$ ; (4) $f(x)=\arctan x-\frac{1}{2}\ln\left(1+x^{2}\right)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 极大值 $f\left(\frac{3}{2}\right)=\frac{27}{16}$，无极小值；(2) 极大值 $f(1)=1$，极小值 $f(-1)=-1$；(3) 极小值 $f(1)=0$，极大值 $f(\mathrm{e}^{2})=\frac{4}{\mathrm{e}^{2}}$；(4) 极大值 $f(1)=\frac{\pi}{4}-\frac{1}{2}\ln 2$，无极小值。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=6x^{2}-4x^{3}=2x^{2}(3-2x)$，稳定点 $x=0,\ \frac{3}{2}$。$x&lt;\frac{3}{2}$ 时 $f&#x27;&gt;0$（$x=0$ 除外），$x&gt;\frac{3}{2}$ 时 $f&#x27;&lt;0$，故 $x=\frac{3}{2}$ 为极大值点，$f\left(\frac{3}{2}\right)=2\cdot\frac{27}{8}-\frac{81}{16}=\frac{27}{16}$；$x=0$ 两侧 $f&#x27;$ 同号，不是极值点。又 $x\to\pm\infty$ 时 $f\to-\infty$，故无极小值。
+(2) $f&#x27;(x)=\frac{2(1+x^{2})-4x^{2}}{(1+x^{2})^{2}}=\frac{2(1-x^{2})}{(1+x^{2})^{2}}$，稳定点 $x=\pm1$。$|x|&gt;1$ 时 $f&#x27;&lt;0$，$|x|&lt;1$ 时 $f&#x27;&gt;0$，故 $f(1)=1$ 为极大值，$f(-1)=-1$ 为极小值。
+(3) $f&#x27;(x)=\frac{2\ln x-(\ln x)^{2}}{x^{2}}=\frac{\ln x\,(2-\ln x)}{x^{2}}$，稳定点 $x=1,\ x=\mathrm{e}^{2}$。$0&lt;x&lt;1$ 时 $f&#x27;&lt;0$，$1&lt;x&lt;\mathrm{e}^{2}$ 时 $f&#x27;&gt;0$，$x&gt;\mathrm{e}^{2}$ 时 $f&#x27;&lt;0$，故 $f(1)=0$ 为极小值，$f(\mathrm{e}^{2})=\frac{4}{\mathrm{e}^{2}}$ 为极大值。
+(4) $f&#x27;(x)=\frac{1}{1+x^{2}}-\frac{x}{1+x^{2}}=\frac{1-x}{1+x^{2}}$，稳定点 $x=1$。$x&lt;1$ 时 $f&#x27;&gt;0$，$x&gt;1$ 时 $f&#x27;&lt;0$，故 $f(1)=\frac{\pi}{4}-\frac{1}{2}\ln 2$ 为极大值；$x\to\pm\infty$ 时 $f\to-\infty$，无极小值。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-2" data-search="设 f (x) = array c c x ^ 4 ^ 2 1 x , &amp; x 0, 0, &amp; x = 0. array . (1) 证明: x = 0 是极小值点; (2) 说明 f 在极小值点 x = 0 是否满足极值的第一充分条件或第二充分条件. 极值 最值 证明 6.4 2 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.4-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设
+
+$$
+f (x) = \left\{ \begin{array}{c c} x ^ {4} \sin^ {2} \frac {1}{x}, &amp; x \neq 0, \\ 0, &amp; x = 0. \end{array} \right.
+$$
+
+(1) 证明: x = 0 是极小值点;
+
+(2) 说明 f 在极小值点 x = 0 是否满足极值的第一充分条件或第二充分条件.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 见解析，$x=0$ 是极小值点（也是最小值点，最小值为 $0$）；(2) 极值的第一、第二充分条件都不满足。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 对一切 $x$ 有 $f(x)=x^{4}\sin^{2}\frac{1}{x}\ge0=f(0)$，故 $f(0)=0$ 是 $f$ 在 $\mathbb{R}$ 上的最小值，$x=0$ 为极小值点。
+(2) 先求 $f&#x27;(0)$：
+$$f&#x27;(0)=\lim_{x\to0}\frac{x^{4}\sin^{2}\frac{1}{x}}{x}=\lim_{x\to0}x^{3}\sin^{2}\frac{1}{x}=0.$$
+当 $x\ne0$ 时
+$$f&#x27;(x)=4x^{3}\sin^{2}\frac{1}{x}-2x^{2}\sin\frac{1}{x}\cos\frac{1}{x}=2x^{2}\left(2x\sin^{2}\frac{1}{x}-\frac{1}{2}\sin\frac{2}{x}\right).$$
+在 $0$ 的任一去心邻域内，取 $\sin\frac{2}{x}=1$ 的点得 $f&#x27;&lt;0$（当 $x$ 充分小时），取 $\sin\frac{2}{x}=-1$ 的点得 $f&#x27;&gt;0$，故 $f&#x27;$ 在 $x=0$ 的左右两侧都无限次变号，第一充分条件不满足。
+又
+$$f&#x27;&#x27;(0)=\lim_{x\to0}\frac{f&#x27;(x)-0}{x}=\lim_{x\to0}\left(4x^{2}\sin^{2}\frac{1}{x}-x\sin\frac{2}{x}\right)=0,$$
+故 $f&#x27;&#x27;(0)=0$，第二充分条件（要求 $f&#x27;(x_{0})=0$ 且 $f&#x27;&#x27;(x_{0})\ne0$）也不满足。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-3" data-search="证明: 若函数 f 在点 x_0 有 f&#x27;_+(x_0) &lt; 0 (&gt;0) , f&#x27;_-(x_0) &gt; 0 (&lt; 0) , 则 x_0 为 f 的极大 (小) 值点. 极值 最值 证明 6.4 3 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.4-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若函数 $f$ 在点 $x_0$ 有 $f&#x27;_+(x_0) &lt; 0 (&gt;0)$ , $f&#x27;_-(x_0) &gt; 0 (&lt; 0)$ , 则 $x_0$ 为 $f$ 的极大 (小) 值点.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（$f&#x27;_{+}(x_{0})&lt;0,\ f&#x27;_{-}(x_{0})&gt;0$ 时 $x_{0}$ 为严格极大值点，反向时为严格极小值点）。</div>
+              <div class="solution-box"><span class="info-label">详解</span>只证 $f&#x27;_{+}(x_{0})&lt;0,\ f&#x27;_{-}(x_{0})&gt;0$ 的情形（另一情形把所有不等号反向即可）。由
+$$f&#x27;_{-}(x_{0})=\lim_{x\to x_{0}^{-}}\frac{f(x)-f(x_{0})}{x-x_{0}}&gt;0$$
+及极限的保号性，存在 $\delta_{1}&gt;0$，当 $x_{0}-\delta_{1}&lt;x&lt;x_{0}$ 时 $\frac{f(x)-f(x_{0})}{x-x_{0}}&gt;0$。此处分母 $x-x_{0}&lt;0$，故 $f(x)-f(x_{0})&lt;0$，即 $f(x)&lt;f(x_{0})$。
+同理由 $f&#x27;_{+}(x_{0})&lt;0$ 存在 $\delta_{2}&gt;0$，当 $x_{0}&lt;x&lt;x_{0}+\delta_{2}$ 时 $\frac{f(x)-f(x_{0})}{x-x_{0}}&lt;0$，而分母为正，故仍有 $f(x)&lt;f(x_{0})$。
+取 $\delta=\min\{\delta_{1},\delta_{2}\}$，则当 $0&lt;|x-x_{0}|&lt;\delta$ 时恒有 $f(x)&lt;f(x_{0})$，故 $x_{0}$ 是 $f$ 的严格极大值点。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-4" data-search="求下列函数在给定区间上的最大、最小值： (1) f(x) = x^ 5 - 5x^ 4 + 5x^ 3 + 1, x [-1, 2] ; (2) f(x) = 2 x - ^2 x, x [0, 2 ) ; (3) f(x) = x x, x (0, + ) . 极值 最值 计算 6.4 4 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-4</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.4-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数在给定区间上的最大、最小值：
+
+(1) $f(x) = x^{5} - 5x^{4} + 5x^{3} + 1, x \in [-1, 2]$ ; 
+
+(2) $f(x) = 2\tan x - \tan^2 x, x \in \left[0, \frac{\pi}{2}\right)$ ; 
+
+(3) $f(x) = \sqrt{x}\ln x, x \in (0, +\infty)$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 最大值 $f(1)=2$，最小值 $f(-1)=-10$；(2) 最大值 $f\left(\frac{\pi}{4}\right)=1$，无最小值；(3) 最小值 $f(\mathrm{e}^{-2})=-\frac{2}{\mathrm{e}}$，无最大值。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $f&#x27;(x)=5x^{4}-20x^{3}+15x^{2}=5x^{2}(x-1)(x-3)$，$[-1,2]$ 内的稳定点为 $x=0,1$。计算 $f(-1)=-1-5-5+1=-10$，$f(0)=1$，$f(1)=1-5+5+1=2$，$f(2)=32-80+40+1=-7$。故最大值 $2$（$x=1$），最小值 $-10$（$x=-1$）。
+(2) 令 $t=\tan x\in[0,+\infty)$，则 $f=2t-t^{2}=1-(t-1)^{2}\le1$，等号当且仅当 $t=1$ 即 $x=\frac{\pi}{4}$，故最大值 $f\left(\frac{\pi}{4}\right)=1$。又 $x\to\frac{\pi}{2}^{-}$ 时 $t\to+\infty$，$f\to-\infty$，故无最小值。
+(3) $f&#x27;(x)=\frac{1}{2\sqrt{x}}\ln x+\sqrt{x}\cdot\frac{1}{x}=\frac{\ln x+2}{2\sqrt{x}}$，稳定点 $x=\mathrm{e}^{-2}$。$0&lt;x&lt;\mathrm{e}^{-2}$ 时 $f&#x27;&lt;0$，$x&gt;\mathrm{e}^{-2}$ 时 $f&#x27;&gt;0$，故最小值 $f(\mathrm{e}^{-2})=\mathrm{e}^{-1}\cdot(-2)=-\frac{2}{\mathrm{e}}$。又 $x\to0^{+}$ 时 $f\to0$，$x\to+\infty$ 时 $f\to+\infty$，故无最大值。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-5" data-search="设 f(x) 在区间 i 上连续，并且在 i 上仅有唯一的极值点 x_0 . 证明：若 x_0 是 f 的极大（小）值点，则 x_0 必是 f(x) 在 i 上的最大（小）值点. 极值 最值 证明 6.4 5 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.4-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(x)$ 在区间 $I$ 上连续，并且在 $I$ 上仅有唯一的极值点 $x_0$ . 证明：若 $x_0$ 是 $f$ 的极大（小）值点，则 $x_0$ 必是 $f(x)$ 在 $I$ 上的最大（小）值点.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>只证极大值情形（极小值同理）。设 $x_{0}$ 是 $f$ 在 $I$ 上唯一的极值点且为极大值点。若它还不是最大值点，则存在 $x_{1}\in I$ 使 $f(x_{1})&gt;f(x_{0})$，不妨设 $x_{1}&gt;x_{0}$（$x_{1}&lt;x_{0}$ 时论证对称）。
+在 $[x_{0},x_{1}]$ 上 $f$ 连续，设最大值在 $c$ 处、最小值在 $d$ 处取得。因 $f(x_{1})&gt;f(x_{0})$，故 $c\ne x_{0}$。
+若 $c\in(x_{0},x_{1})$，则 $c$ 是 $f$ 的极大值点且 $c\ne x_{0}$，与极值点唯一矛盾。
+若 $c=x_{1}$，则 $f(d)\le f(x_{0})&lt;f(x_{1})$，故 $d\ne x_{1}$。若 $d\in(x_{0},x_{1})$，则 $d$ 是极小值点且 $d\ne x_{0}$，仍与唯一性矛盾；若 $d=x_{0}$，则 $f(x)\ge f(x_{0})$ 对一切 $x\in[x_{0},x_{1}]$ 成立，而 $x_{0}$ 为极大值点又给出 $\delta&gt;0$ 使 $f(x)\le f(x_{0})\ (x_{0}&lt;x&lt;x_{0}+\delta)$，于是在 $(x_{0},x_{0}+\delta)$ 上 $f(x)\equiv f(x_{0})$，其中每一点都是极值点，还是与唯一性矛盾。
+各种情形均导出矛盾，故 $f(x_{0})$ 是 $f$ 在 $I$ 上的最大值。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-6" data-search="把长为 l 的线段截为两段, 问怎样截能使以这两段线为边所组成的矩形的面积最大? 极值 最值 解答 6.4 6 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-6</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.4-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">把长为 $l$ 的线段截为两段, 问怎样截能使以这两段线为边所组成的矩形的面积最大?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>把线段二等分，即两段各长 $\frac{l}{2}$，所得矩形面积最大，最大面积为 $\frac{l^{2}}{4}$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设两段长分别为 $x$ 与 $l-x$（$0&lt;x&lt;l$），以它们为边作矩形，面积为
+$$S(x)=x(l-x)=-x^{2}+lx.$$
+$S&#x27;(x)=l-2x$，稳定点 $x=\frac{l}{2}$；$S&#x27;&#x27;(x)=-2&lt;0$，故 $x=\frac{l}{2}$ 是极大值点。又 $S$ 在 $(0,l)$ 内只有这一个稳定点，且 $S(0^{+})=S(l^{-})=0&lt;S\left(\frac{l}{2}\right)$，故它也是最大值点，最大面积 $S\left(\frac{l}{2}\right)=\frac{l^{2}}{4}$。即把线段二等分时矩形面积最大。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-7" data-search="有一个无盖的圆柱形容器, 当给定体积为 v 时, 要使容器的表面积最小, 问底的半径与容器高的比例应该怎样? 极值 最值 解答 6.4 7 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-7</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.4-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">有一个无盖的圆柱形容器, 当给定体积为 V 时, 要使容器的表面积最小, 问底的半径与容器高的比例应该怎样?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>底半径 $r=\sqrt[3]{\frac{V}{\pi}}$、高 $h=r$，即底的半径与高之比为 $1:1$ 时表面积最小。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设底半径为 $r$、高为 $h$。由 $V=\pi r^{2}h$ 得 $h=\frac{V}{\pi r^{2}}$，无盖容器的表面积为
+$$S(r)=\pi r^{2}+2\pi rh=\pi r^{2}+\frac{2V}{r},\quad r&gt;0.$$
+$$S&#x27;(r)=2\pi r-\frac{2V}{r^{2}},\qquad S&#x27;&#x27;(r)=2\pi+\frac{4V}{r^{3}}&gt;0.$$
+令 $S&#x27;=0$ 得 $r^{3}=\frac{V}{\pi}$，即 $r=\sqrt[3]{\frac{V}{\pi}}$；此时 $h=\frac{V}{\pi r^{2}}=r$。由 $S&#x27;&#x27;&gt;0$ 知这是唯一的极小值点也是最小值点。故底的半径与高之比为 $r:h=1:1$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-8" data-search="设用某仪器进行测量时, 读得 n 次实验数据为 a_ 1 , a_ 2 , , a_ n . 问以怎样的数值 x 表达所要测量的真值, 才能使它与这 n 个数之差的平方和最小? 极值 最值 解答 6.4 8 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-8</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.4-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设用某仪器进行测量时, 读得 n 次实验数据为 $a_{1}, a_{2}, \cdots, a_{n}$ . 问以怎样的数值 x 表达所要测量的真值, 才能使它与这 n 个数之差的平方和最小?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>取 $x=\frac{1}{n}\sum\limits_{i=1}^{n}a_{i}$（即 $n$ 次读数的算术平均值），它与各读数之差的平方和最小。</div>
+              <div class="solution-box"><span class="info-label">详解</span>记 $S(x)=\sum\limits_{i=1}^{n}(x-a_{i})^{2}$，则
+$$S&#x27;(x)=2\sum_{i=1}^{n}(x-a_{i})=2\left(nx-\sum_{i=1}^{n}a_{i}\right),\qquad S&#x27;&#x27;(x)=2n&gt;0.$$
+令 $S&#x27;=0$ 得唯一稳定点 $x=\frac{1}{n}\sum\limits_{i=1}^{n}a_{i}=\bar{a}$，且 $S&#x27;&#x27;&gt;0$，故 $\bar{a}$ 是最小值点，最小值为 $\sum\limits_{i=1}^{n}(a_{i}-\bar{a})^{2}$。
+（若要求绝对偏差之和最小，则应取中位数；本题是平方和，故取算术平均值。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-9" data-search="求一正数 a ，使它与其倒数之和最小。 极值 最值 计算 6.4 9 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-9</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.4-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求一正数 $a$ ，使它与其倒数之和最小。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$a=1$，此时 $a+\frac{1}{a}$ 的最小值为 $2$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $f(a)=a+\frac{1}{a}\ (a&gt;0)$。$f&#x27;(a)=1-\frac{1}{a^{2}}=\frac{a^{2}-1}{a^{2}}$，稳定点 $a=1$。$0&lt;a&lt;1$ 时 $f&#x27;&lt;0$，$a&gt;1$ 时 $f&#x27;&gt;0$，故 $a=1$ 是极小值点也是最小值点，最小值 $f(1)=2$。
+（也可用均值不等式 $a+\frac{1}{a}\ge2\sqrt{a\cdot\frac1a}=2$，等号当且仅当 $a=1$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-10" data-search="求下列函数的极值： (1) f(x) = |x(x^2 - 1)| ; (2) f(x) = x(x^2 + 1) x^4 - x^2 + 1 ; (3) f(x) = (x - 1)^ 2 (x + 1)^ 3 . 极值 最值 计算 6.4 10 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-10</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.4-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列函数的极值：
+
+(1) $f(x) = |x(x^2 - 1)|$ ; (2) $f(x) = \frac{x(x^2 + 1)}{x^4 - x^2 + 1}$ ; 
+
+(3) $f(x) = (x - 1)^{2}(x + 1)^{3}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 极大值 $\frac{2\sqrt{3}}{9}$（$x=\pm\frac{1}{\sqrt{3}}$），极小值 $0$（$x=-1,0,1$）；(2) 极大值 $f(1)=2$，极小值 $f(-1)=-2$；(3) 极大值 $f\left(\frac{1}{5}\right)=\frac{3456}{3125}$，极小值 $f(1)=0$，$x=-1$ 不是极值点。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 记 $g(x)=x^{3}-x=x(x-1)(x+1)$，则 $f=|g|$。$g&#x27;(x)=3x^{2}-1$，稳定点 $x=\pm\frac{1}{\sqrt{3}}$，且 $g\left(-\frac{1}{\sqrt{3}}\right)=\frac{2}{3\sqrt{3}}&gt;0$ 为 $g$ 的极大值，$g\left(\frac{1}{\sqrt{3}}\right)=-\frac{2}{3\sqrt{3}}$ 为 $g$ 的极小值。在 $g\ne0$ 处 $f$ 与 $g$ 的极值点相同，故 $f\left(\pm\frac{1}{\sqrt{3}}\right)=\frac{2}{3\sqrt{3}}=\frac{2\sqrt{3}}{9}$ 为极大值；在 $g=0$ 的 $x=-1,0,1$ 处 $f(x)\ge0=f(x)$，都是极小值点，极小值 $0$。
+(2) $f(x)=\frac{x(x^{2}+1)}{x^{4}-x^{2}+1}$，
+$$f&#x27;(x)=\frac{(3x^{2}+1)(x^{4}-x^{2}+1)-(x^{3}+x)(4x^{3}-2x)}{(x^{4}-x^{2}+1)^{2}}=\frac{-x^{6}-4x^{4}+4x^{2}+1}{(x^{4}-x^{2}+1)^{2}}.$$
+令 $u=x^{2}\ge0$，分子 $=-(u^{3}+4u^{2}-4u-1)=-(u-1)(u^{2}+5u+1)$，而 $u^{2}+5u+1&gt;0$，故 $f&#x27;$ 的符号由 $-(x^{2}-1)$ 决定：$|x|&lt;1$ 时 $f&#x27;&gt;0$，$|x|&gt;1$ 时 $f&#x27;&lt;0$。于是 $f(1)=2$ 为极大值，$f(-1)=-2$ 为极小值。
+(3) $f&#x27;(x)=2(x-1)(x+1)^{3}+3(x-1)^{2}(x+1)^{2}=(x-1)(x+1)^{2}(5x-1)$，稳定点 $x=-1,1,\frac{1}{5}$。$x&lt;\frac{1}{5}$ 时 $f&#x27;\ge0$（仅 $x=-1$ 处为 $0$ 且不变号），$\frac{1}{5}&lt;x&lt;1$ 时 $f&#x27;&lt;0$，$x&gt;1$ 时 $f&#x27;&gt;0$。故 $f\left(\frac{1}{5}\right)=\left(-\frac{4}{5}\right)^{2}\left(\frac{6}{5}\right)^{3}=\frac{3456}{3125}$ 为极大值，$f(1)=0$ 为极小值；$x=-1$ 两侧 $f&#x27;$ 同号，不是极值点。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-11" data-search="设 f(x) = a x + bx^2 + x 在 x_1 = 1, x_2 = 2 处都取得极值，试求 a 与 b ，并问这时 f 在 x_1 与 x_2 是取得极大值还是极小值？ 极值 最值 计算 6.4 11 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-11</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.4-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(x) = a \ln x + bx^2 + x$ 在 $x_1 = 1, x_2 = 2$ 处都取得极值，试求 $a$ 与 $b$ ，并问这时 $f$ 在 $x_1$ 与 $x_2$ 是取得极大值还是极小值？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$a=-\frac{2}{3},\ b=-\frac{1}{6}$；此时 $x_{1}=1$ 为极小值点，$x_{2}=2$ 为极大值点。</div>
+              <div class="solution-box"><span class="info-label">详解</span>$f(x)=a\ln x+bx^{2}+x\ (x&gt;0)$，$f&#x27;(x)=\frac{a}{x}+2bx+1$。因 $x=1,2$ 都是极值点而 $f$ 在 $(0,+\infty)$ 上可导，故 $f&#x27;(1)=f&#x27;(2)=0$：
+$$a+2b+1=0,\qquad \frac{a}{2}+4b+1=0.$$
+解得 $b=-\frac{1}{6}$，$a=-\frac{2}{3}$。此时
+$$f&#x27;(x)=-\frac{2}{3x}-\frac{x}{3}+1=\frac{-2-x^{2}+3x}{3x}=-\frac{(x-1)(x-2)}{3x}.$$
+故 $0&lt;x&lt;1$ 时 $f&#x27;&lt;0$，$1&lt;x&lt;2$ 时 $f&#x27;&gt;0$，$x&gt;2$ 时 $f&#x27;&lt;0$，所以 $x_{1}=1$ 为极小值点，$x_{2}=2$ 为极大值点。（与 $f&#x27;&#x27;(x)=\frac{2}{3x^{2}}-\frac{1}{3}$，$f&#x27;&#x27;(1)=\frac{1}{3}&gt;0$，$f&#x27;&#x27;(2)=-\frac{1}{6}&lt;0$ 一致。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-12" data-search="在抛物线 y^ 2 = 2px 上哪一点的法线被抛物线所截之线段最短？ 极值 最值 解答 6.4 12 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-12</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.4-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">在抛物线 $y^{2} = 2px$ 上哪一点的法线被抛物线所截之线段最短？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>所求点为 $\left(p,\pm\sqrt{2}\,p\right)$，此时法线被抛物线截得的线段最短，最短长度为 $3\sqrt{3}\,p$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $P\left(\frac{y_{0}^{2}}{2p},y_{0}\right)$ 为抛物线上一点。由 $y^{2}=2px$ 得 $y&#x27;=\frac{p}{y}$，故 $P$ 处法线的斜率为 $-\frac{y_{0}}{p}$，法线方程为
+$$y-y_{0}=-\frac{y_{0}}{p}\left(x-\frac{y_{0}^{2}}{2p}\right).$$
+代入 $x=\frac{y^{2}}{2p}$ 求另一交点 $Q$：
+$$y-y_{0}=-\frac{y_{0}}{2p^{2}}(y^{2}-y_{0}^{2})=-\frac{y_{0}}{2p^{2}}(y-y_{0})(y+y_{0}),$$
+当 $y\ne y_{0}$ 时得 $y+y_{0}=-\frac{2p^{2}}{y_{0}}$，即 $y_{1}=-y_{0}-\frac{2p^{2}}{y_{0}}$，于是
+$$y_{1}-y_{0}=-\frac{2(y_{0}^{2}+p^{2})}{y_{0}}.$$
+沿法线 $\frac{\mathrm{d}x}{\mathrm{d}y}=-\frac{p}{y_{0}}$，故
+$$|PQ|=|y_{1}-y_{0}|\sqrt{1+\frac{p^{2}}{y_{0}^{2}}}=\frac{2(y_{0}^{2}+p^{2})}{|y_{0}|}\cdot\frac{\sqrt{y_{0}^{2}+p^{2}}}{|y_{0}|}=\frac{2(y_{0}^{2}+p^{2})^{3/2}}{y_{0}^{2}}.$$
+记 $u=y_{0}^{2}&gt;0$，$L(u)=\frac{2(u+p^{2})^{3/2}}{u}$，则
+$$L&#x27;(u)=\frac{2(u+p^{2})^{1/2}\left(\frac{u}{2}-p^{2}\right)}{u^{2}},$$
+故 $u&lt;2p^{2}$ 时 $L&#x27;&lt;0$，$u&gt;2p^{2}$ 时 $L&#x27;&gt;0$，$u=2p^{2}$ 时 $L$ 最小。此时 $y_{0}=\pm\sqrt{2}p$，$x_{0}=\frac{y_{0}^{2}}{2p}=p$，
+$$L_{\min}=\frac{2(3p^{2})^{3/2}}{2p^{2}}=3\sqrt{3}\,p.$$
+即所求点为 $\left(p,\pm\sqrt{2}p\right)$，最短长度 $3\sqrt{3}\,p$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.4-13" data-search="要把货物从运河边上 a 城运往与运河相距为 bc = a km 的 b 城（见图 6-11），轮船运费的单价是 元/km，火车运费的单价是 元/km ( &gt; )，试求运河边上的一点 m，修建铁路 mb，使得 a m b 的总运费最省。 极值 最值 计算 6.4 13 §4 函数的极值与最大(小)值">
+          <div class="prob-head">
+            <span class="prob-num">6.4-13</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.4-13" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">要把货物从运河边上 A 城运往与运河相距为 BC = a km 的 B 城（见图 6-11），轮船运费的单价是 $\alpha$ 元/km，火车运费的单价是 $\beta$ 元/km ( $\beta &gt; \alpha$ )，试求运河边上的一点 M，修建铁路 MB，使得 $A \rightarrow M \rightarrow B$ 的总运费最省。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>当 $AC&gt;\frac{a\alpha}{\sqrt{\beta^{2}-\alpha^{2}}}$ 时，取 $M$ 使 $MC=\frac{a\alpha}{\sqrt{\beta^{2}-\alpha^{2}}}$（等价于 $\cos\angle BMC=\frac{\alpha}{\beta}$）；当 $AC\le\frac{a\alpha}{\sqrt{\beta^{2}-\alpha^{2}}}$ 时取 $M=A$（即不修铁路，全程水运）。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $C$ 为 $B$ 在运河边上的垂足，$BC=a$，记 $AC=b$。设 $AM=x\ (0\le x\le b)$，则 $MC=b-x$，$MB=\sqrt{(b-x)^{2}+a^{2}}$，总运费为
+$$F(x)=\alpha x+\beta\sqrt{(b-x)^{2}+a^{2}},\qquad 0\le x\le b.$$
+$$F&#x27;(x)=\alpha-\frac{\beta(b-x)}{\sqrt{(b-x)^{2}+a^{2}}},\qquad F&#x27;&#x27;(x)=\frac{\beta a^{2}}{\left[(b-x)^{2}+a^{2}\right]^{3/2}}&gt;0,$$
+故 $F$ 为凸函数，稳定点即最小值点。令 $F&#x27;(x)=0$ 得
+$$\frac{b-x}{\sqrt{(b-x)^{2}+a^{2}}}=\frac{\alpha}{\beta},$$
+即 $\cos\angle BMC=\frac{\alpha}{\beta}$（因 $\beta&gt;\alpha$，此方程有解），从而
+$$MC=b-x=\frac{a\alpha}{\sqrt{\beta^{2}-\alpha^{2}}}.$$
+若 $b&gt;\frac{a\alpha}{\sqrt{\beta^{2}-\alpha^{2}}}$，该稳定点落在 $(0,b)$ 内，取此点 $M$ 总运费最省。若 $b\le\frac{a\alpha}{\sqrt{\beta^{2}-\alpha^{2}}}$，则 $F&#x27;(0)=\alpha-\frac{\beta b}{\sqrt{b^{2}+a^{2}}}\ge0$，又 $F&#x27;&#x27;&gt;0$ 故 $F&#x27;$ 在 $[0,b]$ 上单调增、$F&#x27;\ge0$，$F$ 单调增，最小值在 $x=0$ 处取得，即取 $M=A$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-6.5" aria-labelledby="heading-6.5">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§5</span>
+            <h2 id="heading-6.5">函数的凸性与拐点</h2>
+          </div>
+          <span class="group-count">11 题</span>
+        </div>
+        <article class="prob" id="q-6.5-1" data-search="确定下列函数的凸(凹)性区间与拐点： (1) y = 2x^ 3 - 3x^ 2 - 36x + 25 ; (2) y = x + 1 x ; (3) y = x^ 2 + 1 x ; (4) y = (x^ 2 + 1); (5) y = 1 1 + x^2 . 凸性 拐点 计算 6.5 1 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-1</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.5-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">确定下列函数的凸(凹)性区间与拐点：
+
+(1) $y = 2x^{3} - 3x^{2} - 36x + 25$ ; (2) $y = x + \frac{1}{x}$ ; 
+
+(3) $y = x^{2} + \frac{1}{x};$ (4) $y = \ln (x^{2} + 1);$ 
+
+(5) $y = \frac{1}{1 + x^2}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 凸区间 $\left(\frac{1}{2},+\infty\right)$，凹区间 $\left(-\infty,\frac{1}{2}\right)$，拐点 $\left(\frac{1}{2},\frac{13}{2}\right)$；(2) 凸区间 $(0,+\infty)$，凹区间 $(-\infty,0)$，无拐点；(3) 凸区间 $(-\infty,-1)\cup(0,+\infty)$，凹区间 $(-1,0)$，拐点 $(-1,0)$；(4) 凸区间 $(-1,1)$，凹区间 $(-\infty,-1)\cup(1,+\infty)$，拐点 $(-1,\ln 2)$、$(1,\ln 2)$；(5) 凸区间 $\left(-\infty,-\frac{1}{\sqrt{3}}\right)\cup\left(\frac{1}{\sqrt{3}},+\infty\right)$，凹区间 $\left(-\frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}}\right)$，拐点 $\left(\pm\frac{1}{\sqrt{3}},\frac{3}{4}\right)$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>以下「凸」指 $y&#x27;&#x27;&gt;0$（下凸），「凹」指 $y&#x27;&#x27;&lt;0$（上凸）。
+(1) $y&#x27;=6x^{2}-6x-36$，$y&#x27;&#x27;=12x-6=6(2x-1)$。$x&gt;\frac{1}{2}$ 时 $y&#x27;&#x27;&gt;0$，$x&lt;\frac{1}{2}$ 时 $y&#x27;&#x27;&lt;0$，故凸区间 $\left(\frac{1}{2},+\infty\right)$、凹区间 $\left(-\infty,\frac{1}{2}\right)$；拐点 $\left(\frac{1}{2},\frac{13}{2}\right)$（$y\left(\frac12\right)=\frac14-\frac34-18+25=\frac{13}{2}$）。
+(2) $y&#x27;=1-\frac{1}{x^{2}}$，$y&#x27;&#x27;=\frac{2}{x^{3}}$。$x&gt;0$ 时 $y&#x27;&#x27;&gt;0$，$x&lt;0$ 时 $y&#x27;&#x27;&lt;0$，故凸区间 $(0,+\infty)$、凹区间 $(-\infty,0)$；$y&#x27;&#x27;$ 无零点，且 $x=0$ 不在定义域内，故无拐点。
+(3) $y&#x27;=2x-\frac{1}{x^{2}}$，$y&#x27;&#x27;=2+\frac{2}{x^{3}}=\frac{2(x^{3}+1)}{x^{3}}$。零点 $x=-1$。$x&lt;-1$ 时 $y&#x27;&#x27;&gt;0$，$-1&lt;x&lt;0$ 时 $y&#x27;&#x27;&lt;0$，$x&gt;0$ 时 $y&#x27;&#x27;&gt;0$。故凸区间 $(-\infty,-1)\cup(0,+\infty)$、凹区间 $(-1,0)$，拐点 $(-1,0)$（$y(-1)=1-1=0$）。
+(4) $y&#x27;=\frac{2x}{x^{2}+1}$，$y&#x27;&#x27;=\frac{2(1-x^{2})}{(1+x^{2})^{2}}$。$|x|&lt;1$ 时 $y&#x27;&#x27;&gt;0$，$|x|&gt;1$ 时 $y&#x27;&#x27;&lt;0$，故凸区间 $(-1,1)$、凹区间 $(-\infty,-1)\cup(1,+\infty)$，拐点 $(-1,\ln2)$、$(1,\ln2)$。
+(5) $y&#x27;=-\frac{2x}{(1+x^{2})^{2}}$，$y&#x27;&#x27;=\frac{-2(1+x^{2})+8x^{2}}{(1+x^{2})^{3}}=\frac{2(3x^{2}-1)}{(1+x^{2})^{3}}$。$|x|&gt;\frac{1}{\sqrt{3}}$ 时 $y&#x27;&#x27;&gt;0$，$|x|&lt;\frac{1}{\sqrt{3}}$ 时 $y&#x27;&#x27;&lt;0$，故凸区间 $\left(-\infty,-\frac{1}{\sqrt{3}}\right)\cup\left(\frac{1}{\sqrt{3}},+\infty\right)$、凹区间 $\left(-\frac{1}{\sqrt{3}},\frac{1}{\sqrt{3}}\right)$，拐点 $\left(\pm\frac{1}{\sqrt{3}},\frac{3}{4}\right)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-2" data-search="问 a 和 b 为何值时, 点 (1,3) 为曲线 y = ax^3 + bx^2 的拐点? 凸性 拐点 解答 6.5 2 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-2</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.5-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">问 $a$ 和 $b$ 为何值时, 点 $(1,3)$ 为曲线 $y = ax^3 + bx^2$ 的拐点?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$a=-\frac{3}{2},\ b=\frac{9}{2}$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>点 $(1,3)$ 在曲线上：$y(1)=a+b=3$。又 $y&#x27;=3ax^{2}+2bx$，$y&#x27;&#x27;=6ax+2b$。拐点处须 $y&#x27;&#x27;(1)=0$，即 $6a+2b=0$，亦即 $3a+b=0$。联立
+$$\begin{cases}a+b=3,\\ 3a+b=0,\end{cases}$$
+解得 $a=-\frac{3}{2}$，$b=\frac{9}{2}$。
+验证：此时 $y&#x27;&#x27;=-9x+9=9(1-x)$，在 $x=1$ 两侧变号（$x&lt;1$ 时 $y&#x27;&#x27;&gt;0$，$x&gt;1$ 时 $y&#x27;&#x27;&lt;0$），凸性确实改变，且 $y(1)=-\frac{3}{2}+\frac{9}{2}=3$，故 $(1,3)$ 确为拐点。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-3" data-search="证明： (1) 若 f 为凸函数, 为非负实数, 则 f 为凸函数; (2) 若 f, g 均为凸函数, 则 f + g 为凸函数; (3) 若 f 为区间 i 上凸函数, g 为 j f(i) 上凸增函数, 则 g f 为 i 上凸函数. 凸性 拐点 证明 6.5 3 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：
+
+(1) 若 f 为凸函数, $\lambda$ 为非负实数, 则 $\lambda f$ 为凸函数;
+
+(2) 若 f, g 均为凸函数, 则 $f + g$ 为凸函数;
+
+(3) 若 f 为区间 I 上凸函数, g 为 $J \supset f(I)$ 上凸增函数, 则 $g \circ f$ 为 I 上凸函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>按凸函数的定义：$f$ 在区间 $I$ 上凸，指对任意 $x_{1},x_{2}\in I$ 及 $\lambda\in(0,1)$，有
+$$f(\lambda x_{1}+(1-\lambda)x_{2})\le\lambda f(x_{1})+(1-\lambda)f(x_{2}).$$
+(1) 设 $\lambda\ge0$。以 $\lambda f$ 代上式两端并乘 $\lambda$：
+$$(\lambda f)(\lambda x_{1}+(1-\lambda)x_{2})=\lambda f(\lambda x_{1}+(1-\lambda)x_{2})\le\lambda\left[\lambda f(x_{1})+(1-\lambda)f(x_{2})\right]=\lambda(\lambda f)(x_{1})+(1-\lambda)(\lambda f)(x_{2}),$$
+故 $\lambda f$ 为凸函数。
+(2) 由 $f,g$ 的凸性，
+$$(f+g)(\lambda x_{1}+(1-\lambda)x_{2})\le\lambda f(x_{1})+(1-\lambda)f(x_{2})+\lambda g(x_{1})+(1-\lambda)g(x_{2})=\lambda(f+g)(x_{1})+(1-\lambda)(f+g)(x_{2}),$$
+故 $f+g$ 为凸函数。
+(3) 因 $f$ 凸且 $f(I)\subset J$，先有 $f(\lambda x_{1}+(1-\lambda)x_{2})\le\lambda f(x_{1})+(1-\lambda)f(x_{2})$，两端都是 $J$ 中的点。又 $g$ 在 $J$ 上凸且单调增，故
+$$g\left(f(\lambda x_{1}+(1-\lambda)x_{2})\right)\le g\left(\lambda f(x_{1})+(1-\lambda)f(x_{2})\right)\le\lambda g(f(x_{1}))+(1-\lambda)g(f(x_{2})),$$
+即 $g\circ f$ 为 $I$ 上的凸函数（其中第二个不等号用了 $g$ 的凸性）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-4" data-search="设 f 为区间 i 上严格凸函数. 证明: 若 x_0 i 为 f 的极小值点, 则 x_0 为 f 在 i 上唯一的极小值点. 凸性 拐点 证明 6.5 4 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为区间 $I$ 上严格凸函数. 证明: 若 $x_0 \in I$ 为 $f$ 的极小值点, 则 $x_0$ 为 $f$ 在 $I$ 上唯一的极小值点.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（$x_{0}$ 必是唯一的极小值点，从而是最小值点）。</div>
+              <div class="solution-box"><span class="info-label">详解</span>用反证法。设 $x_{1}\ne x_{0}$ 也是 $f$ 的极小值点，不妨设 $x_{0}&lt;x_{1}$。对任意 $x\in(x_{0},x_{1})$，令 $\lambda=\frac{x_{1}-x}{x_{1}-x_{0}}\in(0,1)$，则 $x=\lambda x_{0}+(1-\lambda)x_{1}$，由严格凸性
+$$f(x)&lt;\lambda f(x_{0})+(1-\lambda)f(x_{1}).$$
+若 $f(x_{0})\le f(x_{1})$，则右端 $\le\lambda f(x_{1})+(1-\lambda)f(x_{1})=f(x_{1})$，故对一切 $x\in(x_{0},x_{1})$ 有 $f(x)&lt;f(x_{1})$。令 $x\to x_{1}^{-}$ 即知 $x_{1}$ 的任何左邻域内都有函数值小于 $f(x_{1})$ 的点，与 $x_{1}$ 是极小值点矛盾。
+若 $f(x_{1})\le f(x_{0})$，同理右端 $\le f(x_{0})$，故对一切 $x\in(x_{0},x_{1})$ 有 $f(x)&lt;f(x_{0})$，与 $x_{0}$ 是极小值点矛盾。
+两情形均不可能，故 $x_{0}$ 是 $f$ 在 $I$ 上唯一的极小值点。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-5" data-search="应用凸函数概念证明如下不等式： (1) 对任意实数 a, b , 有 e ^ a+b 2 1 2 ( e ^ a + e ^ b ) ; (2) 对任何非负实数 a, b , 有 2 ( a + b 2 ) a + b . 凸性 拐点 证明 6.5 5 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">应用凸函数概念证明如下不等式：
+
+(1) 对任意实数 $a, b$ , 有 $\mathrm{e}^{\frac{a+b}{2}} \leqslant \frac{1}{2} (\mathrm{e}^{a} + \mathrm{e}^{b})$ ;
+
+(2) 对任何非负实数 $a, b$ , 有 $2 \arctan \left( \frac{a + b}{2} \right) \geqslant \arctan a + \arctan b$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) $\mathrm{e}^{x}$ 为凸函数（$(\mathrm{e}^{x})&#x27;&#x27;=\mathrm{e}^{x}&gt;0$）。由凸性不等式取 $\lambda=\frac{1}{2}$、$x_{1}=a,\ x_{2}=b$：
+$$\mathrm{e}^{\frac{a+b}{2}}=\mathrm{e}^{\frac{1}{2}a+\frac{1}{2}b}\le\frac{1}{2}\mathrm{e}^{a}+\frac{1}{2}\mathrm{e}^{b}.$$
+(2) 对 $x\ge0$，$(\arctan x)&#x27;=\frac{1}{1+x^{2}}$，$(\arctan x)&#x27;&#x27;=-\frac{2x}{(1+x^{2})^{2}}\le0$，故 $\arctan x$ 在 $[0,+\infty)$ 上是凹函数，由凹函数的延森不等式（$\lambda=\frac12$）
+$$\frac{\arctan a+\arctan b}{2}\le\arctan\frac{a+b}{2},$$
+即 $2\arctan\frac{a+b}{2}\ge\arctan a+\arctan b$。等号当 $a=b$ 时成立。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-6" data-search="证明: x ^2 2 x (1 - x) , 其中 x [0,1] . 凸性 拐点 证明 6.5 6 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: $\sin \pi x \leqslant \frac{\pi^2}{2} x (1 - x)$ , 其中 $x \in [0,1]$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析，等号在 $x=0,1$ 处成立。</div>
+              <div class="solution-box"><span class="info-label">详解</span>令
+$$g(x)=\frac{\pi^{2}}{2}x(1-x)-\sin\pi x,\qquad x\in[0,1].$$
+则 $g(0)=0$，$g(1)=0$，且
+$$g&#x27;&#x27;(x)=-\pi^{2}+\pi^{2}\sin\pi x=\pi^{2}(\sin\pi x-1)\le0,$$
+故 $g$ 在 $[0,1]$ 上是凹函数。凹函数的图像不低于其弦，而弦的端点为 $(0,0)$、$(1,0)$，即弦就是 $x$ 轴，因此
+$$g(x)\ge(1-x)g(0)+xg(1)=0,$$
+即 $\sin\pi x\le\frac{\pi^{2}}{2}x(1-x)$，$x\in[0,1]$。等号在 $x=0,1$ 处成立。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-7" data-search="证明: 若 f, g 均为区间 i 上凸函数, 则 f(x) = f(x), g(x) 也是 i 上凸函数. 凸性 拐点 证明 6.5 7 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-7</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若 $f, g$ 均为区间 $I$ 上凸函数, 则 $F(x) = \max \{f(x), g(x)\}$ 也是 $I$ 上凸函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $x_{1},x_{2}\in I$，$\lambda\in(0,1)$，记 $x=\lambda x_{1}+(1-\lambda)x_{2}$。由 $f,g$ 的凸性，
+$$f(x)\le\lambda f(x_{1})+(1-\lambda)f(x_{2})\le\lambda F(x_{1})+(1-\lambda)F(x_{2}),$$
+$$g(x)\le\lambda g(x_{1})+(1-\lambda)g(x_{2})\le\lambda F(x_{1})+(1-\lambda)F(x_{2}),$$
+其中 $F=\max\{f,g\}$。两式取最大值得
+$$F(x)=\max\{f(x),g(x)\}\le\lambda F(x_{1})+(1-\lambda)F(x_{2}),$$
+故 $F$ 是 $I$ 上的凸函数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-8" data-search="证明: 对任意正数 a, b, p, q, 有 a b 1 p a ^ p + 1 q b ^ q , 其中 1 p + 1 q = 1. 凸性 拐点 证明 6.5 8 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 对任意正数 a, b, p, q, 有
+
+$$
+a b \leqslant {\frac {1}{p}} a ^ {p} + {\frac {1}{q}} b ^ {q}, \quad \text {其中} {\frac {1}{p}} + {\frac {1}{q}} = 1.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（杨不等式），等号当 $a^{p}=b^{q}$ 时成立。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设 $\varphi(t)=\mathrm{e}^{t}$，它是凸函数（$\varphi&#x27;&#x27;=\mathrm{e}^{t}&gt;0$）。由 $\frac{1}{p}+\frac{1}{q}=1$ 及凸性不等式（取 $t_{1}=p\ln a$，$t_{2}=q\ln b$，$\lambda=\frac{1}{p}$，$1-\lambda=\frac{1}{q}$）：
+$$ab=\mathrm{e}^{\ln a+\ln b}=\mathrm{e}^{\frac{1}{p}(p\ln a)+\frac{1}{q}(q\ln b)}\le\frac{1}{p}\mathrm{e}^{p\ln a}+\frac{1}{q}\mathrm{e}^{q\ln b}=\frac{a^{p}}{p}+\frac{b^{q}}{q}.$$
+等号当 $p\ln a=q\ln b$（即 $a^{p}=b^{q}$）时成立。
+（当 $p=q=2$ 时即得 $ab\le\frac{a^{2}+b^{2}}{2}$。）</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-9" data-search="证明：(1) f 为区间 i 上凸函数的充要条件是对 i 上任意三点 x_ 1 &lt; x_ 2 &lt; x_ 3 ，恒有 = | array c c c 1 &amp; x _ 1 &amp; f (x _ 1 ) 1 &amp; x _ 2 &amp; f (x _ 2 ) 1 &amp; x _ 3 &amp; f (x _ 3 ) array | 0; (2) f 为严格凸函数的充要条件是 &gt; 0 . 凸性 拐点 证明 6.5 9 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-9</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：(1) $f$ 为区间 $I$ 上凸函数的充要条件是对 $I$ 上任意三点 $x_{1} &lt; x_{2} &lt; x_{3}$ ，恒有
+
+$$
+\Delta = \left| \begin{array}{c c c} 1 &amp; x _ {1} &amp; f (x _ {1}) \\ 1 &amp; x _ {2} &amp; f (x _ {2}) \\ 1 &amp; x _ {3} &amp; f (x _ {3}) \end{array} \right| \geqslant 0;
+$$
+
+(2) f 为严格凸函数的充要条件是 $\Delta &gt; 0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>按第一列展开行列式：
+$$\Delta=(x_{2}-x_{1})f(x_{3})-(x_{3}-x_{1})f(x_{2})+(x_{3}-x_{2})f(x_{1}).$$
+令 $\lambda=\frac{x_{3}-x_{2}}{x_{3}-x_{1}}\in(0,1)$，则 $x_{2}=\lambda x_{1}+(1-\lambda)x_{3}$，且 $1-\lambda=\frac{x_{2}-x_{1}}{x_{3}-x_{1}}$。
+(1) 若 $f$ 为凸函数，则
+$$f(x_{2})\le\lambda f(x_{1})+(1-\lambda)f(x_{3})=\frac{(x_{3}-x_{2})f(x_{1})+(x_{2}-x_{1})f(x_{3})}{x_{3}-x_{1}},$$
+两边乘以 $x_{3}-x_{1}&gt;0$ 并移项，恰好得 $\Delta\ge0$。
+反之，若对 $I$ 上任意三点 $x_{1}&lt;x_{2}&lt;x_{3}$ 都有 $\Delta\ge0$，则任取 $x_{1}&lt;x_{3}$ 及 $\lambda\in(0,1)$，令 $x_{2}=\lambda x_{1}+(1-\lambda)x_{3}$，上面的推导可以反推，得
+$$f(\lambda x_{1}+(1-\lambda)x_{3})\le\lambda f(x_{1})+(1-\lambda)f(x_{3}),$$
+故 $f$ 为凸函数。
+(2) 因 $\lambda\in(0,1)$，严格凸等价于上述不等式对一切 $x_{1}&lt;x_{3}$、$\lambda\in(0,1)$ 严格成立，而由上面的等价变形，这又等价于 $\Delta&gt;0$ 对一切 $x_{1}&lt;x_{2}&lt;x_{3}$ 成立。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-10" data-search="应用延森不等式证明： (1) 设 a_ i &gt;0 (i=1,2, ,n) ，有 n 1 a _ 1 + 1 a _ 2 + + 1 a _ n [ n ] a _ 1 a _ 2 a _ n a _ 1 + a _ 2 + + a _ n n ; (2) 设 a_ i , b_ i &gt; 0 (i = 1, 2, , n) ，有 _ i = 1 ^ n a _ i b _ i ( _ i = 1 ^ n a _ i ^ p ) ^ 1 p ( _ i = 1 ^ n b _ i ^ q ) ^ 1 q , 其中 p &gt; 1, q &gt; 1, 1 p + 1 q = 1 . 凸性 拐点 证明 6.5 10 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">应用延森不等式证明：
+
+(1) 设 $a_{i}&gt;0\quad(i=1,2,\cdots,n)$ ，有
+
+$$
+\frac {n}{\frac {1}{a _ {1}} + \frac {1}{a _ {2}} + \cdots + \frac {1}{a _ {n}}} \leqslant \sqrt [ n ]{a _ {1} a _ {2} \cdots a _ {n}} \leqslant \frac {a _ {1} + a _ {2} + \cdots + a _ {n}}{n};
+$$
+
+(2) 设 $a_{i}, b_{i} &gt; 0 (i = 1, 2, \cdots, n)$ ，有
+
+$$
+\sum_ {i = 1} ^ {n} a _ {i} b _ {i} \leqslant \left(\sum_ {i = 1} ^ {n} a _ {i} ^ {p}\right) ^ {\frac {1}{p}} \left(\sum_ {i = 1} ^ {n} b _ {i} ^ {q}\right) ^ {\frac {1}{q}},
+$$
+
+其中 $p &gt; 1, q &gt; 1, \frac{1}{p} + \frac{1}{q} = 1$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 取 $f(t)=\ln t$，它在 $(0,+\infty)$ 上是凹函数，由延森不等式
+$$\ln\frac{a_{1}+a_{2}+\cdots+a_{n}}{n}\ge\frac{1}{n}\sum_{i=1}^{n}\ln a_{i}=\ln\sqrt[n]{a_{1}a_{2}\cdots a_{n}},$$
+即 $\sqrt[n]{a_{1}a_{2}\cdots a_{n}}\le\frac{a_{1}+\cdots+a_{n}}{n}$。
+再对正数 $\frac{1}{a_{1}},\cdots,\frac{1}{a_{n}}$ 用同一不等式（或对 $\ln$ 用延森不等式于这些点）：
+$$\ln\frac{1}{n}\sum_{i=1}^{n}\frac{1}{a_{i}}\ge\frac{1}{n}\sum_{i=1}^{n}\ln\frac{1}{a_{i}}=-\ln\sqrt[n]{a_{1}\cdots a_{n}},$$
+即 $\frac{1}{n}\sum\limits_{i=1}^{n}\frac{1}{a_{i}}\ge\frac{1}{\sqrt[n]{a_{1}\cdots a_{n}}}$，取倒数得
+$$\frac{n}{\frac{1}{a_{1}}+\cdots+\frac{1}{a_{n}}}\le\sqrt[n]{a_{1}a_{2}\cdots a_{n}}.$$
+(2) 记 $A=\left(\sum\limits_{i=1}^{n}a_{i}^{p}\right)^{1/p}$，$B=\left(\sum\limits_{i=1}^{n}b_{i}^{q}\right)^{1/q}$，令 $x_{i}=\frac{a_{i}}{A}$，$y_{i}=\frac{b_{i}}{B}$，则 $\sum x_{i}^{p}=\sum y_{i}^{q}=1$。由第 8 题的杨不等式 $x_{i}y_{i}\le\frac{x_{i}^{p}}{p}+\frac{y_{i}^{q}}{q}$，对 $i$ 求和：
+$$\sum_{i=1}^{n}x_{i}y_{i}\le\frac{1}{p}\sum_{i=1}^{n}x_{i}^{p}+\frac{1}{q}\sum_{i=1}^{n}y_{i}^{q}=\frac{1}{p}+\frac{1}{q}=1,$$
+即 $\sum\limits_{i=1}^{n}a_{i}b_{i}\le AB=\left(\sum\limits_{i=1}^{n}a_{i}^{p}\right)^{1/p}\left(\sum\limits_{i=1}^{n}b_{i}^{q}\right)^{1/q}$（赫尔德不等式）。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.5-11" data-search="求证: 圆内接 n 边形的面积最大者必为正 n 边形 ( n 3 ). 凸性 拐点 证明 6.5 11 §5 函数的凸性与拐点">
+          <div class="prob-head">
+            <span class="prob-num">6.5-11</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.5-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求证: 圆内接 n 边形的面积最大者必为正 n 边形 ( $n \geqslant 3$ ).</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。</div>
+              <div class="solution-box"><span class="info-label">详解</span>设圆半径为 $R$，内接 $n$ 边形顶点依次为 $A_{1},\cdots,A_{n}$，记 $\theta_{i}=\angle A_{i}OA_{i+1}\in(0,2\pi)$，$\sum\limits_{i=1}^{n}\theta_{i}=2\pi$。多边形面积等于各三角形 $\triangle OA_{i}A_{i+1}$ 的面积之和：
+$$S=\frac{R^{2}}{2}\sum_{i=1}^{n}\sin\theta_{i}.$$
+先说明面积最大时必有 $\theta_{i}&lt;\pi$：若某个 $\theta_{k}\ge\pi$，则其余 $n-1$ 个角之和 $\le\pi$，由 $\sin$ 在 $(0,\pi)$ 上的凹性（延森不等式）得 $\sum\limits_{i\ne k}\sin\theta_{i}\le(n-1)\sin\frac{\pi}{n-1}$，而 $\sin\theta_{k}\le0$，故
+$$S\le\frac{R^{2}}{2}(n-1)\sin\frac{\pi}{n-1}&lt;\frac{R^{2}}{2}\cdot n\sin\frac{2\pi}{n},$$
+（后一不等式可直接验证，例如 $n=3$ 时为 $2&lt;\frac{3\sqrt3}{2}$；$n\ge4$ 时用 $\sin t&gt;t-\frac{t^{3}}{6}$ 估计），这与“最大值”矛盾。
+于是各 $\theta_{i}\in(0,\pi)$，$\sin$ 在此区间上凹，由延森不等式
+$$\frac{1}{n}\sum_{i=1}^{n}\sin\theta_{i}\le\sin\frac{\theta_{1}+\cdots+\theta_{n}}{n}=\sin\frac{2\pi}{n},$$
+即 $S\le\frac{nR^{2}}{2}\sin\frac{2\pi}{n}$，等号当且仅当 $\theta_{1}=\cdots=\theta_{n}=\frac{2\pi}{n}$ 时成立。此时各边等长、各边所对圆心角相等，即为正 $n$ 边形。故圆内接 $n$ 边形中面积最大者必为正 $n$ 边形。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group" id="sec-6.6" aria-labelledby="heading-6.6">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">§6</span>
+            <h2 id="heading-6.6">函数图像的讨论</h2>
+          </div>
+          <span class="group-count">8 题</span>
+        </div>
+        <article class="prob" id="q-6.6-1" data-search="y = x^ 3 + 6x^ 2 - 15x - 20. 函数图像 渐近线 解答 6.6 1 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-1</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = x^{3} + 6x^{2} - 15x - 20.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。增区间 $(-\infty,-5)$、$(1,+\infty)$，减区间 $(-5,1)$；极大值 $y(-5)=80$，极小值 $y(1)=-28$；凹区间 $(-\infty,-2)$，凸区间 $(-2,+\infty)$，拐点 $(-2,26)$；无渐近线；零点为 $-1$ 及 $\frac{-5\pm\sqrt{105}}{2}\approx-7.62,\ 2.62$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$。
+$y&#x27;=3x^{2}+12x-15=3(x+5)(x-1)$，$y&#x27;&#x27;=6x+12=6(x+2)$。
+(1) 单调性与极值：$y&#x27;=0$ 得 $x=-5,1$。$x&lt;-5$ 时 $y&#x27;&gt;0$，$-5&lt;x&lt;1$ 时 $y&#x27;&lt;0$，$x&gt;1$ 时 $y&#x27;&gt;0$，故在 $(-\infty,-5)$ 上严格增，在 $(-5,1)$ 上严格减，在 $(1,+\infty)$ 上严格增。极大值 $y(-5)=-125+150+75-20=80$，极小值 $y(1)=1+6-15-20=-28$。
+(2) 凹凸性：$x&lt;-2$ 时 $y&#x27;&#x27;&lt;0$（凹），$x&gt;-2$ 时 $y&#x27;&#x27;&gt;0$（凸），拐点 $\left(-2,26\right)$。
+(3) 零点：$y(-1)=-1+6+15-20=0$，且 $y=(x+1)(x^{2}+5x-20)$，另两个零点为 $x=\frac{-5\pm\sqrt{105}}{2}\approx-7.62,\ 2.62$。
+(4) 渐近线：多项式函数无渐近线；$x\to-\infty$ 时 $y\to-\infty$，$x\to+\infty$ 时 $y\to+\infty$。
+作图：曲线自左下无穷远上升，经 $(-7.62,0)$ 到极大点 $(-5,80)$，再下降经拐点 $(-2,26)$、零点 $(-1,0)$ 到极小点 $(1,-28)$，最后上升经 $(2.62,0)$ 趋向 $+\infty$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-2" data-search="y = x^3 2(1 + x)^2 . 函数图像 渐近线 解答 6.6 2 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-2</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = \frac{x^3}{2(1 + x)^2}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。定义域 $x\ne-1$；增区间 $(-\infty,-3)$、$(-1,+\infty)$，减区间 $(-3,-1)$；极大值 $y(-3)=-\frac{27}{8}$；凹区间 $(-\infty,-1)\cup(-1,0)$，凸区间 $(0,+\infty)$，拐点 $(0,0)$；垂直渐近线 $x=-1$，斜渐近线 $y=\frac{x}{2}-1$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\{x\mid x\ne-1\}$。
+$$y&#x27;=\frac{3x^{2}(1+x)^{2}-2x^{3}(1+x)}{2(1+x)^{4}}=\frac{x^{2}(x+3)}{2(1+x)^{3}},\qquad y&#x27;&#x27;=\frac{3x}{(1+x)^{4}}.$$
+(1) 单调性与极值：$y&#x27;=0$ 得 $x=0,-3$。$x&lt;-3$ 时 $y&#x27;&gt;0$，$-3&lt;x&lt;-1$ 时 $y&#x27;&lt;0$，$x&gt;-1$ 时 $y&#x27;&gt;0$，故在 $(-\infty,-3)$ 上增，在 $(-3,-1)$ 上减，在 $(-1,+\infty)$ 上增；极大值 $y(-3)=\frac{-27}{2\cdot4}=-\frac{27}{8}$。$x=0$ 处 $y&#x27;=0$ 但两侧 $y&#x27;&gt;0$，不是极值点（曲线在此有水平切线）。
+(2) 凹凸性：$x&lt;0$ 时 $y&#x27;&#x27;&lt;0$（凹），$x&gt;0$ 时 $y&#x27;&#x27;&gt;0$（凸），拐点 $(0,0)$。
+(3) 渐近线：$x\to-1$ 时 $y\to-\infty$，故 $x=-1$ 为垂直渐近线。又
+$$y=\frac{x^{3}}{2(1+x)^{2}}=\frac{x-2}{2}+\frac{3x+2}{2(1+x)^{2}},$$
+而 $\frac{3x+2}{2(1+x)^{2}}\to0\ (x\to\pm\infty)$，故 $y=\frac{x}{2}-1$ 为斜渐近线（$x\to+\infty$ 时曲线在渐近线上方，$x\to-\infty$ 时在下方）。
+(4) 零点：$x=0$（三重）；$x\to-\infty$ 时 $y\to-\infty$，$x\to+\infty$ 时 $y\to+\infty$。
+作图：两支曲线分居 $x=-1$ 两侧，左支自 $-\infty$ 上升至 $(-3,-\frac{27}{8})$ 再下降趋于 $x=-1$ 的左侧无穷；右支自 $x=-1$ 右侧的 $-\infty$ 上升，过拐点 $(0,0)$ 后沿斜渐近线 $y=\frac{x}{2}-1$ 趋向上方。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-3" data-search="y = x - 2 x. 函数图像 渐近线 解答 6.6 3 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-3</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = x - 2\arctan x.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。奇函数；增区间 $(-\infty,-1)$、$(1,+\infty)$，减区间 $(-1,1)$；极大值 $y(-1)=\frac{\pi}{2}-1$，极小值 $y(1)=1-\frac{\pi}{2}$；凹区间 $(-\infty,0)$，凸区间 $(0,+\infty)$，拐点 $(0,0)$；斜渐近线 $y=x-\pi$（$x\to+\infty$）与 $y=x+\pi$（$x\to-\infty$）；零点 $x=0$ 及 $x\approx\pm2.33$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$，$y$ 为奇函数。
+$$y&#x27;=1-\frac{2}{1+x^{2}}=\frac{x^{2}-1}{1+x^{2}},\qquad y&#x27;&#x27;=\frac{4x}{(1+x^{2})^{2}}.$$
+(1) 单调性与极值：$y&#x27;=0$ 得 $x=\pm1$。$|x|&gt;1$ 时 $y&#x27;&gt;0$，$|x|&lt;1$ 时 $y&#x27;&lt;0$，故 $(-\infty,-1)$ 增，$(-1,1)$ 减，$(1,+\infty)$ 增；极大值 $y(-1)=-1+\frac{\pi}{2}$，极小值 $y(1)=1-\frac{\pi}{2}$。
+(2) 凹凸性：$x&lt;0$ 时 $y&#x27;&#x27;&lt;0$（凹），$x&gt;0$ 时 $y&#x27;&#x27;&gt;0$（凸），拐点 $(0,0)$。
+(3) 渐近线：$x\to+\infty$ 时 $\arctan x\to\frac{\pi}{2}$，$y-(x-\pi)=-(2\arctan x-\pi)\to0$，故 $y=x-\pi$ 是 $x\to+\infty$ 时的斜渐近线；$x\to-\infty$ 时 $\arctan x\to-\frac{\pi}{2}$，同理 $y=x+\pi$ 为另一支的斜渐近线。无垂直渐近线。
+(4) 零点：$x=0$ 是一个零点；又 $y(-2)=-2+2\arctan2\approx0.21&gt;0$，$y(-3)=-3+2\arctan3\approx-0.50&lt;0$，故还有零点 $x\approx\pm2.33$（即方程 $x=2\arctan x$ 的非零根）。
+作图：曲线关于原点对称，从下部沿 $y=x+\pi$ 上升，在 $(-1,\frac{\pi}{2}-1)$ 达极大后下降穿过原点（拐点），在 $(1,1-\frac{\pi}{2})$ 达极小，再上升并沿 $y=x-\pi$ 趋向右上。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-4" data-search="y = x e ^ -x 函数图像 渐近线 解答 6.6 4 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-4</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = x\mathrm{e}^{-x}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。增区间 $(-\infty,1)$，减区间 $(1,+\infty)$；极大（最大）值 $y(1)=\frac{1}{\mathrm{e}}$；凹区间 $(-\infty,2)$，凸区间 $(2,+\infty)$，拐点 $\left(2,\frac{2}{\mathrm{e}^{2}}\right)$；水平渐近线 $y=0$（$x\to+\infty$）；零点 $x=0$；$x\to-\infty$ 时 $y\to-\infty$。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$。
+$$y&#x27;=\mathrm{e}^{-x}(1-x),\qquad y&#x27;&#x27;=\mathrm{e}^{-x}(x-2).$$
+(1) 单调性与极值：$x&lt;1$ 时 $y&#x27;&gt;0$，$x&gt;1$ 时 $y&#x27;&lt;0$，故 $(-\infty,1)$ 上增，$(1,+\infty)$ 上减，$x=1$ 为极大值点（也是最大值点），$y(1)=\frac{1}{\mathrm{e}}$。
+(2) 凹凸性：$x&lt;2$ 时 $y&#x27;&#x27;&lt;0$（凹），$x&gt;2$ 时 $y&#x27;&#x27;&gt;0$（凸），拐点 $\left(2,\frac{2}{\mathrm{e}^{2}}\right)$。
+(3) 渐近线：$\lim_{x\to+\infty}x\mathrm{e}^{-x}=0$，故 $y=0$ 为水平渐近线（曲线在 $x$ 轴上方趋于它）；$\lim_{x\to-\infty}x\mathrm{e}^{-x}=-\infty$，无垂直渐近线。零点 $x=0$。
+作图：曲线从第三象限自 $x$ 轴下方无穷远上升，穿过原点，在 $(1,\frac{1}{\mathrm{e}})$ 取最高点，随后经拐点 $(2,\frac{2}{\mathrm{e}^{2}})$ 单调下降，以 $x$ 轴为渐近线。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-5" data-search="y = 3x^ 5 - 5x^ 3 函数图像 渐近线 解答 6.6 5 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-5</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = 3x^{5} - 5x^{3}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。奇函数；增区间 $(-\infty,-1)$、$(1,+\infty)$，减区间 $(-1,1)$；极大值 $y(-1)=2$，极小值 $y(1)=-2$；凸区间 $\left(-\frac{1}{\sqrt{2}},0\right)\cup\left(\frac{1}{\sqrt{2}},+\infty\right)$，凹区间 $\left(-\infty,-\frac{1}{\sqrt{2}}\right)\cup\left(0,\frac{1}{\sqrt{2}}\right)$，拐点 $(0,0)$、$\left(\pm\frac{1}{\sqrt{2}},\mp\frac{7\sqrt{2}}{8}\right)$；零点 $0,\pm\sqrt{\frac{5}{3}}$；无渐近线。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$，$y$ 为奇函数。
+$$y&#x27;=15x^{2}(x^{2}-1),\qquad y&#x27;&#x27;=30x(2x^{2}-1).$$
+(1) 单调性与极值：$y&#x27;=0$ 得 $x=0,\pm1$。$x&lt;-1$ 时 $y&#x27;&gt;0$；$-1&lt;x&lt;0$ 及 $0&lt;x&lt;1$ 时 $y&#x27;&lt;0$；$x&gt;1$ 时 $y&#x27;&gt;0$。故 $(-\infty,-1)$ 增、$(-1,1)$ 减、$(1,+\infty)$ 增；极大值 $y(-1)=-3+5=2$，极小值 $y(1)=3-5=-2$。$x=0$ 处 $y&#x27;=0$ 但两侧同号，不是极值点（有水平切线）。
+(2) 凹凸性：$y&#x27;&#x27;=0$ 得 $x=0,\pm\frac{1}{\sqrt{2}}$。$x&lt;-\frac{1}{\sqrt{2}}$ 时 $y&#x27;&#x27;&lt;0$；$-\frac{1}{\sqrt{2}}&lt;x&lt;0$ 时 $y&#x27;&#x27;&gt;0$；$0&lt;x&lt;\frac{1}{\sqrt{2}}$ 时 $y&#x27;&#x27;&lt;0$；$x&gt;\frac{1}{\sqrt{2}}$ 时 $y&#x27;&#x27;&gt;0$。故凹区间 $\left(-\infty,-\frac{1}{\sqrt{2}}\right)\cup\left(0,\frac{1}{\sqrt{2}}\right)$，凸区间 $\left(-\frac{1}{\sqrt{2}},0\right)\cup\left(\frac{1}{\sqrt{2}},+\infty\right)$，拐点为 $(0,0)$ 及 $\left(\pm\frac{1}{\sqrt{2}},\mp\frac{7\sqrt{2}}{8}\right)$（因 $y\left(\frac{1}{\sqrt{2}}\right)=\frac{3}{4\sqrt{2}}-\frac{5}{2\sqrt{2}}=-\frac{7}{4\sqrt{2}}=-\frac{7\sqrt{2}}{8}$）。
+(3) 零点与渐近线：$y=x^{3}(3x^{2}-5)$，零点 $x=0,\pm\sqrt{\frac{5}{3}}$。$\lim_{x\to\pm\infty}y=\pm\infty$，无渐近线。
+作图：曲线自左下上升至极大点 $(-1,2)$，下降穿过拐点 $(0,0)$ 到极小点 $(1,-2)$，再上升；两端分别沿三次曲线的方向趋向 $\pm\infty$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-7" data-search="y = (x - 1)x^ 2 3 函数图像 渐近线 解答 6.6 7 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-7</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = (x - 1)x^{\frac{2}{3}}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。定义域 $\mathbb{R}$；增区间 $(-\infty,0)$、$\left(\frac{2}{5},+\infty\right)$，减区间 $\left(0,\frac{2}{5}\right)$；极大值 $y(0)=0$（在原点有竖直切线，尖点），极小值 $y\left(\frac{2}{5}\right)=-\frac{3}{5}\sqrt[3]{\frac{4}{25}}$；凹区间 $\left(-\infty,-\frac{1}{5}\right)$，凸区间 $\left(-\frac{1}{5},0\right)\cup(0,+\infty)$，拐点 $\left(-\frac{1}{5},-\frac{6}{5}\sqrt[3]{\frac{1}{25}}\right)$；零点 $x=0,1$；无渐近线。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$（$x^{2/3}=\sqrt[3]{x^{2}}$）。
+$$y&#x27;=\frac{2}{3}x^{-1/3}(x-1)+x^{2/3}=\frac{5x-2}{3\sqrt[3]{x}},\qquad y&#x27;&#x27;=\frac{2(5x+1)}{9x^{4/3}}.$$
+(1) 单调性与极值：$x&lt;0$ 时 $y&#x27;&gt;0$；$0&lt;x&lt;\frac{2}{5}$ 时 $y&#x27;&lt;0$；$x&gt;\frac{2}{5}$ 时 $y&#x27;&gt;0$。故在 $(-\infty,0)$ 上增，在 $\left(0,\frac{2}{5}\right)$ 上减，在 $\left(\frac{2}{5},+\infty\right)$ 上增。$y(0)=0$ 为极大值；由于 $x\to0^{-}$ 时 $y&#x27;\to+\infty$，$x\to0^{+}$ 时 $y&#x27;\to-\infty$，曲线在原点有竖直切线（尖点）。极小值 $y\left(\frac{2}{5}\right)=\left(\frac{2}{5}-1\right)\left(\frac{2}{5}\right)^{2/3}=-\frac{3}{5}\sqrt[3]{\frac{4}{25}}$。
+(2) 凹凸性：$x^{4/3}&gt;0$，故 $y&#x27;&#x27;$ 与 $5x+1$ 同号。$x&lt;-\frac{1}{5}$ 时 $y&#x27;&#x27;&lt;0$（凹），$x&gt;-\frac{1}{5}$（$x\ne0$）时 $y&#x27;&#x27;&gt;0$（凸），拐点 $\left(-\frac{1}{5},-\frac{6}{5}\sqrt[3]{\frac{1}{25}}\right)$；$x=0$ 处 $y&#x27;&#x27;$ 不存在，但两侧同为凸，不是拐点。
+(3) 零点与渐近线：$y=(x-1)\sqrt[3]{x^{2}}=0$ 得 $x=0,1$。$x\to+\infty$ 时 $y\sim x^{5/3}\to+\infty$，$x\to-\infty$ 时 $y\to-\infty$；无水平、垂直或斜渐近线。
+作图：左支自 $x\to-\infty$（$y\to-\infty$）上升，在 $x=-\frac{1}{5}$ 处由凹变凸（拐点），继续上升至原点形成尖点（极大点 $y=0$，竖直切线）；右支自原点急剧下降至极小点 $\left(\frac{2}{5},-0.33\right)$，再上升穿过 $(1,0)$ 趋向 $+\infty$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-6" data-search="y = e ^ -x^2 函数图像 渐近线 解答 6.6 6 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-6</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = \mathrm{e}^{-x^2}$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。偶函数，恒正；增区间 $(-\infty,0)$，减区间 $(0,+\infty)$；最大值 $y(0)=1$；凹区间 $\left(-\frac{1}{\sqrt{2}},\frac{1}{\sqrt{2}}\right)$，凸区间 $\left(-\infty,-\frac{1}{\sqrt{2}}\right)\cup\left(\frac{1}{\sqrt{2}},+\infty\right)$，拐点 $\left(\pm\frac{1}{\sqrt{2}},\frac{1}{\sqrt{\mathrm{e}}}\right)$；水平渐近线 $y=0$；无零点。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$，偶函数，$y=\mathrm{e}^{-x^{2}}&gt;0$。
+$$y&#x27;=-2x\mathrm{e}^{-x^{2}},\qquad y&#x27;&#x27;=2(2x^{2}-1)\mathrm{e}^{-x^{2}}.$$
+(1) 单调性与极值：$x&lt;0$ 时 $y&#x27;&gt;0$，$x&gt;0$ 时 $y&#x27;&lt;0$，故 $(-\infty,0)$ 增、$(0,+\infty)$ 减，$y(0)=1$ 为最大值（也是唯一极值）。
+(2) 凹凸性：$|x|&lt;\frac{1}{\sqrt{2}}$ 时 $y&#x27;&#x27;&lt;0$（凹），$|x|&gt;\frac{1}{\sqrt{2}}$ 时 $y&#x27;&#x27;&gt;0$（凸），拐点 $\left(\pm\frac{1}{\sqrt{2}},\mathrm{e}^{-1/2}\right)=\left(\pm\frac{1}{\sqrt{2}},\frac{1}{\sqrt{\mathrm{e}}}\right)$。
+(3) 渐近线：$\lim_{x\to\pm\infty}\mathrm{e}^{-x^{2}}=0$，故 $y=0$ 为水平渐近线；无垂直渐近线，无零点。
+作图：钟形曲线，关于 $y$ 轴对称，峰值 $1$ 在原点，两侧经拐点 $\left(\pm0.707,\ 0.607\right)$ 迅速下降并以 $x$ 轴为渐近线。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.6-8" data-search="y = |x|^ 2 3 (x - 2)^ 2 . 函数图像 渐近线 解答 6.6 8 §6 函数图像的讨论">
+          <div class="prob-head">
+            <span class="prob-num">6.6-8</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.6-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">$y = |x|^{\frac{2}{3}}(x - 2)^{2}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析。定义域 $\mathbb{R}$；减区间 $(-\infty,0)$，增区间 $\left(0,\frac{1}{2}\right)$，减区间 $\left(\frac{1}{2},2\right)$，增区间 $(2,+\infty)$；极小值 $y(0)=0$（尖点）与 $y(2)=0$，极大值 $y\left(\frac{1}{2}\right)=\frac{9}{4\sqrt[3]{4}}$；凹区间 $\left(-0.17,0\right)\cup\left(0,1.17\right)$，凸区间 $(-\infty,-0.17)\cup(1.17,+\infty)$；零点 $x=0$ 与 $x=2$；无渐近线。</div>
+              <div class="solution-box"><span class="info-label">详解</span>定义域 $\mathbb{R}$，$y=|x|^{2/3}(x-2)^{2}\ge0$，非奇非偶。
+(1) 当 $x&gt;0$ 时 $y=x^{2/3}(x-2)^{2}$，
+$$y&#x27;=\frac{2}{3}x^{-1/3}(x-2)^{2}+2x^{2/3}(x-2)=\frac{4}{3}x^{-1/3}(x-2)(2x-1),\qquad y&#x27;&#x27;=\frac{8}{9}x^{-4/3}(5x^{2}-5x-1).$$
+$y&#x27;=0$ 得 $x=\frac{1}{2},2$；$0&lt;x&lt;\frac{1}{2}$ 时 $y&#x27;&gt;0$，$\frac{1}{2}&lt;x&lt;2$ 时 $y&#x27;&lt;0$，$x&gt;2$ 时 $y&#x27;&gt;0$。故在 $\left(0,\frac{1}{2}\right)$ 上增，在 $\left(\frac{1}{2},2\right)$ 上减，在 $(2,+\infty)$ 上增；极大值 $y\left(\frac12\right)=\left(\frac12\right)^{2/3}\left(\frac32\right)^{2}=\frac{9}{4\sqrt[3]{4}}$，极小值 $y(2)=0$。
+(2) 当 $x&lt;0$ 时令 $u=-x&gt;0$，$y=u^{2/3}(u+2)^{2}$，$\frac{\mathrm{d}y}{\mathrm{d}x}=-\frac{\mathrm{d}}{\mathrm{d}u}\left[u^{2/3}(u+2)^{2}\right]=-\frac{4}{3}u^{-1/3}(2u^{2}+5u+2)&lt;0$，故 $y$ 在 $(-\infty,0)$ 上严格减。又 $y(0)=0$ 且 $y\ge0$，故 $x=0$ 为极小值点（也是最小值点），且 $x\to0^{+}$ 时 $y&#x27;\to+\infty$、$x\to0^{-}$ 时 $y&#x27;\to-\infty$，原点处有竖直切线的尖点。
+(3) 凹凸性：$x&gt;0$ 时 $y&#x27;&#x27;=\frac{8}{9}x^{-4/3}(5x^{2}-5x-1)$，其零点为 $x=\frac{5+3\sqrt{5}}{10}\approx1.17$（另一根为负，不属于 $x&gt;0$）；在 $(0,1.17)$ 上 $y&#x27;&#x27;&lt;0$（凹），在 $(1.17,+\infty)$ 上 $y&#x27;&#x27;&gt;0$（凸）。$x&lt;0$ 时同理 $y&#x27;&#x27;=\frac{8}{9}|x|^{-4/3}(5x^{2}+5x-1)$，零点为 $x=\frac{5-3\sqrt{5}}{10}\approx-0.17$，在 $(-\infty,-0.17)$ 上凸、在 $(-0.17,0)$ 上凹。拐点约为 $\left(-0.17,\ 1.45\right)$ 与 $\left(1.17,\ 0.76\right)$。
+(4) 零点与渐近线：零点为 $x=0$（尖点）与 $x=2$（与 $x$ 轴相切）；$x\to\pm\infty$ 时 $y\sim|x|^{8/3}\to+\infty$，无渐近线。
+作图：曲线在 $y\ge0$ 的半平面内，左支从左上无穷远下降（凸）经拐点转为凹，在原点形成尖点（最小值 $0$）；右支由原点急剧上升，在 $\left(\frac12,1.42\right)$ 取极大后转为下降（凹），在 $x\approx1.17$ 处由凹变凸，与 $x$ 轴相切于 $(2,0)$ 后再上升趋向无穷。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section class="chapter-group is-review" id="sec-6.rev" aria-labelledby="heading-6.rev">
+        <div class="group-head">
+          <div class="group-title-wrap">
+            <span class="group-num">章末</span>
+            <h2 id="heading-6.rev">总练习题</h2>
+          </div>
+          <span class="group-count">19 题</span>
+        </div>
+        <article class="prob" id="q-6.rev-1" data-search="证明: 若 f(x) 在有限开区间 (a, b) 上可导, 且 _ x a^ + f(x) = _ x b^ - f(x) , 则至少存在一点 (a, b) , 使 f&#x27;( ) = 0 . 综合题 中值定理应用 证明 6.rev 1 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-1</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-1" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若 $f(x)$ 在有限开区间 $(a, b)$ 上可导, 且 $\lim_{x \to a^{+}} f(x) = \lim_{x \to b^{-}} f(x)$ , 则至少存在一点 $\xi \in (a, b)$ , 使 $f&#x27;(\xi) = 0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>设公共极限为 $L$，即 $\lim_{x\to a^{+}}f(x)=\lim_{x\to b^{-}}f(x)=L$。补充定义 $F(a)=F(b)=L$，且当 $x\in(a,b)$ 时 $F(x)=f(x)$。
+
+因 $f$ 在 $(a,b)$ 内可导，故 $f$ 在 $(a,b)$ 内连续；在端点处由 $F(a)=L=\lim_{x\to a^{+}}F(x)$、$F(b)=L=\lim_{x\to b^{-}}F(x)$ 知 $F$ 在 $a$ 右连续、在 $b$ 左连续。所以 $F$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $F(a)=F(b)=L$。
+
+由罗尔中值定理，存在 $\xi\in(a,b)$ 使 $F&#x27;(\xi)=0$；而在 $(a,b)$ 内 $F&#x27;=f&#x27;$，故 $f&#x27;(\xi)=0$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-2" data-search="证明: 若 x &gt; 0 , 则 (1) x + 1 - x = 1 2 x + (x) ，其中 1 4 (x) 1 2 ; (2) _ x 0^ + (x) = 1 4 , _ x + (x) = 1 2 . 综合题 中值定理应用 证明 6.rev 2 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-2</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-2" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 若 $x &gt; 0$ , 则
+
+(1) $\sqrt{x + 1} -\sqrt{x} = \frac{1}{2\sqrt{x + \theta(x)}}$ ，其中 $\frac{1}{4}\leqslant \theta (x)\leqslant \frac{1}{2};$ 
+
+(2) $\lim_{x\to 0^{+}}\theta (x) = \frac{1}{4},\lim_{x\to +\infty}\theta (x) = \frac{1}{2}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\theta(x)=\dfrac{1-2x+2\sqrt{x^{2}+x}}{4}$，且 $\dfrac14&lt;\theta(x)&lt;\dfrac12$；(2) $\lim_{x\to0^{+}}\theta(x)=\dfrac14$，$\lim_{x\to+\infty}\theta(x)=\dfrac12$</div>
+              <div class="solution-box"><span class="info-label">详解</span>对 $g(t)=\sqrt{t}$ 在区间 $[x,x+1]$ 上应用拉格朗日中值定理：存在 $\xi\in(x,x+1)$，使
+$$\sqrt{x+1}-\sqrt{x}=\frac{1}{2\sqrt{\xi}}.$$
+记 $\xi=x+\theta(x)$，则 $0&lt;\theta(x)&lt;1$，且
+$$\frac{1}{2\sqrt{x+\theta(x)}}=\sqrt{x+1}-\sqrt{x}=\frac{1}{\sqrt{x+1}+\sqrt{x}},$$
+即 $\sqrt{x+\theta(x)}=\dfrac{\sqrt{x+1}+\sqrt{x}}{2}$，平方得
+$$\theta(x)=\frac{2x+1+2\sqrt{x^{2}+x}}{4}-x=\frac{1-2x+2\sqrt{x^{2}+x}}{4}.$$
+
+(1) 由 $\sqrt{x^{2}+x}&gt;x$ 得 $\theta(x)&gt;\dfrac{1-2x+2x}{4}=\dfrac14$；由 $\sqrt{x^{2}+x}&lt;x+\dfrac12$ 得 $2\sqrt{x^{2}+x}&lt;2x+1$，故 $\theta(x)&lt;\dfrac{1-2x+2x+1}{4}=\dfrac12$。于是 $\dfrac14&lt;\theta(x)&lt;\dfrac12$（题中要求的 $\dfrac14\leqslant\theta\leqslant\dfrac12$ 当然成立）。
+
+(2) 当 $x\to0^{+}$ 时，直接由上式得 $\theta(x)\to\dfrac{1-0+0}{4}=\dfrac14$。
+
+又
+$$2\sqrt{x^{2}+x}-2x=\frac{2x}{\sqrt{x^{2}+x}+x}=\frac{2}{\sqrt{1+\frac1x}+1}\longrightarrow 1\quad(x\to+\infty),$$
+故 $\theta(x)=\dfrac14\left(1+2\sqrt{x^{2}+x}-2x\right)\to\dfrac14(1+1)=\dfrac12$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-3" data-search="设函数 f 在 [a, b] 上连续，在 (a, b) 上可导，且 a b &gt; 0 . 证明：存在 (a, b) ，使得 1 a - b | array c c a &amp; b f (a) &amp; f (b) array | = f ( ) - f ^ ( ). 综合题 中值定理应用 证明 6.rev 3 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-3</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-3" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在 $[a, b]$ 上连续，在 $(a, b)$ 上可导，且 $a \cdot b &gt; 0$ . 证明：存在 $\xi \in (a, b)$ ，使得
+
+$$
+\frac {1}{a - b} \left| \begin{array}{c c} a &amp; b \\ f (a) &amp; f (b) \end{array} \right| = f (\xi) - \xi f ^ {\prime} (\xi).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>由 $ab&gt;0$ 知 $a,b$ 同号，故 $0\notin[a,b]$。于是 $g(x)=\dfrac{f(x)}{x}$ 与 $h(x)=\dfrac1x$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内可导，且 $h&#x27;(x)=-\dfrac{1}{x^{2}}\neq0$。对 $g,h$ 应用柯西中值定理：存在 $\xi\in(a,b)$，使
+$$\frac{g(b)-g(a)}{h(b)-h(a)}=\frac{g&#x27;(\xi)}{h&#x27;(\xi)}.$$
+左边
+$$\frac{\frac{f(b)}{b}-\frac{f(a)}{a}}{\frac1b-\frac1a}=\frac{af(b)-bf(a)}{ab}\cdot\frac{ab}{a-b}=\frac{af(b)-bf(a)}{a-b}=\frac{1}{a-b}\begin{vmatrix}a&amp;b\\ f(a)&amp;f(b)\end{vmatrix};$$
+右边
+$$\frac{\frac{\xi f&#x27;(\xi)-f(\xi)}{\xi^{2}}}{-\frac{1}{\xi^{2}}}=f(\xi)-\xi f&#x27;(\xi).$$
+故 $\dfrac{1}{a-b}\begin{vmatrix}a&amp;b\\ f(a)&amp;f(b)\end{vmatrix}=f(\xi)-\xi f&#x27;(\xi)$，即所证。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-4" data-search="设 f 在 [a, b] 上三阶可导. 证明: 存在 (a, b) , 使得 f (b) = f (a) + 1 2 (b - a) (f ^ (a) + f ^ (b) ) - 1 1 2 (b - a) ^ 3 f ^ ( ). 综合题 中值定理应用 证明 6.rev 4 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-4</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-4" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 在 $[a, b]$ 上三阶可导. 证明: 存在 $\xi \in (a, b)$ , 使得
+
+$$
+f (b) = f (a) + \frac {1}{2} (b - a) \left(f ^ {\prime} (a) + f ^ {\prime} (b)\right) - \frac {1}{1 2} (b - a) ^ {3} f ^ {\prime \prime \prime} (\xi).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析（辅助函数 $H(x)=f(x)-f(a)-\frac{x-a}{2}\left(f&#x27;(a)+f&#x27;(x)\right)$）</div>
+              <div class="solution-box"><span class="info-label">详解</span>令
+$$H(x)=f(x)-f(a)-\frac{x-a}{2}\left(f&#x27;(a)+f&#x27;(x)\right),$$
+则 $H(a)=0$，
+$$H&#x27;(x)=\frac{f&#x27;(x)-f&#x27;(a)}{2}-\frac{x-a}{2}f&#x27;&#x27;(x),\qquad H&#x27;(a)=0,$$
+$$H&#x27;&#x27;(x)=\frac{f&#x27;&#x27;(x)}{2}-\frac{f&#x27;&#x27;(x)}{2}-\frac{x-a}{2}f&#x27;&#x27;&#x27;(x)=-\frac{x-a}{2}f&#x27;&#x27;&#x27;(x).$$
+
+再令
+$$\Phi(x)=H(x)-\frac{H(b)}{(b-a)^{3}}(x-a)^{3}.$$
+则 $\Phi(a)=H(a)=0$，$\Phi(b)=H(b)-H(b)=0$，且 $\Phi&#x27;(a)=H&#x27;(a)-0=0$。
+
+由 $\Phi(a)=\Phi(b)=0$ 及罗尔中值定理，存在 $c_{1}\in(a,b)$ 使 $\Phi&#x27;(c_{1})=0$；又 $\Phi&#x27;(a)=0$，对 $\Phi&#x27;$ 在 $[a,c_{1}]$ 上用罗尔中值定理，存在 $c_{2}\in(a,c_{1})\subset(a,b)$ 使 $\Phi&#x27;&#x27;(c_{2})=0$。由
+$$\Phi&#x27;&#x27;(x)=H&#x27;&#x27;(x)-\frac{6H(b)}{(b-a)^{3}}(x-a)=-\frac{x-a}{2}f&#x27;&#x27;&#x27;(x)-\frac{6H(b)}{(b-a)^{3}}(x-a)$$
+及 $c_{2}-a&gt;0$，得
+$$-\frac{1}{2}f&#x27;&#x27;&#x27;(c_{2})=\frac{6H(b)}{(b-a)^{3}},\qquad\text{即}\qquad f&#x27;&#x27;&#x27;(c_{2})=-\frac{12H(b)}{(b-a)^{3}}.$$
+取 $\xi=c_{2}$，则
+$$H(b)=f(b)-f(a)-\frac{b-a}{2}\left(f&#x27;(a)+f&#x27;(b)\right)=-\frac{(b-a)^{3}}{12}f&#x27;&#x27;&#x27;(\xi),$$
+即
+$$f(b)=f(a)+\frac{b-a}{2}\left(f&#x27;(a)+f&#x27;(b)\right)-\frac{(b-a)^{3}}{12}f&#x27;&#x27;&#x27;(\xi).$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-5" data-search="对 f(x)= (1+x) 应用拉格朗日中值定理, 试证: 对 x&gt;0, 有 0 &lt; 1 (1 + x) - 1 x &lt; 1. 综合题 中值定理应用 证明 6.rev 5 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-5</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-5" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">对 $f(x)=\ln(1+x)$ 应用拉格朗日中值定理, 试证: 对 x&gt;0, 有
+
+$$
+0 &lt;   \frac {1}{\ln (1 + x)} - \frac {1}{x} &lt;   1.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析；事实上 $\dfrac{1}{\ln(1+x)}-\dfrac1x=\theta(x)\in(0,1)$</div>
+              <div class="solution-box"><span class="info-label">详解</span>对 $f(t)=\ln(1+t)$ 在 $[0,x]$（$x&gt;0$）上应用拉格朗日中值定理：存在 $\xi\in(0,x)$，记 $\xi=\theta x\ (0&lt;\theta&lt;1)$，使
+$$\ln(1+x)-\ln 1=\frac{1}{1+\xi}\,(x-0),$$
+即
+$$\ln(1+x)=\frac{x}{1+\theta x}.$$
+于是
+$$\frac{1}{\ln(1+x)}-\frac{1}{x}=\frac{1+\theta x}{x}-\frac{1}{x}=\theta.$$
+由中值定理知 $0&lt;\theta&lt;1$，故
+$$0&lt;\frac{1}{\ln(1+x)}-\frac{1}{x}&lt;1.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-6" data-search="设 a_ 1 , a_ 2 , , a_ n 为 n 个正数，且 f (x) = ( a _ 1 ^ x + a _ 2 ^ x + + a _ n ^ x n ) ^ 1 x . 证明：(1) _ x 0 f(x)= [n] a_ 1 a_ 2 a_ n ; (2) _ x + f(x)= a_ 1 ,a_ 2 , ,a_ n . 综合题 中值定理应用 证明 6.rev 6 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-6</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-6" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $a_{1}, a_{2}, \cdots, a_{n}$ 为 n 个正数，且
+
+$$
+f (x) = \left(\frac {a _ {1} ^ {x} + a _ {2} ^ {x} + \cdots + a _ {n} ^ {x}}{n}\right) ^ {\frac {1}{x}}.
+$$
+
+证明：(1) $\lim_{x\to0}f(x)=\sqrt[n]{a_{1}a_{2}\cdots a_{n}}$ ;
+
+(2) $\lim_{x\to+\infty}f(x)=\max\left\{a_{1},a_{2},\cdots,a_{n}\right\}$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $\sqrt[n]{a_{1}a_{2}\cdots a_{n}}$；(2) $\max\{a_{1},a_{2},\cdots,a_{n}\}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 取对数：$\ln f(x)=\dfrac{1}{x}\ln\left(\dfrac{a_{1}^{x}+\cdots+a_{n}^{x}}{n}\right)$。当 $x\to0$ 时分子、分母都趋于 $0$，用洛必达法则：
+$$\lim_{x\to0}\ln f(x)=\lim_{x\to0}\frac{\dfrac{a_{1}^{x}\ln a_{1}+\cdots+a_{n}^{x}\ln a_{n}}{a_{1}^{x}+\cdots+a_{n}^{x}}}{1}=\frac{\ln a_{1}+\cdots+\ln a_{n}}{n}=\ln\sqrt[n]{a_{1}a_{2}\cdots a_{n}}.$$
+故 $\lim_{x\to0}f(x)=\sqrt[n]{a_{1}a_{2}\cdots a_{n}}$。
+
+(2) 设 $A=\max\{a_{1},\cdots,a_{n}\}&gt;0$。由 $A^{x}\leqslant a_{1}^{x}+\cdots+a_{n}^{x}\leqslant nA^{x}$ 得
+$$\left(\frac{A^{x}}{n}\right)^{\frac1x}\leqslant f(x)\leqslant\left(\frac{nA^{x}}{n}\right)^{\frac1x}=A,$$
+即
+$$A\,n^{-\frac1x}\leqslant f(x)\leqslant A.$$
+因 $\lim_{x\to+\infty}n^{-\frac1x}=1$，由夹逼定理得 $\lim_{x\to+\infty}f(x)=A=\max\{a_{1},\cdots,a_{n}\}$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-7" data-search="求下列极限： (1) _ x 1^ - (1 - x^2)^ 1 (1 - x) ; (2) _ x 0 x e ^x - (1 + x) x^2 ; (3) _ x 0 x^2 1 x x . 综合题 中值定理应用 计算 6.rev 7 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-7</span>
+            <span class="prob-type">计算</span>
+            <a class="q-anchor" href="#q-6.rev-7" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">求下列极限：
+
+(1) $\lim_{x\to 1^{-}}(1 - x^2)^{\frac{1}{\ln(1 - x)}};$ (2) $\lim_{x\to 0}\frac{x\mathrm{e}^x - \ln(1 + x)}{x^2};$ 
+
+(3) $\lim_{x\to 0}\frac{x^2\sin\frac{1}{x}}{\sin x}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) $e$；(2) $\dfrac32$；(3) $0$</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 令 $u=1-x\to0^{+}$，则 $1-x^{2}=u(2-u)$，
+$$\frac{\ln(1-x^{2})}{\ln(1-x)}=\frac{\ln u+\ln(2-u)}{\ln u}=1+\frac{\ln(2-u)}{\ln u}\longrightarrow 1+0=1,$$
+故原式 $=\mathrm{e}^{1}=\mathrm{e}$。
+
+(2) 由泰勒公式，$x\mathrm{e}^{x}=x+x^{2}+\dfrac{x^{3}}{2}+O(x^{4})$，$\ln(1+x)=x-\dfrac{x^{2}}{2}+\dfrac{x^{3}}{3}+O(x^{4})$，相减得
+$$x\mathrm{e}^{x}-\ln(1+x)=\frac32x^{2}+\frac16x^{3}+O(x^{4}),$$
+故原式 $=\lim_{x\to0}\left(\dfrac32+\dfrac{x}{6}+O(x^{2})\right)=\dfrac32$。
+
+(3) 因为
+$$\frac{x^{2}\sin\frac1x}{\sin x}=\frac{x}{\sin x}\cdot x\sin\frac1x,$$
+其中 $\dfrac{x}{\sin x}\to1$，而 $\left|x\sin\dfrac1x\right|\leqslant|x|\to0$，故原式 $=1\cdot 0=0$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-8" data-search="设 h &gt; 0 ，函数 f 在 u(a; h) 上具有 n + 2 阶连续导数，且 f^ (n + 2) (a) 0, f 在 u(a; h) 上的泰勒公式为 f (a + h) = f (a) + f ^ (a) h + + f ^ (n) (a) n ! h ^ n + f ^ (n + 1) (a + h) (n + 1) ! h ^ n + 1 , 0 &lt; &lt; 1. 证明： _ h 0 = 1 n + 2 . 综合题 中值定理应用 证明 6.rev 8 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-8</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-8" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $h &gt; 0$ ，函数 $f$ 在 $U(a; h)$ 上具有 $n + 2$ 阶连续导数，且 $f^{(n + 2)}(a) \neq 0, f$ 在 $U(a; h)$ 上的泰勒公式为
+
+$$
+f (a + h) = f (a) + f ^ {\prime} (a) h + \dots + \frac {f ^ {(n)} (a)}{n !} h ^ {n} + \frac {f ^ {(n + 1)} (a + \theta h)}{(n + 1) !} h ^ {n + 1}, \quad 0 &lt;   \theta &lt;   1.
+$$
+
+证明： $\lim_{h\to 0}\theta = \frac{1}{n + 2}.$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>$\lim_{h\to0}\theta=\dfrac{1}{n+2}$</div>
+              <div class="solution-box"><span class="info-label">详解</span>记 $P_{n}(x)=\sum_{k=0}^{n}\dfrac{f^{(k)}(a)}{k!}(x-a)^{k}$，则所给的泰勒公式即
+$$f(a+h)-P_{n}(a+h)=\frac{f^{(n+1)}(a+\theta h)}{(n+1)!}h^{n+1}. \tag{1}$$
+
+另一方面，由带佩亚诺余项的泰勒公式（$f$ 在 $a$ 处 $n+2$ 阶可导）
+$$f(a+h)-P_{n}(a+h)=\frac{f^{(n+1)}(a)}{(n+1)!}h^{n+1}+\frac{f^{(n+2)}(a)}{(n+2)!}h^{n+2}+o(h^{n+2}). \tag{2}$$
+
+又因 $f^{(n+2)}$ 在 $a$ 附近连续，$f^{(n+1)}$ 在 $a$ 处可导且 $(f^{(n+1)})&#x27;(a)=f^{(n+2)}(a)$，故
+$$f^{(n+1)}(a+\theta h)=f^{(n+1)}(a)+f^{(n+2)}(a)\,\theta h+o(h) \tag{3}$$
+（这里 $0&lt;\theta&lt;1$，故 $o(\theta h)=o(h)$）。
+
+把 (3) 代入 (1)：
+$$f(a+h)-P_{n}(a+h)=\frac{f^{(n+1)}(a)}{(n+1)!}h^{n+1}+\frac{f^{(n+2)}(a)}{(n+1)!}\theta\,h^{n+2}+o(h^{n+2}).$$
+与 (2) 比较，消去 $\dfrac{f^{(n+1)}(a)}{(n+1)!}h^{n+1}$ 得
+$$\frac{f^{(n+2)}(a)}{(n+1)!}\theta\,h^{n+2}+o(h^{n+2})=\frac{f^{(n+2)}(a)}{(n+2)!}h^{n+2}+o(h^{n+2}).$$
+两边除以 $f^{(n+2)}(a)h^{n+2}$（因 $f^{(n+2)}(a)\neq0$，且 $h&gt;0$），再令 $h\to0$，得
+$$\theta\longrightarrow\frac{(n+1)!}{(n+2)!}=\frac{1}{n+2}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-9" data-search="设 k &gt; 0 ，试问 k 为何值时，方程 x - kx = 0 有正实根？ 综合题 中值定理应用 解答 6.rev 9 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-9</span>
+            <span class="prob-type">解答</span>
+            <a class="q-anchor" href="#q-6.rev-9" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $k &gt; 0$ ，试问 $k$ 为何值时，方程 $\arctan x - kx = 0$ 有正实根？</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>当且仅当 $0&lt;k&lt;1$ 时方程有正实根，且此时正根唯一</div>
+              <div class="solution-box"><span class="info-label">详解</span>$x=0$ 恒为方程的根。设 $x&gt;0$，方程 $\arctan x-kx=0$ 等价于
+$$k=\frac{\arctan x}{x}=:g(x).$$
+求导：
+$$g&#x27;(x)=\frac{\frac{x}{1+x^{2}}-\arctan x}{x^{2}}.$$
+令 $\varphi(x)=\dfrac{x}{1+x^{2}}-\arctan x$，则 $\varphi(0)=0$，且当 $x&gt;0$ 时
+$$\varphi&#x27;(x)=\frac{1-x^{2}}{(1+x^{2})^{2}}-\frac{1}{1+x^{2}}=\frac{1-x^{2}-(1+x^{2})}{(1+x^{2})^{2}}=-\frac{2x^{2}}{(1+x^{2})^{2}}&lt;0,$$
+故 $\varphi(x)&lt;0\ (x&gt;0)$，从而 $g&#x27;(x)&lt;0$：$g$ 在 $(0,+\infty)$ 上严格单调减少。又
+$$\lim_{x\to0^{+}}g(x)=1,\qquad \lim_{x\to+\infty}g(x)=0,$$
+故 $g$ 的值域为 $(0,1)$，且 $g$ 严格单调。
+
+因此方程有正实根当且仅当 $k\in(0,1)$，即 $0&lt;k&lt;1$，并且此时正根唯一。
+
+若 $k\geqslant1$：由 $\arctan x&lt;x\ (x&gt;0)$ 得 $\arctan x-kx\leqslant\arctan x-x&lt;0$，无正根；若 $0&lt;k&lt;1$，由连续性及 $\lim_{x\to0^{+}}g=1&gt;k&gt;\lim_{x\to+\infty}g=0$ 知存在 $x&gt;0$ 使 $g(x)=k$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-10" data-search="证明: 对任一多项式 p(x) , 一定存在 x_ 1 与 x_ 2 , 使 p(x) 在 (- , x_ 1 ) 与 (x_ 2 , + ) 上分别严格单调. 综合题 中值定理应用 证明 6.rev 10 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-10</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-10" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 对任一多项式 $p(x)$ , 一定存在 $x_{1}$ 与 $x_{2}$ , 使 $p(x)$ 在 $(- \infty, x_{1})$ 与 $(x_{2}, +\infty)$ 上分别严格单调.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>若 $p(x)\equiv c$ 为常数，则 $p$ 在任何区间上单调（非严格），结论平凡。以下设 $\deg p=n\geqslant1$。
+
+此时 $p&#x27;$ 是次数为 $n-1$ 的多项式，其实根至多有 $n-1$ 个（若 $n=1$，$p&#x27;$ 为非零常数，无实根）。取 $M&gt;0$ 充分大，使 $p&#x27;$ 的所有实根都落在 $[-M,M]$ 内（若 $p&#x27;$ 无实根，任取 $M=1$）。
+
+于是在 $(M,+\infty)$ 上 $p&#x27;$ 处处不为零；又 $p&#x27;$ 连续，故 $p&#x27;$ 在 $(M,+\infty)$ 上恒正或恒负，从而 $p$ 在 $(M,+\infty)$ 上严格单调。同理 $p$ 在 $(-\infty,-M)$ 上严格单调。
+
+取 $x_{1}=-M,\ x_{2}=M$，则 $p$ 在 $(-\infty,x_{1})$ 与 $(x_{2},+\infty)$ 上分别严格单调。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-11" data-search="讨论函数 f (x) = array c c x 2 + x ^ 2 1 x , &amp; x 0, 0, &amp; x = 0, array . (1) 在 x = 0 点是否可导？ (2) 是否存在 x = 0 的一个邻域, 使 f 在该邻域上单调? 综合题 中值定理应用 讨论 6.rev 11 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-11</span>
+            <span class="prob-type">讨论</span>
+            <a class="q-anchor" href="#q-6.rev-11" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">讨论函数
+
+$$
+f (x) = \left\{ \begin{array}{c c} \frac {x}{2} + x ^ {2} \sin \frac {1}{x}, &amp; x \neq 0, \\ 0, &amp; x = 0, \end{array} \right.
+$$
+
+(1) 在 x = 0 点是否可导？
+
+(2) 是否存在 x = 0 的一个邻域, 使 f 在该邻域上单调?</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>(1) 可导，且 $f&#x27;(0)=\dfrac12$；(2) 不存在这样的邻域，$f$ 在 $x=0$ 的任何邻域上都不单调</div>
+              <div class="solution-box"><span class="info-label">详解</span>(1) 由导数定义
+$$f&#x27;(0)=\lim_{x\to0}\frac{f(x)-f(0)}{x}=\lim_{x\to0}\left(\frac12+x\sin\frac1x\right)=\frac12,$$
+故 $f$ 在 $x=0$ 处可导，$f&#x27;(0)=\dfrac12$。
+
+(2) 当 $x\neq0$ 时，
+$$f&#x27;(x)=\frac12+2x\sin\frac1x+x^{2}\cos\frac1x\cdot\left(-\frac{1}{x^{2}}\right)=\frac12+2x\sin\frac1x-\cos\frac1x.$$
+取 $x_{k}=\dfrac{1}{2k\pi}\to0$，则 $\sin\dfrac{1}{x_{k}}=0,\ \cos\dfrac{1}{x_{k}}=1$，故
+$$f&#x27;(x_{k})=\frac12-1=-\frac12&lt;0.$$
+
+若存在 $x=0$ 的某邻域 $(-\delta,\delta)$ 使 $f$ 在其上单调增加：单调增加的可导函数其导数处处非负，但当 $k$ 充分大时 $x_{k}\in(-\delta,\delta)$ 而 $f&#x27;(x_{k})=-\dfrac12&lt;0$，矛盾。
+
+若 $f$ 在 $(-\delta,\delta)$ 上单调减少：则对 $0&lt;x&lt;\delta$ 有 $\dfrac{f(x)-f(0)}{x}\leqslant0$，令 $x\to0^{+}$ 得 $f&#x27;(0)\leqslant0$，与 $f&#x27;(0)=\dfrac12&gt;0$ 矛盾。
+
+故不存在 $x=0$ 的邻域使 $f$ 在其上单调，即 $f$ 在 $x=0$ 的任何邻域上都不单调。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-12" data-search="设函数 f 在 [a, b] 上二阶可导， f&#x27;(a) = f&#x27;(b) = 0 . 证明：存在一点 (a, b) ，使得 | f ^ ( ) | 4 (b - a) ^ 2 | f (b) - f (a) |. 综合题 中值定理应用 证明 6.rev 12 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-12</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-12" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在 $[a, b]$ 上二阶可导， $f&#x27;(a) = f&#x27;(b) = 0$ . 证明：存在一点 $\xi \in (a, b)$ ，使得
+
+$$
+\left| f ^ {\prime \prime} (\xi) \right| \geqslant \frac {4}{(b - a) ^ {2}} \left| f (b) - f (a) \right|.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>记 $c=\dfrac{a+b}{2}$，$h=\dfrac{b-a}{2}&gt;0$，则 $c-a=b-c=h$。分别在 $c$ 处对 $f$ 用带拉格朗日余项的二阶泰勒公式（步长 $h$ 与 $-h$），存在 $\xi_{1}\in(a,c)$、$\xi_{2}\in(c,b)$，使
+$$f(c)=f(a)+f&#x27;(a)h+\frac{f&#x27;&#x27;(\xi_{1})}{2}h^{2}=f(a)+\frac{f&#x27;&#x27;(\xi_{1})}{2}h^{2},$$
+$$f(c)=f(b)+f&#x27;(b)(-h)+\frac{f&#x27;&#x27;(\xi_{2})}{2}h^{2}=f(b)+\frac{f&#x27;&#x27;(\xi_{2})}{2}h^{2},$$
+这里用了 $f&#x27;(a)=f&#x27;(b)=0$。两式相减得
+$$f(b)-f(a)=\frac{h^{2}}{2}\left(f&#x27;&#x27;(\xi_{1})-f&#x27;&#x27;(\xi_{2})\right),$$
+于是
+$$|f(b)-f(a)|\leqslant\frac{h^{2}}{2}\left(|f&#x27;&#x27;(\xi_{1})|+|f&#x27;&#x27;(\xi_{2})|\right)\leqslant h^{2}\max\{|f&#x27;&#x27;(\xi_{1})|,|f&#x27;&#x27;(\xi_{2})|\}.$$
+取 $\xi$ 为 $\xi_{1},\xi_{2}$ 中使 $|f&#x27;&#x27;|$ 较大者，则 $\xi\in(a,b)$ 且
+$$|f&#x27;&#x27;(\xi)|\geqslant\frac{|f(b)-f(a)|}{h^{2}}=\frac{4|f(b)-f(a)|}{(b-a)^{2}}.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-13" data-search="设函数 f 在 [0, a] 上具有二阶导数，且 |f&#x27;&#x27;(x)| m, f&#x27; 在 (0, a) 上取到最大值。试证： | f ^ (0) | + | f ^ (a) | m a. 综合题 中值定理应用 证明 6.rev 13 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-13</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-13" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设函数 $f$ 在 $[0, a]$ 上具有二阶导数，且 $|f&#x27;&#x27;(x)| \leqslant M, f&#x27;$ 在 $(0, a)$ 上取到最大值。试证：
+
+$$
+\left| f ^ {\prime} (0) \right| + \left| f ^ {\prime} (a) \right| \leqslant M a.
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>说明：题面&quot;$f&#x27;$ 在 $(0,a)$ 上取到最大值&quot;按教材原意应为&quot;$f$ 在 $(0,a)$ 内取得最大值&quot;（若确为 $f&#x27;$ 取最大值，则取 $f(x)=-x$、$M=0$：$f&#x27;$ 在 $(0,a)$ 内处处取到最大值，而 $|f&#x27;(0)|+|f&#x27;(a)|=2&gt;Ma=0$，命题不成立）。下面按&quot;$f$ 取得最大值&quot;证明。
+
+设 $f$ 在 $c\in(0,a)$ 处取得最大值，由费马定理 $f&#x27;(c)=0$。对 $f&#x27;$ 分别在 $[0,c]$ 与 $[c,a]$ 上应用拉格朗日中值定理，存在 $\xi_{1}\in(0,c)$、$\xi_{2}\in(c,a)$，使
+$$f&#x27;(c)-f&#x27;(0)=f&#x27;&#x27;(\xi_{1})c,\qquad f&#x27;(a)-f&#x27;(c)=f&#x27;&#x27;(\xi_{2})(a-c).$$
+由 $f&#x27;(c)=0$ 得
+$$f&#x27;(0)=-f&#x27;&#x27;(\xi_{1})c,\qquad f&#x27;(a)=f&#x27;&#x27;(\xi_{2})(a-c).$$
+再由 $|f&#x27;&#x27;(x)|\leqslant M$ 得
+$$|f&#x27;(0)|+|f&#x27;(a)|=|f&#x27;&#x27;(\xi_{1})|c+|f&#x27;&#x27;(\xi_{2})|(a-c)\leqslant Mc+M(a-c)=Ma.$$</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-14" data-search="设 f 在 [0, + ) 上可微，且 0 f&#x27;(x) f(x), f(0) = 0 . 证明：在 [0, + ) 上 f(x) 0 . 综合题 中值定理应用 证明 6.rev 14 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-14</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-14" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 在 $[0, +\infty)$ 上可微，且 $0 \leqslant f&#x27;(x) \leqslant f(x), f(0) = 0$ . 证明：在 $[0, +\infty)$ 上 $f(x) \equiv 0$ .</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>由 $f&#x27;(x)\geqslant0$ 知 $f$ 在 $[0,+\infty)$ 上单调不减，故
+$$f(x)\geqslant f(0)=0\quad(x\geqslant0).$$
+令 $g(x)=\mathrm{e}^{-x}f(x)$，则 $g$ 在 $[0,+\infty)$ 上可微，且
+$$g&#x27;(x)=\mathrm{e}^{-x}\left(f&#x27;(x)-f(x)\right)\leqslant0,$$
+故 $g$ 单调不增，从而 $g(x)\leqslant g(0)=f(0)=0$，即 $\mathrm{e}^{-x}f(x)\leqslant0$，亦即 $f(x)\leqslant0$。
+
+结合 $f(x)\geqslant0$ 得 $f(x)\equiv0\ (x\in[0,+\infty))$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-15" data-search="设 f(x) 满足 f&#x27;&#x27;(x) + f&#x27;(x)g(x) - f(x) = 0 ，其中 g(x) 为任一函数。证明：若 f(x_0) = f(x_1) = 0 (x_0 &lt; x_1) ，则 f 在 [x_0, x_1] 上恒等于 0。 综合题 中值定理应用 证明 6.rev 15 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-15</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-15" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f(x)$ 满足 $f&#x27;&#x27;(x) + f&#x27;(x)g(x) - f(x) = 0$ ，其中 $g(x)$ 为任一函数。证明：若 $f(x_0) = f(x_1) = 0 (x_0 &lt; x_1)$ ，则 $f$ 在 $[x_0, x_1]$ 上恒等于 0。</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>所给方程 $f&#x27;&#x27;(x)+g(x)f&#x27;(x)-f(x)=0$ 关于 $f$ 是线性齐次的，故 $-f$ 也满足它。
+
+先证 $f\leqslant0$ 于 $[x_{0},x_{1}]$。反设存在 $x\in(x_{0},x_{1})$ 使 $f(x)&gt;0$。由 $f$ 连续及 $f(x_{0})=f(x_{1})=0$，$f$ 在 $[x_{0},x_{1}]$ 的某个内点 $c$ 处取得正的最大值，于是
+$$f(c)&gt;0,\qquad f&#x27;(c)=0,\qquad f&#x27;&#x27;(c)\leqslant0.$$
+在 $c$ 处代入方程得
+$$f&#x27;&#x27;(c)+g(c)f&#x27;(c)-f(c)=f&#x27;&#x27;(c)-f(c)=0,$$
+即 $f&#x27;&#x27;(c)=f(c)&gt;0$，与 $f&#x27;&#x27;(c)\leqslant0$ 矛盾。故 $f(x)\leqslant0$ 对一切 $x\in[x_{0},x_{1}]$ 成立。
+
+再对 $-f$ 用同一论证（$-f$ 满足同一方程，且 $(-f)(x_{0})=(-f)(x_{1})=0$），得 $-f\leqslant0$，即 $f\geqslant0$。
+
+综上 $f(x)\equiv0\ (x\in[x_{0},x_{1}])$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-16" data-search="证明: 定圆内接正 n 边形面积将随 n 的增加而增加. 综合题 中值定理应用 证明 6.rev 16 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-16</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-16" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: 定圆内接正 n 边形面积将随 n 的增加而增加.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              <div class="answer-box"><span class="info-label">答案</span>见解析；$S_{n}=\dfrac{n}{2}R^{2}\sin\dfrac{2\pi}{n}$ 随 $n$ 严格增加</div>
+              <div class="solution-box"><span class="info-label">详解</span>设定圆半径为 $R$，其内接正 $n$ 边形由 $n$ 个顶角为 $\dfrac{2\pi}{n}$、腰长为 $R$ 的等腰三角形拼成，故面积
+$$S_{n}=\frac{n}{2}R^{2}\sin\frac{2\pi}{n}\qquad(n\geqslant3).$$
+考察 $S(x)=\dfrac{R^{2}}{2}x\sin\dfrac{2\pi}{x}\ (x\geqslant3)$，则
+$$S&#x27;(x)=\frac{R^{2}}{2}\left(\sin t-t\cos t\right),\qquad t=\frac{2\pi}{x}\in\left(0,\frac{2\pi}{3}\right]\subset(0,\pi).$$
+令 $\varphi(t)=\sin t-t\cos t$，则 $\varphi&#x27;(t)=\cos t-\cos t+t\sin t=t\sin t&gt;0\ (0&lt;t&lt;\pi)$，故 $\varphi$ 在 $[0,\pi]$ 上严格增加；又 $\varphi(0)=0$，于是当 $0&lt;t&lt;\pi$ 时 $\varphi(t)&gt;0$。
+
+所以 $S&#x27;(x)&gt;0$ 对一切 $x\geqslant3$ 成立，$S$ 在 $[3,+\infty)$ 上严格增加。因此对整数 $n\geqslant3$ 有
+$$S_{3}&lt;S_{4}&lt;\cdots&lt;S_{n}&lt;S_{n+1}&lt;\cdots,$$
+即定圆内接正 $n$ 边形面积随 $n$ 的增加而增加。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-17" data-search="证明: f 为 i 上凸函数的充要条件是对任何 x_ 1 , x_ 2 i , 函数 ( ) = f ( x _ 1 + (1 - ) x _ 2 ) 为 [0,1] 上的凸函数. 综合题 中值定理应用 证明 6.rev 17 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-17</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-17" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明: $f$ 为 $I$ 上凸函数的充要条件是对任何 $x_{1}, x_{2} \in I$ , 函数
+
+$$
+\varphi (\lambda) = f \left(\lambda x _ {1} + (1 - \lambda) x _ {2}\right)
+$$
+
+为 $[0,1]$ 上的凸函数.</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>这里&quot;凸函数&quot;指下凸：$f$ 为 $I$ 上的凸函数，即对任意 $x_{1},x_{2}\in I$ 及 $\lambda\in[0,1]$ 有
+$$f\left(\lambda x_{1}+(1-\lambda)x_{2}\right)\leqslant\lambda f(x_{1})+(1-\lambda)f(x_{2}).$$
+
+必要性：设 $f$ 为 $I$ 上的凸函数，固定 $x_{1},x_{2}\in I$。对任意 $\lambda,\mu\in[0,1]$ 及 $t\in[0,1]$，记
+$$A=\lambda x_{1}+(1-\lambda)x_{2}\in I,\qquad B=\mu x_{1}+(1-\mu)x_{2}\in I,$$
+则 $tA+(1-t)B=\left(t\lambda+(1-t)\mu\right)x_{1}+\left(1-t\lambda-(1-t)\mu\right)x_{2}\in I$，且
+$$\varphi\left(t\lambda+(1-t)\mu\right)=f\left(tA+(1-t)B\right)\leqslant tf(A)+(1-t)f(B)=t\varphi(\lambda)+(1-t)\varphi(\mu).$$
+故 $\varphi$ 是 $[0,1]$ 上的凸函数。
+
+充分性：设对任意 $x_{1},x_{2}\in I$，$\varphi(\lambda)=f\left(\lambda x_{1}+(1-\lambda)x_{2}\right)$ 都是 $[0,1]$ 上的凸函数。取 $\lambda\in[0,1]$，由 $\varphi$ 的凸性
+$$\varphi(\lambda)=\varphi\left(\lambda\cdot1+(1-\lambda)\cdot0\right)\leqslant\lambda\varphi(1)+(1-\lambda)\varphi(0).$$
+注意 $\varphi(1)=f(x_{1})$，$\varphi(0)=f(x_{2})$，故
+$$f\left(\lambda x_{1}+(1-\lambda)x_{2}\right)\leqslant\lambda f(x_{1})+(1-\lambda)f(x_{2}),$$
+即 $f$ 为 $I$ 上的凸函数。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-18" data-search="证明：(1) 设 f 在 (a, + ) 上可导，若 _ x + f(x), _ x + f&#x27;(x) 都存在，则 _ x + f ^ (x) = 0; (2) 设 f 在 (a, + ) 上 n 阶可导，若 _ x + f(x) 和 _ x + f^ (n) (x) 都存在，则 _ x + f ^ (k) (x) = 0 (k = 1, 2, , n). 综合题 中值定理应用 证明 6.rev 18 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-18</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-18" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">证明：(1) 设 $f$ 在 $(a, +\infty)$ 上可导，若 $\lim_{x \to +\infty} f(x), \lim_{x \to +\infty} f&#x27;(x)$ 都存在，则
+
+$$
+\lim _ {x \rightarrow + \infty} f ^ {\prime} (x) = 0;
+$$
+
+(2) 设 $f$ 在 $(a, +\infty)$ 上 $n$ 阶可导，若 $\lim_{x \to +\infty} f(x)$ 和 $\lim_{x \to +\infty} f^{(n)}(x)$ 都存在，则
+
+$$
+\lim _ {x \rightarrow + \infty} f ^ {(k)} (x) = 0 (k = 1, 2, \dots , n).
+$$</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>(1) 设 $\lim_{x\to+\infty}f&#x27;(x)=L$。对任意 $x&gt;a$，在 $[x,x+1]$ 上对 $f$ 用拉格朗日中值定理：存在 $\xi_{x}\in(x,x+1)$，使
+$$f(x+1)-f(x)=f&#x27;(\xi_{x}).$$
+当 $x\to+\infty$ 时 $\xi_{x}\to+\infty$，故右端 $\to L$；而左端 $\to0$（因 $\lim_{x\to+\infty}f(x)$ 存在且有限）。故 $L=0$，即 $\lim_{x\to+\infty}f&#x27;(x)=0$。
+
+(2) 第一步：证 $\lim_{x\to+\infty}f^{(n)}(x)=0$。设 $\lim_{x\to+\infty}f^{(n)}(x)=L\neq0$，不妨设 $L&gt;0$（$L&lt;0$ 时同理）。则存在 $X$，当 $x\geqslant X$ 时 $f^{(n)}(x)\geqslant\dfrac{L}{2}&gt;0$。对 $x&gt;X$，在 $[X,x]$ 上对 $f^{(n-1)}$ 用拉格朗日中值定理得
+$$f^{(n-1)}(x)=f^{(n-1)}(X)+f^{(n)}(\xi)(x-X)\geqslant f^{(n-1)}(X)+\frac{L}{2}(x-X)\longrightarrow+\infty\quad(x\to+\infty).$$
+仿此逐次论证（每一步都用一次拉格朗日中值定理），得 $f^{(k)}(x)\to+\infty\ (k=n-2,n-3,\cdots,0)$，特别 $f(x)\to+\infty$，与 $\lim_{x\to+\infty}f(x)$ 存在且有限矛盾。故 $L=0$。
+
+第二步：证各阶导数都趋于 $0$。固定 $t&gt;0$，对 $f$ 在点 $x$ 处用 $n$ 阶泰勒公式：存在 $\eta\in(x,x+nt)$，使
+$$f(x+t)-f(x)=\sum_{k=1}^{n-1}\frac{f^{(k)}(x)}{k!}t^{k}+\frac{f^{(n)}(\eta)}{n!}t^{n}.$$
+令 $x\to+\infty$：左端 $\to0$（$f$ 有有限极限），而 $\eta\geqslant x\to+\infty$ 时 $f^{(n)}(\eta)\to0$，故
+$$\sum_{k=1}^{n-1}\frac{f^{(k)}(x)}{k!}t^{k}\longrightarrow0\qquad(x\to+\infty).$$
+取互不相同的正数 $t_{1},t_{2},\cdots,t_{n-1}$，令 $x\to+\infty$，得上式对每个 $t=t_{i}$ 成立。其系数矩阵为范德蒙德矩阵 $\left(t_{i}^{k}\right)$，行列式非零、可逆，故解出
+$$\frac{f^{(k)}(x)}{k!}\longrightarrow0,\qquad\text{即}\qquad f^{(k)}(x)\longrightarrow0\quad(k=1,2,\cdots,n-1).$$
+连同第一步的 $f^{(n)}(x)\to0$，即得 $\lim_{x\to+\infty}f^{(k)}(x)=0\ (k=1,2,\cdots,n)$。</div>
+            </div>
+          </details>
+        </article>
+        <article class="prob" id="q-6.rev-19" data-search="设 f 为 (- , + ) 上的二阶可导函数. 证明: 若 f 在 (- , + ) 上有界, 则存在 (- , + ) , 使 f&#x27;&#x27;( ) = 0 . 第六章自测题 第六章重难点精讲 综合题 中值定理应用 证明 6.rev 19 第六章总练习题">
+          <div class="prob-head">
+            <span class="prob-num">6.rev-19</span>
+            <span class="prob-type">证明</span>
+            <a class="q-anchor" href="#q-6.rev-19" aria-label="本题链接" title="复制本题链接">#</a>
+          </div>
+          <div class="q-body">设 $f$ 为 $(- \infty, + \infty)$ 上的二阶可导函数. 证明: 若 $f$ 在 $(- \infty, + \infty)$ 上有界, 则存在 $\xi \in (-\infty, + \infty)$ , 使 $f&#x27;&#x27;(\xi) = 0$ .
+
+第六章自测题
+
+第六章重难点精讲</div>
+          <details class="qa">
+            <summary>
+              <span class="qa-plus" aria-hidden="true">+</span>
+              <span class="qa-label">答案与详解</span>
+              <span class="qa-hint"><span class="when-closed">点击展开</span><span class="when-open">点击收起</span></span>
+            </summary>
+            <div class="qa-body">
+              
+              <div class="solution-box"><span class="info-label">详解</span>反设 $f&#x27;&#x27;(x)\neq0$ 对一切 $x\in(-\infty,+\infty)$ 成立。
+
+因 $f&#x27;&#x27;$ 是 $f&#x27;$ 的导函数，由达布定理它具有介值性；一个处处不为零且具有介值性的函数必恒正或恒负。不妨设 $f&#x27;&#x27;(x)&gt;0$ 对一切 $x$ 成立（若 $f&#x27;&#x27;&lt;0$，则以 $-f$ 代替 $f$，$-f$ 同样有界）。于是 $f&#x27;$ 在 $(-\infty,+\infty)$ 上严格增加。
+
+任取 $x_{0}$。若 $f&#x27;(x_{0})&gt;0$，则当 $x&gt;x_{0}$ 时由 $f&#x27;$ 严格增加得 $f&#x27;(x)&gt;f&#x27;(x_{0})$，故由拉格朗日中值定理，存在 $\xi\in(x_{0},x)$，使
+$$f(x)-f(x_{0})=f&#x27;(\xi)(x-x_{0})\geqslant f&#x27;(x_{0})(x-x_{0})\longrightarrow+\infty\quad(x\to+\infty),$$
+即 $f$ 在 $[x_{0},+\infty)$ 上无上界，与 $f$ 有界矛盾。
+
+若 $f&#x27;(x_{0})&lt;0$，同理当 $x&lt;x_{0}$ 时 $f&#x27;(x)&lt;f&#x27;(x_{0})&lt;0$，得 $f(x)\geqslant f(x_{0})+f&#x27;(x_{0})(x-x_{0})\to+\infty\ (x\to-\infty)$，也与 $f$ 有界矛盾。
+
+故对一切 $x_{0}$ 必有 $f&#x27;(x_{0})=0$，即 $f&#x27;\equiv0$，从而 $f&#x27;&#x27;\equiv0$，与 $f&#x27;&#x27;&gt;0$ 矛盾。
+
+所以必存在 $\xi\in(-\infty,+\infty)$ 使 $f&#x27;&#x27;(\xi)=0$。</div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <nav class="chapter-pager" aria-label="章节切换">
+        <a class="pager-link prev" href="ch05.html"><small>← 上一章</small><strong>第 5 章 · 导数和微分</strong></a>
+        <a class="pager-link next" href="ch07.html"><small>下一章 →</small><strong>第 7 章 · 实数的完备性</strong></a>
+      </nav>
+
+      <footer class="page-footer">
+        <p>依据华东师范大学数学科学学院编《数学分析（第六版·上册）》整理，供个人学习与复习使用。</p>
+        <p>第 6 章共 82 题；答案与详解仅供参考，建议先独立完成再对照。</p>
+      </footer>
+    </main>
+  </div>
+  <a class="to-top" href="#top" aria-label="回到顶部" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+  </a>
+</body>
+</html>
